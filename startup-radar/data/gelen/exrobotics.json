@@ -1,0 +1,113 @@
+{
+  "ad": "ExRobotics",
+  "web": "https://www.exrobotics.global",
+  "ulke": "Hollanda",
+  "kurulus_yili": 2017,
+  "calisan": "30-50",
+  "tip": "startup",
+  "alan": "robotik-drone",
+  "alt_alan": "IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5)",
+  "ozet": "Petrol, gaz ve rafineri tesislerinin patlayıcı (Zone 1) sahaları için özel olarak tasarlanmış, IECEx/ATEX Zone 1 sertifikalı otonom devriye, gaz/akustik kaçak tespiti ve termal/görsel muayene robotları (ExR-2 ve ExR-2.5) geliştiren Hollanda merkezli robotik girişimidir.",
+  "tupras_use_case": [
+    "Tank sahaları, boru köprüleri ve zemin seviyesindeki ATEX Zone 1 rafineri ünitelerinde 7/24 otonom rutin devriye, manometre/vana okuma ve metan/HC gaz kaçağı tespiti",
+    "ANYbotics (ANYmal X) gibi bacaklı robotlara kıyasla merdiven çıkma gerekmeyen düz/rampalı sahalarda daha düşük maliyetli ve yüksek batarya ömürlü Ex Zone 1 alternatif",
+    "Robot-as-a-Service (RaaS) kiralama modeliyle yüksek CAPEX yatırımı yapmadan saha PoC ve ölçekleme imkanı"
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "IECEx ve ATEX Zone 1 (Ex II 2G Ex db eb ib mb IIB+H2 T4 Gb) – Hidrojen (H2) dahil Zone 1 ortam sertifikası",
+    "ip_sicaklik": "IP66, -20°C ile +50°C arası ağır saha koşulları",
+    "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (kesintide otonom görev devamı)"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "On-prem sunucu veya Energy Robotics / Yokogawa entegrasyonu ile özel bulut",
+    "entegrasyonlar": "Yokogawa OpreX Robot Yönetim Platformu, Energy Robotics, SAP PM, REST API, OPC UA"
+  },
+  "referanslar": [
+    {
+      "musteri": "Shell",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.offshore-mag.com/"
+    },
+    {
+      "musteri": "Saudi Aramco & Equinor & Repsol",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.exrobotics.global/"
+    },
+    {
+      "musteri": "Yokogawa Electric Corporation",
+      "tur": "partner",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.yokogawa.com/"
+    }
+  ],
+  "fon": {
+    "toplam": "€7M+ (Nakit akışı başabaş noktasına ulaşmış büyüme turu)",
+    "son_tur": "Growth Round (€7M, FORWARD.one liderliğinde)",
+    "yatirimcilar": [
+      "FORWARD.one",
+      "Rotterdam Port Fund"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Yokogawa Türkiye üzerinden yerel entegrasyon ve destek potansiyeli",
+  "fiyat_bilgisi": "RaaS (Robot-as-a-Service) aylık/yıllık kiralama modeli mevcut; bacaklı robotlara göre daha ekonomik PoC kurgulanabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş tank sahaları ve proses ünitelerinde rutin operatör devriyesi, ses/gaz kaçağı ve termal izleme için doğrudan rafineri odaklı geliştirilmiş.",
+    "referans_kanit": "Shell, Aramco, Equinor ve Repsol'de 100'den fazla saha konuşlandırması ve Yokogawa küresel ortaklığı mevcut.",
+    "saha_uygunlugu": "IECEx/ATEX Zone 1 IIB+H2 T4 sertifikası ile hidrojen bulunan üniteler dahil en sıkı rafineri İSG/ATEX kurallarını karşılıyor.",
+    "veri_guvenligi": "Yokogawa ve Energy Robotics katmanlarıyla on-prem veya izole kurumsal ağda çalıştırılabilir.",
+    "olgunluk": "TRL 9; ExR-2.5 modeli sahada ticari olarak kendini kanıtlamış.",
+    "sirket_sagligi": "FORWARD.one ve Rotterdam Port Fund destekli, nakit akışı pozitif/başabaş noktasına ulaşmış sağlıklı ölçeklenme.",
+    "ticari_uygulanabilirlik": "RaaS modeli ve Yokogawa ortaklığı sayesinde Tüpraş'ın 15-30K EUR PoC bütçe yapısına ANYbotics'e kıyasla daha kolay uyarlanabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Tekerlekli/paletli yapısı nedeniyle dik merdivenleri çıkamaz; yalnızca zemin seviyesi ve rampalı alanlarda kullanılabilir (çok katlı platformlar için ANYbotics gerekir).",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "ExR-2.5'in IIB+H2 (Hidrojen) IECEx sertifikası Tüpraş'ın hidrojen ünitelerinde doğrudan geçerli mi?",
+    "Yokogawa Türkiye üzerinden 3 aylık bir RaaS PoC paketi 20-25K EUR bütçe aralığında sunulabilir mi?",
+    "Buluta hiç veri çıkarmadan (100% On-Prem kontrol istasyonu) kurulum seçeneği mevcut mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.exrobotics.global/",
+      "baslik": "ExRobotics – IECEx & ATEX Zone 1 Autonomous Inspection Robots",
+      "tier": 3,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://www.yokogawa.com/",
+      "baslik": "Yokogawa and ExRobotics Partnership for Hazardous Area Robotics",
+      "tier": 1,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://forward.one/",
+      "baslik": "FORWARD.one leads €7M growth investment in ExRobotics",
+      "tier": 2,
+      "tarih": "2026-11-13"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-11-13",
+  "notlar": "Portföyde bulunmayan YENİ KEŞİF. ANYbotics'in yanında özellikle hidrojen (IIB+H2) sertifikası ve RaaS maliyetiyle güçlü bir alternatif."
+}

@@ -1,0 +1,87 @@
+{
+  "ad": "Gecko Robotics",
+  "domain": "geckorobotics.com",
+  "ulke": "ABD",
+  "tarih": "2026-11-13",
+  "dns": {
+    "hostname": "geckorobotics.com",
+    "aliases": [],
+    "ips": [
+      "216.150.16.193",
+      "216.150.1.193"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR2",
+    "subject_cn": "geckorobotics.com",
+    "not_before": "Oct 12 13:53:13 2026 GMT",
+    "not_after": "Jan 10 13:53:12 2027 GMT",
+    "sans": [
+      "geckorobotics.com",
+      "www.geckorobotics.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2013-03-11",
+    "expiration_date": "2027-03-11",
+    "last_changed": "2026-02-09",
+    "registrar": "Cloudflare, Inc.",
+    "status": [
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "access.cloud.geckorobotics.com",
+    "aruco-marker-pose-provider.dev.internal.geckorobotics.com",
+    "aruco-marker-pose-provider.internal.geckorobotics.com",
+    "asset-fix.dev.cloud.geckorobotics.com",
+    "assetfix-worker.cloud.geckorobotics.com",
+    "assets.cloud.geckorobotics.com",
+    "assets.dev.cloud.geckorobotics.com",
+    "binalyzer.dev.cloud.geckorobotics.com",
+    "boilerview.cloud.geckorobotics.com",
+    "cantilever-alerts.cloud.geckorobotics.com",
+    "cantilever-alerts.dev.cloud.geckorobotics.com",
+    "cantilever-user-access.cloud.geckorobotics.com",
+    "cdf-generator-api.cloud.geckorobotics.com",
+    "cdf-generator.internal.geckorobotics.com",
+    "conduit-api.cloud.geckorobotics.com",
+    "conduit-api.dev.cloud.geckorobotics.com",
+    "derived-view-analyzer.internal.geckorobotics.com",
+    "dod-data-processing.cloud.geckorobotics.com",
+    "dod-data-processing.dev.cloud.geckorobotics.com",
+    "dod-forecast.dev.cloud.geckorobotics.com",
+    "drone-processor.cloud.geckorobotics.com",
+    "drone-processor.dev.cloud.geckorobotics.com",
+    "ds-bin-exporter.internal.geckorobotics.com",
+    "ds-bin-indexer.dev.internal.geckorobotics.com",
+    "ds-bin-indexer.internal.geckorobotics.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.geckorobotics.com",
+    "server": "Vercel",
+    "hsts": true,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Vercel"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 90,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "Domain köklü (2013-03-11 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük.",
+      "Aktif SaaS/API alt alan adları tespit edildi (access.cloud.geckorobotics.com, asset-fix.dev.cloud.geckorobotics.com, assetfix-worker.cloud.geckorobotics.com, assets.cloud.geckorobotics.com, assets.dev.cloud.geckorobotics.com)."
+    ],
+    "riskler": [
+      "Dış bulut/portal alt alan adları mevcut – Tüpraş PoC'sinde 'Data Upload Off' veya On-Prem kurulum şartı sözleşmeye eklenmeli."
+    ]
+  }
+}

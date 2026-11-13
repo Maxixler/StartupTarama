@@ -1,0 +1,88 @@
+{
+  "ad": "Claroty",
+  "domain": "claroty.com",
+  "ulke": "ABD / İsrail",
+  "tarih": "2026-11-13",
+  "dns": {
+    "hostname": "claroty.com",
+    "aliases": [],
+    "ips": [
+      "151.101.3.52"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Certainly",
+    "issuer_cn": "Certainly Intermediate R1",
+    "subject_cn": "claroty.com",
+    "not_before": "Nov 11 17:48:40 2026 GMT",
+    "not_after": "Dec 11 17:48:39 2026 GMT",
+    "sans": [
+      "*.claroty.com",
+      "claroty.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2015-03-02",
+    "expiration_date": "2027-03-02",
+    "last_changed": "2024-01-24",
+    "registrar": "GoDaddy.com, LLC",
+    "status": [
+      "client delete prohibited",
+      "client renew prohibited",
+      "client transfer prohibited",
+      "client update prohibited"
+    ]
+  },
+  "subdomains": [
+    "*.claroty.com",
+    "alive-guinea.pwbhlxq1.poc.claroty.com",
+    "ample-macaw.wuhaiuto.poc.claroty.com",
+    "assuring-bluejay.guup1qxi.poc.claroty.com",
+    "aware-stud.tk75hqnm.poc.claroty.com",
+    "becoming-dane.engu0tdw.poc.claroty.com",
+    "boss-turkey.lrkmbikm.poc.claroty.com",
+    "capital-baboon.m7yfmugn.poc.claroty.com",
+    "claroty.com",
+    "community.claroty.com",
+    "cute-skylark.nqgl6ibk.poc.claroty.com",
+    "data.statisticsguidance.claroty.com",
+    "demo-staging.claroty.com",
+    "demo.claroty.com",
+    "demo.license.claroty.com",
+    "discover.claroty.com",
+    "engaged-emu.3k42ijzn.poc.claroty.com",
+    "epic-rodent.gl0yfc7m.poc.claroty.com",
+    "excited-filly.hja0mxem.poc.claroty.com",
+    "fluent-anemone.zldbhpxn.poc.claroty.com",
+    "funky-tahr.1oadsw5v.poc.claroty.com",
+    "grand-malamute.aloxuniu.poc.claroty.com",
+    "guided-mink.f0hvlqqa.poc.claroty.com",
+    "help.claroty.com",
+    "heroic-cod.ktesktkr.poc.claroty.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.claroty.com",
+    "server": "nginx",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Certainly).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2015-03-02 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük.",
+      "Aktif SaaS/API alt alan adları tespit edildi (capital-baboon.m7yfmugn.poc.claroty.com)."
+    ],
+    "riskler": []
+  }
+}

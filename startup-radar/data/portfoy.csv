@@ -1,0 +1,61 @@
+ad;diger_adlar;alan;asama;ozet
+Aloxy;;iiot-sensor;PoC tamamlandı – yaygınlaştırma kararı;IECEx sertifikalı kablosuz vana pozisyon sensörü, LoRaWAN; İzmit'te 10 sensör (Belçika)
+AEInnova;VibroSense,LeakSense;iiot-sensor;PoC – montaj/test;Termoelektrik enerji hasadı ile çalışan kablosuz titreşim ve sızıntı sensörleri (İspanya)
+RotIoT;Rotiot,Padlock,Inneosense;gomulu-edge;Demo sözleşmesi iç imza;LoRaWAN/BLE/NFC dijital asma kilit, Enablon/iş izni entegrasyonu
+Tapa İzleme PoC;;gomulu-edge;İster dokümanı / PoC sözleşmesi;Tapa izleme; ATEX'siz, LoRaWAN vs WirelessHART tartışması
+Blueit;;iiot-sensor;Sözleşmeler imzalı – kurulum;Dijital su yönetim platformu, kablosuz akışölçer (Türkiye)
+Liora;;iiot-sensor;İlk görüşme;Sensör+kablo+anten izleme çözümü, LoRaWAN yedek; işlerin ~%95'i petrol-gaz; 2017 üniversite spin-off
+CorrosionRADAR;Corrosion Radar;iiot-sensor;NDA – resmi PoC sözleşmesi yok;CUI (yalıtım altı korozyon) izleme (UK)
+3-Sci;Wi-Corr;iiot-sensor;Revize teklif – Aralık İzmir PoC şartlı;Wi-Corr kablosuz CUI/korozyon izleme
+Eddyfi;microPIMS,smartPIMS;ndt-muayene;Deneme paketi önerildi;Kalıcı UT et kalınlığı sensörleri, WirelessHART
+Mistras;;ndt-muayene;Geri bildirim bekleniyor;Sensör tabanlı bütünlük izleme; 100.000 nokta ölçek değerlendirmesi
+UT Radar;;ndt-muayene;Bilgi/bütçe talebi;Ultrasonik kalınlık izleme
+Arix;Arix Technologies;ndt-muayene;Toplantı planlanacak;Boru inspeksiyon robotu; sabit vs mobil prob kıyası
+Aixima;;ndt-muayene;PoC imzalı – Ocak 2027 testi;Fizik+AI çatlak büyüme/ömür tahmini (Abaqus, FRANC3D)
+UptimeAI;Uptime AI;endustriyel-ai;IT mimari – NDA/PoC teyidi;Kestirimci bakım / kök neden AI agent; bulut LLM, on-prem tercih etmiyor
+Archimetis;;endustriyel-ai;PoC dış imzalı – KoçDiligence belge, mimari;Anomali tespiti AI; offline ilk faz; OT verisi buluta çıkamaz
+Imubit;iMubit;endustriyel-ai;NDA imza;Kapalı çevrim AI proses optimizasyonu
+Geminus;;endustriyel-ai;NDA imzalı – PoC yok;AI destekli proses simülasyonu / dijital ikiz
+Dataiku;;endustriyel-ai;Deep-dive;Kurumsal AI/veri bilimi platformu
+DeepCtrls;;endustriyel-ai;Karşı tarafta;Endüstriyel AI kontrol (teyit edilecek)
+DeepIQ;;endustriyel-ai;Yeni araştırma;Endüstriyel DataOps, AWS data lake
+Enspi Technologies;Enspi;ot-siber;İlk tarama;Elektrik altyapısı dijital ikizi, arıza tahmini, siber zafiyet analizi
+Lyzr;;bilgi-ai;Beklemede;Agent orkestrasyon platformu
+contextere;;bilgi-ai;Beklemede;Bakım dokümanı + servis kayıtları üzerinden teknisyen AI asistanı
+Ramblr;;goruntu-ai;Önceliklendirildi – ilk görüşme;"AI for the Physical World", RAG tabanlı
+Co-One;;bilgi-ai;KPI ve site-to-site VPN bekleniyor;AI agent güvenlik/politika testleri, prompt injection; Azure-native
+VLABS;Letven Capital,SeriAI,Docsfra,Verifigo,Ragtor,PorsukAGV,Aiten,Infliq,Agrilook;bilgi-ai;Görüşme;Venture studio portföyü (AI/robotik)
+Grandperspective;GP;goruntu-ai;On-prem PoC IT/SRM onaylı;Kamera/optik tabanlı izleme ve log platformu (kapsam teyit edilecek)
+Khenda Vision;Khenda;goruntu-ai;Yeni firma;AI video analitiği, Vision MES; on-prem GPU; Koç yatırımı
+Alitheon;FeaturePrint;goruntu-ai;Materyal alındı – go/no-go;Optik kimliklendirme (FeaturePrint)
+Akrofor;;goruntu-ai;Yeni talep;Optik çözümleme ve sızıntı tespiti
+Render-a;;dijital-ikiz-3d;Toplantı yapıldı;Drone fotoğrafından 3D model/dijital ikiz, PVsyst çıktısı
+SAMP.AI;SAMP,ESC;dijital-ikiz-3d;Onboarding/NDA – PoC metni;3D tarama → akıllı dijital ikiz; AWS UK/IE; tarama cihazları ex-proof değil
+T2D2;;goruntu-ai;İlk tarama;AI ile görsel yapı/hasar inspeksiyonu
+Dynamic Infrastructure;;goruntu-ai;İlk tarama;AI ile altyapı varlık inspeksiyonu
+Flyability;Elios 3;robotik-drone;Beklemede;Kapalı alan inspeksiyon dronu
+Alerion;;robotik-drone;Teknik görüş bekleniyor;Drone inspeksiyon; ATEX adımları açık
+Kewazo;Liftbot;robotik-drone;Teknik görüşme – ATEX yok;İskele malzeme taşıma robotu (Liftbot); Zone 2 geçmişi var, sertifika yok
+ANYbotics;ANYmal X;robotik-drone;Araştırılacak;Ex ortam için yürüyen robot (ANYmal X) – doğrulanacak
+Nexterity;;robotik-drone;Onboarding – 9 Aralık şartlı saha;Flanş işleri için robot (4 robot, 10 flanş kapsamı)
+Onna Robotics;;robotik-drone;Yeniden aktive;Robotik (kapsam teyit edilecek)
+PECondrone;;robotik-drone;Sunum takibi;Drone tabanlı çözüm (kapsam teyit edilecek)
+Mogrobotics;;robotik-drone;İncelenecek;Robotik
+Atlas Robotics;;robotik-drone;İncelenecek;Robotik
+Ironloop;;ot-siber;NDA tamam – pilot kapsam;OT siber güvenlik: PLC/ağ konfigürasyonu, varlık envanteri, uyum
+Claroty;;ot-siber;Araştırılacak;OT/ICS siber güvenlik platformu (scale-up/kurumsal)
+Enurgen;Entek;enerji-dekarb;PoC başarılı – go/no-go, Entek pilotu;GES performans analitiği/simülasyon
+AtmosZero;;enerji-dekarb;Fizibilite verileri;Elektrikli buhar/ısı pompası kazanı (165–180 °C hedef)
+Voltfox;;enerji-dekarb;Yeni firma;Saatlik Kapsam 2 emisyon hesaplama yazılımı
+Waterwhelm;Watergenics;enerji-dekarb;Ön uygunluk düşük;Su teknolojileri (FO)
+Bren;;belirsiz;PoC sunumu;Kapsam teyit edilecek
+CsPECT ALTUM;CsPECT;belirsiz;Sunum;Kapsam teyit edilecek
+Exar;;belirsiz;Taslak;Kapsam teyit edilecek
+Gulsine;;belirsiz;Sözleşme (Open Horizons);Kapsam teyit edilecek
+H+H Labs;Open Horizons,InnovX;belirsiz;PoC imzalı;Open Horizons programı
+KHORA;;belirsiz;İletişim başlatıldı;Kapsam teyit edilecek
+Strobe Power;;belirsiz;İlk tarama;Kapsam teyit edilecek
+Ionix;;belirsiz;Beklemede;Kapsam teyit edilecek
+Cyclize;;belirsiz;İncelenecek;Teknolojik altyapı incelenecek
+Meta Ganos;;belirsiz;Dönüş incelenecek;Kapsam teyit edilecek
+Osborne Systems;;belirsiz;Görüşme yapıldı;Kapsam teyit edilecek

@@ -1,0 +1,123 @@
+{
+  "ad": "Claroty",
+  "web": "https://claroty.com",
+  "ulke": "ABD / İsrail",
+  "kurulus_yili": 2015,
+  "calisan": "800+",
+  "tip": "scale-up",
+  "alan": "ot-siber",
+  "alt_alan": "Endüstriyel OT/ICS siber güvenlik, pasif ağ izleme (CTD) ve güvenli uzaktan erişim (SRA)",
+  "ozet": "Endüstriyel kontrol sistemleri (ICS/OT), SCADA ve DCS ağları için derin paket inceleme (DPI) tabanlı varlık envanteri, zafiyet yönetimi, tehdit tespiti (Claroty CTD / xDome) ve güvenli uzaktan erişim (SRA) çözümleri sunan küresel OT siber güvenlik lideridir.",
+  "tupras_use_case": [
+    "Rafineri DCS/PLC/SCADA ağlarında (Honeywell, Siemens, Yokogawa, Emerson) sıfır kesintiyle pasif OT varlık envanteri ve topoloji haritalama",
+    "Tamamen on-premise / air-gapped (Claroty Continuous Threat Detection - CTD) mimaride OT ağ anomalisi, yetkisiz komut ve siber tehdit tespiti",
+    "Üçüncü parti bakım/otomasyon tedarikçilerinin rafineri OT sistemlerine güvenli ve kaydedilebilir uzaktan erişimi (Claroty SRA)"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kontrol odası / OT sunucu odası ağ anahtarlarına (SPAN/TAP port) bağlanan yazılım veya rack appliance çözümü; saha Ex sertifikası gerekmez.",
+    "ip_sicaklik": "Veri merkezi / kontrol odası standartları",
+    "haberlesme": "Ethernet SPAN / Network TAP üzerinden pasif dinleme (OT ağına paket basmadan çalışır)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Claroty CTD ile %100 On-Premise / Air-Gapped kurulum veya xDome ile hibrit mimari",
+    "entegrasyonlar": "Siemens, Schneider Electric, Rockwell, Honeywell, Yokogawa, Splunk, QRadar, CrowdStrike, Fortinet, Palo Alto, ServiceNow"
+  },
+  "referanslar": [
+    {
+      "musteri": "Siemens Energy & Rockwell Automation",
+      "tur": "partner",
+      "sektor": "diğer",
+      "kaynak_turu": "müşteri",
+      "url": "https://claroty.com/partners"
+    },
+    {
+      "musteri": "Schneider Electric (SE Ventures)",
+      "tur": "partner",
+      "sektor": "enerji",
+      "kaynak_turu": "müşteri",
+      "url": "https://claroty.com/company/newsroom"
+    },
+    {
+      "musteri": "Küresel Fortune 500 Rafineri ve Petrokimya Tesisleri",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://claroty.com/industrial"
+    }
+  ],
+  "fon": {
+    "toplam": "$885M+",
+    "son_tur": "Series F ($150M, Ocak 2026 – ~$3B değerleme)",
+    "yatirimcilar": [
+      "Golub Growth",
+      "Delta-v Capital",
+      "Temasek",
+      "SoftBank Vision Fund 2",
+      "Bessemer Venture Partners",
+      "Siemens",
+      "Schneider Electric",
+      "Rockwell Automation"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Türkiye'de güçlü siber güvenlik distribütör ve entegratör ağı mevcut",
+  "fiyat_bilgisi": "Kurumsal ölçekli yıllık abonelik/lisanslama (cihaz veya site bazlı); erken aşama startup'lara (örn. Ironloop) kıyasla daha yüksek maliyetli",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş OT Siber Güvenlik (Emre Çelik / OT ekibi) ihtiyaçlarıyla %100 örtüşen pasif OT izleme, zafiyet yönetimi ve güvenli uzaktan erişim sağlar.",
+    "referans_kanit": "Küresel ölçekte binlerce endüstriyel tesiste kurulu; Siemens, Rockwell ve Schneider Electric'in doğrudan yatırım yaptığı referans lideri.",
+    "saha_uygunlugu": "SPAN port üzerinden pasif dinleme yaptığı için canlı rafineri proses kontrol ağına (DCS/ESD) hiçbir kesinti veya gecikme riski oluşturmaz.",
+    "veri_guvenligi": "Claroty CTD (Continuous Threat Detection) ürünü tamamen on-premise ve air-gapped çalışabilir; Tüpraş SRM/BT veri çıkarma kısıtlarına tam uyumludur.",
+    "olgunluk": "TRL 9; Gartner ve Forrester OT güvenlik raporlarında pazar lideri.",
+    "sirket_sagligi": "~900M$ fonlama ve ~3 Milyar $ değerleme ile olgun scale-up.",
+    "ticari_uygulanabilirlik": "Startup değil olgun bir scale-up/kurumsal tedarikçi olduğu için PoC ve lisans maliyetleri yüksektir; halihazırda PoC hazırlığında olunan Ironloop ile maliyet/esneklik kıyaslaması yapılmalıdır."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Erken aşama startup değil, ~3B$ değerlemeli küresel scale-up'tır; kurumsal lisans maliyetleri standart Açık İnovasyon PoC bütçesini (10-30K EUR) aşabilir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "xDome ürünü bulut/SaaS ağırlıklıdır; Tüpraş OT güvenlik kuralları gereği görüşmelerde özellikle %100 On-Prem çalışan 'Claroty CTD' ve 'SRA' modülleri talep edilmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Tüpraş'ta halihazırda değerlendirilen Ironloop PoC'sine kıyasla Claroty CTD'nin yerel DCS/PLC protokol desteğinde (Yokogawa, Honeywell, Foxboro vb.) ne gibi ek avantajları var?",
+    "Bulut bağlantısı olmadan (%100 on-prem air-gapped) Claroty CTD kurulumu için tek ünite/rafineri bazında ücretsiz veya düşük bütçeli bir PoC/POV (Proof of Value) sunuluyor mu?",
+    "Türkiye'de hangi yetkili entegratör üzerinden saha kurulumu ve L1/L2 destek sağlanıyor?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://claroty.com/industrial/continuous-threat-detection",
+      "baslik": "Claroty Continuous Threat Detection (CTD) – On-Premise OT Security",
+      "tier": 3,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://claroty.com/company/newsroom",
+      "baslik": "Claroty Newsroom & Strategic Funding Announcements",
+      "tier": 2,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://claroty.com/industrial",
+      "baslik": "Claroty Industrial Cybersecurity Platform for Oil & Gas",
+      "tier": 1,
+      "tarih": "2026-11-13"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-11-13",
+  "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır. OT Siber Güvenlik alanında mevcut portföydeki Ironloop ile kıyaslama referansı olarak kritik öneme sahiptir."
+}

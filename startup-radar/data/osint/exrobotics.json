@@ -1,0 +1,68 @@
+{
+  "ad": "ExRobotics",
+  "domain": "exrobotics.global",
+  "ulke": "Hollanda",
+  "tarih": "2026-11-13",
+  "dns": {
+    "hostname": "exrobotics.global",
+    "aliases": [],
+    "ips": [
+      "99.83.190.102",
+      "75.2.70.75"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR2",
+    "subject_cn": "exrobotics.global",
+    "not_before": "Sep 16 23:13:06 2026 GMT",
+    "not_after": "Dec 15 23:13:05 2026 GMT",
+    "sans": [
+      "exrobotics.global"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2017-04-12",
+    "expiration_date": "2027-04-12",
+    "last_changed": "2026-08-12",
+    "registrar": "Hosting Concepts B.V. d/b/a Registrar.eu",
+    "status": [
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "exrobotics.global",
+    "m.exrobotics.global",
+    "mail.exrobotics.global",
+    "vpn.exrobotics.global",
+    "webmail.exrobotics.global",
+    "www.a.exrobotics.global",
+    "www.es.exrobotics.global",
+    "www.exrobotics.global",
+    "www.links.exrobotics.global"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.exrobotics.global",
+    "server": "Gizli/CDN",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Cloudflare CDN/WAF"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 75,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "Domain köklü (2017-04-12 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
+    ]
+  }
+}

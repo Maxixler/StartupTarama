@@ -1,0 +1,113 @@
+{
+  "ad": "Gecko Robotics",
+  "web": "https://www.geckorobotics.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2013,
+  "calisan": "350+",
+  "tip": "scale-up",
+  "alan": "ndt-muayene",
+  "alt_alan": "Manyetik tırmanan ultrasonik NDT robotları (TOKA) ve korozyon/cidar kalınlığı dijital ikizi (Cantilever)",
+  "ozet": "Rafineri depolama tankları, basınçlı kaplar, kazanlar ve boru hatlarında iskele kurmadan dikey çelik yüzeylere tırmanarak dakikada binlerce ultrasonik et kalınlığı (UT) ölçümü alan TOKA robotlarını ve Cantilever varlık bütünlüğü yazılımını geliştirir.",
+  "tupras_use_case": [
+    "İzmit/İzmir/Kırıkkale depolama tankları, kolonlar, fırın/kazan boruları ve yüksek basınçlı kaplarda iskele kurmadan hızlı ultrasonik korozyon ve et kalınlığı haritalama",
+    "Portföyde takip edilen Arix Technologies, Eddyfi ve Mistras'a karşı yüksek hızlı robotik NDT + 3B korozyon haritalama alternatifi",
+    "Duruş (turnaround) sürelerini kısaltmak için kritik ekipmanlarda 100 kat daha yoğun ultrasonik veriyle kestirimci ömür analizi"
+  ],
+  "saha": {
+    "atex_iecex": "Teyit edilmedi",
+    "sertifika_detay": "Duruş (turnaround) sırasında gazdan arındırılmış ünitelerde veya tank dış yüzeylerinde yaygın kullanılır; canlı Zone 1/2 Ex sertifikalı model durumu ilk görüşmede teyit edilmelidir.",
+    "ip_sicaklik": "IP65+, sıcak yüzeylerde ve dikey/ters çelik yüzeylerde manyetik tutunma",
+    "haberlesme": "Kablolu (tethered) yüksek hızlı veri aktarımı ve yerel saha kontrol ünitesi"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "Saha ölçüm verisi yerel olarak toplanır; Cantilever platformu için on-prem / izole kurumsal dağıtım opsiyonu sorgulanmalı",
+    "entegrasyonlar": "SAP PM, Meridium / GE APM, PCMS, 3B CAD ve NDT raporlama formatları"
+  },
+  "referanslar": [
+    {
+      "musteri": "ADNOC (Abu Dhabi National Oil Company)",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.geckorobotics.com/"
+    },
+    {
+      "musteri": "Shell, BP, Chevron, ExxonMobil, Marathon",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.spe.org/"
+    }
+  ],
+  "fon": {
+    "toplam": "$345M+",
+    "son_tur": "Series D ($125M – $1.25B değerleme)",
+    "yatirimcilar": [
+      "Cox Enterprises",
+      "Founders Fund",
+      "USIT",
+      "Y Combinator",
+      "XN"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Orta Doğu (ADNOC/BAE) operasyonları üzerinden Türkiye'ye saha ekibi mobilizasyonu mümkün",
+  "fiyat_bilgisi": "Hizmet (Inspection-as-a-Service) modeliyle duruş/tank bazlı günlük veya proje bazlı fiyatlama; ekipman satın alma zorunluluğu yok",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 4,
+    "veri_guvenligi": 3,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş'ın Arix Technologies, Eddyfi ve Mistras ile aradığı boru/tank/ekipman korozyon ve et kalınlığı NDT muayenesi ihtiyacına tam uyumlu.",
+    "referans_kanit": "ADNOC, Shell, BP, ExxonMobil ve Chevron gibi dev rafineri operatörlerinde kanıtlanmış saha başarısı.",
+    "saha_uygunlugu": "İskele ihtiyacını ortadan kaldırarak İSG riskini düşürür; ancak canlı proses sırasında ATEX Zone 1 uygunluğu teyit edilmelidir.",
+    "veri_guvenligi": "Cantilever yazılımı bulut tabanlı olduğu için Tüpraş'a ham UT verisinin ve raporların yerel (offline/on-prem) teslim edilip edilemeyeceği netleştirilmelidir.",
+    "olgunluk": "TRL 9; TOKA 3/4 serisi robotlar küresel ölçekte binlerce muayene gerçekleştirmiş durumda.",
+    "sirket_sagligi": "345M$+ yatırım ve 1.25 Milyar $ değerleme ile güçlü mühendislik ve saha servis kapasitesi.",
+    "ticari_uygulanabilirlik": "Donanım satışı yerine 'anahtar teslim muayene hizmeti' (robot + operatör ekibi) sunduğu için gümrük/satın alma engeli olmadan tek bir tank veya ünitede 20-30K USD PoC yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Cantilever analiz platformunun bulut zorunluluğu olup olmadığı ve verinin (tank/ekipman cidar haritalarının) on-prem teslimi SRM açısından teyit edilmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Canlı ünitede (duruş dışı) çalışacak modellerin ATEX/IECEx sertifika kapsamı netleştirilmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "BAE (ADNOC) bölgesindeki saha ekibinizle Tüpraş İzmit veya İzmir rafinerisinde tek bir depolama tankı / kolon için anahtar teslim PoC maliyeti nedir?",
+    "Cantilever bulut platformunu kullanmadan, toplanan ultrasonik kalınlık haritalarını yerel (on-prem) formatta teslim edebiliyor musunuz?",
+    "Canlı çalışmakta olan (in-service) yüksek sıcaklıklı ve ATEX Zone 2/1 sahalardaki ekipmanlar için hangi TOKA modeliniz sertifikalıdır?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.geckorobotics.com/",
+      "baslik": "Gecko Robotics – Industrial Inspection Robotics & Cantilever Platform",
+      "tier": 3,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://www.therobotreport.com/",
+      "baslik": "Gecko Robotics raises $125M Series D for infrastructure inspection robots",
+      "tier": 2,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://www.spe.org/",
+      "baslik": "SPE – Robotic Ultrasonic NDT Inspection in Oil & Gas Assets",
+      "tier": 1,
+      "tarih": "2026-11-13"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-11-13",
+  "notlar": "Portföyde bulunmayan YENİ KEŞİF. NDT/Muayene kategorisinde Arix Technologies (boru korozyon) ve Eddyfi/Mistras'a karşı tank, kazan ve kolon cidar kalınlığı ölçümünde küresel lider alternatif."
+}

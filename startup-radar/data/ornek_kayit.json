@@ -1,0 +1,61 @@
+{
+  "_aciklama": "ŞEMA ÖRNEĞİ – değerler kurgusaldır, veritabanına eklenmez. Yeni kayıtları data/gelen/<slug>.json olarak bu yapıda yaz.",
+  "ad": "Ornek Robotics",
+  "web": "https://example.com",
+  "ulke": "İsviçre",
+  "kurulus_yili": 2019,
+  "calisan": "50-100",
+  "tip": "startup",
+  "alan": "robotik-drone",
+  "alt_alan": "Ex sertifikalı otonom inspeksiyon robotu",
+  "ozet": "Patlayıcı ortamlarda otonom devriye yapan, gaz/termal/akustik sensörlü robot.",
+  "tupras_use_case": ["Ünite içi otonom operatör turu", "Gaz kaçağı ve sıcak nokta tespiti"],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "IECEx XXX 00.0000X, Zone 1, IIB T4",
+    "ip_sicaklik": "IP67, -20/+50 °C",
+    "haberlesme": "Wi-Fi / özel LTE"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Müşteri sahasında",
+    "entegrasyonlar": "REST API, OPC UA"
+  },
+  "referanslar": [
+    {"musteri": "Örnek Operatör", "tur": "ticari", "sektor": "petrol-gaz", "kaynak_turu": "müşteri", "url": "https://example.com/press"}
+  ],
+  "fon": {"toplam": "50M USD", "son_tur": "Series B (2025)", "yatirimcilar": ["Örnek VC", "Örnek Enerji CVC"]},
+  "trl": 9,
+  "tr_partner": "Teyit edilmedi",
+  "fiyat_bilgisi": "Teyit edilmedi",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 2
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Operatör turları ve gaz tespiti rafineride doğrudan ihtiyaç.",
+    "referans_kanit": "Bir major operatörde ticari kullanım müşteri bülteniyle teyitli.",
+    "saha_uygunlugu": "IECEx Zone 1 sertifikası veritabanında doğrulandı.",
+    "veri_guvenligi": "On-prem çalışabiliyor; bulut opsiyonel.",
+    "olgunluk": "Ticari teslimatlar başladı.",
+    "sirket_sagligi": "2025'te Series B, enerji CVC yatırımcısı.",
+    "ticari_uygulanabilirlik": "Birim fiyat yüksek olabilir; TR partneri bulunamadı."
+  },
+  "kirmizi_bayraklar": [
+    {"bayrak": "Türkiye partneri yok", "kritik": false}
+  ],
+  "acik_sorular": ["Zone 1 sertifikası hangi konfigürasyonları kapsıyor?", "PoC için kiralama modeli var mı?"],
+  "kaynaklar": [
+    {"url": "https://example.com", "baslik": "Şirket sitesi", "tier": 1, "tarih": "2026-11-01"},
+    {"url": "https://iecex.com/...", "baslik": "IECEx sertifikası", "tier": 1, "tarih": "2026-10-01"},
+    {"url": "https://reuters.com/...", "baslik": "Series B haberi", "tier": 2, "tarih": "2025-06-01"}
+  ],
+  "guven": "Yüksek",
+  "notlar": "",
+  "tarama_tarihi": "2026-11-13"
+}

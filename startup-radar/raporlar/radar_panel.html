@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tüpraş Startup Radar – Açık İnovasyon Karar Paneli</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #263449;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand h1 span { color: var(--accent); }
+  .brand p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .meta-badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px 32px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-card .label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-card .val { font-size: 1.9rem; font-weight: 700; margin-top: 6px; }
+  .kpi-card .sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .filters input, .filters select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .filters input { flex: 1; min-width: 220px; }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(410px, 1fr));
+    gap: 18px;
+  }
+  .s-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .s-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .s-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .s-title { font-size: 1.2rem; font-weight: 700; color: var(--text); text-decoration: none; }
+  .s-title:hover { color: var(--accent); }
+  .s-sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+  .score-box {
+    text-align: right;
+    min-width: 95px;
+  }
+  .score-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .b-green { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+  .b-blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .b-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+  .b-red { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .b-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .s-ozet { font-size: 0.88rem; color: #cbd5e1; }
+  .use-cases {
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+  }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 0.78rem; }
+  .bar-row { display: flex; flex-direction: column; gap: 2px; }
+  .bar-label { display: flex; justify-content: space-between; color: var(--muted); }
+  .bar-track { height: 6px; background: #0f172a; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(56, 189, 248, 0.28); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: #0f172a; color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+  tr:hover td { background: var(--card-hover); }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 100;
+    padding: 32px;
+    overflow-y: auto;
+  }
+  .modal {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .modal h2 { font-size: 1.5rem; margin-bottom: 6px; }
+  .modal h3 { font-size: 1rem; color: var(--accent); margin: 18px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .modal ul { padding-left: 20px; font-size: 0.9rem; color: #e2e8f0; }
+  .modal li { margin-bottom: 4px; }
+  .close-btn { float: right; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Tüpraş <span>Startup Radar</span> & Portföy Karar Paneli</h1>
+    <p>Açık İnovasyon • Rafineri Saha Uygunluğu (ATEX / On-Prem / Referans) Değerlendirme Sistemi</p>
+  </div>
+  <div class="meta-badge">Son Güncelleme: 2026-11-13 • Yerel / Sıfır Maliyetli Antigravity Motoru</div>
+</header>
+
+<div class="container">
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('radar')">🎯 Derin İnceleme Radarı (<span id="cntRadar">0</span>)</button>
+    <button class="tab-btn" onclick="switchTab('ventures')">💰 Tüpraş Ventures (CVC) & Finansal Analiz</button>
+    <button class="tab-btn" onclick="switchTab('compare')">⚖️ Yan Yana Karşılaştırma Matrisi</button>
+    <button class="tab-btn" onclick="switchTab('portfoy')">📂 Mevcut Portföy Hafızası (<span id="cntPortfoy">0</span>)</button>
+  </div>
+
+  <!-- TAB 1: RADAR -->
+  <div id="tab-radar">
+    <div class="filters">
+      <input type="text" id="qRadar" placeholder="Startup, teknoloji, müşteri referansı (Equinor, Shell, Aramco) veya use-case ara..." oninput="renderRadar()">
+      <select id="fAlan" onchange="renderRadar()">
+        <option value="">Tüm Odak Alanları</option>
+      </select>
+      <select id="fAtex" onchange="renderRadar()">
+        <option value="">ATEX / IECEx: Tümü</option>
+        <option value="Var">ATEX / IECEx: Var</option>
+        <option value="Gerekmez">ATEX: Gerekmez (Yazılım)</option>
+        <option value="Yok">ATEX: Yok</option>
+      </select>
+      <select id="fDurum" onchange="renderRadar()">
+        <option value="">Portföy Durumu: Tümü</option>
+        <option value="yeni">🌟 Sadece Yeni Keşifler</option>
+        <option value="portfoy">📂 Portföyde Mevcut Olanlar</option>
+      </select>
+    </div>
+    <div class="cards-grid" id="radarGrid"></div>
+  </div>
+
+  <!-- TAB 2: TUPRAS VENTURES & FINCEPT -->
+  <div id="tab-ventures" style="display:none;">
+    <div id="venturesWrap"></div>
+  </div>
+
+  <!-- TAB 3: COMPARE -->
+  <div id="tab-compare" style="display:none;">
+    <div id="compareTableWrap"></div>
+  </div>
+
+  <!-- TAB 4: PORTFOY -->
+  <div id="tab-portfoy" style="display:none;">
+    <div class="filters">
+      <input type="text" id="qPortfoy" placeholder="Portföydeki 65+ şirkette isim, alternatif ad veya not ara..." oninput="renderPortfoy()">
+      <select id="fpAlan" onchange="renderPortfoy()">
+        <option value="">Tüm Alanlar</option>
+      </select>
+      <select id="fpAsama" onchange="renderPortfoy()">
+        <option value="">Tüm Aşamalar</option>
+      </select>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Şirket Adı</th>
+          <th>Diğer Adlar / Partner</th>
+          <th>Odak Alanı</th>
+          <th>Mevcut Aşama</th>
+          <th>Tüpraş Notu & Saha Özeti</th>
+        </tr>
+      </thead>
+      <tbody id="portfoyBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const RADAR = [{"ad": "Claroty", "web": "https://claroty.com", "ulke": "ABD / İsrail", "kurulus_yili": 2015, "calisan": "800+", "tip": "scale-up", "alan": "ot-siber", "alt_alan": "Endüstriyel OT/ICS siber güvenlik, pasif ağ izleme (CTD) ve güvenli uzaktan erişim (SRA)", "ozet": "Endüstriyel kontrol sistemleri (ICS/OT), SCADA ve DCS ağları için derin paket inceleme (DPI) tabanlı varlık envanteri, zafiyet yönetimi, tehdit tespiti (Claroty CTD / xDome) ve güvenli uzaktan erişim (SRA) çözümleri sunan küresel OT siber güvenlik lideridir.", "tupras_use_case": ["Rafineri DCS/PLC/SCADA ağlarında (Honeywell, Siemens, Yokogawa, Emerson) sıfır kesintiyle pasif OT varlık envanteri ve topoloji haritalama", "Tamamen on-premise / air-gapped (Claroty Continuous Threat Detection - CTD) mimaride OT ağ anomalisi, yetkisiz komut ve siber tehdit tespiti", "Üçüncü parti bakım/otomasyon tedarikçilerinin rafineri OT sistemlerine güvenli ve kaydedilebilir uzaktan erişimi (Claroty SRA)"], "saha": {"atex_iecex": "Gerekmez", "sertifika_detay": "Kontrol odası / OT sunucu odası ağ anahtarlarına (SPAN/TAP port) bağlanan yazılım veya rack appliance çözümü; saha Ex sertifikası gerekmez.", "ip_sicaklik": "Veri merkezi / kontrol odası standartları", "haberlesme": "Ethernet SPAN / Network TAP üzerinden pasif dinleme (OT ağına paket basmadan çalışır)"}, "mimari": {"deployment": "on-prem", "veri_lokasyonu": "Claroty CTD ile %100 On-Premise / Air-Gapped kurulum veya xDome ile hibrit mimari", "entegrasyonlar": "Siemens, Schneider Electric, Rockwell, Honeywell, Yokogawa, Splunk, QRadar, CrowdStrike, Fortinet, Palo Alto, ServiceNow"}, "referanslar": [{"musteri": "Siemens Energy & Rockwell Automation", "tur": "partner", "sektor": "diğer", "kaynak_turu": "müşteri", "url": "https://claroty.com/partners"}, {"musteri": "Schneider Electric (SE Ventures)", "tur": "partner", "sektor": "enerji", "kaynak_turu": "müşteri", "url": "https://claroty.com/company/newsroom"}, {"musteri": "Küresel Fortune 500 Rafineri ve Petrokimya Tesisleri", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://claroty.com/industrial"}], "fon": {"toplam": "$885M+", "son_tur": "Series F ($150M, Ocak 2026 – ~$3B değerleme)", "yatirimcilar": ["Golub Growth", "Delta-v Capital", "Temasek", "SoftBank Vision Fund 2", "Bessemer Venture Partners", "Siemens", "Schneider Electric", "Rockwell Automation"]}, "trl": "9", "tr_partner": "Türkiye'de güçlü siber güvenlik distribütör ve entegratör ağı mevcut", "fiyat_bilgisi": "Kurumsal ölçekli yıllık abonelik/lisanslama (cihaz veya site bazlı); erken aşama startup'lara (örn. Ironloop) kıyasla daha yüksek maliyetli", "puanlar": {"use_case_uyumu": 5, "referans_kanit": 5, "saha_uygunlugu": 5, "veri_guvenligi": 5, "olgunluk": 5, "sirket_sagligi": 5, "ticari_uygulanabilirlik": 3}, "puan_gerekceleri": {"use_case_uyumu": "Tüpraş OT Siber Güvenlik (Emre Çelik / OT ekibi) ihtiyaçlarıyla %100 örtüşen pasif OT izleme, zafiyet yönetimi ve güvenli uzaktan erişim sağlar.", "referans_kanit": "Küresel ölçekte binlerce endüstriyel tesiste kurulu; Siemens, Rockwell ve Schneider Electric'in doğrudan yatırım yaptığı referans lideri.", "saha_uygunlugu": "SPAN port üzerinden pasif dinleme yaptığı için canlı rafineri proses kontrol ağına (DCS/ESD) hiçbir kesinti veya gecikme riski oluşturmaz.", "veri_guvenligi": "Claroty CTD (Continuous Threat Detection) ürünü tamamen on-premise ve air-gapped çalışabilir; Tüpraş SRM/BT veri çıkarma kısıtlarına tam uyumludur.", "olgunluk": "TRL 9; Gartner ve Forrester OT güvenlik raporlarında pazar lideri.", "sirket_sagligi": "~900M$ fonlama ve ~3 Milyar $ değerleme ile olgun scale-up.", "ticari_uygulanabilirlik": "Startup değil olgun bir scale-up/kurumsal tedarikçi olduğu için PoC ve lisans maliyetleri yüksektir; halihazırda PoC hazırlığında olunan Ironloop ile maliyet/esneklik kıyaslaması yapılmalıdır."}, "kirmizi_bayraklar": [{"bayrak": "Erken aşama startup değil, ~3B$ değerlemeli küresel scale-up'tır; kurumsal lisans maliyetleri standart Açık İnovasyon PoC bütçesini (10-30K EUR) aşabilir.", "kritik": false}, {"bayrak": "xDome ürünü bulut/SaaS ağırlıklıdır; Tüpraş OT güvenlik kuralları gereği görüşmelerde özellikle %100 On-Prem çalışan 'Claroty CTD' ve 'SRA' modülleri talep edilmelidir.", "kritik": false}], "acik_sorular": ["Tüpraş'ta halihazırda değerlendirilen Ironloop PoC'sine kıyasla Claroty CTD'nin yerel DCS/PLC protokol desteğinde (Yokogawa, Honeywell, Foxboro vb.) ne gibi ek avantajları var?", "Bulut bağlantısı olmadan (%100 on-prem air-gapped) Claroty CTD kurulumu için tek ünite/rafineri bazında ücretsiz veya düşük bütçeli bir PoC/POV (Proof of Value) sunuluyor mu?", "Türkiye'de hangi yetkili entegratör üzerinden saha kurulumu ve L1/L2 destek sağlanıyor?"], "kaynaklar": [{"url": "https://claroty.com/industrial/continuous-threat-detection", "baslik": "Claroty Continuous Threat Detection (CTD) – On-Premise OT Security", "tier": 3, "tarih": "2026-11-13"}, {"url": "https://claroty.com/company/newsroom", "baslik": "Claroty Newsroom & Strategic Funding Announcements", "tier": 2, "tarih": "2026-11-13"}, {"url": "https://claroty.com/industrial", "baslik": "Claroty Industrial Cybersecurity Platform for Oil & Gas", "tier": 1, "tarih": "2026-11-13"}], "guven": "yüksek", "tarama_tarihi": "2026-11-13", "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır. OT Siber Güvenlik alanında mevcut portföydeki Ironloop ile kıyaslama referansı olarak kritik öneme sahiptir.", "skor": 96.0, "oneri": "Öncelikli", "portfoyde": true, "portfoy_asama": "Araştırılacak", "guncelleme": "2026-11-13T20:58:59", "fincept": {"guncelleme": "2026-11-13", "cvc_sinif": {"tier_a": [], "tier_b": ["Siemens", "Schneider Electric", "Rockwell Automation"], "tier_c": ["Golub Growth", "Temasek", "SoftBank Vision Fund 2", "Bessemer Venture Partners"], "stratejik_ref": ["Siemens Energy & Rockwell Automation (partner)", "Schneider Electric (SE Ventures) (partner)"]}, "poc_tco": {"butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)", "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)", "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)", "yerel_avantaj": "Var", "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı", "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"}, "tupras_ventures": {"cvc_skor": 77.0, "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)", "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.", "kriter_puanlari": {"asama_degerleme_uyumu": 1, "stratejik_sinerji": 5, "sendikasyon_kalitesi": 5, "teknolojik_hendek_moat": 4, "cikis_exit_potansiyeli": 5}, "stage_not": "CVC Yatırımı İçin Çok Geç ($885M+ – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)", "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.", "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Siemens, Schneider Electric, Rockwell Automation).", "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).", "potansiyel_alicilar": "Siemens, Schneider Electric, Cisco, Palo Alto Networks, Honeywell, Fortinet", "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."}}}, {"ad": "ANYbotics", "web": "https://www.anybotics.com", "ulke": "İsviçre", "kurulus_yili": 2016, "calisan": "150-200", "tip": "scale-up", "alan": "robotik-drone", "alt_alan": "Dört bacaklı otonom Ex/ATEX denetim robotu (ANYmal X)", "ozet": "ETH Zürich spin-off'u olan ANYbotics, endüstriyel tesislerde otonom rutin devriye, termal/akustik/görsel muayene ve gaz kaçağı tespiti yapan dört bacaklı ANYmal ve dünyanın ilk Ex-sertifikalı bacaklı robotu ANYmal X'i geliştirir.", "tupras_use_case": ["İzmit/İzmir rafinerisi ATEX Zone 1 ve Zone 2 proses ünitelerinde merdivenli/çok katlı platformlarda otonom gösterge okuma, termal ekipman izleme ve akustik buhar/gaz kaçağı tespiti", "İnsansız gece vardiyası devriyeleri ve tehlikeli ünitelerde (FCC, Hidrokraker, Kükürt Giderme) operatör maruziyetinin azaltılması", "SAP PM / CMMS ve dijital ikiz platformlarına (SAMP vb.) otonom görsel-termal-akustik anomali verisi aktarımı"], "saha": {"atex_iecex": "Var", "sertifika_detay": "ANYmal X: ATEX & IECEx Zone 1 ve Zone 2, Ex II 2G IIB T4 (Bureau Veritas sertifikalı, nitrojen basınçlı gövde ve alev sızdırmaz modüller)", "ip_sicaklik": "IP67, -20°C ile +50°C arası", "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (bağlantı koptuğunda tam otonom görev devamı ve yerel tamponlama)"}, "mimari": {"deployment": "hibrit", "veri_lokasyonu": "On-prem sunucu (ANYmal API / OPC UA / yerel veri merkezi) veya AB Bulut", "entegrasyonlar": "SAP PM, IBM Maximo, Cognite Data Fusion, OPC UA, REST API, Energy Robotics"}, "referanslar": [{"musteri": "Equinor", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "müşteri", "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/"}, {"musteri": "PETRONAS", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://www.anybotics.com/news/petronas-and-anybotics-scale-up-robotic-inspections/"}, {"musteri": "Shell & BP", "tur": "pilot", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://www.anybotics.com/anymal-x/"}, {"musteri": "SLB & Aramco", "tur": "partner", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/"}], "fon": {"toplam": "$130M+", "son_tur": "Series B Uzatma ($60M, Aralık 2024)", "yatirimcilar": ["Aramco Ventures", "Walden Catalyst", "NGP Capital", "Bessemer Venture Partners", "Qualcomm Ventures", "Swisscom Ventures"]}, "trl": "8-9", "tr_partner": "Doğrudan / SLB küresel entegratör ortaklığı (Türkiye yerel distribütör teyit edilmeli)", "fiyat_bilgisi": "Yüksek CAPEX veya RaaS (Robot-as-a-Service) yıllık kiralama modeli; standart 10-30K EUR PoC bütçesini aşabilir", "puanlar": {"use_case_uyumu": 5, "referans_kanit": 5, "saha_uygunlugu": 5, "veri_guvenligi": 4, "olgunluk": 5, "sirket_sagligi": 5, "ticari_uygulanabilirlik": 3}, "puan_gerekceleri": {"use_case_uyumu": "Tüpraş rafinerilerindeki merdivenli proses ünitelerinde otonom rutin kontrol, termal ve akustik kaçak tespiti ihtiyacına birebir uyumlu.", "referans_kanit": "Equinor, PETRONAS, Shell, BP, BASF ve Aramco gibi Tier-1 rafineri/enerji devlerinde saha konuşlandırmaları ve ticari teslimatları kanıtlanmış.", "saha_uygunlugu": "Kewazo ve diğer robotların takıldığı ATEX engelini ANYmal X ile aşmış durumda; ATEX/IECEx Zone 1 IIB T4 sertifikalı tek dört bacaklı robot.", "veri_guvenligi": "On-prem sunucu kurulumu ve OPC UA/REST API üzerinden yerel ağda (OT/DMZ) buluta veri çıkarmadan çalışma desteği mevcut.", "olgunluk": "TRL 8-9; ANYmal D sahada binlerce saat çalışmış, ANYmal X ticari seri teslimat aşamasında.", "sirket_sagligi": "130M$+ yatırım, Aramco Ventures stratejik yatırımcı, güçlü ETH Zürich mühendislik ekibi.", "ticari_uygulanabilirlik": "Birim robot maliyeti ve İsviçre'den geçici ithalat/gümrük süreçleri nedeniyle 15-30K EUR PoC bütçesine sığması için kısa süreli saha demosu veya RaaS kurgusu gerekir."}, "kirmizi_bayraklar": [{"bayrak": "Birim donanım/RaaS maliyeti standart 15-30K EUR PoC bütçesinin üzerinde olabilir; ücretli kısa dönem saha testi (2-4 hafta) pazarlığı yapılmalı.", "kritik": false}, {"bayrak": "ANYmal X Gas Group IIB sertifikalıdır; hidrojen yoğun ünitelerde (IIC gerektiren bölgeler) kullanım sınırları İSG/ATEX ekibiyle teyit edilmelidir.", "kritik": false}, {"bayrak": "İsviçre'den robot ve batarya (UN 3480 Lityum-İyon) gümrük/geçici ithalat lojistiği (AEInnova/Aloxy dersleri).", "kritik": false}], "acik_sorular": ["ANYmal X için Türkiye'de 2-4 haftalık ücretli bir saha PoC paketi (mühendis desteği dahil) 20-30K EUR bandında kurgulanabilir mi?", "Hidrojen (IIC) içeren üniteler dışında kalan IIB Zone 1/2 sahalar için IECEx sertifika numarası ve ATEX uygunluk beyanı paylaşılabilir mi?", "Türkiye'de yerel bakım/servis partneriniz var mı, yoksa SLB üzerinden mi destek veriliyor?", "Tamamen air-gapped (internete kapalı) on-prem kurulumda yazılım lisanslama ve güncelleme nasıl yapılıyor?"], "kaynaklar": [{"url": "https://www.anybotics.com/anymal-x/", "baslik": "ANYmal X – Ex-proof Legged Inspection Robot Technical Specifications", "tier": 3, "tarih": "2026-11-13"}, {"url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/", "baslik": "ANYbotics Starts Commercial Deliveries of ANYmal X to Equinor and DSM-Firmenich", "tier": 1, "tarih": "2026-11-13"}, {"url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/", "baslik": "ANYbotics raises additional $60M Series B backed by Aramco Ventures", "tier": 2, "tarih": "2026-11-13"}], "guven": "yüksek", "tarama_tarihi": "2026-11-13", "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır.", "skor": 93.0, "oneri": "Öncelikli", "portfoyde": true, "portfoy_asama": "Araştırılacak", "guncelleme": "2026-11-13T20:58:59", "fincept": {"guncelleme": "2026-11-13", "cvc_sinif": {"tier_a": ["Aramco Ventures"], "tier_b": [], "tier_c": ["Walden Catalyst", "NGP Capital", "Bessemer Venture Partners", "Qualcomm Ventures", "Swisscom Ventures"], "stratejik_ref": ["Equinor (satış)", "PETRONAS (satış)", "Shell & BP (pilot)", "SLB & Aramco (partner)"]}, "poc_tco": {"butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)", "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)", "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)", "yerel_avantaj": "Var", "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı", "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"}, "tupras_ventures": {"cvc_skor": 90.0, "karar": "👀 Stratejik İzleme / Follow-on Adayı", "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.", "kriter_puanlari": {"asama_degerleme_uyumu": 3, "stratejik_sinerji": 5, "sendikasyon_kalitesi": 5, "teknolojik_hendek_moat": 5, "cikis_exit_potansiyeli": 5}, "stage_not": "Geç Büyüme / Series B+ ($130M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)", "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.", "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures).", "moat_not": "Çok yüksek giriş bariyeri (ATEX/IECEx Zone 1 sertifikası + donanım/yazılım RaaS tekrarlayan gelir modeli).", "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes", "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."}}}, {"ad": "ExRobotics", "web": "https://www.exrobotics.global", "ulke": "Hollanda", "kurulus_yili": 2017, "calisan": "30-50", "tip": "startup", "alan": "robotik-drone", "alt_alan": "IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5)", "ozet": "Petrol, gaz ve rafineri tesislerinin patlayıcı (Zone 1) sahaları için özel olarak tasarlanmış, IECEx/ATEX Zone 1 sertifikalı otonom devriye, gaz/akustik kaçak tespiti ve termal/görsel muayene robotları (ExR-2 ve ExR-2.5) geliştiren Hollanda merkezli robotik girişimidir.", "tupras_use_case": ["Tank sahaları, boru köprüleri ve zemin seviyesindeki ATEX Zone 1 rafineri ünitelerinde 7/24 otonom rutin devriye, manometre/vana okuma ve metan/HC gaz kaçağı tespiti", "ANYbotics (ANYmal X) gibi bacaklı robotlara kıyasla merdiven çıkma gerekmeyen düz/rampalı sahalarda daha düşük maliyetli ve yüksek batarya ömürlü Ex Zone 1 alternatif", "Robot-as-a-Service (RaaS) kiralama modeliyle yüksek CAPEX yatırımı yapmadan saha PoC ve ölçekleme imkanı"], "saha": {"atex_iecex": "Var", "sertifika_detay": "IECEx ve ATEX Zone 1 (Ex II 2G Ex db eb ib mb IIB+H2 T4 Gb) – Hidrojen (H2) dahil Zone 1 ortam sertifikası", "ip_sicaklik": "IP66, -20°C ile +50°C arası ağır saha koşulları", "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (kesintide otonom görev devamı)"}, "mimari": {"deployment": "hibrit", "veri_lokasyonu": "On-prem sunucu veya Energy Robotics / Yokogawa entegrasyonu ile özel bulut", "entegrasyonlar": "Yokogawa OpreX Robot Yönetim Platformu, Energy Robotics, SAP PM, REST API, OPC UA"}, "referanslar": [{"musteri": "Shell", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "müşteri", "url": "https://www.offshore-mag.com/"}, {"musteri": "Saudi Aramco & Equinor & Repsol", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://www.exrobotics.global/"}, {"musteri": "Yokogawa Electric Corporation", "tur": "partner", "sektor": "oil-gas", "kaynak_turu": "müşteri", "url": "https://www.yokogawa.com/"}], "fon": {"toplam": "€7M+ (Nakit akışı başabaş noktasına ulaşmış büyüme turu)", "son_tur": "Growth Round (€7M, FORWARD.one liderliğinde)", "yatirimcilar": ["FORWARD.one", "Rotterdam Port Fund"]}, "trl": "9", "tr_partner": "Yokogawa Türkiye üzerinden yerel entegrasyon ve destek potansiyeli", "fiyat_bilgisi": "RaaS (Robot-as-a-Service) aylık/yıllık kiralama modeli mevcut; bacaklı robotlara göre daha ekonomik PoC kurgulanabilir", "puanlar": {"use_case_uyumu": 5, "referans_kanit": 5, "saha_uygunlugu": 5, "veri_guvenligi": 4, "olgunluk": 5, "sirket_sagligi": 4, "ticari_uygulanabilirlik": 4}, "puan_gerekceleri": {"use_case_uyumu": "Tüpraş tank sahaları ve proses ünitelerinde rutin operatör devriyesi, ses/gaz kaçağı ve termal izleme için doğrudan rafineri odaklı geliştirilmiş.", "referans_kanit": "Shell, Aramco, Equinor ve Repsol'de 100'den fazla saha konuşlandırması ve Yokogawa küresel ortaklığı mevcut.", "saha_uygunlugu": "IECEx/ATEX Zone 1 IIB+H2 T4 sertifikası ile hidrojen bulunan üniteler dahil en sıkı rafineri İSG/ATEX kurallarını karşılıyor.", "veri_guvenligi": "Yokogawa ve Energy Robotics katmanlarıyla on-prem veya izole kurumsal ağda çalıştırılabilir.", "olgunluk": "TRL 9; ExR-2.5 modeli sahada ticari olarak kendini kanıtlamış.", "sirket_sagligi": "FORWARD.one ve Rotterdam Port Fund destekli, nakit akışı pozitif/başabaş noktasına ulaşmış sağlıklı ölçeklenme.", "ticari_uygulanabilirlik": "RaaS modeli ve Yokogawa ortaklığı sayesinde Tüpraş'ın 15-30K EUR PoC bütçe yapısına ANYbotics'e kıyasla daha kolay uyarlanabilir."}, "kirmizi_bayraklar": [{"bayrak": "Tekerlekli/paletli yapısı nedeniyle dik merdivenleri çıkamaz; yalnızca zemin seviyesi ve rampalı alanlarda kullanılabilir (çok katlı platformlar için ANYbotics gerekir).", "kritik": false}], "acik_sorular": ["ExR-2.5'in IIB+H2 (Hidrojen) IECEx sertifikası Tüpraş'ın hidrojen ünitelerinde doğrudan geçerli mi?", "Yokogawa Türkiye üzerinden 3 aylık bir RaaS PoC paketi 20-25K EUR bütçe aralığında sunulabilir mi?", "Buluta hiç veri çıkarmadan (100% On-Prem kontrol istasyonu) kurulum seçeneği mevcut mu?"], "kaynaklar": [{"url": "https://www.exrobotics.global/", "baslik": "ExRobotics – IECEx & ATEX Zone 1 Autonomous Inspection Robots", "tier": 3, "tarih": "2026-11-13"}, {"url": "https://www.yokogawa.com/", "baslik": "Yokogawa and ExRobotics Partnership for Hazardous Area Robotics", "tier": 1, "tarih": "2026-11-13"}, {"url": "https://forward.one/", "baslik": "FORWARD.one leads €7M growth investment in ExRobotics", "tier": 2, "tarih": "2026-11-13"}], "guven": "yüksek", "tarama_tarihi": "2026-11-13", "notlar": "Portföyde bulunmayan YENİ KEŞİF. ANYbotics'in yanında özellikle hidrojen (IIB+H2) sertifikası ve RaaS maliyetiyle güçlü bir alternatif.", "skor": 93.0, "oneri": "Öncelikli", "portfoyde": false, "guncelleme": "2026-11-13T20:58:59", "fincept": {"guncelleme": "2026-11-13", "cvc_sinif": {"tier_a": [], "tier_b": [], "tier_c": ["FORWARD.one", "Rotterdam Port Fund"], "stratejik_ref": ["Shell (satış)", "Saudi Aramco & Equinor & Repsol (satış)", "Yokogawa Electric Corporation (partner)"]}, "poc_tco": {"butce_uyumu": "✅ Uyumlu (15K - 25K EUR)", "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)", "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)", "yerel_avantaj": "Var", "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)", "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"}, "tupras_ventures": {"cvc_skor": 96.0, "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)", "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.", "kriter_puanlari": {"asama_degerleme_uyumu": 5, "stratejik_sinerji": 5, "sendikasyon_kalitesi": 4, "teknolojik_hendek_moat": 5, "cikis_exit_potansiyeli": 5}, "stage_not": "İdeal CVC Aşaması (€7M+ (Nakit akışı başabaş noktasına ulaşmış büyüme turu) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)", "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.", "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (FORWARD.one, Rotterdam Port Fund, Shell (satış)).", "moat_not": "Çok yüksek giriş bariyeri (ATEX/IECEx Zone 1 sertifikası + donanım/yazılım RaaS tekrarlayan gelir modeli).", "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes", "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."}}}, {"ad": "Gecko Robotics", "web": "https://www.geckorobotics.com", "ulke": "ABD", "kurulus_yili": 2013, "calisan": "350+", "tip": "scale-up", "alan": "ndt-muayene", "alt_alan": "Manyetik tırmanan ultrasonik NDT robotları (TOKA) ve korozyon/cidar kalınlığı dijital ikizi (Cantilever)", "ozet": "Rafineri depolama tankları, basınçlı kaplar, kazanlar ve boru hatlarında iskele kurmadan dikey çelik yüzeylere tırmanarak dakikada binlerce ultrasonik et kalınlığı (UT) ölçümü alan TOKA robotlarını ve Cantilever varlık bütünlüğü yazılımını geliştirir.", "tupras_use_case": ["İzmit/İzmir/Kırıkkale depolama tankları, kolonlar, fırın/kazan boruları ve yüksek basınçlı kaplarda iskele kurmadan hızlı ultrasonik korozyon ve et kalınlığı haritalama", "Portföyde takip edilen Arix Technologies, Eddyfi ve Mistras'a karşı yüksek hızlı robotik NDT + 3B korozyon haritalama alternatifi", "Duruş (turnaround) sürelerini kısaltmak için kritik ekipmanlarda 100 kat daha yoğun ultrasonik veriyle kestirimci ömür analizi"], "saha": {"atex_iecex": "Teyit edilmedi", "sertifika_detay": "Duruş (turnaround) sırasında gazdan arındırılmış ünitelerde veya tank dış yüzeylerinde yaygın kullanılır; canlı Zone 1/2 Ex sertifikalı model durumu ilk görüşmede teyit edilmelidir.", "ip_sicaklik": "IP65+, sıcak yüzeylerde ve dikey/ters çelik yüzeylerde manyetik tutunma", "haberlesme": "Kablolu (tethered) yüksek hızlı veri aktarımı ve yerel saha kontrol ünitesi"}, "mimari": {"deployment": "hibrit", "veri_lokasyonu": "Saha ölçüm verisi yerel olarak toplanır; Cantilever platformu için on-prem / izole kurumsal dağıtım opsiyonu sorgulanmalı", "entegrasyonlar": "SAP PM, Meridium / GE APM, PCMS, 3B CAD ve NDT raporlama formatları"}, "referanslar": [{"musteri": "ADNOC (Abu Dhabi National Oil Company)", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "müşteri", "url": "https://www.geckorobotics.com/"}, {"musteri": "Shell, BP, Chevron, ExxonMobil, Marathon", "tur": "satış", "sektor": "oil-gas", "kaynak_turu": "bağımsız", "url": "https://www.spe.org/"}], "fon": {"toplam": "$345M+", "son_tur": "Series D ($125M – $1.25B değerleme)", "yatirimcilar": ["Cox Enterprises", "Founders Fund", "USIT", "Y Combinator", "XN"]}, "trl": "9", "tr_partner": "Orta Doğu (ADNOC/BAE) operasyonları üzerinden Türkiye'ye saha ekibi mobilizasyonu mümkün", "fiyat_bilgisi": "Hizmet (Inspection-as-a-Service) modeliyle duruş/tank bazlı günlük veya proje bazlı fiyatlama; ekipman satın alma zorunluluğu yok", "puanlar": {"use_case_uyumu": 5, "referans_kanit": 5, "saha_uygunlugu": 4, "veri_guvenligi": 3, "olgunluk": 5, "sirket_sagligi": 5, "ticari_uygulanabilirlik": 4}, "puan_gerekceleri": {"use_case_uyumu": "Tüpraş'ın Arix Technologies, Eddyfi ve Mistras ile aradığı boru/tank/ekipman korozyon ve et kalınlığı NDT muayenesi ihtiyacına tam uyumlu.", "referans_kanit": "ADNOC, Shell, BP, ExxonMobil ve Chevron gibi dev rafineri operatörlerinde kanıtlanmış saha başarısı.", "saha_uygunlugu": "İskele ihtiyacını ortadan kaldırarak İSG riskini düşürür; ancak canlı proses sırasında ATEX Zone 1 uygunluğu teyit edilmelidir.", "veri_guvenligi": "Cantilever yazılımı bulut tabanlı olduğu için Tüpraş'a ham UT verisinin ve raporların yerel (offline/on-prem) teslim edilip edilemeyeceği netleştirilmelidir.", "olgunluk": "TRL 9; TOKA 3/4 serisi robotlar küresel ölçekte binlerce muayene gerçekleştirmiş durumda.", "sirket_sagligi": "345M$+ yatırım ve 1.25 Milyar $ değerleme ile güçlü mühendislik ve saha servis kapasitesi.", "ticari_uygulanabilirlik": "Donanım satışı yerine 'anahtar teslim muayene hizmeti' (robot + operatör ekibi) sunduğu için gümrük/satın alma engeli olmadan tek bir tank veya ünitede 20-30K USD PoC yapılabilir."}, "kirmizi_bayraklar": [{"bayrak": "Cantilever analiz platformunun bulut zorunluluğu olup olmadığı ve verinin (tank/ekipman cidar haritalarının) on-prem teslimi SRM açısından teyit edilmelidir.", "kritik": false}, {"bayrak": "Canlı ünitede (duruş dışı) çalışacak modellerin ATEX/IECEx sertifika kapsamı netleştirilmelidir.", "kritik": false}], "acik_sorular": ["BAE (ADNOC) bölgesindeki saha ekibinizle Tüpraş İzmit veya İzmir rafinerisinde tek bir depolama tankı / kolon için anahtar teslim PoC maliyeti nedir?", "Cantilever bulut platformunu kullanmadan, toplanan ultrasonik kalınlık haritalarını yerel (on-prem) formatta teslim edebiliyor musunuz?", "Canlı çalışmakta olan (in-service) yüksek sıcaklıklı ve ATEX Zone 2/1 sahalardaki ekipmanlar için hangi TOKA modeliniz sertifikalıdır?"], "kaynaklar": [{"url": "https://www.geckorobotics.com/", "baslik": "Gecko Robotics – Industrial Inspection Robotics & Cantilever Platform", "tier": 3, "tarih": "2026-11-13"}, {"url": "https://www.therobotreport.com/", "baslik": "Gecko Robotics raises $125M Series D for infrastructure inspection robots", "tier": 2, "tarih": "2026-11-13"}, {"url": "https://www.spe.org/", "baslik": "SPE – Robotic Ultrasonic NDT Inspection in Oil & Gas Assets", "tier": 1, "tarih": "2026-11-13"}], "guven": "yüksek", "tarama_tarihi": "2026-11-13", "notlar": "Portföyde bulunmayan YENİ KEŞİF. NDT/Muayene kategorisinde Arix Technologies (boru korozyon) ve Eddyfi/Mistras'a karşı tank, kazan ve kolon cidar kalınlığı ölçümünde küresel lider alternatif.", "skor": 89.0, "oneri": "Öncelikli", "portfoyde": false, "guncelleme": "2026-11-13T20:58:59", "fincept": {"guncelleme": "2026-11-13", "cvc_sinif": {"tier_a": [], "tier_b": [], "tier_c": ["Cox Enterprises", "Founders Fund", "USIT", "Y Combinator"], "stratejik_ref": ["ADNOC (Abu Dhabi National Oil Company) (satış)", "Shell, BP, Chevron, ExxonMobil, Marathon (satış)"]}, "poc_tco": {"butce_uyumu": "✅ Uyumlu (15K - 25K EUR)", "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)", "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)", "yerel_avantaj": "Var", "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)", "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"}, "tupras_ventures": {"cvc_skor": 73.0, "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)", "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.", "kriter_puanlari": {"asama_degerleme_uyumu": 1, "stratejik_sinerji": 5, "sendikasyon_kalitesi": 4, "teknolojik_hendek_moat": 4, "cikis_exit_potansiyeli": 5}, "stage_not": "CVC Yatırımı İçin Çok Geç ($345M+ – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)", "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.", "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (Cox Enterprises, Founders Fund, USIT).", "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).", "potansiyel_alicilar": "Baker Hughes (Waygate), Eddyfi, Hexagon, SLB, Emerson", "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."}}}];
+const PORTFOY = [{"ad": "Aloxy", "diger_adlar": "", "alan": "iiot-sensor", "asama": "PoC tamamlandı – yaygınlaştırma kararı", "ozet": "IECEx sertifikalı kablosuz vana pozisyon sensörü, LoRaWAN", "null": [" İzmit'te 10 sensör (Belçika)"]}, {"ad": "AEInnova", "diger_adlar": "VibroSense,LeakSense", "alan": "iiot-sensor", "asama": "PoC – montaj/test", "ozet": "Termoelektrik enerji hasadı ile çalışan kablosuz titreşim ve sızıntı sensörleri (İspanya)"}, {"ad": "RotIoT", "diger_adlar": "Rotiot,Padlock,Inneosense", "alan": "gomulu-edge", "asama": "Demo sözleşmesi iç imza", "ozet": "LoRaWAN/BLE/NFC dijital asma kilit, Enablon/iş izni entegrasyonu"}, {"ad": "Tapa İzleme PoC", "diger_adlar": "", "alan": "gomulu-edge", "asama": "İster dokümanı / PoC sözleşmesi", "ozet": "Tapa izleme", "null": [" ATEX'siz, LoRaWAN vs WirelessHART tartışması"]}, {"ad": "Blueit", "diger_adlar": "", "alan": "iiot-sensor", "asama": "Sözleşmeler imzalı – kurulum", "ozet": "Dijital su yönetim platformu, kablosuz akışölçer (Türkiye)"}, {"ad": "Liora", "diger_adlar": "", "alan": "iiot-sensor", "asama": "İlk görüşme", "ozet": "Sensör+kablo+anten izleme çözümü, LoRaWAN yedek", "null": [" işlerin ~%95'i petrol-gaz", " 2017 üniversite spin-off"]}, {"ad": "CorrosionRADAR", "diger_adlar": "Corrosion Radar", "alan": "iiot-sensor", "asama": "NDA – resmi PoC sözleşmesi yok", "ozet": "CUI (yalıtım altı korozyon) izleme (UK)"}, {"ad": "3-Sci", "diger_adlar": "Wi-Corr", "alan": "iiot-sensor", "asama": "Revize teklif – Aralık İzmir PoC şartlı", "ozet": "Wi-Corr kablosuz CUI/korozyon izleme"}, {"ad": "Eddyfi", "diger_adlar": "microPIMS,smartPIMS", "alan": "ndt-muayene", "asama": "Deneme paketi önerildi", "ozet": "Kalıcı UT et kalınlığı sensörleri, WirelessHART"}, {"ad": "Mistras", "diger_adlar": "", "alan": "ndt-muayene", "asama": "Geri bildirim bekleniyor", "ozet": "Sensör tabanlı bütünlük izleme", "null": [" 100.000 nokta ölçek değerlendirmesi"]}, {"ad": "UT Radar", "diger_adlar": "", "alan": "ndt-muayene", "asama": "Bilgi/bütçe talebi", "ozet": "Ultrasonik kalınlık izleme"}, {"ad": "Arix", "diger_adlar": "Arix Technologies", "alan": "ndt-muayene", "asama": "Toplantı planlanacak", "ozet": "Boru inspeksiyon robotu", "null": [" sabit vs mobil prob kıyası"]}, {"ad": "Aixima", "diger_adlar": "", "alan": "ndt-muayene", "asama": "PoC imzalı – Ocak 2027 testi", "ozet": "Fizik+AI çatlak büyüme/ömür tahmini (Abaqus, FRANC3D)"}, {"ad": "UptimeAI", "diger_adlar": "Uptime AI", "alan": "endustriyel-ai", "asama": "IT mimari – NDA/PoC teyidi", "ozet": "Kestirimci bakım / kök neden AI agent", "null": [" bulut LLM, on-prem tercih etmiyor"]}, {"ad": "Archimetis", "diger_adlar": "", "alan": "endustriyel-ai", "asama": "PoC dış imzalı – KoçDiligence belge, mimari", "ozet": "Anomali tespiti AI", "null": [" offline ilk faz", " OT verisi buluta çıkamaz"]}, {"ad": "Imubit", "diger_adlar": "iMubit", "alan": "endustriyel-ai", "asama": "NDA imza", "ozet": "Kapalı çevrim AI proses optimizasyonu"}, {"ad": "Geminus", "diger_adlar": "", "alan": "endustriyel-ai", "asama": "NDA imzalı – PoC yok", "ozet": "AI destekli proses simülasyonu / dijital ikiz"}, {"ad": "Dataiku", "diger_adlar": "", "alan": "endustriyel-ai", "asama": "Deep-dive", "ozet": "Kurumsal AI/veri bilimi platformu"}, {"ad": "DeepCtrls", "diger_adlar": "", "alan": "endustriyel-ai", "asama": "Karşı tarafta", "ozet": "Endüstriyel AI kontrol (teyit edilecek)"}, {"ad": "DeepIQ", "diger_adlar": "", "alan": "endustriyel-ai", "asama": "Yeni araştırma", "ozet": "Endüstriyel DataOps, AWS data lake"}, {"ad": "Enspi Technologies", "diger_adlar": "Enspi", "alan": "ot-siber", "asama": "İlk tarama", "ozet": "Elektrik altyapısı dijital ikizi, arıza tahmini, siber zafiyet analizi"}, {"ad": "Lyzr", "diger_adlar": "", "alan": "bilgi-ai", "asama": "Beklemede", "ozet": "Agent orkestrasyon platformu"}, {"ad": "contextere", "diger_adlar": "", "alan": "bilgi-ai", "asama": "Beklemede", "ozet": "Bakım dokümanı + servis kayıtları üzerinden teknisyen AI asistanı"}, {"ad": "Ramblr", "diger_adlar": "", "alan": "goruntu-ai", "asama": "Önceliklendirildi – ilk görüşme", "ozet": "AI for the Physical World, RAG tabanlı"}, {"ad": "Co-One", "diger_adlar": "", "alan": "bilgi-ai", "asama": "KPI ve site-to-site VPN bekleniyor", "ozet": "AI agent güvenlik/politika testleri, prompt injection", "null": [" Azure-native"]}, {"ad": "VLABS", "diger_adlar": "Letven Capital,SeriAI,Docsfra,Verifigo,Ragtor,PorsukAGV,Aiten,Infliq,Agrilook", "alan": "bilgi-ai", "asama": "Görüşme", "ozet": "Venture studio portföyü (AI/robotik)"}, {"ad": "Grandperspective", "diger_adlar": "GP", "alan": "goruntu-ai", "asama": "On-prem PoC IT/SRM onaylı", "ozet": "Kamera/optik tabanlı izleme ve log platformu (kapsam teyit edilecek)"}, {"ad": "Khenda Vision", "diger_adlar": "Khenda", "alan": "goruntu-ai", "asama": "Yeni firma", "ozet": "AI video analitiği, Vision MES", "null": [" on-prem GPU", " Koç yatırımı"]}, {"ad": "Alitheon", "diger_adlar": "FeaturePrint", "alan": "goruntu-ai", "asama": "Materyal alındı – go/no-go", "ozet": "Optik kimliklendirme (FeaturePrint)"}, {"ad": "Akrofor", "diger_adlar": "", "alan": "goruntu-ai", "asama": "Yeni talep", "ozet": "Optik çözümleme ve sızıntı tespiti"}, {"ad": "Render-a", "diger_adlar": "", "alan": "dijital-ikiz-3d", "asama": "Toplantı yapıldı", "ozet": "Drone fotoğrafından 3D model/dijital ikiz, PVsyst çıktısı"}, {"ad": "SAMP.AI", "diger_adlar": "SAMP,ESC", "alan": "dijital-ikiz-3d", "asama": "Onboarding/NDA – PoC metni", "ozet": "3D tarama → akıllı dijital ikiz", "null": [" AWS UK/IE", " tarama cihazları ex-proof değil"]}, {"ad": "T2D2", "diger_adlar": "", "alan": "goruntu-ai", "asama": "İlk tarama", "ozet": "AI ile görsel yapı/hasar inspeksiyonu"}, {"ad": "Dynamic Infrastructure", "diger_adlar": "", "alan": "goruntu-ai", "asama": "İlk tarama", "ozet": "AI ile altyapı varlık inspeksiyonu"}, {"ad": "Flyability", "diger_adlar": "Elios 3", "alan": "robotik-drone", "asama": "Beklemede", "ozet": "Kapalı alan inspeksiyon dronu"}, {"ad": "Alerion", "diger_adlar": "", "alan": "robotik-drone", "asama": "Teknik görüş bekleniyor", "ozet": "Drone inspeksiyon", "null": [" ATEX adımları açık"]}, {"ad": "Kewazo", "diger_adlar": "Liftbot", "alan": "robotik-drone", "asama": "Teknik görüşme – ATEX yok", "ozet": "İskele malzeme taşıma robotu (Liftbot)", "null": [" Zone 2 geçmişi var, sertifika yok"]}, {"ad": "ANYbotics", "diger_adlar": "ANYmal X", "alan": "robotik-drone", "asama": "Araştırılacak", "ozet": "Ex ortam için yürüyen robot (ANYmal X) – doğrulanacak"}, {"ad": "Nexterity", "diger_adlar": "", "alan": "robotik-drone", "asama": "Onboarding – 9 Aralık şartlı saha", "ozet": "Flanş işleri için robot (4 robot, 10 flanş kapsamı)"}, {"ad": "Onna Robotics", "diger_adlar": "", "alan": "robotik-drone", "asama": "Yeniden aktive", "ozet": "Robotik (kapsam teyit edilecek)"}, {"ad": "PECondrone", "diger_adlar": "", "alan": "robotik-drone", "asama": "Sunum takibi", "ozet": "Drone tabanlı çözüm (kapsam teyit edilecek)"}, {"ad": "Mogrobotics", "diger_adlar": "", "alan": "robotik-drone", "asama": "İncelenecek", "ozet": "Robotik"}, {"ad": "Atlas Robotics", "diger_adlar": "", "alan": "robotik-drone", "asama": "İncelenecek", "ozet": "Robotik"}, {"ad": "Ironloop", "diger_adlar": "", "alan": "ot-siber", "asama": "NDA tamam – pilot kapsam", "ozet": "OT siber güvenlik: PLC/ağ konfigürasyonu, varlık envanteri, uyum"}, {"ad": "Claroty", "diger_adlar": "", "alan": "ot-siber", "asama": "Araştırılacak", "ozet": "OT/ICS siber güvenlik platformu (scale-up/kurumsal)"}, {"ad": "Enurgen", "diger_adlar": "Entek", "alan": "enerji-dekarb", "asama": "PoC başarılı – go/no-go, Entek pilotu", "ozet": "GES performans analitiği/simülasyon"}, {"ad": "AtmosZero", "diger_adlar": "", "alan": "enerji-dekarb", "asama": "Fizibilite verileri", "ozet": "Elektrikli buhar/ısı pompası kazanı (165–180 °C hedef)"}, {"ad": "Voltfox", "diger_adlar": "", "alan": "enerji-dekarb", "asama": "Yeni firma", "ozet": "Saatlik Kapsam 2 emisyon hesaplama yazılımı"}, {"ad": "Waterwhelm", "diger_adlar": "Watergenics", "alan": "enerji-dekarb", "asama": "Ön uygunluk düşük", "ozet": "Su teknolojileri (FO)"}, {"ad": "Bren", "diger_adlar": "", "alan": "belirsiz", "asama": "PoC sunumu", "ozet": "Kapsam teyit edilecek"}, {"ad": "CsPECT ALTUM", "diger_adlar": "CsPECT", "alan": "belirsiz", "asama": "Sunum", "ozet": "Kapsam teyit edilecek"}, {"ad": "Exar", "diger_adlar": "", "alan": "belirsiz", "asama": "Taslak", "ozet": "Kapsam teyit edilecek"}, {"ad": "Gulsine", "diger_adlar": "", "alan": "belirsiz", "asama": "Sözleşme (Open Horizons)", "ozet": "Kapsam teyit edilecek"}, {"ad": "H+H Labs", "diger_adlar": "Open Horizons,InnovX", "alan": "belirsiz", "asama": "PoC imzalı", "ozet": "Open Horizons programı"}, {"ad": "KHORA", "diger_adlar": "", "alan": "belirsiz", "asama": "İletişim başlatıldı", "ozet": "Kapsam teyit edilecek"}, {"ad": "Strobe Power", "diger_adlar": "", "alan": "belirsiz", "asama": "İlk tarama", "ozet": "Kapsam teyit edilecek"}, {"ad": "Ionix", "diger_adlar": "", "alan": "belirsiz", "asama": "Beklemede", "ozet": "Kapsam teyit edilecek"}, {"ad": "Cyclize", "diger_adlar": "", "alan": "belirsiz", "asama": "İncelenecek", "ozet": "Teknolojik altyapı incelenecek"}, {"ad": "Meta Ganos", "diger_adlar": "", "alan": "belirsiz", "asama": "Dönüş incelenecek", "ozet": "Kapsam teyit edilecek"}, {"ad": "Osborne Systems", "diger_adlar": "", "alan": "belirsiz", "asama": "Görüşme yapıldı", "ozet": "Kapsam teyit edilecek"}];
+const ALANLAR = {"endustriyel-ai": "Endüstriyel AI & Kestirimci Bakım", "bilgi-ai": "Kurumsal Bilgi & Doküman AI", "goruntu-ai": "Bilgisayarlı Görü & Kamera İSG", "iiot-sensor": "IIoT & Kablosuz Saha Sensörleri", "gomulu-edge": "Gömülü Sistemler & Edge Donanım", "robotik-drone": "Robotik, İHA & Otonom Muayene", "dijital-ikiz-3d": "3B Lazer Tarama & Dijital İkiz", "ot-siber": "OT / ICS Siber Güvenlik", "ndt-muayene": "İleri NDT & Korozyon Muayene", "enerji-dekarb": "Enerji Hasadı & Dekarbonizasyon"};
+const KRITERLER = {"use_case_uyumu": "Use case uyumu", "referans_kanit": "Referans & kanıt", "saha_uygunlugu": "Saha uygunluğu (ATEX vb.)", "veri_guvenligi": "Mimari & veri güvenliği", "olgunluk": "Teknoloji olgunluğu", "sirket_sagligi": "Şirket sağlığı & vaat", "ticari_uygulanabilirlik": "Ticari uygulanabilirlik"};
+const AGIRLIKLAR = {"use_case_uyumu": 20, "referans_kanit": 20, "saha_uygunlugu": 15, "veri_guvenligi": 15, "olgunluk": 10, "sirket_sagligi": 10, "ticari_uygulanabilirlik": 10};
+
+function init() {
+  document.getElementById('cntRadar').textContent = RADAR.length;
+  document.getElementById('cntPortfoy').textContent = PORTFOY.length;
+
+  const oncelikli = RADAR.filter(k => k.oneri === 'Öncelikli' || k.skor >= 75).length;
+  const atexOk = RADAR.filter(k => k.saha.atex_iecex === 'Var' || k.saha.atex_iecex === 'Gerekmez').length;
+  const yeniKesif = RADAR.filter(k => !k.portfoyde).length;
+  const pocAktif = PORTFOY.filter(p => ['Entegrasyon', 'PoC Hazırlık', 'Sözleşme/Teklif', 'PoC Tamamlandı'].includes(p.asama)).length;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card"><div class="label">Derin İncelenen Startup</div><div class="val" style="color:var(--accent)">${RADAR.length}</div><div class="sub">${oncelikli} Öncelikli / Kısa Liste Adayı</div></div>
+    <div class="kpi-card"><div class="label">Yeni Keşfedilen Aday</div><div class="val" style="color:var(--green)">${yeniKesif}</div><div class="sub">Portföy dışı net yeni startup</div></div>
+    <div class="kpi-card"><div class="label">ATEX / Saha Uyumlu</div><div class="val" style="color:var(--amber)">${atexOk} / ${RADAR.length}</div><div class="sub">Zone 1/2 sertifikalı veya yazılımsal</div></div>
+    <div class="kpi-card"><div class="label">Kurumsal Hafıza (Portföy)</div><div class="val" style="color:var(--purple)">${PORTFOY.length}</div><div class="sub">${pocAktif} aktif/tamamlanan PoC & kontrat</div></div>
+  `;
+
+  const fAlan = document.getElementById('fAlan');
+  const fpAlan = document.getElementById('fpAlan');
+  Object.entries(ALANLAR).forEach(([kod, ad]) => {
+    fAlan.innerHTML += `<option value="${kod}">${ad} (${kod})</option>`;
+    fpAlan.innerHTML += `<option value="${kod}">${ad}</option>`;
+  });
+
+  const asamalar = [...new Set(PORTFOY.map(p => p.asama))].sort();
+  const fpAsama = document.getElementById('fpAsama');
+  asamalar.forEach(a => { fpAsama.innerHTML += `<option value="${a}">${a}</option>`; });
+
+  renderRadar();
+  renderVentures();
+  renderCompare();
+  renderPortfoy();
+}
+
+function switchTab(t) {
+  ['radar', 'ventures', 'compare', 'portfoy'].forEach((id, idx) => {
+    document.getElementById('tab-' + id).style.display = (id === t) ? 'block' : 'none';
+    document.querySelectorAll('.tab-btn')[idx].classList.toggle('active', id === t);
+  });
+}
+
+function renderVentures() {
+  const wrap = document.getElementById('venturesWrap');
+  if (!wrap) return;
+  const rows = RADAR.map(k => {
+    const fc = k.fincept || {};
+    const tco = fc.poc_tco || {};
+    const tv = fc.tupras_ventures || {};
+    const fon = k.fon || {};
+    return `
+      <tr>
+        <td><strong><a href="${k.web}" target="_blank" style="color:var(--accent)">${k.ad}</a></strong><br><small style="color:var(--muted)">${k.ulke} • ${k.tip || '-'}</small></td>
+        <td><strong>${fon.toplam || '-'}</strong><br><small style="color:var(--muted)">${fon.son_tur || '-'}</small></td>
+        <td><strong style="color:#4ade80">${k.skor}/100</strong><br><small>${tco.butce_uyumu || '-'}</small></td>
+        <td><small>${tco.model_oneri || '-'}<br><span style="color:var(--muted)">Gümrük/Süre: ${tco.ek_sure || '-'}</span></small></td>
+        <td><strong style="font-size:1.1rem;color:${(tv.cvc_skor||0)>=80?'#4ade80':(tv.cvc_skor||0)>=68?'#38bdf8':'#fbbf24'}">${tv.cvc_skor || '-'}/100</strong></td>
+        <td><span class="badge ${(tv.karar||'').includes('Doğrudan')?'b-green':(tv.karar||'').includes('İzleme')?'b-blue':'b-amber'}">${tv.karar || '-'}</span><br><small style="color:var(--muted)">${tv.stage_not || ''}</small></td>
+        <td><small>${tv.potansiyel_alicilar || '-'}</small></td>
+      </tr>
+    `;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:18px">
+      <h3 style="color:var(--accent);margin-bottom:6px">Çift Katmanlı Finansal Mercek: Açık İnovasyon (PoC Müşterisi) vs. Tüpraş Ventures (CVC Yatırımcısı)</h3>
+      <p style="font-size:0.86rem;color:var(--muted)">
+        • <strong>Açık İnovasyon (PoC / Venture Client):</strong> 10–30K EUR PoC bütçesi, RaaS/CAPEX uyumu ve saha/gümrük TCO'suna odaklanır. Olgun scale-up'lar (Claroty, Gecko) burada güçlü tedarikçidir.<br>
+        • <strong>Tüpraş Ventures (CVC Yatırımı):</strong> Seed / Series A / Erken Series B aşamasındaki, Tüpraş'ın hem <em>"doğrulayıcı müşteri (lighthouse customer)"</em> hem de <em>"hissedar"</em> olarak çift taraflı değer yaratabileceği girişimleri (örn. ExRobotics, Aloxy, AEInnova, C Signum, Arix) hedefler.
+      </p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Girişim</th>
+          <th>Toplam Fon & Tur</th>
+          <th>PoC Skoru & 10-30K EUR Uyumu</th>
+          <th>Önerilen PoC & Gümrük TCO Kurgusu</th>
+          <th>Tüpraş Ventures CVC Skoru</th>
+          <th>Tüpraş Ventures (IC) Yatırım Kararı</th>
+          <th>Potansiyel M&A (Exit) Alıcıları</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function oneriBadge(oneri) {
+  if (oneri === 'Öncelikli') return 'b-green';
+  if (oneri === 'Kısa liste') return 'b-blue';
+  if (oneri === 'İzle') return 'b-amber';
+  return 'b-red';
+}
+
+function renderRadar() {
+  const q = document.getElementById('qRadar').value.toLowerCase();
+  const alan = document.getElementById('fAlan').value;
+  const atex = document.getElementById('fAtex').value;
+  const durum = document.getElementById('fDurum').value;
+
+  const list = RADAR.filter(k => {
+    if (alan && k.alan !== alan) return false;
+    if (atex && k.saha.atex_iecex !== atex) return false;
+    if (durum === 'yeni' && k.portfoyde) return false;
+    if (durum === 'portfoy' && !k.portfoyde) return false;
+    if (q) {
+      const hay = JSON.stringify(k).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById('radarGrid');
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--muted)">Filtrelere uygun kayıt bulunamadı.</p>';
+    return;
+  }
+
+  grid.innerHTML = list.map((k, idx) => {
+    const refs = (k.referanslar || []).map(r => r.musteri).slice(0, 5).join(', ') || 'Belirtilmedi';
+    const bars = Object.entries(KRITERLER).map(([kr, ad]) => {
+      const p = k.puanlar[kr] || 0;
+      return `<div class="bar-row"><div class="bar-label"><span>${ad}</span><strong>${p}/5</strong></div><div class="bar-track"><div class="bar-fill" style="width:${p*20}%"></div></div></div>`;
+    }).join('');
+
+    const atexCls = k.saha.atex_iecex === 'Var' ? 'b-green' : (k.saha.atex_iecex === 'Gerekmez' ? 'b-blue' : 'b-amber');
+    const portBadge = k.portfoyde
+      ? `<span class="badge b-purple">📂 Portföyde (${k.portfoy_asama || 'Mevcut'})</span>`
+      : `<span class="badge b-green">🌟 Yeni Keşif</span>`;
+    const tv = (k.fincept && k.fincept.tupras_ventures) ? k.fincept.tupras_ventures : null;
+    const cvcBadge = tv
+      ? `<span class="badge ${tv.cvc_skor>=80?'b-green':tv.cvc_skor>=68?'b-blue':'b-amber'}">💰 CVC Skor: ${tv.cvc_skor} (${tv.karar.split('(')[0].trim()})</span>`
+      : '';
+
+    return `
+      <div class="s-card">
+        <div class="s-header">
+          <div>
+            <a class="s-title" href="${k.web}" target="_blank">${k.ad} ↗</a>
+            <div class="s-sub">${k.ulke} • Kuruluş: ${k.kurulus_yili || '-'} • ${ALANLAR[k.alan] || k.alan}</div>
+          </div>
+          <div class="score-box">
+            <div class="score-num" style="color:${k.skor>=75?'#4ade80':k.skor>=60?'#38bdf8':'#fbbf24'}">${k.skor}</div>
+            <span class="badge ${oneriBadge(k.oneri)}">${k.oneri}</span>
+          </div>
+        </div>
+        <div class="pill-row">
+          ${portBadge}
+          <span class="badge ${atexCls}">ATEX: ${k.saha.atex_iecex}</span>
+          <span class="badge b-blue">Mimari: ${k.mimari.deployment}</span>
+          <span class="badge b-amber">Fon: ${(k.fon && k.fon.toplam) || '-'}</span>
+          ${cvcBadge}
+        </div>
+        <div class="s-ozet">${k.ozet}</div>
+        <div class="use-cases"><strong>Tüpraş Use-Case:</strong> ${k.tupras_use_case.join(' • ')}</div>
+        <div style="font-size:0.8rem;color:var(--muted)"><strong>Referanslar:</strong> <span style="color:var(--text)">${refs}</span></div>
+        <div class="bars">${bars}</div>
+        <div class="card-footer">
+          <span style="font-size:0.78rem;color:var(--muted)">🔴 Bayrak: ${(k.kirmizi_bayraklar||[]).length} | ❓ Soru: ${(k.acik_sorular||[]).length}</span>
+          <button class="btn" onclick='openModal(${JSON.stringify(k.ad)})'>Detaylı One-Pager Gör</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCompare() {
+  if (!RADAR.length) return;
+  let ths = '<th>Kriter / Özellik</th>' + RADAR.map(k => `<th><a href="${k.web}" target="_blank" style="color:var(--accent)">${k.ad}</a></th>`).join('');
+  const row = (label, fn) => `<tr><td><strong>${label}</strong></td>` + RADAR.map(k => `<td>${fn(k)}</td>`).join('') + `</tr>`;
+
+  let rows = [
+    row('Toplam Skor & Öneri', k => `<strong style="font-size:1.05rem">${k.skor}/100</strong> <span class="badge ${oneriBadge(k.oneri)}">${k.oneri}</span>`),
+    row('Portföy Durumu', k => k.portfoyde ? `📂 Portföyde (${k.portfoy_asama || 'Mevcut'})` : '🌟 Yeni Keşif'),
+    row('Ülke & Kuruluş', k => `${k.ulke} (${k.kurulus_yili || '-'})`),
+    row('Odak Alanı', k => `${ALANLAR[k.alan] || k.alan}<br><small style="color:var(--muted)">${k.alt_alan || ''}</small>`),
+    row('ATEX / IECEx Sertifikası', k => `<strong>${k.saha.atex_iecex}</strong><br><small style="color:var(--muted)">${k.saha.sertifika_detay || ''}</small>`),
+    row('Deployment & Veri Güvenliği', k => `<strong>${k.mimari.deployment}</strong><br><small style="color:var(--muted)">${k.mimari.veri_lokasyonu || ''}</small>`),
+    row('Entegrasyonlar', k => k.mimari.entegrasyonlar || '-'),
+    row('Sektör Referansları', k => (k.referanslar||[]).map(r => `${r.musteri} (${r.tur})`).join(', ')),
+    row('Toplam Fon & Yatırımcılar', k => `${(k.fon&&k.fon.toplam)||'-'}<br><small style="color:var(--muted)">${((k.fon&&k.fon.yatirimcilar)||[]).join(', ')}</small>`),
+    row('TR Partner & Fiyat', k => `${k.tr_partner || '-'}<br><small style="color:var(--muted)">${k.fiyat_bilgisi || ''}</small>`),
+  ];
+  Object.entries(KRITERLER).forEach(([kr, ad]) => {
+    rows.push(row(`${ad} (${AGIRLIKLAR[kr]}p)`, k => `<strong>${k.puanlar[kr]}/5</strong> — <small style="color:var(--muted)">${k.puan_gerekceleri[kr] || ''}</small>`));
+  });
+  rows.push(row('Kırmızı Bayraklar', k => (k.kirmizi_bayraklar||[]).map(b => `${b.kritik?'🔴':'🟡'} ${b.bayrak}`).join('<br>') || 'Yok'));
+
+  document.getElementById('compareTableWrap').innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
+function renderPortfoy() {
+  const q = document.getElementById('qPortfoy').value.toLowerCase();
+  const alan = document.getElementById('fpAlan').value;
+  const asama = document.getElementById('fpAsama').value;
+
+  const rows = PORTFOY.filter(p => {
+    if (alan && p.alan !== alan) return false;
+    if (asama && p.asama !== asama) return false;
+    if (q && !(p.ad + ' ' + p.diger_adlar + ' ' + p.ozet).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('portfoyBody').innerHTML = rows.map(p => `
+    <tr>
+      <td><strong>${p.ad}</strong></td>
+      <td style="color:var(--muted)">${p.diger_adlar || '-'}</td>
+      <td><span class="badge b-blue">${ALANLAR[p.alan] || p.alan}</span></td>
+      <td><span class="badge ${p.asama.includes('Elendi')?'b-red':p.asama.includes('PoC')||p.asama.includes('Entegrasyon')?'b-green':'b-amber'}">${p.asama}</span></td>
+      <td>${p.ozet}</td>
+    </tr>
+  `).join('');
+}
+
+function openModal(ad) {
+  const k = RADAR.find(x => x.ad === ad);
+  if (!k) return;
+  const refs = (k.referanslar||[]).map(r => `<li><strong>${r.musteri}</strong> (${r.tur} – ${r.sektor}, kaynak: ${r.kaynak_turu})</li>`).join('');
+  const flags = (k.kirmizi_bayraklar||[]).map(b => `<li>${b.kritik?'🔴 <strong>[KRİTİK]</strong>':'🟡'} ${b.bayrak}</li>`).join('') || '<li>Tespit edilmedi</li>';
+  const qs = (k.acik_sorular||[]).map(q => `<li>${q}</li>`).join('');
+  const srcs = (k.kaynaklar||[]).map(s => `<li>[Tier ${s.tier}] <a href="${s.url}" target="_blank" style="color:var(--accent)">${s.baslik || s.url}</a> (${s.tarih || ''})</li>`).join('');
+
+  document.getElementById('modalContent').innerHTML = `
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <h2>${k.ad} – Derin İnceleme One-Pager</h2>
+    <p style="color:var(--muted);margin-bottom:12px">${k.ulke} • Kuruluş: ${k.kurulus_yili} • Çalışan: ${k.calisan} • TRL: ${k.trl} • Skor: <strong style="color:var(--accent)">${k.skor}/100 (${k.oneri})</strong></p>
+    <p>${k.ozet}</p>
+    <h3>Tüpraş Rafineri Kullanım Senaryoları</h3>
+    <ul>${k.tupras_use_case.map(u => `<li>${u}</li>`).join('')}</ul>
+    <h3>Saha, ATEX ve Mimari Uygunluk</h3>
+    <ul>
+      <li><strong>ATEX / IECEx:</strong> ${k.saha.atex_iecex} – ${k.saha.sertifika_detay || ''}</li>
+      <li><strong>IP & Sıcaklık:</strong> ${k.saha.ip_sicaklik || '-'} | <strong>Haberleşme:</strong> ${k.saha.haberlesme || '-'}</li>
+      <li><strong>Deployment:</strong> ${k.mimari.deployment} | <strong>Veri Lokasyonu:</strong> ${k.mimari.veri_lokasyonu}</li>
+      <li><strong>Entegrasyonlar:</strong> ${k.mimari.entegrasyonlar}</li>
+    </ul>
+    <h3>Doğrulanmış Referanslar</h3>
+    <ul>${refs}</ul>
+    <h3>Kırmızı Bayraklar & Saha Riskleri</h3>
+    <ul>${flags}</ul>
+    <h3>İlk Toplantıda Sorulacak Teknik/Ticari Sorular</h3>
+    <ul>${qs}</ul>
+    <h3>Doğrulama Kaynakları</h3>
+    <ul>${srcs}</ul>
+    ${k.notlar ? `<h3>Analist Notu</h3><p style="font-size:0.9rem;color:#cbd5e1">${k.notlar}</p>` : ''}
+  `;
+  document.getElementById('modalBackdrop').style.display = 'block';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').style.display = 'none';
+}
+
+init();
+</script>
+</body>
+</html>

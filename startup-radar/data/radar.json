@@ -1,0 +1,684 @@
+{
+  "kayitlar": {
+    "anybotics": {
+      "ad": "ANYbotics",
+      "web": "https://www.anybotics.com",
+      "ulke": "İsviçre",
+      "kurulus_yili": 2016,
+      "calisan": "150-200",
+      "tip": "scale-up",
+      "alan": "robotik-drone",
+      "alt_alan": "Dört bacaklı otonom Ex/ATEX denetim robotu (ANYmal X)",
+      "ozet": "ETH Zürich spin-off'u olan ANYbotics, endüstriyel tesislerde otonom rutin devriye, termal/akustik/görsel muayene ve gaz kaçağı tespiti yapan dört bacaklı ANYmal ve dünyanın ilk Ex-sertifikalı bacaklı robotu ANYmal X'i geliştirir.",
+      "tupras_use_case": [
+        "İzmit/İzmir rafinerisi ATEX Zone 1 ve Zone 2 proses ünitelerinde merdivenli/çok katlı platformlarda otonom gösterge okuma, termal ekipman izleme ve akustik buhar/gaz kaçağı tespiti",
+        "İnsansız gece vardiyası devriyeleri ve tehlikeli ünitelerde (FCC, Hidrokraker, Kükürt Giderme) operatör maruziyetinin azaltılması",
+        "SAP PM / CMMS ve dijital ikiz platformlarına (SAMP vb.) otonom görsel-termal-akustik anomali verisi aktarımı"
+      ],
+      "saha": {
+        "atex_iecex": "Var",
+        "sertifika_detay": "ANYmal X: ATEX & IECEx Zone 1 ve Zone 2, Ex II 2G IIB T4 (Bureau Veritas sertifikalı, nitrojen basınçlı gövde ve alev sızdırmaz modüller)",
+        "ip_sicaklik": "IP67, -20°C ile +50°C arası",
+        "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (bağlantı koptuğunda tam otonom görev devamı ve yerel tamponlama)"
+      },
+      "mimari": {
+        "deployment": "hibrit",
+        "veri_lokasyonu": "On-prem sunucu (ANYmal API / OPC UA / yerel veri merkezi) veya AB Bulut",
+        "entegrasyonlar": "SAP PM, IBM Maximo, Cognite Data Fusion, OPC UA, REST API, Energy Robotics"
+      },
+      "referanslar": [
+        {
+          "musteri": "Equinor",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "müşteri",
+          "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/"
+        },
+        {
+          "musteri": "PETRONAS",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://www.anybotics.com/news/petronas-and-anybotics-scale-up-robotic-inspections/"
+        },
+        {
+          "musteri": "Shell & BP",
+          "tur": "pilot",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://www.anybotics.com/anymal-x/"
+        },
+        {
+          "musteri": "SLB & Aramco",
+          "tur": "partner",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/"
+        }
+      ],
+      "fon": {
+        "toplam": "$130M+",
+        "son_tur": "Series B Uzatma ($60M, Aralık 2024)",
+        "yatirimcilar": [
+          "Aramco Ventures",
+          "Walden Catalyst",
+          "NGP Capital",
+          "Bessemer Venture Partners",
+          "Qualcomm Ventures",
+          "Swisscom Ventures"
+        ]
+      },
+      "trl": "8-9",
+      "tr_partner": "Doğrudan / SLB küresel entegratör ortaklığı (Türkiye yerel distribütör teyit edilmeli)",
+      "fiyat_bilgisi": "Yüksek CAPEX veya RaaS (Robot-as-a-Service) yıllık kiralama modeli; standart 10-30K EUR PoC bütçesini aşabilir",
+      "puanlar": {
+        "use_case_uyumu": 5,
+        "referans_kanit": 5,
+        "saha_uygunlugu": 5,
+        "veri_guvenligi": 4,
+        "olgunluk": 5,
+        "sirket_sagligi": 5,
+        "ticari_uygulanabilirlik": 3
+      },
+      "puan_gerekceleri": {
+        "use_case_uyumu": "Tüpraş rafinerilerindeki merdivenli proses ünitelerinde otonom rutin kontrol, termal ve akustik kaçak tespiti ihtiyacına birebir uyumlu.",
+        "referans_kanit": "Equinor, PETRONAS, Shell, BP, BASF ve Aramco gibi Tier-1 rafineri/enerji devlerinde saha konuşlandırmaları ve ticari teslimatları kanıtlanmış.",
+        "saha_uygunlugu": "Kewazo ve diğer robotların takıldığı ATEX engelini ANYmal X ile aşmış durumda; ATEX/IECEx Zone 1 IIB T4 sertifikalı tek dört bacaklı robot.",
+        "veri_guvenligi": "On-prem sunucu kurulumu ve OPC UA/REST API üzerinden yerel ağda (OT/DMZ) buluta veri çıkarmadan çalışma desteği mevcut.",
+        "olgunluk": "TRL 8-9; ANYmal D sahada binlerce saat çalışmış, ANYmal X ticari seri teslimat aşamasında.",
+        "sirket_sagligi": "130M$+ yatırım, Aramco Ventures stratejik yatırımcı, güçlü ETH Zürich mühendislik ekibi.",
+        "ticari_uygulanabilirlik": "Birim robot maliyeti ve İsviçre'den geçici ithalat/gümrük süreçleri nedeniyle 15-30K EUR PoC bütçesine sığması için kısa süreli saha demosu veya RaaS kurgusu gerekir."
+      },
+      "kirmizi_bayraklar": [
+        {
+          "bayrak": "Birim donanım/RaaS maliyeti standart 15-30K EUR PoC bütçesinin üzerinde olabilir; ücretli kısa dönem saha testi (2-4 hafta) pazarlığı yapılmalı.",
+          "kritik": false
+        },
+        {
+          "bayrak": "ANYmal X Gas Group IIB sertifikalıdır; hidrojen yoğun ünitelerde (IIC gerektiren bölgeler) kullanım sınırları İSG/ATEX ekibiyle teyit edilmelidir.",
+          "kritik": false
+        },
+        {
+          "bayrak": "İsviçre'den robot ve batarya (UN 3480 Lityum-İyon) gümrük/geçici ithalat lojistiği (AEInnova/Aloxy dersleri).",
+          "kritik": false
+        }
+      ],
+      "acik_sorular": [
+        "ANYmal X için Türkiye'de 2-4 haftalık ücretli bir saha PoC paketi (mühendis desteği dahil) 20-30K EUR bandında kurgulanabilir mi?",
+        "Hidrojen (IIC) içeren üniteler dışında kalan IIB Zone 1/2 sahalar için IECEx sertifika numarası ve ATEX uygunluk beyanı paylaşılabilir mi?",
+        "Türkiye'de yerel bakım/servis partneriniz var mı, yoksa SLB üzerinden mi destek veriliyor?",
+        "Tamamen air-gapped (internete kapalı) on-prem kurulumda yazılım lisanslama ve güncelleme nasıl yapılıyor?"
+      ],
+      "kaynaklar": [
+        {
+          "url": "https://www.anybotics.com/anymal-x/",
+          "baslik": "ANYmal X – Ex-proof Legged Inspection Robot Technical Specifications",
+          "tier": 3,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/",
+          "baslik": "ANYbotics Starts Commercial Deliveries of ANYmal X to Equinor and DSM-Firmenich",
+          "tier": 1,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/",
+          "baslik": "ANYbotics raises additional $60M Series B backed by Aramco Ventures",
+          "tier": 2,
+          "tarih": "2026-11-13"
+        }
+      ],
+      "guven": "yüksek",
+      "tarama_tarihi": "2026-11-13",
+      "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır.",
+      "skor": 93.0,
+      "oneri": "Öncelikli",
+      "portfoyde": true,
+      "portfoy_asama": "Araştırılacak",
+      "guncelleme": "2026-11-13T20:58:59",
+      "fincept": {
+        "guncelleme": "2026-11-13",
+        "cvc_sinif": {
+          "tier_a": [
+            "Aramco Ventures"
+          ],
+          "tier_b": [],
+          "tier_c": [
+            "Walden Catalyst",
+            "NGP Capital",
+            "Bessemer Venture Partners",
+            "Qualcomm Ventures",
+            "Swisscom Ventures"
+          ],
+          "stratejik_ref": [
+            "Equinor (satış)",
+            "PETRONAS (satış)",
+            "Shell & BP (pilot)",
+            "SLB & Aramco (partner)"
+          ]
+        },
+        "poc_tco": {
+          "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+          "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+          "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+          "yerel_avantaj": "Var",
+          "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+          "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+        },
+        "tupras_ventures": {
+          "cvc_skor": 90.0,
+          "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+          "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+          "kriter_puanlari": {
+            "asama_degerleme_uyumu": 3,
+            "stratejik_sinerji": 5,
+            "sendikasyon_kalitesi": 5,
+            "teknolojik_hendek_moat": 5,
+            "cikis_exit_potansiyeli": 5
+          },
+          "stage_not": "Geç Büyüme / Series B+ ($130M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+          "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+          "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures).",
+          "moat_not": "Çok yüksek giriş bariyeri (ATEX/IECEx Zone 1 sertifikası + donanım/yazılım RaaS tekrarlayan gelir modeli).",
+          "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+          "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+        }
+      }
+    },
+    "claroty": {
+      "ad": "Claroty",
+      "web": "https://claroty.com",
+      "ulke": "ABD / İsrail",
+      "kurulus_yili": 2015,
+      "calisan": "800+",
+      "tip": "scale-up",
+      "alan": "ot-siber",
+      "alt_alan": "Endüstriyel OT/ICS siber güvenlik, pasif ağ izleme (CTD) ve güvenli uzaktan erişim (SRA)",
+      "ozet": "Endüstriyel kontrol sistemleri (ICS/OT), SCADA ve DCS ağları için derin paket inceleme (DPI) tabanlı varlık envanteri, zafiyet yönetimi, tehdit tespiti (Claroty CTD / xDome) ve güvenli uzaktan erişim (SRA) çözümleri sunan küresel OT siber güvenlik lideridir.",
+      "tupras_use_case": [
+        "Rafineri DCS/PLC/SCADA ağlarında (Honeywell, Siemens, Yokogawa, Emerson) sıfır kesintiyle pasif OT varlık envanteri ve topoloji haritalama",
+        "Tamamen on-premise / air-gapped (Claroty Continuous Threat Detection - CTD) mimaride OT ağ anomalisi, yetkisiz komut ve siber tehdit tespiti",
+        "Üçüncü parti bakım/otomasyon tedarikçilerinin rafineri OT sistemlerine güvenli ve kaydedilebilir uzaktan erişimi (Claroty SRA)"
+      ],
+      "saha": {
+        "atex_iecex": "Gerekmez",
+        "sertifika_detay": "Kontrol odası / OT sunucu odası ağ anahtarlarına (SPAN/TAP port) bağlanan yazılım veya rack appliance çözümü; saha Ex sertifikası gerekmez.",
+        "ip_sicaklik": "Veri merkezi / kontrol odası standartları",
+        "haberlesme": "Ethernet SPAN / Network TAP üzerinden pasif dinleme (OT ağına paket basmadan çalışır)"
+      },
+      "mimari": {
+        "deployment": "on-prem",
+        "veri_lokasyonu": "Claroty CTD ile %100 On-Premise / Air-Gapped kurulum veya xDome ile hibrit mimari",
+        "entegrasyonlar": "Siemens, Schneider Electric, Rockwell, Honeywell, Yokogawa, Splunk, QRadar, CrowdStrike, Fortinet, Palo Alto, ServiceNow"
+      },
+      "referanslar": [
+        {
+          "musteri": "Siemens Energy & Rockwell Automation",
+          "tur": "partner",
+          "sektor": "diğer",
+          "kaynak_turu": "müşteri",
+          "url": "https://claroty.com/partners"
+        },
+        {
+          "musteri": "Schneider Electric (SE Ventures)",
+          "tur": "partner",
+          "sektor": "enerji",
+          "kaynak_turu": "müşteri",
+          "url": "https://claroty.com/company/newsroom"
+        },
+        {
+          "musteri": "Küresel Fortune 500 Rafineri ve Petrokimya Tesisleri",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://claroty.com/industrial"
+        }
+      ],
+      "fon": {
+        "toplam": "$885M+",
+        "son_tur": "Series F ($150M, Ocak 2026 – ~$3B değerleme)",
+        "yatirimcilar": [
+          "Golub Growth",
+          "Delta-v Capital",
+          "Temasek",
+          "SoftBank Vision Fund 2",
+          "Bessemer Venture Partners",
+          "Siemens",
+          "Schneider Electric",
+          "Rockwell Automation"
+        ]
+      },
+      "trl": "9",
+      "tr_partner": "Türkiye'de güçlü siber güvenlik distribütör ve entegratör ağı mevcut",
+      "fiyat_bilgisi": "Kurumsal ölçekli yıllık abonelik/lisanslama (cihaz veya site bazlı); erken aşama startup'lara (örn. Ironloop) kıyasla daha yüksek maliyetli",
+      "puanlar": {
+        "use_case_uyumu": 5,
+        "referans_kanit": 5,
+        "saha_uygunlugu": 5,
+        "veri_guvenligi": 5,
+        "olgunluk": 5,
+        "sirket_sagligi": 5,
+        "ticari_uygulanabilirlik": 3
+      },
+      "puan_gerekceleri": {
+        "use_case_uyumu": "Tüpraş OT Siber Güvenlik (Emre Çelik / OT ekibi) ihtiyaçlarıyla %100 örtüşen pasif OT izleme, zafiyet yönetimi ve güvenli uzaktan erişim sağlar.",
+        "referans_kanit": "Küresel ölçekte binlerce endüstriyel tesiste kurulu; Siemens, Rockwell ve Schneider Electric'in doğrudan yatırım yaptığı referans lideri.",
+        "saha_uygunlugu": "SPAN port üzerinden pasif dinleme yaptığı için canlı rafineri proses kontrol ağına (DCS/ESD) hiçbir kesinti veya gecikme riski oluşturmaz.",
+        "veri_guvenligi": "Claroty CTD (Continuous Threat Detection) ürünü tamamen on-premise ve air-gapped çalışabilir; Tüpraş SRM/BT veri çıkarma kısıtlarına tam uyumludur.",
+        "olgunluk": "TRL 9; Gartner ve Forrester OT güvenlik raporlarında pazar lideri.",
+        "sirket_sagligi": "~900M$ fonlama ve ~3 Milyar $ değerleme ile olgun scale-up.",
+        "ticari_uygulanabilirlik": "Startup değil olgun bir scale-up/kurumsal tedarikçi olduğu için PoC ve lisans maliyetleri yüksektir; halihazırda PoC hazırlığında olunan Ironloop ile maliyet/esneklik kıyaslaması yapılmalıdır."
+      },
+      "kirmizi_bayraklar": [
+        {
+          "bayrak": "Erken aşama startup değil, ~3B$ değerlemeli küresel scale-up'tır; kurumsal lisans maliyetleri standart Açık İnovasyon PoC bütçesini (10-30K EUR) aşabilir.",
+          "kritik": false
+        },
+        {
+          "bayrak": "xDome ürünü bulut/SaaS ağırlıklıdır; Tüpraş OT güvenlik kuralları gereği görüşmelerde özellikle %100 On-Prem çalışan 'Claroty CTD' ve 'SRA' modülleri talep edilmelidir.",
+          "kritik": false
+        }
+      ],
+      "acik_sorular": [
+        "Tüpraş'ta halihazırda değerlendirilen Ironloop PoC'sine kıyasla Claroty CTD'nin yerel DCS/PLC protokol desteğinde (Yokogawa, Honeywell, Foxboro vb.) ne gibi ek avantajları var?",
+        "Bulut bağlantısı olmadan (%100 on-prem air-gapped) Claroty CTD kurulumu için tek ünite/rafineri bazında ücretsiz veya düşük bütçeli bir PoC/POV (Proof of Value) sunuluyor mu?",
+        "Türkiye'de hangi yetkili entegratör üzerinden saha kurulumu ve L1/L2 destek sağlanıyor?"
+      ],
+      "kaynaklar": [
+        {
+          "url": "https://claroty.com/industrial/continuous-threat-detection",
+          "baslik": "Claroty Continuous Threat Detection (CTD) – On-Premise OT Security",
+          "tier": 3,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://claroty.com/company/newsroom",
+          "baslik": "Claroty Newsroom & Strategic Funding Announcements",
+          "tier": 2,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://claroty.com/industrial",
+          "baslik": "Claroty Industrial Cybersecurity Platform for Oil & Gas",
+          "tier": 1,
+          "tarih": "2026-11-13"
+        }
+      ],
+      "guven": "yüksek",
+      "tarama_tarihi": "2026-11-13",
+      "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır. OT Siber Güvenlik alanında mevcut portföydeki Ironloop ile kıyaslama referansı olarak kritik öneme sahiptir.",
+      "skor": 96.0,
+      "oneri": "Öncelikli",
+      "portfoyde": true,
+      "portfoy_asama": "Araştırılacak",
+      "guncelleme": "2026-11-13T20:58:59",
+      "fincept": {
+        "guncelleme": "2026-11-13",
+        "cvc_sinif": {
+          "tier_a": [],
+          "tier_b": [
+            "Siemens",
+            "Schneider Electric",
+            "Rockwell Automation"
+          ],
+          "tier_c": [
+            "Golub Growth",
+            "Temasek",
+            "SoftBank Vision Fund 2",
+            "Bessemer Venture Partners"
+          ],
+          "stratejik_ref": [
+            "Siemens Energy & Rockwell Automation (partner)",
+            "Schneider Electric (SE Ventures) (partner)"
+          ]
+        },
+        "poc_tco": {
+          "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+          "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+          "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+          "yerel_avantaj": "Var",
+          "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+          "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+        },
+        "tupras_ventures": {
+          "cvc_skor": 77.0,
+          "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)",
+          "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.",
+          "kriter_puanlari": {
+            "asama_degerleme_uyumu": 1,
+            "stratejik_sinerji": 5,
+            "sendikasyon_kalitesi": 5,
+            "teknolojik_hendek_moat": 4,
+            "cikis_exit_potansiyeli": 5
+          },
+          "stage_not": "CVC Yatırımı İçin Çok Geç ($885M+ – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)",
+          "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+          "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Siemens, Schneider Electric, Rockwell Automation).",
+          "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+          "potansiyel_alicilar": "Siemens, Schneider Electric, Cisco, Palo Alto Networks, Honeywell, Fortinet",
+          "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+        }
+      }
+    },
+    "exrobotics": {
+      "ad": "ExRobotics",
+      "web": "https://www.exrobotics.global",
+      "ulke": "Hollanda",
+      "kurulus_yili": 2017,
+      "calisan": "30-50",
+      "tip": "startup",
+      "alan": "robotik-drone",
+      "alt_alan": "IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5)",
+      "ozet": "Petrol, gaz ve rafineri tesislerinin patlayıcı (Zone 1) sahaları için özel olarak tasarlanmış, IECEx/ATEX Zone 1 sertifikalı otonom devriye, gaz/akustik kaçak tespiti ve termal/görsel muayene robotları (ExR-2 ve ExR-2.5) geliştiren Hollanda merkezli robotik girişimidir.",
+      "tupras_use_case": [
+        "Tank sahaları, boru köprüleri ve zemin seviyesindeki ATEX Zone 1 rafineri ünitelerinde 7/24 otonom rutin devriye, manometre/vana okuma ve metan/HC gaz kaçağı tespiti",
+        "ANYbotics (ANYmal X) gibi bacaklı robotlara kıyasla merdiven çıkma gerekmeyen düz/rampalı sahalarda daha düşük maliyetli ve yüksek batarya ömürlü Ex Zone 1 alternatif",
+        "Robot-as-a-Service (RaaS) kiralama modeliyle yüksek CAPEX yatırımı yapmadan saha PoC ve ölçekleme imkanı"
+      ],
+      "saha": {
+        "atex_iecex": "Var",
+        "sertifika_detay": "IECEx ve ATEX Zone 1 (Ex II 2G Ex db eb ib mb IIB+H2 T4 Gb) – Hidrojen (H2) dahil Zone 1 ortam sertifikası",
+        "ip_sicaklik": "IP66, -20°C ile +50°C arası ağır saha koşulları",
+        "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (kesintide otonom görev devamı)"
+      },
+      "mimari": {
+        "deployment": "hibrit",
+        "veri_lokasyonu": "On-prem sunucu veya Energy Robotics / Yokogawa entegrasyonu ile özel bulut",
+        "entegrasyonlar": "Yokogawa OpreX Robot Yönetim Platformu, Energy Robotics, SAP PM, REST API, OPC UA"
+      },
+      "referanslar": [
+        {
+          "musteri": "Shell",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "müşteri",
+          "url": "https://www.offshore-mag.com/"
+        },
+        {
+          "musteri": "Saudi Aramco & Equinor & Repsol",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://www.exrobotics.global/"
+        },
+        {
+          "musteri": "Yokogawa Electric Corporation",
+          "tur": "partner",
+          "sektor": "oil-gas",
+          "kaynak_turu": "müşteri",
+          "url": "https://www.yokogawa.com/"
+        }
+      ],
+      "fon": {
+        "toplam": "€7M+ (Nakit akışı başabaş noktasına ulaşmış büyüme turu)",
+        "son_tur": "Growth Round (€7M, FORWARD.one liderliğinde)",
+        "yatirimcilar": [
+          "FORWARD.one",
+          "Rotterdam Port Fund"
+        ]
+      },
+      "trl": "9",
+      "tr_partner": "Yokogawa Türkiye üzerinden yerel entegrasyon ve destek potansiyeli",
+      "fiyat_bilgisi": "RaaS (Robot-as-a-Service) aylık/yıllık kiralama modeli mevcut; bacaklı robotlara göre daha ekonomik PoC kurgulanabilir",
+      "puanlar": {
+        "use_case_uyumu": 5,
+        "referans_kanit": 5,
+        "saha_uygunlugu": 5,
+        "veri_guvenligi": 4,
+        "olgunluk": 5,
+        "sirket_sagligi": 4,
+        "ticari_uygulanabilirlik": 4
+      },
+      "puan_gerekceleri": {
+        "use_case_uyumu": "Tüpraş tank sahaları ve proses ünitelerinde rutin operatör devriyesi, ses/gaz kaçağı ve termal izleme için doğrudan rafineri odaklı geliştirilmiş.",
+        "referans_kanit": "Shell, Aramco, Equinor ve Repsol'de 100'den fazla saha konuşlandırması ve Yokogawa küresel ortaklığı mevcut.",
+        "saha_uygunlugu": "IECEx/ATEX Zone 1 IIB+H2 T4 sertifikası ile hidrojen bulunan üniteler dahil en sıkı rafineri İSG/ATEX kurallarını karşılıyor.",
+        "veri_guvenligi": "Yokogawa ve Energy Robotics katmanlarıyla on-prem veya izole kurumsal ağda çalıştırılabilir.",
+        "olgunluk": "TRL 9; ExR-2.5 modeli sahada ticari olarak kendini kanıtlamış.",
+        "sirket_sagligi": "FORWARD.one ve Rotterdam Port Fund destekli, nakit akışı pozitif/başabaş noktasına ulaşmış sağlıklı ölçeklenme.",
+        "ticari_uygulanabilirlik": "RaaS modeli ve Yokogawa ortaklığı sayesinde Tüpraş'ın 15-30K EUR PoC bütçe yapısına ANYbotics'e kıyasla daha kolay uyarlanabilir."
+      },
+      "kirmizi_bayraklar": [
+        {
+          "bayrak": "Tekerlekli/paletli yapısı nedeniyle dik merdivenleri çıkamaz; yalnızca zemin seviyesi ve rampalı alanlarda kullanılabilir (çok katlı platformlar için ANYbotics gerekir).",
+          "kritik": false
+        }
+      ],
+      "acik_sorular": [
+        "ExR-2.5'in IIB+H2 (Hidrojen) IECEx sertifikası Tüpraş'ın hidrojen ünitelerinde doğrudan geçerli mi?",
+        "Yokogawa Türkiye üzerinden 3 aylık bir RaaS PoC paketi 20-25K EUR bütçe aralığında sunulabilir mi?",
+        "Buluta hiç veri çıkarmadan (100% On-Prem kontrol istasyonu) kurulum seçeneği mevcut mu?"
+      ],
+      "kaynaklar": [
+        {
+          "url": "https://www.exrobotics.global/",
+          "baslik": "ExRobotics – IECEx & ATEX Zone 1 Autonomous Inspection Robots",
+          "tier": 3,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://www.yokogawa.com/",
+          "baslik": "Yokogawa and ExRobotics Partnership for Hazardous Area Robotics",
+          "tier": 1,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://forward.one/",
+          "baslik": "FORWARD.one leads €7M growth investment in ExRobotics",
+          "tier": 2,
+          "tarih": "2026-11-13"
+        }
+      ],
+      "guven": "yüksek",
+      "tarama_tarihi": "2026-11-13",
+      "notlar": "Portföyde bulunmayan YENİ KEŞİF. ANYbotics'in yanında özellikle hidrojen (IIB+H2) sertifikası ve RaaS maliyetiyle güçlü bir alternatif.",
+      "skor": 93.0,
+      "oneri": "Öncelikli",
+      "portfoyde": false,
+      "guncelleme": "2026-11-13T20:58:59",
+      "fincept": {
+        "guncelleme": "2026-11-13",
+        "cvc_sinif": {
+          "tier_a": [],
+          "tier_b": [],
+          "tier_c": [
+            "FORWARD.one",
+            "Rotterdam Port Fund"
+          ],
+          "stratejik_ref": [
+            "Shell (satış)",
+            "Saudi Aramco & Equinor & Repsol (satış)",
+            "Yokogawa Electric Corporation (partner)"
+          ]
+        },
+        "poc_tco": {
+          "butce_uyumu": "✅ Uyumlu (15K - 25K EUR)",
+          "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+          "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+          "yerel_avantaj": "Var",
+          "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)",
+          "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+        },
+        "tupras_ventures": {
+          "cvc_skor": 96.0,
+          "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+          "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+          "kriter_puanlari": {
+            "asama_degerleme_uyumu": 5,
+            "stratejik_sinerji": 5,
+            "sendikasyon_kalitesi": 4,
+            "teknolojik_hendek_moat": 5,
+            "cikis_exit_potansiyeli": 5
+          },
+          "stage_not": "İdeal CVC Aşaması (€7M+ (Nakit akışı başabaş noktasına ulaşmış büyüme turu) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+          "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+          "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (FORWARD.one, Rotterdam Port Fund, Shell (satış)).",
+          "moat_not": "Çok yüksek giriş bariyeri (ATEX/IECEx Zone 1 sertifikası + donanım/yazılım RaaS tekrarlayan gelir modeli).",
+          "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+          "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+        }
+      }
+    },
+    "gecko-robotics": {
+      "ad": "Gecko Robotics",
+      "web": "https://www.geckorobotics.com",
+      "ulke": "ABD",
+      "kurulus_yili": 2013,
+      "calisan": "350+",
+      "tip": "scale-up",
+      "alan": "ndt-muayene",
+      "alt_alan": "Manyetik tırmanan ultrasonik NDT robotları (TOKA) ve korozyon/cidar kalınlığı dijital ikizi (Cantilever)",
+      "ozet": "Rafineri depolama tankları, basınçlı kaplar, kazanlar ve boru hatlarında iskele kurmadan dikey çelik yüzeylere tırmanarak dakikada binlerce ultrasonik et kalınlığı (UT) ölçümü alan TOKA robotlarını ve Cantilever varlık bütünlüğü yazılımını geliştirir.",
+      "tupras_use_case": [
+        "İzmit/İzmir/Kırıkkale depolama tankları, kolonlar, fırın/kazan boruları ve yüksek basınçlı kaplarda iskele kurmadan hızlı ultrasonik korozyon ve et kalınlığı haritalama",
+        "Portföyde takip edilen Arix Technologies, Eddyfi ve Mistras'a karşı yüksek hızlı robotik NDT + 3B korozyon haritalama alternatifi",
+        "Duruş (turnaround) sürelerini kısaltmak için kritik ekipmanlarda 100 kat daha yoğun ultrasonik veriyle kestirimci ömür analizi"
+      ],
+      "saha": {
+        "atex_iecex": "Teyit edilmedi",
+        "sertifika_detay": "Duruş (turnaround) sırasında gazdan arındırılmış ünitelerde veya tank dış yüzeylerinde yaygın kullanılır; canlı Zone 1/2 Ex sertifikalı model durumu ilk görüşmede teyit edilmelidir.",
+        "ip_sicaklik": "IP65+, sıcak yüzeylerde ve dikey/ters çelik yüzeylerde manyetik tutunma",
+        "haberlesme": "Kablolu (tethered) yüksek hızlı veri aktarımı ve yerel saha kontrol ünitesi"
+      },
+      "mimari": {
+        "deployment": "hibrit",
+        "veri_lokasyonu": "Saha ölçüm verisi yerel olarak toplanır; Cantilever platformu için on-prem / izole kurumsal dağıtım opsiyonu sorgulanmalı",
+        "entegrasyonlar": "SAP PM, Meridium / GE APM, PCMS, 3B CAD ve NDT raporlama formatları"
+      },
+      "referanslar": [
+        {
+          "musteri": "ADNOC (Abu Dhabi National Oil Company)",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "müşteri",
+          "url": "https://www.geckorobotics.com/"
+        },
+        {
+          "musteri": "Shell, BP, Chevron, ExxonMobil, Marathon",
+          "tur": "satış",
+          "sektor": "oil-gas",
+          "kaynak_turu": "bağımsız",
+          "url": "https://www.spe.org/"
+        }
+      ],
+      "fon": {
+        "toplam": "$345M+",
+        "son_tur": "Series D ($125M – $1.25B değerleme)",
+        "yatirimcilar": [
+          "Cox Enterprises",
+          "Founders Fund",
+          "USIT",
+          "Y Combinator",
+          "XN"
+        ]
+      },
+      "trl": "9",
+      "tr_partner": "Orta Doğu (ADNOC/BAE) operasyonları üzerinden Türkiye'ye saha ekibi mobilizasyonu mümkün",
+      "fiyat_bilgisi": "Hizmet (Inspection-as-a-Service) modeliyle duruş/tank bazlı günlük veya proje bazlı fiyatlama; ekipman satın alma zorunluluğu yok",
+      "puanlar": {
+        "use_case_uyumu": 5,
+        "referans_kanit": 5,
+        "saha_uygunlugu": 4,
+        "veri_guvenligi": 3,
+        "olgunluk": 5,
+        "sirket_sagligi": 5,
+        "ticari_uygulanabilirlik": 4
+      },
+      "puan_gerekceleri": {
+        "use_case_uyumu": "Tüpraş'ın Arix Technologies, Eddyfi ve Mistras ile aradığı boru/tank/ekipman korozyon ve et kalınlığı NDT muayenesi ihtiyacına tam uyumlu.",
+        "referans_kanit": "ADNOC, Shell, BP, ExxonMobil ve Chevron gibi dev rafineri operatörlerinde kanıtlanmış saha başarısı.",
+        "saha_uygunlugu": "İskele ihtiyacını ortadan kaldırarak İSG riskini düşürür; ancak canlı proses sırasında ATEX Zone 1 uygunluğu teyit edilmelidir.",
+        "veri_guvenligi": "Cantilever yazılımı bulut tabanlı olduğu için Tüpraş'a ham UT verisinin ve raporların yerel (offline/on-prem) teslim edilip edilemeyeceği netleştirilmelidir.",
+        "olgunluk": "TRL 9; TOKA 3/4 serisi robotlar küresel ölçekte binlerce muayene gerçekleştirmiş durumda.",
+        "sirket_sagligi": "345M$+ yatırım ve 1.25 Milyar $ değerleme ile güçlü mühendislik ve saha servis kapasitesi.",
+        "ticari_uygulanabilirlik": "Donanım satışı yerine 'anahtar teslim muayene hizmeti' (robot + operatör ekibi) sunduğu için gümrük/satın alma engeli olmadan tek bir tank veya ünitede 20-30K USD PoC yapılabilir."
+      },
+      "kirmizi_bayraklar": [
+        {
+          "bayrak": "Cantilever analiz platformunun bulut zorunluluğu olup olmadığı ve verinin (tank/ekipman cidar haritalarının) on-prem teslimi SRM açısından teyit edilmelidir.",
+          "kritik": false
+        },
+        {
+          "bayrak": "Canlı ünitede (duruş dışı) çalışacak modellerin ATEX/IECEx sertifika kapsamı netleştirilmelidir.",
+          "kritik": false
+        }
+      ],
+      "acik_sorular": [
+        "BAE (ADNOC) bölgesindeki saha ekibinizle Tüpraş İzmit veya İzmir rafinerisinde tek bir depolama tankı / kolon için anahtar teslim PoC maliyeti nedir?",
+        "Cantilever bulut platformunu kullanmadan, toplanan ultrasonik kalınlık haritalarını yerel (on-prem) formatta teslim edebiliyor musunuz?",
+        "Canlı çalışmakta olan (in-service) yüksek sıcaklıklı ve ATEX Zone 2/1 sahalardaki ekipmanlar için hangi TOKA modeliniz sertifikalıdır?"
+      ],
+      "kaynaklar": [
+        {
+          "url": "https://www.geckorobotics.com/",
+          "baslik": "Gecko Robotics – Industrial Inspection Robotics & Cantilever Platform",
+          "tier": 3,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://www.therobotreport.com/",
+          "baslik": "Gecko Robotics raises $125M Series D for infrastructure inspection robots",
+          "tier": 2,
+          "tarih": "2026-11-13"
+        },
+        {
+          "url": "https://www.spe.org/",
+          "baslik": "SPE – Robotic Ultrasonic NDT Inspection in Oil & Gas Assets",
+          "tier": 1,
+          "tarih": "2026-11-13"
+        }
+      ],
+      "guven": "yüksek",
+      "tarama_tarihi": "2026-11-13",
+      "notlar": "Portföyde bulunmayan YENİ KEŞİF. NDT/Muayene kategorisinde Arix Technologies (boru korozyon) ve Eddyfi/Mistras'a karşı tank, kazan ve kolon cidar kalınlığı ölçümünde küresel lider alternatif.",
+      "skor": 89.0,
+      "oneri": "Öncelikli",
+      "portfoyde": false,
+      "guncelleme": "2026-11-13T20:58:59",
+      "fincept": {
+        "guncelleme": "2026-11-13",
+        "cvc_sinif": {
+          "tier_a": [],
+          "tier_b": [],
+          "tier_c": [
+            "Cox Enterprises",
+            "Founders Fund",
+            "USIT",
+            "Y Combinator"
+          ],
+          "stratejik_ref": [
+            "ADNOC (Abu Dhabi National Oil Company) (satış)",
+            "Shell, BP, Chevron, ExxonMobil, Marathon (satış)"
+          ]
+        },
+        "poc_tco": {
+          "butce_uyumu": "✅ Uyumlu (15K - 25K EUR)",
+          "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+          "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+          "yerel_avantaj": "Var",
+          "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)",
+          "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+        },
+        "tupras_ventures": {
+          "cvc_skor": 73.0,
+          "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)",
+          "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.",
+          "kriter_puanlari": {
+            "asama_degerleme_uyumu": 1,
+            "stratejik_sinerji": 5,
+            "sendikasyon_kalitesi": 4,
+            "teknolojik_hendek_moat": 4,
+            "cikis_exit_potansiyeli": 5
+          },
+          "stage_not": "CVC Yatırımı İçin Çok Geç ($345M+ – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)",
+          "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+          "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (Cox Enterprises, Founders Fund, USIT).",
+          "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+          "potansiyel_alicilar": "Baker Hughes (Waygate), Eddyfi, Hexagon, SLB, Emerson",
+          "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+        }
+      }
+    }
+  }
+}

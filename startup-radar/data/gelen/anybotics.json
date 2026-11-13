@@ -1,0 +1,133 @@
+{
+  "ad": "ANYbotics",
+  "web": "https://www.anybotics.com",
+  "ulke": "İsviçre",
+  "kurulus_yili": 2016,
+  "calisan": "150-200",
+  "tip": "scale-up",
+  "alan": "robotik-drone",
+  "alt_alan": "Dört bacaklı otonom Ex/ATEX denetim robotu (ANYmal X)",
+  "ozet": "ETH Zürich spin-off'u olan ANYbotics, endüstriyel tesislerde otonom rutin devriye, termal/akustik/görsel muayene ve gaz kaçağı tespiti yapan dört bacaklı ANYmal ve dünyanın ilk Ex-sertifikalı bacaklı robotu ANYmal X'i geliştirir.",
+  "tupras_use_case": [
+    "İzmit/İzmir rafinerisi ATEX Zone 1 ve Zone 2 proses ünitelerinde merdivenli/çok katlı platformlarda otonom gösterge okuma, termal ekipman izleme ve akustik buhar/gaz kaçağı tespiti",
+    "İnsansız gece vardiyası devriyeleri ve tehlikeli ünitelerde (FCC, Hidrokraker, Kükürt Giderme) operatör maruziyetinin azaltılması",
+    "SAP PM / CMMS ve dijital ikiz platformlarına (SAMP vb.) otonom görsel-termal-akustik anomali verisi aktarımı"
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ANYmal X: ATEX & IECEx Zone 1 ve Zone 2, Ex II 2G IIB T4 (Bureau Veritas sertifikalı, nitrojen basınçlı gövde ve alev sızdırmaz modüller)",
+    "ip_sicaklik": "IP67, -20°C ile +50°C arası",
+    "haberlesme": "4G/LTE, Özel 5G, Wi-Fi (bağlantı koptuğunda tam otonom görev devamı ve yerel tamponlama)"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "On-prem sunucu (ANYmal API / OPC UA / yerel veri merkezi) veya AB Bulut",
+    "entegrasyonlar": "SAP PM, IBM Maximo, Cognite Data Fusion, OPC UA, REST API, Energy Robotics"
+  },
+  "referanslar": [
+    {
+      "musteri": "Equinor",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/"
+    },
+    {
+      "musteri": "PETRONAS",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.anybotics.com/news/petronas-and-anybotics-scale-up-robotic-inspections/"
+    },
+    {
+      "musteri": "Shell & BP",
+      "tur": "pilot",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.anybotics.com/anymal-x/"
+    },
+    {
+      "musteri": "SLB & Aramco",
+      "tur": "partner",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/"
+    }
+  ],
+  "fon": {
+    "toplam": "$130M+",
+    "son_tur": "Series B Uzatma ($60M, Aralık 2024)",
+    "yatirimcilar": [
+      "Aramco Ventures",
+      "Walden Catalyst",
+      "NGP Capital",
+      "Bessemer Venture Partners",
+      "Qualcomm Ventures",
+      "Swisscom Ventures"
+    ]
+  },
+  "trl": "8-9",
+  "tr_partner": "Doğrudan / SLB küresel entegratör ortaklığı (Türkiye yerel distribütör teyit edilmeli)",
+  "fiyat_bilgisi": "Yüksek CAPEX veya RaaS (Robot-as-a-Service) yıllık kiralama modeli; standart 10-30K EUR PoC bütçesini aşabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş rafinerilerindeki merdivenli proses ünitelerinde otonom rutin kontrol, termal ve akustik kaçak tespiti ihtiyacına birebir uyumlu.",
+    "referans_kanit": "Equinor, PETRONAS, Shell, BP, BASF ve Aramco gibi Tier-1 rafineri/enerji devlerinde saha konuşlandırmaları ve ticari teslimatları kanıtlanmış.",
+    "saha_uygunlugu": "Kewazo ve diğer robotların takıldığı ATEX engelini ANYmal X ile aşmış durumda; ATEX/IECEx Zone 1 IIB T4 sertifikalı tek dört bacaklı robot.",
+    "veri_guvenligi": "On-prem sunucu kurulumu ve OPC UA/REST API üzerinden yerel ağda (OT/DMZ) buluta veri çıkarmadan çalışma desteği mevcut.",
+    "olgunluk": "TRL 8-9; ANYmal D sahada binlerce saat çalışmış, ANYmal X ticari seri teslimat aşamasında.",
+    "sirket_sagligi": "130M$+ yatırım, Aramco Ventures stratejik yatırımcı, güçlü ETH Zürich mühendislik ekibi.",
+    "ticari_uygulanabilirlik": "Birim robot maliyeti ve İsviçre'den geçici ithalat/gümrük süreçleri nedeniyle 15-30K EUR PoC bütçesine sığması için kısa süreli saha demosu veya RaaS kurgusu gerekir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Birim donanım/RaaS maliyeti standart 15-30K EUR PoC bütçesinin üzerinde olabilir; ücretli kısa dönem saha testi (2-4 hafta) pazarlığı yapılmalı.",
+      "kritik": false
+    },
+    {
+      "bayrak": "ANYmal X Gas Group IIB sertifikalıdır; hidrojen yoğun ünitelerde (IIC gerektiren bölgeler) kullanım sınırları İSG/ATEX ekibiyle teyit edilmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "İsviçre'den robot ve batarya (UN 3480 Lityum-İyon) gümrük/geçici ithalat lojistiği (AEInnova/Aloxy dersleri).",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "ANYmal X için Türkiye'de 2-4 haftalık ücretli bir saha PoC paketi (mühendis desteği dahil) 20-30K EUR bandında kurgulanabilir mi?",
+    "Hidrojen (IIC) içeren üniteler dışında kalan IIB Zone 1/2 sahalar için IECEx sertifika numarası ve ATEX uygunluk beyanı paylaşılabilir mi?",
+    "Türkiye'de yerel bakım/servis partneriniz var mı, yoksa SLB üzerinden mi destek veriliyor?",
+    "Tamamen air-gapped (internete kapalı) on-prem kurulumda yazılım lisanslama ve güncelleme nasıl yapılıyor?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.anybotics.com/anymal-x/",
+      "baslik": "ANYmal X – Ex-proof Legged Inspection Robot Technical Specifications",
+      "tier": 3,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/",
+      "baslik": "ANYbotics Starts Commercial Deliveries of ANYmal X to Equinor and DSM-Firmenich",
+      "tier": 1,
+      "tarih": "2026-11-13"
+    },
+    {
+      "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/",
+      "baslik": "ANYbotics raises additional $60M Series B backed by Aramco Ventures",
+      "tier": 2,
+      "tarih": "2026-11-13"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-11-13",
+  "notlar": "12.11.2026 tarihli kullanıcı notunda ('Claroty, anybotics bunları araştır') açıkça inceleme listesine alınmıştır."
+}
