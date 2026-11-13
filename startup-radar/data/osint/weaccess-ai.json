@@ -1,0 +1,84 @@
+{
+  "ad": "weaccess.ai",
+  "domain": "weaccess.ai",
+  "ulke": "-",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "weaccess.ai",
+    "aliases": [],
+    "ips": [
+      "18.196.168.235"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR1",
+    "subject_cn": "weaccess.ai",
+    "not_before": "Oct 28 22:29:48 2026 GMT",
+    "not_after": "Jan 26 22:29:47 2027 GMT",
+    "sans": [
+      "weaccess.ai"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2022-12-06",
+    "expiration_date": "2026-12-06",
+    "last_changed": "2026-08-12",
+    "registrar": "Atak Domain Bilgi Teknolojileri A.Ş.",
+    "status": [
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "ais.weaccess.ai",
+    "aisv2.weaccess.ai",
+    "api.weaccess.ai",
+    "app.weaccess.ai",
+    "at.weaccess.ai",
+    "bt.weaccess.ai",
+    "cb.weaccess.ai",
+    "challange.weaccess.ai",
+    "console.weaccess.ai",
+    "crm.weaccess.ai",
+    "crmuk.weaccess.ai",
+    "ic.weaccess.ai",
+    "icv2.weaccess.ai",
+    "icv3.weaccess.ai",
+    "insightcode.weaccess.ai",
+    "pl.weaccess.ai",
+    "rp.weaccess.ai",
+    "rpapi.weaccess.ai",
+    "scrape.weaccess.ai",
+    "testapi.weaccess.ai",
+    "testapp.weaccess.ai",
+    "testlab.weaccess.ai",
+    "testweb.weaccess.ai",
+    "tickets.weaccess.ai",
+    "vlm.weaccess.ai"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.weaccess.ai",
+    "server": "nginx",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 75,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "Domain köklü (2022-12-06 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük.",
+      "Aktif SaaS/API alt alan adları tespit edildi (api.weaccess.ai, app.weaccess.ai, rpapi.weaccess.ai, testapi.weaccess.ai, testapp.weaccess.ai)."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "ad": "co-one",
+  "domain": "co-one.co",
+  "ulke": "-",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "co-one.co",
+    "aliases": [],
+    "ips": [
+      "216.239.34.21",
+      "216.239.36.21",
+      "216.239.38.21",
+      "216.239.32.21"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Google Trust Services",
+    "issuer_cn": "WR3",
+    "subject_cn": "co-one.co",
+    "not_before": "Oct 10 20:27:50 2026 GMT",
+    "not_after": "Jan  8 21:15:40 2027 GMT",
+    "sans": [
+      "co-one.co"
+    ]
+  },
+  "rdap": {
+    "found": false,
+    "registration_date": "RDAP kısıtlı (Ülke TLD)",
+    "registrar": "-",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "subdomains": [
+    "co-one.co"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.co-one.co",
+    "server": "Google Frontend",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 65,
+    "seviye": "Orta Risk (Ek Belge Gerekir)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Google Trust Services).",
+      "Ülke TLD'si (.ch, .nl, .global vb.) gizlilik korumalı RDAP kullanıyor; resmi sicil numarası sözleşme öncesi teyit edilmeli."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
+    ]
+  }
+}

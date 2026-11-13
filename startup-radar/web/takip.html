@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geçmiş Portföy & Takip – Tüpraş Startup Radar</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="brand">
+      <div class="brand-mark">TR</div>
+      <div>
+        <div class="brand-name">Tüpraş Startup Radar</div>
+        <div class="brand-tag">Geçmiş Portföy Hafızası, Sözleşmeler & Kişisel Takip</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/" class="nav-link">🔍 Startup Araştır & Değerlendir</a>
+      <a href="/radar.html" class="nav-link">🎯 Değerlendirilenler & Kıyaslama</a>
+      <a href="/takip.html" class="nav-link nav-link-secondary active">📁 Geçmiş Portföy & Takip</a>
+      <a href="/api/download/csv" class="btn btn-sm">⬇️ CSV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <div class="page-head">
+    <h1 class="page-title">Geçmiş Portföy & Takip Merkezi</h1>
+    <p class="page-desc">Kurumsal hafıza (`portfoy.csv`), Excel'den aktarılan kişisel aksiyonlar ve NDA/PoC sözleşme takibi bu ayrı alanda yer alır; yeni startup taramalarında otomatik mükerrer kontrol kaynağı olarak kullanılır.</p>
+  </div>
+
+  <div class="seg-bar">
+    <button id="tBtnPortfoy" class="seg-btn active" onclick="switchTakipSub('portfoy')">📊 Geçmiş Portföy (<span id="cntPortfoy">60</span>)</button>
+    <button id="tBtnAksiyon" class="seg-btn" onclick="switchTakipSub('aksiyon')">📌 Aksiyonlarım (<span id="cntAksiyon">60</span>)</button>
+    <button id="tBtnSozlesme" class="seg-btn" onclick="switchTakipSub('sozlesme')">📑 NDA / PoC Sözleşmeleri & Notlar</button>
+  </div>
+
+  <!-- ALT SEKME 1: GEÇMİŞ PORTFÖY KANBAN -->
+  <section id="subPortfoy">
+    <div class="card" style="padding:14px 18px;">
+      <div class="flex-gap" style="justify-content:space-between;">
+        <div class="flex-gap" style="flex:1;">
+          <input id="pfSearch" class="inp" style="max-width:260px;" placeholder="Portföyde şirket veya teknoloji ara..." oninput="renderPortfoy()" />
+          <select id="pfAlanFilter" class="inp" style="max-width:220px;" onchange="renderPortfoy()">
+            <option value="">Tüm Teknoloji Alanları</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openPortfoyModal()">➕ Portföye Şirket Ekle</button>
+      </div>
+    </div>
+    <div id="kanbanBoard" class="kanban-board"></div>
+  </section>
+
+  <!-- ALT SEKME 2: AKSİYONLARIM -->
+  <section id="subAksiyon" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📌 Kişisel Aksiyon Listesi (Excel + Canlı Takip)</h2>
+        <button class="btn btn-primary btn-sm" onclick="openAksiyonModal()">➕ Yeni Aksiyon</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <input id="aksSearch" class="inp" placeholder="Şirket veya aksiyon ara..." oninput="renderAksiyonlar()" />
+        <select id="aksPriority" class="inp" onchange="renderAksiyonlar()">
+          <option value="">Tüm Öncelikler</option>
+          <option value="Yüksek">🔴 Yüksek Öncelik</option>
+          <option value="Orta">🟡 Orta Öncelik</option>
+          <option value="Düşük">🟢 Düşük Öncelik</option>
+        </select>
+        <select id="aksStatus" class="inp" onchange="renderAksiyonlar()">
+          <option value="aktif">Açık Aksiyonlar</option>
+          <option value="geciken">Gecikenler (≤ 0 gün)</option>
+          <option value="tumu">Tümü</option>
+          <option value="tamamlanan">Tamamlananlar</option>
+        </select>
+      </div>
+      <div id="aksiyonListContainer"></div>
+    </div>
+  </section>
+
+  <!-- ALT SEKME 3: NDA/POC SÖZLEŞMELERİ, NOTLAR VE GÜNLÜK -->
+  <section id="subSozlesme" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📑 NDA & PoC/Demo Sözleşme Matrisi (<span id="cntPoc">22</span>)</h2>
+        <div class="flex-gap">
+          <select id="pocFilter" class="inp" style="width:210px;" onchange="renderPocTable()">
+            <option value="tumu">Tüm Sözleşmeler</option>
+            <option value="acik">Açık Eksiği Olanlar</option>
+            <option value="nda_eksik">NDA İmzasız / Eksik</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="openPocModal()">➕ Yeni Satır</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Şirket</th><th>NDA Durumu</th><th>PoC/Demo</th><th>Açık Eksik / Aksiyon</th><th>SharePoint Yolu / Not</th><th>İşlem</th></tr>
+          </thead>
+          <tbody id="pocTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">📝 Hızlı Toplantı Notları</h3></div>
+        <div class="form-grid">
+          <input id="notSirket" class="inp" placeholder="Şirket / Konu" />
+          <input id="notEtiket" class="inp" value="Toplantı Notu" />
+        </div>
+        <textarea id="notMetin" class="inp" placeholder="Notunuzu yazın..."></textarea>
+        <div style="margin-top:8px; text-align:right;"><button class="btn btn-primary btn-sm" onclick="addNote()">💾 Kaydet</button></div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <div id="notesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">📜 Değişiklik Günlüğü (<span id="cntLog">0</span>)</h3>
+          <input id="logSearch" class="inp" style="max-width:210px;" placeholder="Günlükte ara..." oninput="renderGunluk()" />
+        </div>
+        <div id="changelogList" style="max-height:60vh; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Portföy Modalı -->
+<div id="portfoyModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-head"><h3 class="card-title" id="pfModalTitle">Portföy Şirketi</h3><button class="btn btn-sm" onclick="closeModal('portfoyModal')">✖ Kapat</button></div>
+    <div class="form-grid">
+      <div><label class="lbl">Şirket Adı *</label><input id="m_pf_ad" class="inp" /></div>
+      <div><label class="lbl">Diğer Adlar</label><input id="m_pf_diger" class="inp" /></div>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">Teknoloji Alanı</label><select id="m_pf_alan" class="inp"></select></div>
+      <div><label class="lbl">Huni Aşaması</label><input id="m_pf_asama" class="inp" placeholder="İlk görüşme / PoC tamamlandı..." /></div>
+    </div>
+    <div class="field"><label class="lbl">Özet</label><textarea id="m_pf_ozet" class="inp"></textarea></div>
+    <div class="flex-gap" style="justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('portfoyModal')">Vazgeç</button>
+      <button class="btn btn-primary" onclick="savePortfoyModal()">💾 Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Aksiyon Modalı -->
+<div id="aksiyonModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-head"><h3 class="card-title" id="aksModalTitle">Aksiyon Düzenle</h3><button class="btn btn-sm" onclick="closeModal('aksiyonModal')">✖ Kapat</button></div>
+    <input type="hidden" id="m_aks_id" />
+    <div class="form-grid">
+      <div><label class="lbl">Şirket *</label><input id="m_aks_sirket" class="inp" /></div>
+      <div><label class="lbl">Öncelik</label><select id="m_aks_oncelik" class="inp"><option value="Yüksek">Yüksek</option><option value="Orta">Orta</option><option value="Düşük">Düşük</option></select></div>
+      <div><label class="lbl">Hedef Tarih</label><input id="m_aks_hedef" class="inp" placeholder="2026-11-20" /></div>
+    </div>
+    <div class="field"><label class="lbl">Aksiyon *</label><textarea id="m_aks_aksiyon" class="inp"></textarea></div>
+    <div class="field"><label class="lbl">Neden Şimdi?</label><textarea id="m_aks_neden" class="inp"></textarea></div>
+    <div class="form-grid">
+      <div><label class="lbl">Durum</label><input id="m_aks_durum" class="inp" /></div>
+      <div><label class="lbl">Kişisel Not</label><input id="m_aks_not" class="inp" /></div>
+    </div>
+    <div class="flex-gap" style="justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('aksiyonModal')">Vazgeç</button>
+      <button class="btn btn-primary" onclick="saveAksiyonModal()">💾 Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- PoC Modalı -->
+<div id="pocModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-head"><h3 class="card-title">NDA & PoC Sözleşme Kaydı</h3><button class="btn btn-sm" onclick="closeModal('pocModal')">✖ Kapat</button></div>
+    <input type="hidden" id="m_poc_id" />
+    <div class="form-grid">
+      <div><label class="lbl">Şirket *</label><input id="m_poc_sirket" class="inp" /></div>
+      <div><label class="lbl">NDA Durumu</label><input id="m_poc_nda" class="inp" /></div>
+      <div><label class="lbl">NDA Tarihi</label><input id="m_poc_nda_tarih" class="inp" /></div>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">PoC/Demo Durumu</label><input id="m_poc_durum" class="inp" /></div>
+      <div><label class="lbl">PoC Tarihi</label><input id="m_poc_tarih" class="inp" /></div>
+    </div>
+    <div class="field"><label class="lbl">Açık Eksik / Aksiyon</label><textarea id="m_poc_eksik" class="inp"></textarea></div>
+    <div class="field"><label class="lbl">SharePoint Yolu</label><input id="m_poc_dosya" class="inp" /></div>
+    <div class="field"><label class="lbl">Not</label><input id="m_poc_not" class="inp" /></div>
+    <div class="flex-gap" style="justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('pocModal')">Vazgeç</button>
+      <button class="btn btn-primary" onclick="savePocModal()">💾 Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STATE = {
+  portfoy: [],
+  takip: { aksiyonlar: [], poc_sozlesmeler: [], degisiklik_gunlugu: [], hizli_notlar: [] },
+  alanlar: {},
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function showToast(msg, err=false) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.borderColor = err ? "var(--red)" : "var(--teal)";
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+async function apiPost(url, body) {
+  const res = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
+  return data;
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function switchTakipSub(which) {
+  document.getElementById("subPortfoy").style.display = which === "portfoy" ? "block" : "none";
+  document.getElementById("subAksiyon").style.display = which === "aksiyon" ? "block" : "none";
+  document.getElementById("subSozlesme").style.display = which === "sozlesme" ? "block" : "none";
+  document.getElementById("tBtnPortfoy").classList.toggle("active", which === "portfoy");
+  document.getElementById("tBtnAksiyon").classList.toggle("active", which === "aksiyon");
+  document.getElementById("tBtnSozlesme").classList.toggle("active", which === "sozlesme");
+}
+
+function classifyStage(asama) {
+  const a = (asama || "").toLowerCase();
+  if (a.includes("tamamlan") || a.includes("yaygın") || a.includes("devreye")) return "yaygin";
+  if (a.includes("kurulum") || a.includes("montaj") || a.includes("devam") || a.includes("aktif") || a.includes("test") || a.includes("saha")) return "aktif";
+  if (a.includes("sözleşme") || a.includes("imza") || a.includes("nda") || a.includes("teklif") || a.includes("paket") || a.includes("onay") || a.includes("onboarding")) return "sozlesme";
+  if (a.includes("olumsuz") || a.includes("ret") || a.includes("bekleme") || a.includes("pasif") || a.includes("no-go")) return "bekleme";
+  return "ilk";
+}
+
+function renderPortfoy() {
+  document.getElementById("cntPortfoy").textContent = STATE.portfoy.length;
+  const q = (document.getElementById("pfSearch").value || "").toLowerCase();
+  const alan = document.getElementById("pfAlanFilter").value;
+  const cols = [
+    { key:"yaygin", title:"🚀 Yaygınlaştırma & Tamamlanan", items:[], color:"var(--green)" },
+    { key:"aktif", title:"⚙️ Kurulum / Saha Testi", items:[], color:"var(--teal)" },
+    { key:"sozlesme", title:"📝 Sözleşme / Onay / Teklif", items:[], color:"var(--amber)" },
+    { key:"ilk", title:"🔍 İlk Görüşme & Tarama", items:[], color:"var(--blue)" },
+    { key:"bekleme", title:"⏸️ Beklemede / No-Go", items:[], color:"var(--muted)" },
+  ];
+  STATE.portfoy.forEach((r) => {
+    if (alan && r.alan !== alan) return;
+    if (q && !`${r.ad} ${r.diger_adlar} ${r.asama} ${r.ozet}`.toLowerCase().includes(q)) return;
+    (cols.find((c) => c.key === classifyStage(r.asama)) || cols[3]).items.push(r);
+  });
+
+  document.getElementById("kanbanBoard").innerHTML = cols.map((col) => `
+    <div class="kanban-col">
+      <div class="kanban-col-head"><span style="color:${col.color};">${col.title}</span><span class="badge b-gray">${col.items.length}</span></div>
+      ${col.items.map((item) => `
+        <div class="kanban-card">
+          <div class="flex-gap" style="justify-content:space-between; margin-bottom:4px;">
+            <strong style="font-size:13px;">${esc(item.ad)}</strong>
+            <button class="btn btn-sm" style="padding:2px 6px;" onclick='openPortfoyModal(${JSON.stringify(item).replace(/'/g,"&#39;")})'>✏️</button>
+          </div>
+          <span class="badge b-blue">${esc(STATE.alanlar[item.alan] || item.alan)}</span>
+          <div style="font-size:11px; color:var(--amber); margin:4px 0;">${esc(item.asama)}</div>
+          <div class="muted" style="font-size:11px;">${esc(item.ozet)}</div>
+        </div>
+      `).join("") || '<div class="muted" style="font-size:12px;">Kayıt yok</div>'}
+    </div>
+  `).join("");
+}
+
+function formatLinks(raw) {
+  if (!raw) return "";
+  let idx = 1;
+  return String(raw).split(/\n+/).map((x) => x.trim()).filter(Boolean).map((line) => {
+    if (/^https?:\/\//i.test(line)) {
+      const lbl = line.includes("outlook") ? `E-posta #${idx++}` : line.includes("teams") ? `Teams #${idx++}` : line.includes("sharepoint") ? `SharePoint #${idx++}` : `Kanıt #${idx++}`;
+      return `<a class="badge b-blue" href="${esc(line)}" target="_blank" rel="noopener">🔗 ${lbl}</a> `;
+    }
+    return `<span class="badge b-gray">📎 ${esc(line.slice(0,42))}</span> `;
+  }).join("");
+}
+
+function renderAksiyonlar() {
+  const aks = STATE.takip.aksiyonlar || [];
+  document.getElementById("cntAksiyon").textContent = aks.filter((a) => !a.tamamlandi).length;
+  const q = (document.getElementById("aksSearch").value || "").toLowerCase();
+  const pr = document.getElementById("aksPriority").value;
+  const st = document.getElementById("aksStatus").value;
+
+  const list = aks.filter((a) => {
+    if (st === "aktif" && a.tamamlandi) return false;
+    if (st === "tamamlanan" && !a.tamamlandi) return false;
+    if (st === "geciken" && (a.tamamlandi || typeof a.kalan_gun !== "number" || a.kalan_gun > 0)) return false;
+    if (pr && !(a.oncelik || "").toLowerCase().includes(pr.toLowerCase())) return false;
+    if (q && !`${a.sirket} ${a.aksiyon} ${a.neden_simdi} ${a.durum}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("aksiyonListContainer").innerHTML = list.map((a) => `
+    <div style="border:1px solid var(--border); border-radius:9px; padding:12px 14px; background:var(--surface); margin-bottom:10px; ${a.tamamlandi ? "opacity:0.55;" : ""}">
+      <div class="flex-gap" style="justify-content:space-between; margin-bottom:5px;">
+        <div class="flex-gap">
+          <strong style="color:#fff;">${esc(a.sirket)}</strong>
+          <span class="badge ${(a.oncelik||"").includes("Yüksek") ? "b-red" : "b-amber"}">${esc(a.oncelik)}</span>
+          ${typeof a.kalan_gun === "number" ? `<span class="badge ${a.kalan_gun <= 0 ? "b-red" : "b-blue"}">${a.kalan_gun < 0 ? Math.abs(a.kalan_gun)+" gün geçti" : a.kalan_gun+" gün"}</span>` : ""}
+        </div>
+        <div class="flex-gap">
+          <button class="btn btn-sm" onclick="openAksiyonModal('${esc(a.id)}')">✏️ Düzenle</button>
+          <button class="btn btn-sm ${a.tamamlandi ? "" : "btn-primary"}" onclick="toggleAks('${esc(a.id)}', ${!a.tamamlandi})">${a.tamamlandi ? "↩️ Aç" : "✅ Tamamla"}</button>
+        </div>
+      </div>
+      <div style="font-size:13px;">${esc(a.aksiyon)}</div>
+      <div style="margin-top:6px;">${formatLinks(a.kanit_url)}</div>
+    </div>
+  `).join("") || '<div class="muted">Eşleşen aksiyon yok.</div>';
+}
+
+function renderPocTable() {
+  const f = document.getElementById("pocFilter").value;
+  const rows = (STATE.takip.poc_sozlesmeler || []).filter((r) => {
+    if (f === "acik") return r.acik_eksik && !r.acik_eksik.toLowerCase().startsWith("yok");
+    if (f === "nda_eksik") return !(r.nda_durumu||"").toLowerCase().includes("imzalı") && !(r.nda_durumu||"").toLowerCase().includes("mevcut");
+    return true;
+  });
+  document.getElementById("cntPoc").textContent = (STATE.takip.poc_sozlesmeler || []).length;
+  document.getElementById("pocTableBody").innerHTML = rows.map((r) => `
+    <tr>
+      <td><strong>${esc(r.sirket)}</strong></td>
+      <td><span class="badge ${(r.nda_durumu||"").toLowerCase().includes("imzalı")?"b-green":"b-amber"}">${esc(r.nda_durumu||"-")}</span></td>
+      <td><span class="badge ${(r.poc_durumu||"").toLowerCase().includes("imzalı")?"b-green":"b-blue"}">${esc(r.poc_durumu||"-")}</span></td>
+      <td style="max-width:300px;">${esc(r.acik_eksik||"-")}</td>
+      <td style="max-width:250px; font-size:12px;" class="muted">${esc(r.dosya_yolu||"")}</td>
+      <td><button class="btn btn-sm" onclick='openPocModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button></td>
+    </tr>
+  `).join("");
+}
+
+function renderGunluk() {
+  document.getElementById("notesList").innerHTML = (STATE.takip.hizli_notlar || []).map((n) => `
+    <div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.1); font-size:13px;">
+      <div class="flex-gap" style="justify-content:space-between;"><strong style="color:var(--teal);">${esc(n.sirket)}</strong><span class="badge b-gray">${esc(n.tarih)}</span></div>
+      <div style="margin-top:3px;">${esc(n.metin)}</div>
+    </div>
+  `).join("");
+
+  const logs = STATE.takip.degisiklik_gunlugu || [];
+  document.getElementById("cntLog").textContent = logs.length;
+  const q = (document.getElementById("logSearch").value || "").toLowerCase();
+  const filtered = logs.filter((l) => !q || `${l.sirket} ${l.degisiklik} ${l.guncel_ozet}`.toLowerCase().includes(q));
+  document.getElementById("changelogList").innerHTML = filtered.slice(0, 100).map((l) => `
+    <div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.1); font-size:12px;">
+      <div class="flex-gap" style="justify-content:space-between;"><strong>${esc(l.sirket)} <span class="badge b-blue">${esc(l.degisiklik)}</span></strong><span class="muted">${esc(l.tarih)}</span></div>
+      <div>${esc(l.guncel_ozet)}</div>
+    </div>
+  `).join("");
+}
+
+function openPortfoyModal(row = null) {
+  document.getElementById("pfModalTitle").textContent = row ? `Düzenle – ${row.ad}` : "Portföye Şirket Ekle";
+  document.getElementById("m_pf_ad").value = row ? row.ad : "";
+  document.getElementById("m_pf_ad").readOnly = Boolean(row);
+  document.getElementById("m_pf_diger").value = row ? (row.diger_adlar || "") : "";
+  document.getElementById("m_pf_alan").value = row ? (row.alan || "ai-analitik") : "ai-analitik";
+  document.getElementById("m_pf_asama").value = row ? (row.asama || "") : "İlk görüşme";
+  document.getElementById("m_pf_ozet").value = row ? (row.ozet || "") : "";
+  document.getElementById("portfoyModal").classList.add("open");
+}
+
+async function savePortfoyModal() {
+  try {
+    await apiPost("/api/portfoy/save", {
+      ad: document.getElementById("m_pf_ad").value,
+      diger_adlar: document.getElementById("m_pf_diger").value,
+      alan: document.getElementById("m_pf_alan").value,
+      asama: document.getElementById("m_pf_asama").value,
+      ozet: document.getElementById("m_pf_ozet").value,
+    });
+    closeModal("portfoyModal"); showToast("Portföy güncellendi."); await loadAll();
+  } catch (err) { showToast(err.message, true); }
+}
+
+function openAksiyonModal(id = "") {
+  const item = (STATE.takip.aksiyonlar || []).find((x) => x.id === id);
+  document.getElementById("aksModalTitle").textContent = item ? `Düzenle – ${item.sirket}` : "Yeni Aksiyon";
+  document.getElementById("m_aks_id").value = item ? item.id : "";
+  document.getElementById("m_aks_sirket").value = item ? item.sirket : "";
+  document.getElementById("m_aks_oncelik").value = item ? (item.oncelik || "Orta") : "Yüksek";
+  document.getElementById("m_aks_hedef").value = item ? (item.oneri_hedef || "") : "";
+  document.getElementById("m_aks_aksiyon").value = item ? (item.aksiyon || "") : "";
+  document.getElementById("m_aks_neden").value = item ? (item.neden_simdi || "") : "";
+  document.getElementById("m_aks_durum").value = item ? (item.durum || "Açık") : "Açık";
+  document.getElementById("m_aks_not").value = item ? (item.kisisel_not || "") : "";
+  document.getElementById("aksiyonModal").classList.add("open");
+}
+
+async function saveAksiyonModal() {
+  try {
+    await apiPost("/api/aksiyon/save", {
+      id: document.getElementById("m_aks_id").value,
+      sirket: document.getElementById("m_aks_sirket").value,
+      oncelik: document.getElementById("m_aks_oncelik").value,
+      oneri_hedef: document.getElementById("m_aks_hedef").value,
+      aksiyon: document.getElementById("m_aks_aksiyon").value,
+      neden_simdi: document.getElementById("m_aks_neden").value,
+      durum: document.getElementById("m_aks_durum").value,
+      kisisel_not: document.getElementById("m_aks_not").value,
+    });
+    closeModal("aksiyonModal"); showToast("Aksiyon kaydedildi."); await loadAll();
+  } catch (err) { showToast(err.message, true); }
+}
+
+async function toggleAks(id, tamamlandi) {
+  try { await apiPost("/api/aksiyon/save", { id, tamamlandi }); showToast("Güncellendi."); await loadAll(); }
+  catch (err) { showToast(err.message, true); }
+}
+
+function openPocModal(r = null) {
+  document.getElementById("m_poc_id").value = r ? r.id : "";
+  document.getElementById("m_poc_sirket").value = r ? r.sirket : "";
+  document.getElementById("m_poc_nda").value = r ? (r.nda_durumu || "") : "";
+  document.getElementById("m_poc_nda_tarih").value = r ? (r.nda_tarihi || "") : "";
+  document.getElementById("m_poc_durum").value = r ? (r.poc_durumu || "") : "";
+  document.getElementById("m_poc_tarih").value = r ? (r.poc_tarihi || "") : "";
+  document.getElementById("m_poc_eksik").value = r ? (r.acik_eksik || "") : "";
+  document.getElementById("m_poc_dosya").value = r ? (r.dosya_yolu || "") : "";
+  document.getElementById("m_poc_not").value = r ? (r.not || "") : "";
+  document.getElementById("pocModal").classList.add("open");
+}
+
+async function savePocModal() {
+  try {
+    await apiPost("/api/poc/save", {
+      id: document.getElementById("m_poc_id").value,
+      sirket: document.getElementById("m_poc_sirket").value,
+      nda_durumu: document.getElementById("m_poc_nda").value,
+      nda_tarihi: document.getElementById("m_poc_nda_tarih").value,
+      poc_durumu: document.getElementById("m_poc_durum").value,
+      poc_tarihi: document.getElementById("m_poc_tarih").value,
+      acik_eksik: document.getElementById("m_poc_eksik").value,
+      dosya_yolu: document.getElementById("m_poc_dosya").value,
+      not: document.getElementById("m_poc_not").value,
+    });
+    closeModal("pocModal"); showToast("Sözleşme kaydedildi."); await loadAll();
+  } catch (err) { showToast(err.message, true); }
+}
+
+async function addNote() {
+  try {
+    await apiPost("/api/not/add", {
+      sirket: document.getElementById("notSirket").value || "Genel",
+      etiket: document.getElementById("notEtiket").value || "Not",
+      metin: document.getElementById("notMetin").value,
+    });
+    document.getElementById("notMetin").value = "";
+    showToast("Not kaydedildi."); await loadAll();
+  } catch (err) { showToast(err.message, true); }
+}
+
+async function loadAll() {
+  const res = await fetch("/api/state");
+  const data = await res.json();
+  STATE.portfoy = data.portfoy || [];
+  STATE.takip = data.takip || STATE.takip;
+  STATE.alanlar = data.alanlar || {};
+
+  ["pfAlanFilter", "m_pf_alan"].forEach((id) => {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = id.includes("Filter") ? '<option value="">Tüm Teknoloji Alanları</option>' : "";
+    Object.entries(STATE.alanlar).forEach(([k, v]) => {
+      const o = document.createElement("option"); o.value = k; o.textContent = v; el.appendChild(o);
+    });
+    if (prev) el.value = prev;
+  });
+
+  renderPortfoy();
+  renderAksiyonlar();
+  renderPocTable();
+  renderGunluk();
+}
+
+loadAll();
+</script>
+</body>
+</html>

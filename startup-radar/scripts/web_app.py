@@ -1,0 +1,1622 @@
+#!/usr/bin/env python3
+"""
+web_app.py - Tüpraş Startup Radar Kişisel Komuta Merkezi Yerel Web Sunucusu.
+
+Sıfır dış bağımlılık (yalnızca Python standart kütüphanesi + ThreadingHTTPServer).
+Yerel veritabanlarını (radar.json, portfoy.csv, kisisel_takip.json, osint/*.json)
+tek arayüzde birleştirir ve canlı web araştırmasını (Auto-Scout + Flowsint OSINT +
+Fincept Dual-Lens CVC/PoC) tarayıcıdan yönetmeyi sağlar.
+
+Kullanım:
+  python scripts/web_app.py --port 8080
+  python scripts/web_app.py --port 8080 --no-open
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import html.parser
+import json
+import os
+import re
+import sys
+import traceback
+import urllib.error
+import urllib.parse
+import urllib.request
+import webbrowser
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+KOK = SCRIPTS_DIR.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import fincept_intel  # noqa: E402
+import osint_enrich  # noqa: E402
+import radar  # noqa: E402
+
+WEB_DIR = KOK / "web"
+TAKIP_JSON = KOK / "data" / "kisisel_takip.json"
+OSINT_DIR = KOK / "data" / "osint"
+GELEN_DIR = KOK / "data" / "gelen"
+
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/129.0.0.0 Safari/537.36"
+)
+
+PORTFOY_KOLONLAR = ["ad", "diger_adlar", "alan", "asama", "ozet"]
+
+# Tuzak/Gizlilik kuralı: Bu terimler ASLA dış HTTP isteğine veya arama sorgusuna konulmaz.
+SANAYI_SINYAL_KALIPLARI = {
+    "sertifika_saha": [
+        r"\batex\b",
+        r"\biecex\b",
+        r"\bzone\s*[012]\b",
+        r"\bclass\s*i\s*div\s*[12]\b",
+        r"\bip6[5678]\b",
+        r"\bex-?proof\b",
+        r"\bhazardous\s+area",
+    ],
+    "mimari_ot": [
+        r"\bon-?prem(?:ise|ises)?\b",
+        r"\bair-?gap(?:ped)?\b",
+        r"\bedge\s+(?:ai|compute|processing|deployment)\b",
+        r"\bopc\s*ua\b",
+        r"\bwirelesshart\b",
+        r"\blorawan\b",
+        r"\bmodbus\b",
+        r"\bsap\b",
+        r"\bpi\s+system\b|\baveva\b|\bosisoft\b",
+        r"\bsiemens\b|\bhoneywell\b|\byokogawa\b",
+    ],
+    "guvenlik": [
+        r"\biso\s*27001\b",
+        r"\bsoc\s*2\b",
+        r"\biec\s*62443\b",
+        r"\bzero\s*trust\b",
+        r"\bnist\b",
+        r"\bgdpr\b",
+    ],
+    "rafineri_musteri": [
+        r"\brefiner(?:y|ies|ing)\b",
+        r"\bpetrochemical\b",
+        r"\boil\s*(?:&|and)\s*gas\b",
+        r"\bdownstream\b",
+        r"\bshell\b",
+        r"\baramco\b",
+        r"\bequinor\b",
+        r"\bbp\b",
+        r"\badnoc\b",
+        r"\btotalenergies\b",
+        r"\bexxon\b",
+        r"\bchevron\b",
+        r"\bbasf\b",
+        r"\bdow\b",
+        r"\bsocar\b",
+        r"\bpemex\b",
+        r"\bpetronas\b",
+    ],
+    "yatirim_ip": [
+        r"\bpre-?seed\b",
+        r"\bseed\b",
+        r"\bseries\s*[abcde]\b",
+        r"\bpatent(?:ed|s)?\b",
+        r"\bspin-?off\b",
+        r"\braas\b|\bsubscription\b|\blicensing\b",
+    ],
+}
+
+
+class CleanHTMLTextExtractor(html.parser.HTMLParser):
+    """Dış web sayfasından başlık, meta açıklama, linkler ve görünür metni çıkarır."""
+
+    def __init__(self, base_url: str):
+        super().__init__()
+        self.base_url = base_url
+        self._skip_depth = 0
+        self._in_title = False
+        self.title = ""
+        self.description = ""
+        self.text_parts: list[str] = []
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
+        t = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if t in ("script", "style", "noscript", "svg"):
+            self._skip_depth += 1
+        elif t == "title":
+            self._in_title = True
+        elif t == "meta":
+            name = attr_map.get("name", "").lower()
+            prop = attr_map.get("property", "").lower()
+            if name == "description" or prop == "og:description":
+                if not self.description and attr_map.get("content"):
+                    self.description = attr_map["content"].strip()
+        elif t == "a" and "href" in attr_map:
+            href = attr_map["href"].strip()
+            if href and not href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                joined = urllib.parse.urljoin(self.base_url, href)
+                self.links.append(joined)
+
+    def handle_endtag(self, tag: str):
+        t = tag.lower()
+        if t in ("script", "style", "noscript", "svg"):
+            if self._skip_depth > 0:
+                self._skip_depth -= 1
+        elif t == "title":
+            self._in_title = False
+        elif t in ("p", "div", "li", "h1", "h2", "h3", "h4", "section", "br"):
+            self.text_parts.append("\n")
+
+    def handle_data(self, data: str):
+        if self._skip_depth > 0:
+            return
+        cleaned = re.sub(r"\s+", " ", data).strip()
+        if not cleaned:
+            return
+        if self._in_title and not self.title:
+            self.title = cleaned
+        self.text_parts.append(cleaned)
+
+
+def takip_yukle() -> dict:
+    if not TAKIP_JSON.exists():
+        return {
+            "meta": {},
+            "aksiyonlar": [],
+            "poc_sozlesmeler": [],
+            "degisiklik_gunlugu": [],
+            "hizli_notlar": [],
+        }
+    return json.loads(TAKIP_JSON.read_text(encoding="utf-8"))
+
+
+def takip_kaydet(veri: dict):
+    veri.setdefault("meta", {})
+    veri["meta"]["son_guncelleme"] = dt.datetime.now().isoformat(timespec="seconds")
+    veri["meta"]["aksiyon_sayisi"] = len(veri.get("aksiyonlar", []))
+    veri["meta"]["poc_sozlesme_sayisi"] = len(veri.get("poc_sozlesmeler", []))
+    veri["meta"]["degisiklik_sayisi"] = len(veri.get("degisiklik_gunlugu", []))
+    TAKIP_JSON.parent.mkdir(parents=True, exist_ok=True)
+    TAKIP_JSON.write_text(
+        json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def osint_hepsini_yukle() -> dict[str, dict]:
+    sonuc: dict[str, dict] = {}
+    if not OSINT_DIR.exists():
+        return sonuc
+    for p in sorted(OSINT_DIR.glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            sonuc[p.stem] = d
+        except Exception:
+            continue
+    return sonuc
+
+
+def son_csv_bul() -> str:
+    rapor_dir = KOK / "raporlar"
+    if not rapor_dir.exists():
+        return ""
+    dosyalar = sorted(rapor_dir.glob("radar_*.csv"), reverse=True)
+    return dosyalar[0].name if dosyalar else ""
+
+
+def guvenli_url_dogrula(raw_url: str) -> str:
+    u = (raw_url or "").strip()
+    if not u:
+        return ""
+    if "://" not in u:
+        u = "https://" + u
+    parsed = urllib.parse.urlparse(u)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    return u
+
+
+def sayfa_cek(url: str, timeout: int = 8) -> dict:
+    """Tek bir genel web sayfasını güvenli tarayıcı başlıklarıyla çeker (iç veri içermez)."""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": BROWSER_UA,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9,tr;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = getattr(resp, "status", 200)
+            ct = resp.headers.get("Content-Type", "")
+            raw = resp.read(450_000)
+            if "html" not in ct.lower() and "text" not in ct.lower() and ct:
+                return {"url": url, "status": status, "ok": False, "error": f"HTML dışı içerik: {ct}"}
+            html_str = raw.decode("utf-8", errors="replace")
+            parser = CleanHTMLTextExtractor(url)
+            parser.feed(html_str)
+            metin = re.sub(r"\n{2,}", "\n", " ".join(parser.text_parts))
+            return {
+                "url": url,
+                "status": status,
+                "ok": True,
+                "title": parser.title,
+                "description": parser.description,
+                "text": metin[:40_000],
+                "links": parser.links,
+            }
+    except urllib.error.HTTPError as e:
+        return {"url": url, "status": e.code, "ok": False, "error": f"HTTP {e.code}"}
+    except Exception as e:
+        return {"url": url, "status": 0, "ok": False, "error": str(e)}
+
+
+def cumle_baglami_bul(metin: str, kalip_listesi: list[str], limit: int = 4) -> list[dict]:
+    bulgular: list[dict] = []
+    gorulen_cumleler: set[str] = set()
+    parcalar = re.split(r"(?<=[\.\!\?\n])\s+", metin)
+    for parca in parcalar:
+        satir = parca.strip()
+        if len(satir) < 8 or len(satir) > 420:
+            continue
+        for kalip in kalip_listesi:
+            m = re.search(kalip, satir, flags=re.IGNORECASE)
+            if m:
+                if satir not in gorulen_cumleler:
+                    gorulen_cumleler.add(satir)
+                    bulgular.append({"anahtar": m.group(0), "baglam": satir[:240]})
+                break
+        if len(bulgular) >= limit:
+            break
+    return bulgular
+
+
+TLD_ULKE_HARITASI = {
+    ".tr": "Türkiye",
+    ".ch": "İsviçre",
+    ".de": "Almanya",
+    ".nl": "Hollanda",
+    ".uk": "Birleşik Krallık",
+    ".fr": "Fransa",
+    ".es": "İspanya",
+    ".be": "Belçika",
+    ".il": "İsrail",
+    ".no": "Norveç",
+    ".se": "İsveç",
+    ".fi": "Finlandiya",
+    ".dk": "Danimarka",
+    ".ca": "Kanada",
+    ".au": "Avustralya",
+    ".sg": "Singapur",
+    ".jp": "Japonya",
+    ".it": "İtalya",
+}
+
+ALAN_USE_CASE_SABLON = {
+    "robotik-drone": [
+        "İzmit ve İzmir rafinerilerinde Ex-proof otonom devriye, termal sıcaklık ve gaz kaçak tespiti",
+        "Yüksek riskli / sıcak tank, kolon ve boru raflarında insan maruziyetini azaltan dijital muayene",
+        "Tespit edilen anomalilerin SAP PM / bakım iş emirlerine otomatik aktarımı",
+    ],
+    "ot-siber": [
+        "4 rafinerinin ICS/SCADA ağlarında pasif varlık envanteri, Purdue/MITRE haritalama ve zafiyet görünürlüğü",
+        "Üretim süreçlerini kesmeden (%100 pasif SPAN/TAP) OT içi şüpheli yanal hareket tespiti",
+        "Mevcut KoçSistem SOC / SIEM yapısına tek yönlü (air-gapped/on-prem uyumlu) uyarı akışı",
+    ],
+    "ndt-muayene": [
+        "Yalıtım altı korozyon (CUI), tank tabanı ve yüksek basınç hatlarında et kalınlığı takibi",
+        "Duruş (turnaround) öncesi kritik korozyon noktalarının risk bazlı bakım (RBI) önceliklendirmesi",
+        "Manuel iskele/röntgen maliyetini ve iş izni süresini azaltan kalıcı veya robotik NDT taraması",
+    ],
+    "iiot-sensor": [
+        "Patlayıcı saha (Zone 1/2) vana, pompa, eşanjör ve kompresörlerde sürekli titreşim/sıcaklık/akış izleme",
+        "Kablolama gerektirmeyen LoRaWAN / WirelessHART veya enerji hasatlı sensör ağıyla düşük kurulum TCO",
+        "Kestirimci bakım uyarılarının Tüpraş bakım ve güvenilirlik mühendisliğine akışı",
+    ],
+    "enerji-dekarb": [
+        "Rafineri proses ısısı, buhar üretimi veya hidrojen/karbon yakalama süreçlerinde enerji verimliliği ve emisyon azaltımı",
+        "Gerçek zamanlı yakıt/buhar optimizasyonu veya Kapsam 1-2 karbon yoğunluğu raporlaması",
+        "Tüpraş 2050 Net Sıfır / Stratejik Dönüşüm yol haritası pilot doğrulaması",
+    ],
+    "ai-analitik": [
+        "Proses tarihçisi (OSIsoft PI / PHD) ve bakım verileri üzerinde kestirimci arıza ve proses optimizasyonu",
+        "Mühendislik, doküman analizi veya video/görüntü verisinden otonom anomali ve İSG uyumluluk tespiti",
+        "On-prem / GPU sunucu üzerinde Tüpraş veri sınırları dışına çıkmadan kapalı devre yapay zekâ işletimi",
+    ],
+    "gomulu-edge": [
+        "Saha kilitleme, iş izni (LOTO) veya lokal uç birimlerde gerçek zamanlı gömülü sensör işleme",
+        "Enablon / iş izni akışıyla entegre düşük güç tüketimli saha donanımı",
+        "Ağ kesintilerine dayanıklı store-and-forward veri tamponlama mimarisi",
+    ],
+}
+
+ALAN_EKIPLER = {
+    "robotik-drone": ["Bakım & Muayene (NDT) Mühendisliği", "Proses Emniyeti / İSG (ATEX)", "Rafineri İşletme", "BT / OT Ağ Güvenliği"],
+    "ot-siber": ["OT Siber Güvenlik & KoçSistem SOC", "Rafineri Otomasyon (DCS/SCADA)", "BT Altyapı & SRM"],
+    "ndt-muayene": ["Muayene (NDT) & Korozyon Mühendisliği", "Güvenilirlik & Bakım Planlama", "Proses Emniyeti (ATEX)"],
+    "iiot-sensor": ["Otomasyon & Enstrümantasyon Ekibi", "Güvenilirlik & Kestirimci Bakım", "OT Network / BT Güvenlik"],
+    "enerji-dekarb": ["Enerji Yönetimi & Proses Mühendisliği", "Sürdürülebilirlik & Karbonsuzlaşma Ekibi", "Tüpraş Ventures"],
+    "ai-analitik": ["Veri Analitiği & Dijital Dönüşüm", "İlgili Rafineri Proses / Bakım Birimi", "BT / Bilgi Güvenliği (SRM)"],
+    "gomulu-edge": ["İş İzni (Enablon) & İSG / Operasyon", "Bakım / Enstrümantasyon", "BT Güvenliği"],
+}
+
+BILINEN_YATIRIMCILAR = [
+    "Emerald", "Shell Ventures", "Saudi Aramco", "Aramco", "Equinor", "BP Ventures",
+    "Chevron", "TotalEnergies", "ABB", "Bosch", "Rockwell", "Siemens", "Honeywell",
+    "Bessemer", "Temasek", "BlackRock", "Sequoia", "Schneider", "Galp", "ADNOC",
+]
+
+
+def _ulke_tahmin_et(domain: str, metin: str) -> str:
+    dom = (domain or "").lower()
+    for tld, ulke in TLD_ULKE_HARITASI.items():
+        if dom.endswith(tld):
+            return ulke
+    m = (metin or "").lower()
+    harita = [
+        ("İsviçre", r"\b(switzerland|zurich|zürich|lausanne|basel|geneva|\bag\b)\b"),
+        ("Hollanda", r"\b(netherlands|dutch|delft|amsterdam|rotterdam|eindhoven|\bb\.?v\.?\b)\b"),
+        ("Almanya", r"\b(germany|munich|berlin|hamburg|frankfurt|stuttgart|gmbh)\b"),
+        ("Birleşik Krallık", r"\b(united kingdom|london|cambridge|oxford|manchester|edinburgh|\bltd\b)\b"),
+        ("Türkiye", r"\b(türkiye|turkey|istanbul|ankara|kocaeli|izmir|teknopark|bilişim vadisi|a\.ş\.)\b"),
+        ("Fransa", r"\b(france|paris|lyon|toulouse|grenoble|\bs\.a\.s\.?\b)\b"),
+        ("İspanya", r"\b(spain|barcelona|madrid|bilbao|\bs\.l\.?\b)\b"),
+        ("Belçika", r"\b(belgium|antwerp|brussels|ghent|leuven)\b"),
+        ("İsrail", r"\b(israel|tel aviv|haifa|herzliya)\b"),
+        ("Norveç", r"\b(norway|oslo|stavanger|trondheim)\b"),
+        ("ABD", r"\b(united states|usa|houston|austin|boston|new york|san francisco|pittsburgh|silicon valley|delaware|\binc\.?\b)\b"),
+    ]
+    for ulke, kalip in harita:
+        if re.search(kalip, m):
+            return ulke
+    return "Belirsiz (İlk görüşmede teyit)"
+
+
+def _teknik_detay_cikar(alan: str, metin: str, osint: dict, ulke: str) -> dict:
+    m = metin or ""
+    m_low = m.lower()
+
+    # ATEX / Sertifika
+    atex_hits = re.findall(r"(atex(?:\s+zone\s*[012])?|iecex(?:\s+zone\s*[012])?|class\s*i\s*div\s*[12]|ex-?proof)", m, flags=re.IGNORECASE)
+    if atex_hits:
+        atex_val = "Var"
+        sertifika_detay = ", ".join(sorted({x.strip() for x in atex_hits}))[:90]
+    elif alan in ("ot-siber", "ai-analitik"):
+        atex_val = "Yok"
+        sertifika_detay = "Yazılım platformu (saha Ex-proof sensör/donanım içermez; mevcut ağ üzerinde çalışır)"
+    else:
+        atex_val = "Belirsiz"
+        sertifika_detay = "Web metninde açık ATEX/IECEx kodu yakalanamadı — sertifika no istenecek"
+
+    # IP / Sıcaklık
+    ip_hits = re.findall(r"\bIP6[5678]\b", m, flags=re.IGNORECASE)
+    temp_hits = re.findall(r"-\d{1,2}\s*(?:to|ile|\.\.|-)\s*\+?\d{2}\s*°?[CF]", m, flags=re.IGNORECASE)
+    ip_sicaklik = ", ".join(sorted(set(ip_hits + temp_hits)))[:80] or (
+        "Yazılım / Veri Merkezi" if alan in ("ot-siber", "ai-analitik") else "Endüstriyel IP66/67 beklenir (teyit edilecek)"
+    )
+
+    # Haberleşme / Protokoller
+    prot_aday = ["WirelessHART", "LoRaWAN", "OPC UA", "Modbus", "PROFIBUS", "5G", "LTE", "Wi-Fi", "BLE", "MQTT", "SPAN", "TAP"]
+    bulunan_prot = [p for p in prot_aday if re.search(rf"\b{re.escape(p)}\b", m, flags=re.IGNORECASE)]
+    haberlesme = ", ".join(bulunan_prot[:5]) or (
+        "Pasif SPAN / TAP ağ aynalama" if alan == "ot-siber" else "Endüstriyel Ethernet / Kablosuz (teyit edilecek)"
+    )
+
+    # Deployment & Veri Lokasyonu & Entegrasyon
+    onprem = bool(re.search(r"\b(on-?prem(?:ise|ises)?|air-?gap(?:ped)?|self-hosted|local server)\b", m_low))
+    cloud = bool(re.search(r"\b(cloud|saas|aws|azure|gcp)\b", m_low))
+    if onprem and cloud:
+        deployment = "Hibrit: On-prem / air-gapped veya Cloud seçeneği"
+        veri_lok = "Tüpraş rafineri içi / air-gapped kurulum talep edilmeli"
+    elif onprem:
+        deployment = "On-prem / air-gapped destekli"
+        veri_lok = "Müşteri rafineri / veri merkezi içi (%100 lokal)"
+    elif cloud:
+        deployment = "Bulut (SaaS) ağırlıklı — on-prem opsiyonu ilk görüşmede şart koşulmalı"
+        veri_lok = "Tedarikçi bulutu (Tüpraş OT verisi için on-prem uyarlama gerekir)"
+    else:
+        deployment = "On-prem / hibrit kurulum kapasitesi teyit edilecek"
+        veri_lok = "Tüpraş veri merkezi içi tercih edilir"
+
+    enteg_aday = ["SAP", "OSIsoft PI", "AVEVA", "PHD", "SIEM", "Splunk", "QRadar", "Enablon", "REST API", "OPC UA", "Power BI"]
+    bulunan_enteg = [e for e in enteg_aday if re.search(rf"\b{re.escape(e)}\b", m, flags=re.IGNORECASE)]
+    entegrasyonlar = ", ".join(bulunan_enteg[:5]) or (
+        "SIEM, SAP Asset Management, Firewall/Switch" if alan == "ot-siber" else "SAP PM, OSIsoft PI / PHD, REST API"
+    )
+
+    # Fonlama / Tur / Yatırımcılar
+    fon_m = re.search(r"(\$|€|USD|EUR)\s*\d+(?:[\.,]\d+)?\s*(?:M|B|million|billion)?|\d+(?:[\.,]\d+)?\s*(?:M|million)\s*(?:USD|EUR|\$|€)", m, flags=re.IGNORECASE)
+    fon_toplam = fon_m.group(0).strip() if fon_m else "Açık kaynakta doğrulanacak"
+    tur_m = re.search(r"\b(Pre-?Seed|Seed|Series\s*[A-E]|Growth)\b", m, flags=re.IGNORECASE)
+    son_tur = tur_m.group(0).strip() if tur_m else "Aşama teyit bekliyor"
+    yats = [y for y in BILINEN_YATIRIMCILAR if y.lower() in m_low]
+
+    # Kuruluş yılı (sayfa metninden "founded in 2016" veya Copyright)
+    yil_m = re.search(r"(?:founded(?:\s+in)?|established|since)\s*(20[012]\d|199\d)", m_low)
+    kurulus_yili = yil_m.group(1) if yil_m else ""
+
+    # Alt alan
+    alt_harita = {
+        "robotik-drone": "Ex-Proof Otonom Saha Robotu / İHA",
+        "ot-siber": "ICS / SCADA Ağ Görünürlüğü & Varlık Envanteri",
+        "ndt-muayene": "Tahribatsız Muayene (NDT) & Korozyon İzleme",
+        "iiot-sensor": "Endüstriyel Kablosuz IoT Sensör Ağı",
+        "enerji-dekarb": "Dekarbonizasyon & Proses Enerji Optimizasyonu",
+        "ai-analitik": "Endüstriyel Yapay Zekâ & Görüntü/Veri Analitiği",
+        "gomulu-edge": "Gömülü Uç Sistem & İş İzni Donanımı",
+    }
+
+    tr_partner = "Türkiye yerleşik ekip / Doğrudan kurulum" if ulke == "Türkiye" else "Yerel entegratör / Gümrüklü PoC kapsamı görüşülecek"
+    fiyat = "10–30K EUR PoC bütçe uyumu & RaaS/lisans teklifi ilk görüşmede istenecek"
+    if "raas" in m_low or "subscription" in m_low:
+        fiyat = "Abonelik / RaaS modeli sinyali var; 10–30K EUR rafineri PoC teklifi istenecek"
+
+    return {
+        "alt_alan": alt_harita.get(alan, "Endüstriyel Teknoloji"),
+        "trl": "TRL 7-8" if (fon_toplam != "Açık kaynakta doğrulanacak" or onprem) else "TRL 6-7 (Doğrulanacak)",
+        "kurulus_yili": kurulus_yili,
+        "calisan": "",
+        "atex_iecex": atex_val,
+        "sertifika_detay": sertifika_detay,
+        "ip_sicaklik": ip_sicaklik,
+        "haberlesme": haberlesme,
+        "deployment": deployment,
+        "veri_lokasyonu": veri_lok,
+        "entegrasyonlar": entegrasyonlar,
+        "fon_toplam": fon_toplam,
+        "son_tur": son_tur,
+        "yatirimcilar": yats,
+        "tr_partner": tr_partner,
+        "fiyat_bilgisi": fiyat,
+        "onprem_var": onprem,
+        "cloud_var": cloud,
+    }
+
+
+def uzman_yorumu_uret(
+    ad: str,
+    alan: str,
+    skor: float,
+    oneri: str,
+    cvc_skor: float,
+    cvc_karar: str,
+    saha: dict,
+    mimari: dict,
+    fon: dict,
+    ic_eslesmeler: list | None = None,
+    portfoy_list: list | None = None,
+    osint_skor: int | None = None,
+) -> dict:
+    """Startup için Tüpraş uzman değerlendirmesi ve 3 adımlı ilerleme yol haritası üretir."""
+    portfoy = portfoy_list if portfoy_list is not None else radar.portfoy_yukle()
+    benzer_portfoy = [
+        f"{p['ad']} ({p.get('asama', '')})"
+        for p in portfoy
+        if p.get("alan") == alan and radar.normalize(p.get("ad", "")) != radar.normalize(ad)
+    ][:3]
+
+    atex = (saha or {}).get("atex_iecex", "Belirsiz")
+    deploy = (mimari or {}).get("deployment", "")
+    onprem_ok = any(k in deploy.lower() for k in ("on-prem", "on prem", "air-gap", "pasif", "yerel"))
+    ekipler = ALAN_EKIPLER.get(alan, ["Açık İnovasyon Ekibi", "İlgili Rafineri Birimi", "BT / Bilgi Güvenliği"])
+
+    # Özet Görüş
+    durum_cumlesi = (
+        f"{ad}, PoC teknik puanında {skor}/100 ({oneri}) seviyesinde."
+        if skor >= 75
+        else f"{ad}, mevcut kanıtlarla {skor}/100 ({oneri}) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir."
+    )
+    mimari_cumlesi = (
+        "On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır."
+        if onprem_ok
+        else "OT/proses verisinin dış buluta çıkarılmaması kuralı nedeniyle on-prem veya tek yönlü veri akışı zorunlu tutulmalıdır."
+    )
+    kiyas_cumlesi = (
+        f" Aynı teknoloji alanında geçmiş havuzumuzda {', '.join(benzer_portfoy)} bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır."
+        if benzer_portfoy
+        else ""
+    )
+    if ic_eslesmeler:
+        kiyas_cumlesi = f" Dikkat: Bu firma kurumsal hafızada zaten görünüyor ({ic_eslesmeler[0]['ad']} – {ic_eslesmeler[0]['asama']}); mevcut kayıtla birleştirilmelidir." + kiyas_cumlesi
+
+    ozet_gorus = f"{durum_cumlesi} {mimari_cumlesi}{kiyas_cumlesi}".strip()
+
+    # 3 Adımlı İlerleme Planı
+    adim1_odağı = (
+        "Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini"
+        if alan in ("robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge") and atex != "Var"
+        else "Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını"
+    )
+    adim2_hedef = (
+        "İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC"
+        if alan != "ot-siber"
+        else "Üretim OT trafiğine müdahale etmeden yalnızca pasif SPAN/PCAP/mirror kopyası üzerinden PoC doğrulaması"
+    )
+    adim3_onlem = (
+        f"KoçDiligence ön-skoru ({osint_skor}/100) düşük veya belirsizse ortaklık/kurumsal belgeler erkenden talep edilmeli;"
+        if osint_skor is not None and osint_skor < 75
+        else "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı"
+    )
+
+    ilerleme_adimlari = [
+        {
+            "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+            "detay": f"{ekipler[0]} ile birlikte 30 dakikalık teknik oturum açın; {adim1_odağı} ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun.",
+        },
+        {
+            "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+            "detay": f"Geniş yaygınlaştırma öncesi {adim2_hedef} kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın.",
+        },
+        {
+            "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+            "detay": f"{adim3_onlem} olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın.",
+        },
+    ]
+
+    # Ticari & CVC Stratejisi
+    son_tur = ((fon or {}).get("son_tur") or "").lower()
+    if cvc_skor >= 80:
+        ticari_cvc = f"Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru {cvc_skor}/100 ({cvc_karar}). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir."
+    elif any(x in son_tur for x in ("series d", "series e", "unicorn")) or "yatırım için geç" in (cvc_karar or "").lower():
+        ticari_cvc = f"Sadece Tedarikçi / Venture Client Kulvarı: Şirket aşama/değerleme olarak Tüpraş Ventures yatırımı için geç evrede ({fon.get('toplam', '-')}). Yalnızca RaaS/yıllık abonelik PoC tedarikçisi olarak ilerlenmelidir."
+    else:
+        ticari_cvc = f"Önce PoC, Sonra İzleme (CVC {cvc_skor}/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin."
+
+    # Kritik Eşikler
+    esikler = []
+    if alan in ("robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge") and atex != "Var":
+        esikler.append("Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.")
+    if not onprem_ok:
+        esikler.append("OT verisinin buluta çıktığı mimari SRM/BT'den geçmez; on-prem şartı aranmalıdır.")
+    esikler.append("PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır.")
+
+    return {
+        "ozet_gorus": ozet_gorus,
+        "ilgili_ekipler": ekipler,
+        "benzer_portfoy": benzer_portfoy,
+        "ilerleme_adimlari": ilerleme_adimlari,
+        "ticari_ve_cvc_stratejisi": ticari_cvc,
+        "kritik_esikler": esikler,
+    }
+
+
+def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
+    """Verilen dış startup URL'si üzerinde canlı sayfa taraması + Flowsint OSINT + otomatik form doldurma + uzman yorumu üretir."""
+    temiz_url = guvenli_url_dogrula(url)
+    if not temiz_url:
+        raise ValueError("Geçerli bir http/https URL adresi veya alan adı giriniz.")
+
+    domain = osint_enrich.clean_domain(temiz_url)
+    tahmini_ad = (ad or "").strip()
+    if not tahmini_ad:
+        kok_parca = domain.split(".")[0]
+        tahmini_ad = kok_parca.upper() if len(kok_parca) <= 4 else kok_parca.capitalize()
+
+    # 1) İç veritabanlarında mükerrer kontrol (Tamamen lokal çalışır, dışa veri sızmaz)
+    eslesmeler = radar.eslesme_bul(tahmini_ad)
+    db_kayitlar = radar.db_yukle().get("kayitlar", {})
+    if not eslesmeler and domain:
+        for rec in db_kayitlar.values():
+            if domain in (rec.get("web") or "").lower():
+                eslesmeler.append(("radar", rec["ad"], 1.0, rec))
+
+    mevcut_radar = None
+    mevcut_portfoy = None
+    ic_eslesmeler = []
+    for kaynak, e_ad, oran, obje in eslesmeler[:5]:
+        if kaynak == "radar" and mevcut_radar is None:
+            mevcut_radar = obje
+        if kaynak == "portföy" and mevcut_portfoy is None:
+            mevcut_portfoy = obje
+        ic_eslesmeler.append(
+            {
+                "kaynak": kaynak,
+                "ad": e_ad,
+                "oran": round(float(oran), 2),
+                "asama": obje.get("asama", obje.get("oneri", "")),
+                "ozet": obje.get("ozet", "")[:180],
+            }
+        )
+
+    takip = takip_yukle()
+    ilgili_aksiyonlar = [
+        {"id": a["id"], "sirket": a["sirket"], "durum": a["durum"], "oncelik": a["oncelik"]}
+        for a in takip.get("aksiyonlar", [])
+        if radar.normalize(tahmini_ad) in radar.normalize(a.get("sirket", ""))
+    ][:5]
+
+    # 2) Dış web sayfalarını çek (Yalnızca kullanıcının verdiği herkese açık startup URL'si)
+    cekilen_sayfalar: list[dict] = []
+    ana_sayfa = sayfa_cek(temiz_url)
+    if not ana_sayfa.get("ok") and ana_sayfa.get("status") in (0, 404):
+        parsed_u = urllib.parse.urlparse(temiz_url)
+        host = parsed_u.netloc
+        alt_host = host[4:] if host.startswith("www.") else f"www.{host}"
+        alt_url = parsed_u._replace(netloc=alt_host).geturl()
+        deneme = sayfa_cek(alt_url)
+        if deneme.get("ok"):
+            ana_sayfa = deneme
+            temiz_url = alt_url
+    cekilen_sayfalar.append(ana_sayfa)
+
+    base_origin = f"{urllib.parse.urlparse(temiz_url).scheme}://{urllib.parse.urlparse(temiz_url).netloc}"
+    hedef_yollar = ["/about", "/technology", "/product", "/products", "/solutions", "/security"]
+    aday_linkler: list[str] = []
+    if ana_sayfa.get("ok"):
+        for lnk in ana_sayfa.get("links", []):
+            p = urllib.parse.urlparse(lnk)
+            if osint_enrich.clean_domain(lnk) == domain and any(
+                k in p.path.lower()
+                for k in ("about", "tech", "product", "solution", "security", "atex", "platform")
+            ):
+                if lnk not in aday_linkler and lnk.rstrip("/") != temiz_url.rstrip("/"):
+                    aday_linkler.append(lnk)
+
+        for yol in hedef_yollar:
+            tam = urllib.parse.urljoin(base_origin, yol)
+            if tam not in aday_linkler and tam.rstrip("/") != temiz_url.rstrip("/"):
+                aday_linkler.append(tam)
+
+        for alt_url in aday_linkler[:3]:
+            res = sayfa_cek(alt_url, timeout=6)
+            if res.get("ok"):
+                cekilen_sayfalar.append(res)
+
+    sayfa_metinleri = "\n".join(
+        f"{s.get('title', '')}. {s.get('description', '')}. {s.get('text', '')}"
+        for s in cekilen_sayfalar
+        if s.get("ok")
+    )
+    ek_metin = (pasted_text or "").strip()
+    birlesik_metin = (sayfa_metinleri + "\n" + ek_metin).strip()
+
+    engellenen_uyari = ""
+    if not ana_sayfa.get("ok") and not ek_metin:
+        st = ana_sayfa.get("status", 0)
+        if st in (403, 429):
+            engellenen_uyari = (
+                f"Hedef site otomatik isteğe HTTP {st} koruma yanıtı verdi. Flowsint OSINT ve bilinen saha verileri çalıştırıldı; "
+                "daha fazla detay için metni yukarıdaki yapıştırma kutusuna ekleyebilirsiniz."
+            )
+        else:
+            engellenen_uyari = (
+                f"Ana sayfa çekilemedi ({ana_sayfa.get('error', 'Hata')}). Flowsint OSINT çalıştırıldı; varsa ek metni yapıştırabilirsiniz."
+            )
+
+    sinyaller: dict[str, list[dict]] = {}
+    toplam_sinyal = 0
+    for kat, kaliplar in SANAYI_SINYAL_KALIPLARI.items():
+        bul = cumle_baglami_bul(birlesik_metin, kaliplar, limit=5)
+        sinyaller[kat] = bul
+        toplam_sinyal += len(bul)
+
+    # 3) Pasif Flowsint OSINT çalıştır
+    try:
+        osint = osint_enrich.calistir_tek(temiz_url, tahmini_ad)
+    except Exception as e:
+        osint = {
+            "ad": tahmini_ad,
+            "domain": domain,
+            "tarih": dt.date.today().isoformat(),
+            "degerlendirme": {"skor": 0, "seviye": "Hata", "bulgular": [], "riskler": [str(e)]},
+            "dns": {"ips": []},
+            "ssl": {"valid": False},
+            "rdap": {},
+            "tech": {"cloud_signals": []},
+            "subdomains": [],
+        }
+
+    osint_skor = (osint.get("degerlendirme") or {}).get("skor", 0)
+    baslik = ana_sayfa.get("title") or tahmini_ad
+    aciklama = ana_sayfa.get("description") or ""
+    if not aciklama and birlesik_metin:
+        aciklama = birlesik_metin[:280].strip()
+
+    # 4) Alan ve Teknik Detay Çıkarımı (Radarda zaten varsa mevcut zengin kayıtla birleştir)
+    m_low = birlesik_metin.lower()
+    if mevcut_radar:
+        tahmini_alan = mevcut_radar.get("alan", "ai-analitik")
+    elif mevcut_portfoy and mevcut_portfoy.get("alan") in radar.ALANLAR:
+        tahmini_alan = mevcut_portfoy["alan"]
+    elif any(k in m_low for k in ("ot security", "ics", "cyber", "purdue", "iec 62443", "asset inventory")):
+        tahmini_alan = "ot-siber"
+    elif any(k in m_low for k in ("robot", "quadruped", "drone", "uav", "autonomous inspection", "crawler")):
+        tahmini_alan = "robotik-drone"
+    elif any(k in m_low for k in ("ultrasonic", "corrosion", "ndt", "inspection", "radiography", "thermograph")):
+        tahmini_alan = "ndt-muayene"
+    elif any(k in m_low for k in ("lorawan", "wirelesshart", "vibration", "sensor", "iiot", "valve")):
+        tahmini_alan = "iiot-sensor"
+    elif any(k in m_low for k in ("hydrogen", "carbon", "ccus", "decarbon", "boiler", "electrif", "emissions")):
+        tahmini_alan = "enerji-dekarb"
+    else:
+        tahmini_alan = "ai-analitik"
+
+    ulke = (mevcut_radar or {}).get("ulke") or _ulke_tahmin_et(domain, birlesik_metin)
+    detay = _teknik_detay_cikar(tahmini_alan, birlesik_metin, osint, ulke)
+
+    # Radarda mevcut kayıt varsa doğrulanmış alanları önceliklendir
+    if mevcut_radar:
+        saha_mr = mevcut_radar.get("saha") or {}
+        mim_mr = mevcut_radar.get("mimari") or {}
+        fon_mr = mevcut_radar.get("fon") or {}
+        detay["atex_iecex"] = saha_mr.get("atex_iecex") or detay["atex_iecex"]
+        detay["sertifika_detay"] = saha_mr.get("sertifika_detay") or detay["sertifika_detay"]
+        detay["ip_sicaklik"] = saha_mr.get("ip_sicaklik") or detay["ip_sicaklik"]
+        detay["haberlesme"] = saha_mr.get("haberlesme") or detay["haberlesme"]
+        detay["deployment"] = mim_mr.get("deployment") or detay["deployment"]
+        detay["veri_lokasyonu"] = mim_mr.get("veri_lokasyonu") or detay["veri_lokasyonu"]
+        detay["entegrasyonlar"] = mim_mr.get("entegrasyonlar") or detay["entegrasyonlar"]
+        detay["fon_toplam"] = fon_mr.get("toplam") or detay["fon_toplam"]
+        detay["son_tur"] = fon_mr.get("son_tur") or detay["son_tur"]
+        detay["yatirimcilar"] = fon_mr.get("yatirimcilar") or detay["yatirimcilar"]
+        detay["alt_alan"] = mevcut_radar.get("alt_alan") or detay["alt_alan"]
+        detay["trl"] = mevcut_radar.get("trl") or detay["trl"]
+        detay["kurulus_yili"] = str(mevcut_radar.get("kurulus_yili") or detay["kurulus_yili"])
+        detay["calisan"] = str(mevcut_radar.get("calisan") or detay["calisan"])
+        detay["tr_partner"] = mevcut_radar.get("tr_partner") or detay["tr_partner"]
+        detay["fiyat_bilgisi"] = mevcut_radar.get("fiyat_bilgisi") or detay["fiyat_bilgisi"]
+        aciklama = mevcut_radar.get("ozet") or aciklama
+
+    if not aciklama and mevcut_portfoy:
+        aciklama = f"{mevcut_portfoy.get('ozet', '')} (Portföy Aşaması: {mevcut_portfoy.get('asama', '')})".strip()
+    if not aciklama:
+        aciklama = f"{tahmini_ad}, {radar.ALAN_ETIKET.get(tahmini_alan, tahmini_alan)} alanında endüstriyel çözüm sunan ({ulke}) teknoloji adayıdır."
+
+    atex_var = detay["atex_iecex"] == "Var"
+    ref_say = len(sinyaller.get("rafineri_musteri", []))
+    mim_say = len(sinyaller.get("mimari_ot", []))
+    guv_say = len(sinyaller.get("guvenlik", []))
+
+    if mevcut_radar and mevcut_radar.get("puanlar"):
+        tahmini_puanlar = dict(mevcut_radar["puanlar"])
+        tahmini_gerekceler = dict(mevcut_radar.get("puan_gerekceleri") or {})
+    else:
+        tahmini_puanlar = {
+            "use_case_uyumu": 4 if (ref_say >= 1 or mim_say >= 2 or mevcut_portfoy) else 3,
+            "referans_kanit": 4 if ref_say >= 2 else (3 if ref_say == 1 else 2),
+            "saha_uygunlugu": 5 if atex_var else (4 if tahmini_alan in ("ot-siber", "ai-analitik") and detay["onprem_var"] else (3 if sinyaller.get("sertifika_saha") else 2)),
+            "veri_guvenligi": 4 if (detay["onprem_var"] or guv_say >= 1) else 3,
+            "olgunluk": 4 if (ref_say >= 1 and mim_say >= 1) else 3,
+            "sirket_sagligi": 4 if osint_skor >= 80 else (3 if osint_skor >= 60 else 2),
+            "ticari_uygulanabilirlik": 3,
+        }
+        tahmini_gerekceler = {
+            "use_case_uyumu": f"Otomatik taramada {radar.ALAN_ETIKET.get(tahmini_alan)} alanında {ref_say} referans ve {mim_say} OT mimari sinyali yakalandı.",
+            "referans_kanit": f"Web/metin taramasında {ref_say} rafineri veya büyük sanayi referans sinyali görüldü.",
+            "saha_uygunlugu": f"ATEX/IECEx durumu: {detay['atex_iecex']} ({detay['sertifika_detay']}).",
+            "veri_guvenligi": f"Mimari: {detay['deployment']}.",
+            "olgunluk": f"TRL tahmini: {detay['trl']}.",
+            "sirket_sagligi": f"Flowsint KoçDiligence OSINT ön-skoru: {osint_skor}/100.",
+            "ticari_uygulanabilirlik": detay["fiyat_bilgisi"],
+        }
+
+    # Kırmızı bayraklar & Açık sorular
+    if mevcut_radar:
+        bayraklar = [
+            ("[KRİTİK] " if b.get("kritik") else "") + b.get("bayrak", "")
+            for b in (mevcut_radar.get("kirmizi_bayraklar") or [])
+        ]
+        doubt_sorular = list(mevcut_radar.get("acik_sorular") or [])
+        use_cases = list(mevcut_radar.get("tupras_use_case") or ALAN_USE_CASE_SABLON.get(tahmini_alan, []))
+    else:
+        bayraklar = []
+        if tahmini_alan in ("robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge") and not atex_var:
+            bayraklar.append("[KRİTİK] Web taramasında ATEX / IECEx Zone 1-2 sertifikası doğrulanamadı; proses sahasına giremez.")
+        if detay["cloud_var"] and not detay["onprem_var"]:
+            bayraklar.append("Çözüm bulut/SaaS ağırlıklı görünüyor; Tüpraş OT verisi için on-prem veya kapalı devre kurulum şart koşulmalı.")
+        if ulke not in ("Türkiye", "Belirsiz (İlk görüşmede teyit)") and "teyit" in detay["tr_partner"].lower():
+            bayraklar.append("Türkiye yerel entegratör / bakım desteği ilk görüşmede netleştirilmelidir.")
+
+        doubt_sorular = [
+            "ATEX / IECEx Zone 1 veya Zone 2 sertifika numarası ve batarya/aksesuar sertifikasyonu resmi olarak paylaşılabiliyor mu?" if tahmini_alan != "ot-siber" else "Sistem üretim OT trafiğine %100 pasif (SPAN/TAP) olarak bağlanıp 0 paket enjeksiyonu garantisi veriyor mu?",
+            "Çözüm Tüpraş veri merkezi içinde %100 on-prem / air-gapped çalışabiliyor mu? Dış buluta telemetry gönderiyor mu?",
+            "10.000 - 30.000 EUR PoC bütçesi (donanım/lojistik/kurulum dahil) ile dar kapsamlı bir pilot yapılabiliyor mu?",
+        ]
+        if ref_say == 0:
+            doubt_sorular.append("Küresel veya bölgesel bir rafineri / petrokimya tesisinde doğrulanmış referans verisi istenecek.")
+        use_cases = list(ALAN_USE_CASE_SABLON.get(tahmini_alan, []))
+
+    # Fincept CVC tahmini
+    temp_rec = {
+        "ad": tahmini_ad,
+        "alan": tahmini_alan,
+        "saha": {"atex_iecex": detay["atex_iecex"]},
+        "puanlar": tahmini_puanlar,
+        "fon": {"toplam": detay["fon_toplam"], "son_tur": detay["son_tur"], "yatirimcilar": detay["yatirimcilar"]},
+        "fiyat_bilgisi": detay["fiyat_bilgisi"],
+        "referanslar": [{"musteri": b["anahtar"]} for b in sinyaller.get("rafineri_musteri", [])],
+    }
+    if mevcut_radar and (mevcut_radar.get("fincept") or {}).get("tupras_ventures"):
+        tv_cvc = mevcut_radar["fincept"]["tupras_ventures"]
+    else:
+        cvc_sinif = fincept_intel.yatirimci_siniflandir(detay["yatirimcilar"], temp_rec["referanslar"])
+        tv_cvc = fincept_intel.tupras_ventures_cvc_hesapla(temp_rec, cvc_sinif)
+
+    poc_skor_val = radar.skor_hesapla(tahmini_puanlar)
+    bayrak_objs = [{"bayrak": x.replace("[KRİTİK]", "").strip(), "kritik": "[KRİTİK]" in x} for x in bayraklar]
+    oneri_val = radar.oneri_hesapla(poc_skor_val, bayrak_objs)
+
+    uzman_yorumu = (
+        mevcut_radar.get("uzman_yorumu")
+        if mevcut_radar and mevcut_radar.get("uzman_yorumu")
+        else uzman_yorumu_uret(
+            ad=tahmini_ad,
+            alan=tahmini_alan,
+            skor=poc_skor_val,
+            oneri=oneri_val,
+            cvc_skor=tv_cvc.get("cvc_skor", 60.0),
+            cvc_karar=tv_cvc.get("karar", ""),
+            saha={"atex_iecex": detay["atex_iecex"], "sertifika_detay": detay["sertifika_detay"]},
+            mimari={"deployment": detay["deployment"], "entegrasyonlar": detay["entegrasyonlar"]},
+            fon={"toplam": detay["fon_toplam"], "son_tur": detay["son_tur"], "yatirimcilar": detay["yatirimcilar"]},
+            ic_eslesmeler=ic_eslesmeler,
+            osint_skor=osint_skor,
+        )
+    )
+
+    prefill = {
+        "ad": mevcut_radar["ad"] if mevcut_radar else tahmini_ad,
+        "web": mevcut_radar["web"] if mevcut_radar else temiz_url,
+        "alan": tahmini_alan,
+        "ulke": ulke,
+        "alt_alan": detay["alt_alan"],
+        "trl": detay["trl"],
+        "kurulus_yili": detay["kurulus_yili"],
+        "calisan": detay["calisan"],
+        "ozet": aciklama,
+        "tupras_use_case": use_cases,
+        "atex_iecex": detay["atex_iecex"],
+        "sertifika_detay": detay["sertifika_detay"],
+        "ip_sicaklik": detay["ip_sicaklik"],
+        "haberlesme": detay["haberlesme"],
+        "deployment": detay["deployment"],
+        "veri_lokasyonu": detay["veri_lokasyonu"],
+        "entegrasyonlar": detay["entegrasyonlar"],
+        "fon_toplam": detay["fon_toplam"],
+        "son_tur": detay["son_tur"],
+        "yatirimcilar": detay["yatirimcilar"],
+        "tr_partner": detay["tr_partner"],
+        "fiyat_bilgisi": detay["fiyat_bilgisi"],
+        "kirmizi_bayraklar": bayraklar,
+        "acik_sorular": doubt_sorular,
+        "puanlar": tahmini_puanlar,
+        "puan_gerekceleri": tahmini_gerekceler,
+        "cvc_puanlar": tv_cvc.get("kriter_puanlari", {}),
+        "guven": (mevcut_radar or {}).get("guven") or ("Yüksek" if ok_count_hint(cekilen_sayfalar) >= 2 and toplam_sinyal >= 3 else "Orta"),
+        "notlar": (mevcut_radar or {}).get("notlar") or "",
+    }
+
+    return {
+        "ad": prefill["ad"],
+        "url": prefill["web"],
+        "domain": domain,
+        "baslik": baslik,
+        "aciklama": aciklama,
+        "tahmini_alan": tahmini_alan,
+        "atex_tahmin": detay["atex_iecex"],
+        "cekilen_sayfalar": [
+            {"url": s["url"], "status": s["status"], "ok": s["ok"], "error": s.get("error", "")}
+            for s in cekilen_sayfalar
+        ],
+        "toplam_sinyal": toplam_sinyal,
+        "sinyaller": sinyaller,
+        "osint": osint,
+        "tahmini_puanlar": tahmini_puanlar,
+        "doubt_sorular": doubt_sorular,
+        "ic_eslesmeler": ic_eslesmeler,
+        "ilgili_aksiyonlar": ilgili_aksiyonlar,
+        "engellenen_uyari": engellenen_uyari,
+        "prefill": prefill,
+        "uzman_yorumu": uzman_yorumu,
+    }
+
+
+def ok_count_hint(pages: list) -> int:
+    return sum(1 for p in pages if p.get("ok"))
+
+
+def cvc_manuel_hesapla(base_cvc: dict, manuel_puanlar: dict | None) -> dict:
+    """Fincept tabanlı 5 CVC kriterini kullanıcının Stüdyo slider'ları ile günceller."""
+    sonuc = dict(base_cvc)
+    p = dict(sonuc.get("kriter_puanlari") or {})
+    if manuel_puanlar:
+        for k in (
+            "asama_degerleme_uyumu",
+            "stratejik_sinerji",
+            "sendikasyon_kalitesi",
+            "teknolojik_hendek_moat",
+            "cikis_exit_potansiyeli",
+        ):
+            if k in manuel_puanlar:
+                try:
+                    p[k] = max(1, min(5, int(manuel_puanlar[k])))
+                except Exception:
+                    pass
+    cvc_skor = round(
+        (
+            p.get("asama_degerleme_uyumu", 3) * 25
+            + p.get("stratejik_sinerji", 3) * 25
+            + p.get("sendikasyon_kalitesi", 3) * 20
+            + p.get("teknolojik_hendek_moat", 3) * 15
+            + p.get("cikis_exit_potansiyeli", 3) * 15
+        )
+        / 5.0,
+        1,
+    )
+    sonuc["kriter_puanlari"] = p
+    sonuc["cvc_skor"] = cvc_skor
+    p_stage = p.get("asama_degerleme_uyumu", 3)
+    if p_stage <= 1:
+        sonuc["karar"] = "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)"
+    elif cvc_skor >= 80 and p_stage >= 4:
+        sonuc["karar"] = "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)"
+    elif cvc_skor >= 68:
+        sonuc["karar"] = "👀 Stratejik İzleme / Follow-on Adayı"
+    else:
+        sonuc["karar"] = "⏸️ Yatırıma Uygun Değil"
+    return sonuc
+
+
+def portfoy_csv_yaz(satirlar: list[dict]):
+    radar.PORTFOY.parent.mkdir(parents=True, exist_ok=True)
+    with radar.PORTFOY.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=PORTFOY_KOLONLAR, delimiter=";")
+        writer.writeheader()
+        for row in satirlar:
+            writer.writerow({k: (row.get(k) or "").strip() for k in PORTFOY_KOLONLAR})
+
+
+class RadarHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format: str, *args):
+        # Konsol gürültüsünü temiz tut
+        sys.stderr.write(f"[WebApp] {self.address_string()} - {format % args}\n")
+
+    def _send_bytes(self, status: int, content_type: str, data: bytes, extra_headers: dict | None = None):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_json(self, status: int, payload: dict):
+        body = json.dumps(
+            payload,
+            ensure_ascii=False,
+            default=lambda o: sorted(list(o)) if isinstance(o, set) else str(o),
+        ).encode("utf-8")
+        self._send_bytes(status, "application/json; charset=utf-8", body)
+
+    def _read_json(self) -> dict:
+        length = int(self.headers.get("Content-Length") or "0")
+        if length <= 0:
+            return {}
+        raw = self.rfile.read(min(length, 2_000_000))
+        return json.loads(raw.decode("utf-8"))
+
+    def do_OPTIONS(self):
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urllib.parse.urlparse(self.path)
+        yol = parsed.path
+
+        statik_harita = {
+            "/": ("index.html", "text/html; charset=utf-8"),
+            "/index.html": ("index.html", "text/html; charset=utf-8"),
+            "/radar": ("radar.html", "text/html; charset=utf-8"),
+            "/radar.html": ("radar.html", "text/html; charset=utf-8"),
+            "/takip": ("takip.html", "text/html; charset=utf-8"),
+            "/takip.html": ("takip.html", "text/html; charset=utf-8"),
+            "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+        }
+        if yol in statik_harita:
+            dosya_adi, ctype = statik_harita[yol]
+            dosya = WEB_DIR / dosya_adi
+            if not dosya.exists():
+                self._send_json(404, {"ok": False, "error": f"web/{dosya_adi} bulunamadı"})
+                return
+            self._send_bytes(200, ctype, dosya.read_bytes())
+            return
+
+        if yol == "/api/state":
+            try:
+                db = radar.db_yukle()
+                portfoy = radar.portfoy_yukle()
+                takip = takip_yukle()
+                osint = osint_hepsini_yukle()
+                kayitlar = db.get("kayitlar", {})
+                for slug_k, rec in kayitlar.items():
+                    if not rec.get("uzman_yorumu"):
+                        tv = ((rec.get("fincept") or {}).get("tupras_ventures")) or {}
+                        os_rec = osint.get(slug_k) or {}
+                        os_sk = (os_rec.get("degerlendirme") or {}).get("skor")
+                        rec["uzman_yorumu"] = uzman_yorumu_uret(
+                            ad=rec.get("ad", slug_k),
+                            alan=rec.get("alan", "ai-analitik"),
+                            skor=rec.get("skor", 0),
+                            oneri=rec.get("oneri", ""),
+                            cvc_skor=tv.get("cvc_skor", 60.0),
+                            cvc_karar=tv.get("karar", ""),
+                            saha=rec.get("saha") or {},
+                            mimari=rec.get("mimari") or {},
+                            fon=rec.get("fon") or {},
+                            ic_eslesmeler=[],
+                            portfoy_list=portfoy,
+                            osint_skor=os_sk,
+                        )
+                try:
+                    cvc_adaylari = fincept_intel.portfoydeki_cvc_adaylarini_tara()
+                except Exception:
+                    cvc_adaylari = []
+                payload = {
+                    "ok": True,
+                    "radar": kayitlar,
+                    "portfoy": portfoy,
+                    "takip": takip,
+                    "osint": osint,
+                    "alanlar": radar.ALAN_ETIKET,
+                    "kriterler": radar.KRITER_AD,
+                    "agirliklar": radar.AGIRLIKLAR,
+                    "atex_degerler": sorted(list(radar.ATEX_DEGERLER)),
+                    "tupras_ventures_portfoy": fincept_intel.TUPRAS_VENTURES_PORTFOY,
+                    "portfoy_cvc_adaylari": cvc_adaylari,
+                    "csv_dosya": son_csv_bul(),
+                    "sunucu_saati": dt.datetime.now().isoformat(timespec="seconds"),
+                }
+                self._send_json(200, payload)
+            except Exception as e:
+                traceback.print_exc()
+                self._send_json(500, {"ok": False, "error": str(e)})
+            return
+
+        if yol == "/api/download/csv":
+            csv_name = son_csv_bul()
+            if not csv_name:
+                self._send_json(404, {"ok": False, "error": "Henüz üretilmiş CSV yok"})
+                return
+            dosya = KOK / "raporlar" / csv_name
+            self._send_bytes(
+                200,
+                "text/csv; charset=utf-8",
+                dosya.read_bytes(),
+                {"Content-Disposition": f'attachment; filename="{csv_name}"'},
+            )
+            return
+
+        if yol.startswith("/api/onepager/"):
+            slug = radar.slugify(urllib.parse.unquote(yol[len("/api/onepager/"):]))
+            op_file = KOK / "raporlar" / "onepager" / f"{slug}.md"
+            osint_file = KOK / "raporlar" / "osint" / f"{slug}_osint.md"
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "slug": slug,
+                    "onepager_md": op_file.read_text(encoding="utf-8") if op_file.exists() else "",
+                    "osint_md": osint_file.read_text(encoding="utf-8") if osint_file.exists() else "",
+                },
+            )
+            return
+
+        self._send_json(404, {"ok": False, "error": f"Bilinmeyen uç nokta: {yol}"})
+
+    def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        yol = parsed.path
+
+        try:
+            body = self._read_json()
+        except Exception as e:
+            self._send_json(400, {"ok": False, "error": f"Geçersiz JSON: {e}"})
+            return
+
+        try:
+            if yol == "/api/scout":
+                url = body.get("url", "")
+                ad = body.get("ad", "")
+                pasted_text = body.get("pasted_text", "")
+                if not url:
+                    self._send_json(400, {"ok": False, "error": "URL alanı boş olamaz"})
+                    return
+                res = otomatik_scout_analizi(url, ad, pasted_text=pasted_text)
+                self._send_json(200, {"ok": True, "scout": res})
+                return
+
+            if yol == "/api/expert_opinion":
+                ad = (body.get("ad") or "Startup").strip()
+                alan = body.get("alan") if body.get("alan") in radar.ALANLAR else "ai-analitik"
+                puanlar = body.get("puanlar") or {c: 3 for c in radar.AGIRLIKLAR}
+                skor_v = radar.skor_hesapla({c: max(1, min(5, int(puanlar.get(c, 3)))) for c in radar.AGIRLIKLAR})
+                bayraklar_v = body.get("kirmizi_bayraklar") or []
+                oneri_v = radar.oneri_hesapla(skor_v, bayraklar_v)
+                cvc_p = body.get("cvc_puanlar") or {}
+                cvc_v = cvc_manuel_hesapla({"kriter_puanlari": cvc_p}, cvc_p)
+                slug_k = radar.slugify(ad)
+                os_rec = osint_hepsini_yukle().get(slug_k) or {}
+                os_sk = (os_rec.get("degerlendirme") or {}).get("skor")
+                yorum = uzman_yorumu_uret(
+                    ad=ad,
+                    alan=alan,
+                    skor=skor_v,
+                    oneri=oneri_v,
+                    cvc_skor=cvc_v["cvc_skor"],
+                    cvc_karar=cvc_v["karar"],
+                    saha=body.get("saha") or {},
+                    mimari=body.get("mimari") or {},
+                    fon=body.get("fon") or {},
+                    ic_eslesmeler=[],
+                    osint_skor=os_sk,
+                )
+                self._send_json(200, {"ok": True, "uzman_yorumu": yorum})
+                return
+
+            if yol == "/api/radar/save":
+                self._handle_radar_save(body)
+                return
+
+            if yol == "/api/aksiyon/save":
+                self._handle_aksiyon_save(body)
+                return
+
+            if yol == "/api/poc/save":
+                self._handle_poc_save(body)
+                return
+
+            if yol == "/api/portfoy/save":
+                self._handle_portfoy_save(body)
+                return
+
+            if yol == "/api/not/add":
+                self._handle_not_add(body)
+                return
+
+            self._send_json(404, {"ok": False, "error": f"Bilinmeyen uç nokta: {yol}"})
+        except ValueError as ve:
+            self._send_json(400, {"ok": False, "error": str(ve)})
+        except Exception as e:
+            traceback.print_exc()
+            self._send_json(500, {"ok": False, "error": str(e)})
+
+    def _handle_radar_save(self, k: dict):
+        ad = (k.get("ad") or "").strip()
+        if not ad:
+            raise ValueError("Startup adı ('ad') zorunludur.")
+
+        slug = radar.slugify(ad)
+        db = radar.db_yukle()
+        mevcut = db.get("kayitlar", {}).get(slug, {})
+
+        puanlar = {}
+        for crit in radar.AGIRLIKLAR:
+            raw_v = (k.get("puanlar") or {}).get(crit, mevcut.get("puanlar", {}).get(crit, 3))
+            puanlar[crit] = max(1, min(5, int(raw_v)))
+
+        gerekceler = dict(mevcut.get("puan_gerekceleri") or {})
+        for crit in radar.AGIRLIKLAR:
+            g = (k.get("puan_gerekceleri") or {}).get(crit)
+            if g is not None and str(g).strip():
+                gerekceler[crit] = str(g).strip()
+            elif crit not in gerekceler or not gerekceler[crit]:
+                gerekceler[crit] = "Web Komuta Merkezi Stüdyosu üzerinden değerlendirildi."
+
+        kaynaklar = k.get("kaynaklar") or mevcut.get("kaynaklar") or []
+        web_url = guvenli_url_dogrula(k.get("web") or mevcut.get("web") or "") or (k.get("web") or "")
+        if not kaynaklar and web_url:
+            kaynaklar = [
+                {
+                    "url": web_url,
+                    "baslik": f"{ad} Resmi Web Sitesi",
+                    "tier": "Birincil",
+                    "tarih": dt.date.today().isoformat(),
+                }
+            ]
+
+        saha_in = k.get("saha") or {}
+        saha_old = mevcut.get("saha") or {}
+        saha = {
+            "atex_iecex": saha_in.get("atex_iecex") or saha_old.get("atex_iecex") or "Belirsiz",
+            "sertifika_detay": saha_in.get("sertifika_detay") or saha_old.get("sertifika_detay") or "Doğrulama bekleniyor",
+            "ip_sicaklik": saha_in.get("ip_sicaklik") or saha_old.get("ip_sicaklik") or "Belirtilmedi",
+            "haberlesme": saha_in.get("haberlesme") or saha_old.get("haberlesme") or "Belirtilmedi",
+        }
+
+        mim_in = k.get("mimari") or {}
+        mim_old = mevcut.get("mimari") or {}
+        mimari = {
+            "deployment": mim_in.get("deployment")
+            or mim_old.get("deployment")
+            or "On-prem / hibrit teyit bekliyor",
+            "veri_lokasyonu": mim_in.get("veri_lokasyonu")
+            or mim_old.get("veri_lokasyonu")
+            or "Müşteri rafineri içi tercih edilir",
+            "entegrasyonlar": mim_in.get("entegrasyonlar")
+            or mim_old.get("entegrasyonlar")
+            or "REST / OPC UA",
+        }
+
+        bayraklar = k.get("kirmizi_bayraklar")
+        if bayraklar is None:
+            bayraklar = mevcut.get("kirmizi_bayraklar") or []
+
+        use_cases = k.get("tupras_use_case")
+        if isinstance(use_cases, str):
+            use_cases = [s.strip() for s in use_cases.splitlines() if s.strip()]
+        if not use_cases:
+            use_cases = mevcut.get("tupras_use_case") or ["Tüpraş saha kullanım senaryosu detaylandırılacak"]
+
+        acik_sorular = k.get("acik_sorular")
+        if isinstance(acik_sorular, str):
+            acik_sorular = [s.strip() for s in acik_sorular.splitlines() if s.strip()]
+        if acik_sorular is None:
+            acik_sorular = mevcut.get("acik_sorular") or []
+
+        fon_in = k.get("fon") or mevcut.get("fon") or {}
+        if isinstance(fon_in.get("yatirimcilar"), str):
+            y_list = [x.strip() for x in fon_in["yatirimcilar"].split(",") if x.strip()]
+        else:
+            y_list = fon_in.get("yatirimcilar") or []
+
+        kayit = {
+            "ad": ad,
+            "web": web_url,
+            "ulke": (k.get("ulke") or mevcut.get("ulke") or "Bilinmiyor").strip(),
+            "kurulus_yili": k.get("kurulus_yili") or mevcut.get("kurulus_yili") or "",
+            "calisan": k.get("calisan") or mevcut.get("calisan") or "",
+            "tip": k.get("tip") or mevcut.get("tip") or "Startup / Scale-up",
+            "alan": k.get("alan") if k.get("alan") in radar.ALANLAR else (mevcut.get("alan") or "ai-analitik"),
+            "alt_alan": k.get("alt_alan") or mevcut.get("alt_alan") or "",
+            "ozet": (k.get("ozet") or mevcut.get("ozet") or f"{ad} endüstriyel çözüm aday kaydı.").strip(),
+            "tupras_use_case": use_cases,
+            "referanslar": k.get("referanslar") if k.get("referanslar") is not None else (mevcut.get("referanslar") or []),
+            "saha": saha,
+            "mimari": mimari,
+            "fon": {
+                "toplam": fon_in.get("toplam", ""),
+                "son_tur": fon_in.get("son_tur", ""),
+                "yatirimcilar": y_list,
+            },
+            "trl": k.get("trl") or mevcut.get("trl") or "TRL 7-8",
+            "tr_partner": k.get("tr_partner") or mevcut.get("tr_partner") or "Doğrulama bekliyor",
+            "fiyat_bilgisi": k.get("fiyat_bilgisi") or mevcut.get("fiyat_bilgisi") or "PoC teklifi istenecek",
+            "puanlar": puanlar,
+            "puan_gerekceleri": gerekceler,
+            "kirmizi_bayraklar": bayraklar,
+            "acik_sorular": acik_sorular,
+            "kaynaklar": kaynaklar,
+            "guven": k.get("guven") or mevcut.get("guven") or "Orta",
+            "tarama_tarihi": k.get("tarama_tarihi") or dt.date.today().isoformat(),
+            "notlar": k.get("notlar") if k.get("notlar") is not None else mevcut.get("notlar", ""),
+        }
+
+        hatalar, uyarilar = radar.dogrula(kayit)
+        if hatalar:
+            raise ValueError("Şema doğrulama hatası: " + " | ".join(hatalar))
+
+        kayit["skor"] = radar.skor_hesapla(kayit["puanlar"])
+        kayit["oneri"] = radar.oneri_hesapla(kayit["skor"], kayit["kirmizi_bayraklar"])
+        eslesmeler = radar.eslesme_bul(kayit["ad"])
+        kayit["portfoyde"] = any(e[0] == "portföy" for e in eslesmeler)
+
+        # Fincept Dual-Lens hesapla (Open Innovation TCO + Tüpraş Ventures CVC)
+        cvc_sinif = fincept_intel.yatirimci_siniflandir(
+            kayit["fon"].get("yatirimcilar", []), kayit.get("referanslar", [])
+        )
+        poc_tco = fincept_intel.poc_tco_hesapla(kayit)
+        tv_cvc = fincept_intel.tupras_ventures_cvc_hesapla(kayit, cvc_sinif)
+        if k.get("cvc_puanlar"):
+            tv_cvc = cvc_manuel_hesapla(tv_cvc, k["cvc_puanlar"])
+        kayit["fincept"] = {
+            "guncelleme_tarihi": dt.date.today().isoformat(),
+            "yatirimci_sinif": cvc_sinif,
+            "poc_tco": poc_tco,
+            "tupras_ventures": tv_cvc,
+        }
+
+        os_rec = osint_hepsini_yukle().get(slug) or {}
+        os_sk = (os_rec.get("degerlendirme") or {}).get("skor")
+        otomatik_yorum = uzman_yorumu_uret(
+            ad=kayit["ad"],
+            alan=kayit["alan"],
+            skor=kayit["skor"],
+            oneri=kayit["oneri"],
+            cvc_skor=tv_cvc["cvc_skor"],
+            cvc_karar=tv_cvc["karar"],
+            saha=kayit["saha"],
+            mimari=kayit["mimari"],
+            fon=kayit["fon"],
+            ic_eslesmeler=[],
+            osint_skor=os_sk,
+        )
+        if isinstance(k.get("uzman_yorumu"), dict) and k["uzman_yorumu"].get("ozet_gorus"):
+            merged_y = dict(otomatik_yorum)
+            merged_y.update({x: v for x, v in k["uzman_yorumu"].items() if v})
+            kayit["uzman_yorumu"] = merged_y
+        else:
+            kayit["uzman_yorumu"] = otomatik_yorum
+
+        db.setdefault("kayitlar", {})[slug] = kayit
+        radar.db_kaydet(db)
+
+        GELEN_DIR.mkdir(parents=True, exist_ok=True)
+        (GELEN_DIR / f"{slug}.json").write_text(
+            json.dumps(kayit, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+        try:
+            radar.cmd_onepager(argparse.Namespace(ad=kayit["ad"]))
+            radar.cmd_export(argparse.Namespace())
+        except Exception as e:
+            uyarilar.append(f"Rapor çıktısı üretilirken uyarı: {e}")
+
+        # Değişiklik günlüğüne kaydet
+        takip = takip_yukle()
+        takip.setdefault("degisiklik_gunlugu", []).insert(
+            0,
+            {
+                "id": f"log-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}",
+                "sirket": ad,
+                "degisiklik": "Radar Güncellendi" if mevcut else "Radara Eklendi",
+                "onceki_ozet": f"Önceki PoC: {mevcut.get('skor', '-')}" if mevcut else "Yeni tarama",
+                "guncel_ozet": f"PoC Skor: {kayit['skor']}/100 ({kayit['oneri']}) | CVC: {tv_cvc['cvc_skor']}/100",
+                "tarih": dt.date.today().isoformat(),
+                "kanit_url": web_url,
+            },
+        )
+        takip_kaydet(takip)
+
+        self._send_json(
+            200,
+            {
+                "ok": True,
+                "slug": slug,
+                "kayit": kayit,
+                "uyarilar": uyarilar,
+            },
+        )
+
+    def _handle_aksiyon_save(self, body: dict):
+        takip = takip_yukle()
+        aksiyonlar = takip.setdefault("aksiyonlar", [])
+        aks_id = (body.get("id") or "").strip()
+
+        hedef = None
+        for a in aksiyonlar:
+            if aks_id and a.get("id") == aks_id:
+                hedef = a
+                break
+
+        bugun = dt.date.today().isoformat()
+        if hedef is None:
+            yeni_no = len(aksiyonlar) + 1
+            hedef = {
+                "id": aks_id or f"aks-{yeni_no:03d}-{dt.datetime.now().strftime('%H%M%S')}",
+                "sirket": (body.get("sirket") or "Genel").strip(),
+                "aksiyon": (body.get("aksiyon") or "").strip(),
+                "neden_simdi": (body.get("neden_simdi") or "").strip(),
+                "oneri_hedef": (body.get("oneri_hedef") or bugun).strip(),
+                "kalan_gun": body.get("kalan_gun", 0),
+                "oncelik": (body.get("oncelik") or "Orta").strip(),
+                "durum": (body.get("durum") or "Açık").strip(),
+                "kaynak_tarihi": (body.get("kaynak_tarihi") or bugun).strip(),
+                "kanit_url": (body.get("kanit_url") or "").strip(),
+                "kisisel_not": (body.get("kisisel_not") or "").strip(),
+                "tamamlandi": bool(body.get("tamamlandi", False)),
+            }
+            if not hedef["aksiyon"]:
+                raise ValueError("Aksiyon açıklaması boş olamaz.")
+            aksiyonlar.insert(0, hedef)
+            olay = "Aksiyon Eklendi"
+        else:
+            for alan in (
+                "sirket",
+                "aksiyon",
+                "neden_simdi",
+                "oneri_hedef",
+                "oncelik",
+                "durum",
+                "kanit_url",
+                "kisisel_not",
+            ):
+                if alan in body and body[alan] is not None:
+                    hedef[alan] = str(body[alan]).strip()
+            if "kalan_gun" in body:
+                hedef["kalan_gun"] = body["kalan_gun"]
+            if "tamamlandi" in body:
+                hedef["tamamlandi"] = bool(body["tamamlandi"])
+                if hedef["tamamlandi"] and "tamamlandı" not in (hedef.get("durum") or "").lower():
+                    hedef["durum"] = "Tamamlandı"
+            olay = "Aksiyon Tamamlandı" if hedef.get("tamamlandi") else "Aksiyon Güncellendi"
+
+        takip.setdefault("degisiklik_gunlugu", []).insert(
+            0,
+            {
+                "id": f"log-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}",
+                "sirket": hedef["sirket"],
+                "degisiklik": olay,
+                "onceki_ozet": "",
+                "guncel_ozet": f"[{hedef['oncelik']}] {hedef['aksiyon'][:160]}",
+                "tarih": bugun,
+                "kanit_url": hedef.get("kanit_url", ""),
+            },
+        )
+        takip_kaydet(takip)
+        self._send_json(200, {"ok": True, "aksiyon": hedef})
+
+    def _handle_poc_save(self, body: dict):
+        takip = takip_yukle()
+        sozlesmeler = takip.setdefault("poc_sozlesmeler", [])
+        poc_id = (body.get("id") or "").strip()
+        sirket = (body.get("sirket") or "").strip()
+
+        hedef = None
+        for row in sozlesmeler:
+            if (poc_id and row.get("id") == poc_id) or (
+                sirket and row.get("sirket", "").lower() == sirket.lower()
+            ):
+                hedef = row
+                break
+
+        if hedef is None:
+            if not sirket:
+                raise ValueError("Şirket adı zorunludur.")
+            hedef = {
+                "id": poc_id or f"poc-{len(sozlesmeler)+1:03d}",
+                "sirket": sirket,
+                "nda_durumu": body.get("nda_durumu", "Açık / Başlatılmadı"),
+                "nda_tarihi": body.get("nda_tarihi", ""),
+                "poc_durumu": body.get("poc_durumu", "Başlatılmadı"),
+                "poc_tarihi": body.get("poc_tarihi", ""),
+                "dosya_yolu": body.get("dosya_yolu", ""),
+                "acik_eksik": body.get("acik_eksik", ""),
+                "son_dogrulama": dt.date.today().isoformat(),
+                "kanit_url": body.get("kanit_url", ""),
+                "not": body.get("not", ""),
+            }
+            sozlesmeler.append(hedef)
+        else:
+            for alan in (
+                "sirket",
+                "nda_durumu",
+                "nda_tarihi",
+                "poc_durumu",
+                "poc_tarihi",
+                "dosya_yolu",
+                "acik_eksik",
+                "son_dogrulama",
+                "kanit_url",
+                "not",
+            ):
+                if alan in body and body[alan] is not None:
+                    hedef[alan] = str(body[alan]).strip()
+
+        takip_kaydet(takip)
+        self._send_json(200, {"ok": True, "poc": hedef})
+
+    def _handle_portfoy_save(self, body: dict):
+        ad = (body.get("ad") or "").strip()
+        if not ad:
+            raise ValueError("Şirket adı zorunludur.")
+        yeni_asama = (body.get("asama") or "Yeni sinyal / İlk temas").strip()
+        yeni_alan = (body.get("alan") or "ai-analitik").strip()
+        yeni_ozet = (body.get("ozet") or "").strip()
+        diger_adlar = (body.get("diger_adlar") or "").strip()
+
+        satirlar = radar.portfoy_yukle()
+        bulunan = None
+        for r in satirlar:
+            if r.get("ad", "").strip().lower() == ad.lower():
+                bulunan = r
+                break
+
+        onceki_asama = ""
+        if bulunan is not None:
+            onceki_asama = bulunan.get("asama", "")
+            bulunan["asama"] = yeni_asama
+            if "alan" in body and yeni_alan in radar.ALANLAR:
+                bulunan["alan"] = yeni_alan
+            if "ozet" in body:
+                bulunan["ozet"] = yeni_ozet
+            if "diger_adlar" in body:
+                bulunan["diger_adlar"] = diger_adlar
+            kayit_row = bulunan
+        else:
+            kayit_row = {
+                "ad": ad,
+                "diger_adlar": diger_adlar,
+                "alan": yeni_alan if yeni_alan in radar.ALANLAR else "ai-analitik",
+                "asama": yeni_asama,
+                "ozet": yeni_ozet or "Komuta Merkezi üzerinden portföye eklendi.",
+            }
+            satirlar.append(kayit_row)
+
+        portfoy_csv_yaz(satirlar)
+
+        takip = takip_yukle()
+        takip.setdefault("degisiklik_gunlugu", []).insert(
+            0,
+            {
+                "id": f"log-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}",
+                "sirket": ad,
+                "degisiklik": "Portföy Aşaması Güncellendi" if bulunan else "Portföye Eklendi",
+                "onceki_ozet": onceki_asama or "-",
+                "guncel_ozet": f"Aşama: {kayit_row['asama']} | Alan: {kayit_row['alan']}",
+                "tarih": dt.date.today().isoformat(),
+                "kanit_url": "portfoy.csv",
+            },
+        )
+        takip_kaydet(takip)
+        self._send_json(200, {"ok": True, "portfoy_row": kayit_row})
+
+    def _handle_not_add(self, body: dict):
+        metin = (body.get("metin") or "").strip()
+        if not metin:
+            raise ValueError("Not metni boş olamaz.")
+        sirket = (body.get("sirket") or "Genel").strip()
+        etiket = (body.get("etiket") or "Toplantı Notu").strip()
+        takip = takip_yukle()
+        yeni_not = {
+            "id": f"not-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}",
+            "tarih": dt.date.today().isoformat(),
+            "sirket": sirket,
+            "etiket": etiket,
+            "metin": metin,
+        }
+        takip.setdefault("hizli_notlar", []).insert(0, yeni_not)
+        takip_kaydet(takip)
+        self._send_json(200, {"ok": True, "not": yeni_not})
+
+
+def sunucu_baslat(port: int = 8080, open_browser: bool = True):
+    host = "127.0.0.1"
+    server = ThreadingHTTPServer((host, port), RadarHandler)
+    url = f"http://{host}:{port}"
+    print(f"Tüpraş Startup Radar – Kişisel Komuta Merkezi çalışıyor: {url}")
+    print(f"Proje kökü: {KOK}")
+    if open_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:
+            pass
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nSunucu durduruluyor...")
+    finally:
+        server.server_close()
+
+
+def main():
+    p = argparse.ArgumentParser(description="Tüpraş Startup Radar Yerel Web Uygulaması")
+    p.add_argument("--port", type=int, default=8080, help="HTTP portu (varsayılan: 8080)")
+    p.add_argument("--no-open", action="store_true", help="Tarayıcıyı otomatik açma")
+    args = p.parse_args()
+    sunucu_baslat(port=args.port, open_browser=not args.no_open)
+
+
+if __name__ == "__main__":
+    main()

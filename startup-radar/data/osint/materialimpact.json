@@ -1,0 +1,60 @@
+{
+  "ad": "materialimpact",
+  "domain": "materialimpact.com",
+  "ulke": "-",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "materialimpact.com",
+    "aliases": [],
+    "ips": [
+      "35.232.42.216"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR2",
+    "subject_cn": "materialimpact.com",
+    "not_before": "Sep 11 03:48:53 2026 GMT",
+    "not_after": "Dec 10 03:48:52 2026 GMT",
+    "sans": [
+      "materialimpact.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2007-02-03",
+    "expiration_date": "2027-02-03",
+    "last_changed": "2026-01-19",
+    "registrar": "Squarespace Domains II LLC",
+    "status": [
+      "active"
+    ]
+  },
+  "subdomains": [
+    "materialimpact.com",
+    "www.materialimpact.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.materialimpact.com",
+    "server": "nginx",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 75,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "Domain köklü (2007-02-03 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
+    ]
+  }
+}

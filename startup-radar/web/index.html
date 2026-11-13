@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Araştır & Değerlendir – Tüpraş Startup Radar</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="brand">
+      <div class="brand-mark">TR</div>
+      <div>
+        <div class="brand-name">Tüpraş Startup Radar</div>
+        <div class="brand-tag">Yeni Teknoloji Araştırma & Değerlendirme Stüdyosu</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/" class="nav-link active">🔍 Startup Araştır & Değerlendir</a>
+      <a href="/radar.html" class="nav-link">🎯 Değerlendirilenler & Kıyaslama <span id="navRadarCount" class="badge b-teal"></span></a>
+      <a href="/takip.html" class="nav-link nav-link-secondary">📁 Geçmiş Portföy & Takip</a>
+      <a href="/api/download/csv" class="btn btn-sm" title="Radar CSV indir">⬇️ CSV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <div class="page-head">
+    <h1 class="page-title">Yeni Startup Araştır & Değerlendir</h1>
+    <p class="page-desc">Harici bir startup web adresini tarayın; ATEX/OT sinyallerini, Flowsint pasif OSINT ön-kontrolünü ve PoC / Tüpraş Ventures skorunu tek akışta çıkarın.</p>
+  </div>
+
+  <!-- BÖLÜM 1: ODAKLI ARAMA & TARAMA KUTUSU -->
+  <section class="card card-hero">
+    <div style="display:grid; grid-template-columns: 2fr 1.1fr auto; gap:12px; align-items:end;">
+      <div>
+        <label class="lbl">Startup Web Sitesi (URL veya Domain)</label>
+        <input id="scoutUrlInput" class="inp" type="text" placeholder="Örn: https://www.claroty.com" onkeydown="if(event.key==='Enter') runAutoScout()" />
+      </div>
+      <div>
+        <label class="lbl">Startup Adı (Opsiyonel)</label>
+        <input id="scoutNameInput" class="inp" type="text" placeholder="Örn: Claroty" onkeydown="if(event.key==='Enter') runAutoScout()" />
+      </div>
+      <div class="flex-gap">
+        <button id="scoutRunBtn" class="btn btn-primary btn-lg" onclick="runAutoScout()">🔍 Araştır & Analiz Et</button>
+      </div>
+    </div>
+
+    <div class="chip-row" id="quickLoadChips">
+      <span class="muted" style="font-size:12px;">Hızlı Yükle:</span>
+    </div>
+
+    <details class="clean-details">
+      <summary>📋 PDF Sunum / E-posta Metni Yapıştır veya Bookmarklet Aracı (Opsiyonel)</summary>
+      <div class="field">
+        <label class="lbl">Metin / Pitch Deck / Tarayıcı Seçimi (Site otomatik erişimi HTTP 403 ile engellerse veya elinizde doküman metni varsa buraya yapıştırın)</label>
+        <textarea id="scoutPastedInput" class="inp" style="min-height:66px;" placeholder="Ör: ATEX IECEx Zone 1 certified autonomous inspection robot, on-prem deployment, Shell & Aramco references, Series A $20M..."></textarea>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:6px;">
+        <span class="muted" style="font-size:12px;">Tarayıcıda gezinirken tek tıkla aktarmak için yanındaki düğmeyi Yer İşaretleri Çubuğuna sürükleyin:</span>
+        <a id="bookmarkletAnchor" href="#" class="btn btn-sm" style="cursor:grab;" onclick="event.preventDefault(); showToast('Bu bağlantıyı sürükleyip tarayıcı Yer İşaretleri çubuğuna bırakın.');">⚡ Tüpraş Radar'a Aktar (Bookmarklet)</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- BÖLÜM 2: CANLI İSTİHBARAT ÖZETİ (Tarama yapıldığında görünür) -->
+  <section id="scoutResultsBox" class="card" style="display:none; border-color:rgba(56,189,248,0.35);">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">🛰️ Otomatik İstihbarat Özeti</h2>
+        <div id="scoutPageSummary" class="muted" style="font-size:12px;"></div>
+      </div>
+      <span id="scoutStatusBadge" class="badge b-teal"></span>
+    </div>
+
+    <div id="scoutDuplicateBanner" style="margin-bottom:14px;"></div>
+
+    <div class="grid-2">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <h3 style="margin:0 0 10px; font-size:14px; color:var(--blue);">⚙️ Yakalanan Teknik & Rafineri Sinyalleri</h3>
+        <div id="scoutSignalsBox"></div>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <div class="flex-gap" style="justify-content:space-between; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:14px; color:var(--teal);">🛡️ Flowsint OSINT & KoçDiligence Ön-Kontrol</h3>
+          <span id="osintScoreBadge" class="badge b-gray"></span>
+        </div>
+        <div id="scoutOsintBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 3: SADELEŞTİRİLMİŞ DEĞERLENDİRME KARTI -->
+  <section class="grid-studio">
+    <!-- Sol: Temel Künye & Teknik Değerlendirme -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. Temel Değerlendirme Bilgileri</h2>
+        <button class="btn btn-sm" onclick="resetStudio()">🧹 Formu Temizle</button>
+      </div>
+
+      <div class="form-grid">
+        <div><label class="lbl">Startup Adı *</label><input id="st_ad" class="inp" placeholder="Şirket adı" /></div>
+        <div><label class="lbl">Web URL *</label><input id="st_web" class="inp" placeholder="https://..." /></div>
+      </div>
+      <div class="form-grid">
+        <div><label class="lbl">Teknoloji Alanı *</label><select id="st_alan" class="inp"></select></div>
+        <div><label class="lbl">Ülke</label><input id="st_ulke" class="inp" placeholder="Ör: ABD / Türkiye / İsviçre" /></div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="lbl">ATEX / IECEx Durumu</label>
+          <select id="st_atex" class="inp">
+            <option value="Var">Var (Zone 1 / Zone 2)</option>
+            <option value="Kısmi">Kısmi</option>
+            <option value="Yok">Yok</option>
+            <option value="Belirsiz" selected>Belirsiz</option>
+          </select>
+        </div>
+        <div><label class="lbl">Deployment (On-Prem / Cloud)</label><input id="st_deploy" class="inp" placeholder="Ör: %100 on-prem / air-gapped" /></div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Kısa Yönetici Özeti *</label>
+        <textarea id="st_ozet" class="inp" placeholder="Startup ne üretiyor, rafineri operasyonunda neyi çözüyor?"></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl">Tüpraş Kullanım Senaryoları (Her satıra 1 senaryo)</label>
+        <textarea id="st_usecase" class="inp" placeholder="Ör: İzmit / İzmir rafinerisinde insansız sızıntı ve sıcaklık muayenesi"></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl">İlk Görüşmede Sorulacak Açık Sorular (Şeytanın Avukatı)</label>
+        <textarea id="st_sorular" class="inp" placeholder="Doğrulanmamış ATEX/on-prem/referans soruları..."></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl">Kırmızı Bayraklar (Kritik olanların başına [KRİTİK] yazın)</label>
+        <textarea id="st_bayraklar" class="inp" style="min-height:58px;" oninput="recalcLiveScores()" placeholder="Ör: [KRİTİK] On-prem sürümü bulunmuyor&#10;Türkiye saha servisi teyit edilmedi"></textarea>
+      </div>
+
+      <details class="clean-details">
+        <summary>➕ Ek Teknik, Saha & Finansal Detaylar (Opsiyonel)</summary>
+        <div class="form-grid">
+          <div><label class="lbl">Alt Alan</label><input id="st_alt_alan" class="inp" /></div>
+          <div><label class="lbl">TRL Seviyesi</label><input id="st_trl" class="inp" value="TRL 7-8" /></div>
+          <div><label class="lbl">Kuruluş Yılı</label><input id="st_kurulus" class="inp" /></div>
+          <div><label class="lbl">Çalışan</label><input id="st_calisan" class="inp" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl">Sertifika Detayı</label><input id="st_sertifika" class="inp" placeholder="IECEx Zone 1, II 2G" /></div>
+          <div><label class="lbl">IP & Sıcaklık</label><input id="st_ip" class="inp" placeholder="IP67, -20..+55°C" /></div>
+          <div><label class="lbl">Haberleşme</label><input id="st_hab" class="inp" placeholder="LoRaWAN / WirelessHART / Wi-Fi" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl">Veri Lokasyonu</label><input id="st_verilok" class="inp" placeholder="Müşteri rafineri içi" /></div>
+          <div><label class="lbl">Entegrasyonlar</label><input id="st_enteg" class="inp" placeholder="SAP PM, OPC UA, OSIsoft PI" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl">Toplam Fonlama</label><input id="st_fon_toplam" class="inp" placeholder="Ör: 25M USD" /></div>
+          <div><label class="lbl">Son Tur</label><input id="st_fon_tur" class="inp" placeholder="Ör: Series A" /></div>
+          <div><label class="lbl">Yatırımcılar (virgülle)</label><input id="st_yatirimcilar" class="inp" placeholder="Emerald, ABB, Rockwell" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl">Türkiye Partneri</label><input id="st_tr" class="inp" /></div>
+          <div><label class="lbl">PoC Bütçe / Fiyat Bilgisi</label><input id="st_fiyat" class="inp" placeholder="Ör: 15.000 EUR PoC / RaaS" /></div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="lbl">Veri Güvenilirliği</label>
+            <select id="st_guven" class="inp">
+              <option value="Yüksek">Yüksek (Çoklu birincil kanıt)</option>
+              <option value="Orta" selected>Orta (Web + OSINT)</option>
+              <option value="Düşük">Düşük (İlk sinyal)</option>
+            </select>
+          </div>
+          <div><label class="lbl">Kişisel Not</label><input id="st_notlar" class="inp" /></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Sağ: Uzman Görüşü & Puanlama Kutusu -->
+    <div>
+      <!-- Uzman Görüşü & İlerleme Planı -->
+      <div class="expert-card">
+        <div class="card-head" style="margin-bottom:10px; padding-bottom:10px;">
+          <h2 class="card-title">🧭 Uzman Görüşü & Nasıl İlerlemeliyiz?</h2>
+          <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">🔄 Puanlara Göre Yenile</button>
+        </div>
+
+        <div id="expertEmptyHint" class="muted" style="font-size:13px; line-height:1.6;">
+          Üstten bir startup web sitesi araştırdığınızda veya kayıtlı bir aday seçtiğinizde burada <strong>Tüpraş Açık İnovasyon / Ventures uzman değerlendirmesi, ilgili birimler ve 3 adımlı ilerleme planı</strong> otomatik oluşur.
+        </div>
+
+        <div id="expertBody" style="display:none;">
+          <div class="field" style="margin-bottom:10px;">
+            <label class="lbl">Uzman Yönetici Görüşü (Düzenlenebilir)</label>
+            <textarea id="expertOzetInput" class="inp" style="min-height:68px; font-size:13px;"></textarea>
+          </div>
+
+          <div id="expertTeamsRow" class="flex-gap" style="margin-bottom:10px;"></div>
+          <div id="expertPeersRow" class="muted" style="font-size:12px; margin-bottom:10px;"></div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:6px;">ÖNERİLEN İLERLEME YOL HARİTASI</div>
+          <div id="expertStepsBox"></div>
+
+          <div id="expertCvcBox" style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.25); border-radius:8px; padding:9px 11px; font-size:12.5px; margin-top:8px;"></div>
+          <ul id="expertThresholdsBox" style="margin:8px 0 0; padding-left:18px; font-size:12px; color:#fca5a5;"></ul>
+        </div>
+      </div>
+
+      <!-- Kompakt Puanlama & Kayıt -->
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px; padding-bottom:10px;">
+          <h2 class="card-title">2. Puanlama & Kayıt</h2>
+          <div class="score-mini-row">
+            <span class="muted" style="font-size:11px;">PoC:</span>
+            <span id="livePocScore" class="score-pill">60.0</span>
+            <span id="livePocOneri" class="badge b-amber">İzle</span>
+            <span class="muted" style="font-size:11px; margin-left:4px;">CVC:</span>
+            <span id="liveCvcScore" class="score-pill score-pill-cvc">60.0</span>
+            <span id="liveCvcKarar" class="badge b-purple">Stratejik İzleme</span>
+          </div>
+        </div>
+
+        <div class="seg-bar">
+          <button id="segBtnPoc" class="seg-btn active" onclick="switchScorePane('poc')">🏭 Teknik & Saha (PoC)</button>
+          <button id="segBtnCvc" class="seg-btn" onclick="switchScorePane('cvc')">💰 Tüpraş Ventures (CVC)</button>
+        </div>
+
+        <div id="pocSlidersPane"></div>
+        <div id="cvcSlidersPane" style="display:none;"></div>
+
+        <button id="saveRadarBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;" onclick="saveRadarRecord()">
+          💾 Değerlendirmeyi Kaydet & One-Pager Üret
+        </button>
+        <div id="afterSaveHint" style="display:none; margin-top:10px; text-align:center;">
+          <a href="/radar.html" class="btn btn-sm">🎯 Değerlendirilenler & Kıyaslama Sayfasına Git →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STATE = {
+  radar: {},
+  alanlar: {},
+  kriterler: {},
+  agirliklar: {},
+  currentExpert: null,
+};
+
+const CVC_CRITERIA = [
+  { key: "asama_degerleme_uyumu", label: "Aşama & Değerleme Uyumu (Seed/Seri A/B)", weight: 25 },
+  { key: "stratejik_sinerji", label: "Tüpraş 4 Rafineri Stratejik Sinerjisi", weight: 25 },
+  { key: "sendikasyon_kalitesi", label: "CVC / Emerald LP / Endüstriyel Sendikasyon", weight: 20 },
+  { key: "teknolojik_hendek_moat", label: "Teknolojik Hendek, IP & RaaS/ARR Modeli", weight: 15 },
+  { key: "cikis_exit_potansiyeli", label: "Stratejik M&A Çıkış (Exit) Potansiyeli", weight: 15 },
+];
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.borderColor = isError ? "var(--red)" : "var(--teal)";
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
+}
+
+async function apiGet(url) {
+  const res = await fetch(url);
+  const data = await res.json();
+  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
+  return data;
+}
+
+async function apiPost(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
+  return data;
+}
+
+function switchScorePane(which) {
+  const p = document.getElementById("pocSlidersPane");
+  const c = document.getElementById("cvcSlidersPane");
+  const bp = document.getElementById("segBtnPoc");
+  const bc = document.getElementById("segBtnCvc");
+  if (which === "poc") {
+    p.style.display = "block"; c.style.display = "none";
+    bp.classList.add("active"); bc.classList.remove("active");
+  } else {
+    p.style.display = "none"; c.style.display = "block";
+    bc.classList.add("active"); bp.classList.remove("active");
+  }
+}
+
+function setupBookmarklet() {
+  const origin = window.location.origin;
+  const code = `javascript:(function(){var sel=(window.getSelection?window.getSelection().toString():'')||((document.querySelector('meta[name=description]')||{}).content)||document.body.innerText.slice(0,900);window.open('${origin}/?scout_url='+encodeURIComponent(location.href)+'&scout_name='+encodeURIComponent(document.title.split(/[|\\-–]/)[0].trim())+'&scout_sel='+encodeURIComponent(sel.slice(0,1200)),'_blank');})();`;
+  document.getElementById("bookmarkletAnchor").href = code;
+}
+
+function buildSliders() {
+  const pocPane = document.getElementById("pocSlidersPane");
+  if (!pocPane.children.length) {
+    Object.entries(STATE.agirliklar).forEach(([k, w]) => {
+      const lbl = STATE.kriterler[k] || k;
+      const div = document.createElement("div");
+      div.className = "slider-item";
+      div.innerHTML = `
+        <div class="slider-top">
+          <span>${esc(lbl)} <span class="weight-txt">(%${w})</span></span>
+          <strong id="poc_val_${k}" style="color:var(--teal); font-size:12px;">3/5</strong>
+        </div>
+        <input id="poc_rng_${k}" type="range" min="1" max="5" step="1" value="3" oninput="recalcLiveScores()" />
+        <input id="poc_ger_${k}" class="inp" style="margin-top:4px; padding:4px 8px; font-size:11.5px;" placeholder="Kriter gerekçesi (isteğe bağlı)..." />
+      `;
+      pocPane.appendChild(div);
+    });
+  }
+
+  const cvcPane = document.getElementById("cvcSlidersPane");
+  if (!cvcPane.children.length) {
+    CVC_CRITERIA.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "slider-item";
+      div.innerHTML = `
+        <div class="slider-top">
+          <span>${esc(c.label)} <span class="weight-txt">(%${c.weight})</span></span>
+          <strong id="cvc_val_${c.key}" style="color:#d8b4fe; font-size:12px;">3/5</strong>
+        </div>
+        <input id="cvc_rng_${c.key}" type="range" min="1" max="5" step="1" value="3" oninput="recalcLiveScores()" />
+      `;
+      cvcPane.appendChild(div);
+    });
+  }
+  recalcLiveScores();
+}
+
+function recalcLiveScores() {
+  let pocSum = 0, pocWeight = 0;
+  Object.entries(STATE.agirliklar).forEach(([k, w]) => {
+    const rng = document.getElementById(`poc_rng_${k}`);
+    const lbl = document.getElementById(`poc_val_${k}`);
+    if (!rng) return;
+    const v = parseInt(rng.value || "3", 10);
+    if (lbl) lbl.textContent = `${v}/5`;
+    pocSum += v * w;
+    pocWeight += w;
+  });
+  const pocScore = pocWeight ? ((pocSum / (pocWeight * 5)) * 100).toFixed(1) : "60.0";
+  document.getElementById("livePocScore").textContent = pocScore;
+
+  const hasCrit = /\[kritik\]|\[kritİk\]/i.test(document.getElementById("st_bayraklar").value || "");
+  const nPoc = parseFloat(pocScore);
+  const oEl = document.getElementById("livePocOneri");
+  if (hasCrit && nPoc >= 65) { oEl.textContent = "Koşullu Kısa Liste"; oEl.className = "badge b-amber"; }
+  else if (nPoc >= 80) { oEl.textContent = "Öncelikli PoC"; oEl.className = "badge b-green"; }
+  else if (nPoc >= 65) { oEl.textContent = "Kısa Liste"; oEl.className = "badge b-teal"; }
+  else if (nPoc >= 50) { oEl.textContent = "İzle"; oEl.className = "badge b-amber"; }
+  else { oEl.textContent = "Ele"; oEl.className = "badge b-red"; }
+
+  let cvcSum = 0, stageVal = 3;
+  CVC_CRITERIA.forEach((c) => {
+    const rng = document.getElementById(`cvc_rng_${c.key}`);
+    const lbl = document.getElementById(`cvc_val_${c.key}`);
+    if (!rng) return;
+    const v = parseInt(rng.value || "3", 10);
+    if (lbl) lbl.textContent = `${v}/5`;
+    if (c.key === "asama_degerleme_uyumu") stageVal = v;
+    cvcSum += v * c.weight;
+  });
+  const cvcScore = (cvcSum / 5.0).toFixed(1);
+  document.getElementById("liveCvcScore").textContent = cvcScore;
+  const cEl = document.getElementById("liveCvcKarar");
+  const nCvc = parseFloat(cvcScore);
+  if (stageVal <= 1) { cEl.textContent = "🏢 Yatırım İçin Geç"; cEl.className = "badge b-gray"; }
+  else if (nCvc >= 80 && stageVal >= 4) { cEl.textContent = "🎯 IC Yatırım Adayı"; cEl.className = "badge b-green"; }
+  else if (nCvc >= 68) { cEl.textContent = "👀 Stratejik İzleme"; cEl.className = "badge b-purple"; }
+  else { cEl.textContent = "⏸️ PoC Odaklı Kal"; cEl.className = "badge b-amber"; }
+}
+
+function populateSelectsAndChips() {
+  const alanSel = document.getElementById("st_alan");
+  alanSel.innerHTML = "";
+  Object.entries(STATE.alanlar).forEach(([k, v]) => {
+    const o = document.createElement("option");
+    o.value = k; o.textContent = v;
+    alanSel.appendChild(o);
+  });
+
+  const entries = Object.entries(STATE.radar).sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0));
+  document.getElementById("navRadarCount").textContent = entries.length;
+  const chipsEl = document.getElementById("quickLoadChips");
+  chipsEl.innerHTML = '<span class="muted" style="font-size:12px;">Kayıtlılardan Yükle:</span>' +
+    entries.map(([slug, k]) => `<button class="chip-btn" onclick="loadExistingToForm('${esc(slug)}')">${esc(k.ad)} (${k.skor})</button>`).join("");
+}
+
+async function runAutoScout() {
+  const url = document.getElementById("scoutUrlInput").value.trim();
+  const ad = document.getElementById("scoutNameInput").value.trim();
+  const pasted_text = (document.getElementById("scoutPastedInput").value || "").trim();
+  if (!url) {
+    showToast("Lütfen startup web sitesi adresini girin.", true);
+    return;
+  }
+  const btn = document.getElementById("scoutRunBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ Taranıyor...";
+  try {
+    const res = await apiPost("/api/scout", { url, ad, pasted_text });
+    const s = res.scout;
+    renderScoutResults(s);
+    prefillFromScout(s);
+    showToast(`${s.ad} analizi tamamlandı.`);
+  } catch (err) {
+    showToast("Tarama hatası: " + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔍 Araştır & Analiz Et";
+  }
+}
+
+function renderScoutResults(s) {
+  document.getElementById("scoutResultsBox").style.display = "block";
+  const okPages = (s.cekilen_sayfalar || []).filter((p) => p.ok).length;
+  document.getElementById("scoutStatusBadge").textContent = `${s.toplam_sinyal} sinyal yakalandı`;
+  document.getElementById("scoutPageSummary").textContent = `${s.domain} • ${okPages} sayfa incelendi`;
+
+  const dupEl = document.getElementById("scoutDuplicateBanner");
+  let bannerHtml = "";
+  if ((s.ic_eslesmeler || []).length) {
+    const mStr = s.ic_eslesmeler.map((m) => `<strong>${esc(m.ad)}</strong> (${esc(m.kaynak)}: ${esc(m.asama)})`).join(" • ");
+    bannerHtml += `<div style="background:var(--amber-soft); border:1px solid rgba(245,158,11,0.35); border-radius:9px; padding:10px 14px; margin-bottom:8px;">
+      <strong>⚠️ Kurumsal Hafızada Mevcut:</strong> ${mStr}
+    </div>`;
+  } else {
+    bannerHtml += `<div style="background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:9px; padding:10px 14px; margin-bottom:8px;">
+      <strong>✨ Yeni Startup Adayı:</strong> Geçmiş 60'lık portföyde veya mevcut radarda kaydı bulunmuyor.
+    </div>`;
+  }
+  if (s.engellenen_uyari) {
+    bannerHtml += `<div style="background:var(--blue-soft); border:1px solid rgba(56,189,248,0.35); border-radius:9px; padding:10px 14px; font-size:13px;">
+      ℹ️ ${esc(s.engellenen_uyari)}
+    </div>`;
+  }
+  dupEl.innerHTML = bannerHtml;
+
+  const katAd = {
+    sertifika_saha: "ATEX / IECEx & Saha",
+    mimari_ot: "OT Protokol & On-Prem Mimari",
+    guvenlik: "Siber Güvenlik",
+    rafineri_musteri: "Rafineri & Enerji Referansları",
+    yatirim_ip: "Yatırım / Patent / Gelir Modeli",
+  };
+  let sigHtml = "";
+  Object.entries(s.sinyaller || {}).forEach(([k, arr]) => {
+    if (!arr.length) return;
+    sigHtml += `<div style="margin-bottom:9px;">
+      <div style="font-size:12px; font-weight:700; color:#cbd5e1; margin-bottom:3px;">${esc(katAd[k] || k)}</div>
+      ${arr.map((b) => `<div style="font-size:12px; margin-bottom:3px;"><span class="badge b-teal">${esc(b.anahtar)}</span> <span class="muted">${esc(b.baglam)}</span></div>`).join("")}
+    </div>`;
+  });
+  document.getElementById("scoutSignalsBox").innerHTML = sigHtml || '<span class="muted" style="font-size:13px;">Otomatik anahtar kelime eşleşmesi yakalanamadı; varsa PDF/web metnini üstteki kutuya yapıştırarak tekrar tarayın.</span>';
+
+  const os = s.osint || {};
+  const deg = os.degerlendirme || {};
+  document.getElementById("osintScoreBadge").textContent = `${deg.skor || 0}/100 • ${deg.seviye || "-"}`;
+  document.getElementById("osintScoreBadge").className = `badge ${deg.skor >= 80 ? "b-green" : deg.skor >= 60 ? "b-amber" : "b-red"}`;
+  document.getElementById("scoutOsintBox").innerHTML = `
+    <div style="font-size:13px; line-height:1.65;">
+      <div><strong>Domain:</strong> ${esc(os.domain || s.domain)} &nbsp;|&nbsp; <strong>IP:</strong> ${esc(((os.dns || {}).ips || []).slice(0,2).join(", ") || "-")}</div>
+      <div><strong>RDAP Kayıt:</strong> ${esc((os.rdap || {}).registration_date || "-")} &nbsp;|&nbsp; <strong>TLS:</strong> ${os.ssl && os.ssl.valid ? "✅ " + esc(os.ssl.issuer_org) : "❌ Doğrulanamadı"}</div>
+      <div><strong>Bulut / Altyapı:</strong> ${esc(((os.tech || {}).cloud_signals || []).join(", ") || "-")}</div>
+      ${(deg.bulgular || []).length ? `<div style="margin-top:8px;">${deg.bulgular.map((x) => `✅ ${esc(x)}`).join("<br/>")}</div>` : ""}
+      ${(deg.riskler || []).length ? `<div style="margin-top:6px; color:#fca5a5;">${deg.riskler.map((x) => `⚠️ ${esc(x)}`).join("<br/>")}</div>` : ""}
+    </div>
+  `;
+}
+
+function renderExpertOpinion(y) {
+  STATE.currentExpert = y || null;
+  const emptyEl = document.getElementById("expertEmptyHint");
+  const bodyEl = document.getElementById("expertBody");
+  if (!y || !y.ozet_gorus) {
+    emptyEl.style.display = "block";
+    bodyEl.style.display = "none";
+    document.getElementById("expertOzetInput").value = "";
+    return;
+  }
+  emptyEl.style.display = "none";
+  bodyEl.style.display = "block";
+
+  document.getElementById("expertOzetInput").value = y.ozet_gorus || "";
+  document.getElementById("expertTeamsRow").innerHTML = (y.ilgili_ekipler || [])
+    .map((t) => `<span class="badge b-blue">👥 ${esc(t)}</span>`)
+    .join("");
+
+  const peers = y.benzer_portfoy || [];
+  document.getElementById("expertPeersRow").innerHTML = peers.length
+    ? `📚 <strong>İç Portföy Benzerleri:</strong> ${peers.map((p) => esc(p)).join(" • ")}`
+    : "";
+
+  document.getElementById("expertStepsBox").innerHTML = (y.ilerleme_adimlari || []).map((st) => `
+    <div class="step-box">
+      <strong>${esc(st.adim || "")}</strong>
+      <div class="muted">${esc(st.detay || "")}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("expertCvcBox").innerHTML = `<strong>💼 Ticari & Ventures Stratejisi:</strong> ${esc(y.ticari_ve_cvc_stratejisi || "-")}`;
+  document.getElementById("expertThresholdsBox").innerHTML = (y.kritik_esikler || [])
+    .map((e) => `<li>${esc(e)}</li>`)
+    .join("");
+}
+
+function collectCurrentScoresAndMeta() {
+  const puanlar = {};
+  const puan_gerekceleri = {};
+  Object.keys(STATE.agirliklar).forEach((k) => {
+    puanlar[k] = parseInt(document.getElementById(`poc_rng_${k}`).value || "3", 10);
+    puan_gerekceleri[k] = document.getElementById(`poc_ger_${k}`).value.trim();
+  });
+  const cvc_puanlar = {};
+  CVC_CRITERIA.forEach((c) => {
+    cvc_puanlar[c.key] = parseInt(document.getElementById(`cvc_rng_${c.key}`).value || "3", 10);
+  });
+  const kirmizi_bayraklar = (document.getElementById("st_bayraklar").value || "")
+    .split(/\n+/).map((x) => x.trim()).filter(Boolean)
+    .map((line) => ({
+      bayrak: line.replace(/^\[kritik\]\s*/i, "").trim(),
+      kritik: /^\[kritik\]/i.test(line),
+    }));
+  return { puanlar, puan_gerekceleri, cvc_puanlar, kirmizi_bayraklar };
+}
+
+async function refreshExpertOpinion() {
+  const ad = document.getElementById("st_ad").value.trim() || document.getElementById("scoutNameInput").value.trim() || "Aday Startup";
+  const btn = document.getElementById("refreshExpertBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ Yenileniyor...";
+  try {
+    const { puanlar, cvc_puanlar, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+    const res = await apiPost("/api/expert_opinion", {
+      ad,
+      alan: document.getElementById("st_alan").value,
+      puanlar,
+      cvc_puanlar,
+      kirmizi_bayraklar,
+      saha: {
+        atex_iecex: document.getElementById("st_atex").value,
+        sertifika_detay: document.getElementById("st_sertifika").value.trim(),
+      },
+      mimari: {
+        deployment: document.getElementById("st_deploy").value.trim(),
+        entegrasyonlar: document.getElementById("st_enteg").value.trim(),
+      },
+      fon: {
+        toplam: document.getElementById("st_fon_toplam").value.trim(),
+        son_tur: document.getElementById("st_fon_tur").value.trim(),
+        yatirimcilar: document.getElementById("st_yatirimcilar").value.trim(),
+      },
+    });
+    renderExpertOpinion(res.uzman_yorumu);
+    showToast("Uzman görüşü ve yol haritası puanlara göre güncellendi.");
+  } catch (err) {
+    showToast("Görüş üretme hatası: " + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔄 Puanlara Göre Yenile";
+  }
+}
+
+function prefillFromScout(s) {
+  const p = s.prefill || {};
+  document.getElementById("st_ad").value = p.ad || s.ad || "";
+  document.getElementById("st_web").value = p.web || s.url || "";
+  document.getElementById("st_alan").value = p.alan || s.tahmini_alan || "ai-analitik";
+  document.getElementById("st_ulke").value = p.ulke || "";
+  document.getElementById("st_atex").value = p.atex_iecex || s.atex_tahmin || "Belirsiz";
+  document.getElementById("st_deploy").value = p.deployment || "";
+  document.getElementById("st_ozet").value = p.ozet || s.aciklama || s.baslik || "";
+  document.getElementById("st_usecase").value = Array.isArray(p.tupras_use_case) ? p.tupras_use_case.join("\n") : (p.tupras_use_case || "");
+  document.getElementById("st_sorular").value = Array.isArray(p.acik_sorular) ? p.acik_sorular.join("\n") : (s.doubt_sorular || []).join("\n");
+  document.getElementById("st_bayraklar").value = Array.isArray(p.kirmizi_bayraklar) ? p.kirmizi_bayraklar.join("\n") : (p.kirmizi_bayraklar || "");
+
+  document.getElementById("st_alt_alan").value = p.alt_alan || "";
+  document.getElementById("st_trl").value = p.trl || "TRL 7-8";
+  document.getElementById("st_kurulus").value = p.kurulus_yili || "";
+  document.getElementById("st_calisan").value = p.calisan || "";
+  document.getElementById("st_sertifika").value = p.sertifika_detay || "";
+  document.getElementById("st_ip").value = p.ip_sicaklik || "";
+  document.getElementById("st_hab").value = p.haberlesme || "";
+  document.getElementById("st_verilok").value = p.veri_lokasyonu || "";
+  document.getElementById("st_enteg").value = p.entegrasyonlar || "";
+  document.getElementById("st_fon_toplam").value = p.fon_toplam || "";
+  document.getElementById("st_fon_tur").value = p.son_tur || "";
+  document.getElementById("st_yatirimcilar").value = Array.isArray(p.yatirimcilar) ? p.yatirimcilar.join(", ") : (p.yatirimcilar || "");
+  document.getElementById("st_tr").value = p.tr_partner || "";
+  document.getElementById("st_fiyat").value = p.fiyat_bilgisi || "";
+  document.getElementById("st_guven").value = p.guven || "Orta";
+  document.getElementById("st_notlar").value = p.notlar || "";
+
+  const puanMap = p.puanlar || s.tahmini_puanlar || {};
+  const gerMap = p.puan_gerekceleri || {};
+  Object.keys(STATE.agirliklar).forEach((k) => {
+    const r = document.getElementById(`poc_rng_${k}`);
+    const g = document.getElementById(`poc_ger_${k}`);
+    if (r && puanMap[k] !== undefined) r.value = puanMap[k];
+    if (g) g.value = gerMap[k] || "";
+  });
+
+  const cvcMap = p.cvc_puanlar || {};
+  CVC_CRITERIA.forEach((c) => {
+    const r = document.getElementById(`cvc_rng_${c.key}`);
+    if (r && cvcMap[c.key] !== undefined) r.value = cvcMap[c.key];
+  });
+
+  recalcLiveScores();
+  renderExpertOpinion(s.uzman_yorumu || null);
+}
+
+function loadExistingToForm(slug) {
+  const k = STATE.radar[slug];
+  if (!k) return;
+  document.getElementById("scoutUrlInput").value = k.web || "";
+  document.getElementById("scoutNameInput").value = k.ad || "";
+  document.getElementById("st_ad").value = k.ad || "";
+  document.getElementById("st_web").value = k.web || "";
+  document.getElementById("st_alan").value = k.alan || "ai-analitik";
+  document.getElementById("st_ulke").value = k.ulke || "";
+  document.getElementById("st_atex").value = (k.saha || {}).atex_iecex || "Belirsiz";
+  document.getElementById("st_deploy").value = (k.mimari || {}).deployment || "";
+  document.getElementById("st_ozet").value = k.ozet || "";
+  document.getElementById("st_usecase").value = (k.tupras_use_case || []).join("\n");
+  document.getElementById("st_sorular").value = (k.acik_sorular || []).join("\n");
+  document.getElementById("st_bayraklar").value = (k.kirmizi_bayraklar || []).map((b) => (b.kritik ? "[KRİTİK] " : "") + b.bayrak).join("\n");
+
+  document.getElementById("st_alt_alan").value = k.alt_alan || "";
+  document.getElementById("st_trl").value = k.trl || "TRL 7-8";
+  document.getElementById("st_kurulus").value = k.kurulus_yili || "";
+  document.getElementById("st_calisan").value = k.calisan || "";
+  document.getElementById("st_sertifika").value = (k.saha || {}).sertifika_detay || "";
+  document.getElementById("st_ip").value = (k.saha || {}).ip_sicaklik || "";
+  document.getElementById("st_hab").value = (k.saha || {}).haberlesme || "";
+  document.getElementById("st_verilok").value = (k.mimari || {}).veri_lokasyonu || "";
+  document.getElementById("st_enteg").value = (k.mimari || {}).entegrasyonlar || "";
+  document.getElementById("st_fon_toplam").value = (k.fon || {}).toplam || "";
+  document.getElementById("st_fon_tur").value = (k.fon || {}).son_tur || "";
+  document.getElementById("st_yatirimcilar").value = ((k.fon || {}).yatirimcilar || []).join(", ");
+  document.getElementById("st_tr").value = k.tr_partner || "";
+  document.getElementById("st_fiyat").value = k.fiyat_bilgisi || "";
+  document.getElementById("st_guven").value = k.guven || "Orta";
+  document.getElementById("st_notlar").value = k.notlar || "";
+
+  Object.entries(k.puanlar || {}).forEach(([ck, val]) => {
+    const r = document.getElementById(`poc_rng_${ck}`);
+    const g = document.getElementById(`poc_ger_${ck}`);
+    if (r) r.value = val;
+    if (g) g.value = (k.puan_gerekceleri || {})[ck] || "";
+  });
+  const tv = ((k.fincept || {}).tupras_ventures || {}).kriter_puanlari || {};
+  Object.entries(tv).forEach(([ck, val]) => {
+    const r = document.getElementById(`cvc_rng_${ck}`);
+    if (r) r.value = val;
+  });
+  recalcLiveScores();
+  renderExpertOpinion(k.uzman_yorumu || null);
+  showToast(`${k.ad} forma yüklendi.`);
+}
+
+function resetStudio() {
+  ["scoutUrlInput","scoutNameInput","scoutPastedInput","st_ad","st_web","st_ulke","st_deploy","st_ozet","st_usecase","st_sorular","st_bayraklar","st_alt_alan","st_kurulus","st_calisan","st_sertifika","st_ip","st_hab","st_verilok","st_enteg","st_fon_toplam","st_fon_tur","st_yatirimcilar","st_tr","st_fiyat","st_notlar"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  document.getElementById("st_trl").value = "TRL 7-8";
+  document.getElementById("st_atex").value = "Belirsiz";
+  document.getElementById("scoutResultsBox").style.display = "none";
+  document.getElementById("afterSaveHint").style.display = "none";
+  Object.keys(STATE.agirliklar).forEach((k) => {
+    const r = document.getElementById(`poc_rng_${k}`);
+    const g = document.getElementById(`poc_ger_${k}`);
+    if (r) r.value = 3;
+    if (g) g.value = "";
+  });
+  CVC_CRITERIA.forEach((c) => {
+    const r = document.getElementById(`cvc_rng_${c.key}`);
+    if (r) r.value = 3;
+  });
+  recalcLiveScores();
+  renderExpertOpinion(null);
+}
+
+async function saveRadarRecord() {
+  const ad = document.getElementById("st_ad").value.trim();
+  const web = document.getElementById("st_web").value.trim();
+  if (!ad || !web) {
+    showToast("Startup Adı ve Web URL zorunludur.", true);
+    return;
+  }
+
+  const { puanlar, puan_gerekceleri, cvc_puanlar, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+  const ozetGorus = (document.getElementById("expertOzetInput").value || "").trim();
+  let uzman_yorumu = null;
+  if (STATE.currentExpert || ozetGorus) {
+    uzman_yorumu = Object.assign({}, STATE.currentExpert || {});
+    if (ozetGorus) uzman_yorumu.ozet_gorus = ozetGorus;
+  }
+
+  const payload = {
+    ad, web,
+    alan: document.getElementById("st_alan").value,
+    ulke: document.getElementById("st_ulke").value.trim() || "Bilinmiyor",
+    alt_alan: document.getElementById("st_alt_alan").value.trim(),
+    trl: document.getElementById("st_trl").value.trim(),
+    kurulus_yili: document.getElementById("st_kurulus").value.trim(),
+    calisan: document.getElementById("st_calisan").value.trim(),
+    ozet: document.getElementById("st_ozet").value.trim() || `${ad} endüstriyel çözüm adayı.`,
+    tupras_use_case: document.getElementById("st_usecase").value,
+    saha: {
+      atex_iecex: document.getElementById("st_atex").value,
+      sertifika_detay: document.getElementById("st_sertifika").value.trim(),
+      ip_sicaklik: document.getElementById("st_ip").value.trim(),
+      haberlesme: document.getElementById("st_hab").value.trim(),
+    },
+    mimari: {
+      deployment: document.getElementById("st_deploy").value.trim(),
+      veri_lokasyonu: document.getElementById("st_verilok").value.trim(),
+      entegrasyonlar: document.getElementById("st_enteg").value.trim(),
+    },
+    fon: {
+      toplam: document.getElementById("st_fon_toplam").value.trim(),
+      son_tur: document.getElementById("st_fon_tur").value.trim(),
+      yatirimcilar: document.getElementById("st_yatirimcilar").value.trim(),
+    },
+    tr_partner: document.getElementById("st_tr").value.trim(),
+    fiyat_bilgisi: document.getElementById("st_fiyat").value.trim(),
+    acik_sorular: document.getElementById("st_sorular").value,
+    kirmizi_bayraklar,
+    puanlar, puan_gerekceleri, cvc_puanlar,
+    uzman_yorumu,
+    guven: document.getElementById("st_guven").value,
+    notlar: document.getElementById("st_notlar").value.trim(),
+  };
+
+  const btn = document.getElementById("saveRadarBtn");
+  btn.disabled = true;
+  try {
+    const res = await apiPost("/api/radar/save", payload);
+    showToast(`${res.kayit.ad} kaydedildi! PoC: ${res.kayit.skor}/100 | CVC: ${res.kayit.fincept.tupras_ventures.cvc_skor}/100`);
+    document.getElementById("afterSaveHint").style.display = "block";
+    renderExpertOpinion(res.kayit.uzman_yorumu || null);
+    const fresh = await apiGet("/api/state");
+    STATE.radar = fresh.radar || {};
+    populateSelectsAndChips();
+  } catch (err) {
+    showToast("Kayıt hatası: " + err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+(async function init() {
+  try {
+    const data = await apiGet("/api/state");
+    STATE.radar = data.radar || {};
+    STATE.alanlar = data.alanlar || {};
+    STATE.kriterler = data.kriterler || {};
+    STATE.agirliklar = data.agirliklar || {};
+    populateSelectsAndChips();
+    buildSliders();
+    setupBookmarklet();
+
+    const params = new URLSearchParams(window.location.search);
+    const loadSlug = params.get("load");
+    const sUrl = params.get("scout_url");
+    if (loadSlug && STATE.radar[loadSlug]) {
+      loadExistingToForm(loadSlug);
+    } else if (sUrl) {
+      document.getElementById("scoutUrlInput").value = sUrl;
+      if (params.get("scout_name")) document.getElementById("scoutNameInput").value = params.get("scout_name");
+      if (params.get("scout_sel")) document.getElementById("scoutPastedInput").value = params.get("scout_sel");
+      await runAutoScout();
+    }
+  } catch (err) {
+    showToast("Sunucu bağlantısı kurulamadı: " + err.message, true);
+  }
+})();
+</script>
+</body>
+</html>

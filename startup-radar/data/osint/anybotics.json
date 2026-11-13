@@ -1,8 +1,8 @@
 {
   "ad": "ANYbotics",
   "domain": "anybotics.com",
-  "ulke": "İsviçre",
-  "tarih": "2026-11-13",
+  "ulke": "-",
+  "tarih": "2026-11-14",
   "dns": {
     "hostname": "anybotics.com",
     "aliases": [],
@@ -34,30 +34,7 @@
   },
   "subdomains": [
     "*.anybotics.com",
-    "1.anybotics.com",
-    "anybotics.com",
-    "anymal-chat-bot.anybotics.com",
-    "api-raas-accenture.prod.anybotics.com",
-    "api-raas-anybotics-commissioning.prod.anybotics.com",
-    "api-raas-anybotics.prod.anybotics.com",
-    "api-raas-cognite.prod.anybotics.com",
-    "api-raas-cpc.prod.anybotics.com",
-    "api-raas-dow.prod.anybotics.com",
-    "api-raas-energy-robotics.prod.anybotics.com",
-    "api-raas-equans.prod.anybotics.com",
-    "api-raas-equinor.prod.anybotics.com",
-    "api-raas-ewz.prod.anybotics.com",
-    "api-raas-field-demo.prod.anybotics.com",
-    "api-raas-geosystems.prod.anybotics.com",
-    "api-raas-grace.prod.anybotics.com",
-    "api-raas-gresco.prod.anybotics.com",
-    "api-raas-iamgold.prod.anybotics.com",
-    "api-raas-microwatt.prod.anybotics.com",
-    "api-raas-nightly-ephemeral.stage.anybotics.com",
-    "api-raas-nightly.stage.anybotics.com",
-    "api-raas-nihon-binary.prod.anybotics.com",
-    "api-raas-petrobras.prod.anybotics.com",
-    "api-raas-petronas.prod.anybotics.com"
+    "anybotics.com"
   ],
   "tech": {
     "reachable": true,
@@ -75,12 +52,10 @@
     "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
     "bulgular": [
       "Geçerli kurumsal TLS/SSL sertifikası (Google Trust Services).",
-      "Domain köklü (2013-09-12 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük.",
-      "Aktif SaaS/API alt alan adları tespit edildi (api-raas-accenture.prod.anybotics.com, api-raas-anybotics-commissioning.prod.anybotics.com, api-raas-anybotics.prod.anybotics.com, api-raas-cognite.prod.anybotics.com, api-raas-cpc.prod.anybotics.com)."
+      "Domain köklü (2013-09-12 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
     ],
     "riskler": [
-      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu).",
-      "Dış bulut/portal alt alan adları mevcut – Tüpraş PoC'sinde 'Data Upload Off' veya On-Prem kurulum şartı sözleşmeye eklenmeli."
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
     ]
   }
 }

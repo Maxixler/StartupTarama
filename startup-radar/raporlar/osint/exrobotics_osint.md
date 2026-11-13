@@ -1,12 +1,12 @@
 # ExRobotics (`exrobotics.global`) – Flowsint OSINT & KoçDiligence Varlık Grafiği
 
-**KoçDiligence & BT Port Ön-Kontrol Skoru:** **75/100 – Düşük Risk (KoçDiligence & BT Port Uyumlu)**  |  Tarih: 2026-11-13
+**KoçDiligence & BT Port Ön-Kontrol Skoru:** **75/100 – Düşük Risk (KoçDiligence & BT Port Uyumlu)**  |  Tarih: 2026-11-14
 
 ## 1. Flowsint Varlık İlişki Ağı (Entity Graph)
 
 ```mermaid
 flowchart LR
-    ORG["🏢 ExRobotics<br/>(Hollanda)"] -->|OWNS_DOMAIN| DOM["🌐 exrobotics.global"]
+    ORG["🏢 ExRobotics<br/>(-)"] -->|OWNS_DOMAIN| DOM["🌐 exrobotics.global"]
     DOM -->|RESOLVES_TO| IP["🖧 IP: 99.83.190.102, 75.2.70.75"]
     DOM -->|HOSTED_ON| CLD["☁️ Cloudflare CDN/WAF"]
     DOM -->|ISSUED_SSL| SSL["🔒 Let's Encrypt"]
@@ -18,8 +18,6 @@ flowchart LR
     DOM -->|HAS_SUBDOMAIN| SUB5["www.a.exrobotics.global"]
     DOM -->|HAS_SUBDOMAIN| SUB6["www.es.exrobotics.global"]
     DOM -->|HAS_SUBDOMAIN| SUB7["www.exrobotics.global"]
-    ORG -->|BACKED_BY| INV0["FORWARD.one"]
-    ORG -->|BACKED_BY| INV1["Rotterdam Port Fund"]
 ```
 
 ## 2. Pasif Enricher Çıktıları
