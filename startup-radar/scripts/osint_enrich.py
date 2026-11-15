@@ -286,7 +286,7 @@ def rapor_uret(osint: dict, radar_kayit: dict = None) -> Path:
     return out
 
 
-def calistir_tek(domain: str, ad: str, radar_kayit: dict = None):
+def calistir_tek(domain: str, ad: str, radar_kayit: dict = None, kaydet: bool = True):
     dom = clean_domain(domain)
     print(f"[Flowsint OSINT] Taranıyor: {ad} ({dom}) ...")
     dns = enrich_domain_to_ip(dom)
@@ -308,11 +308,12 @@ def calistir_tek(domain: str, ad: str, radar_kayit: dict = None):
     }
     osint["degerlendirme"] = degerlendir_kocdiligence_bt(osint, radar_kayit)
 
-    OSINT_DIR.mkdir(parents=True, exist_ok=True)
-    slug = slugify(ad)
-    (OSINT_DIR / f"{slug}.json").write_text(json.dumps(osint, ensure_ascii=False, indent=2), encoding="utf-8")
-    rapor_yol = rapor_uret(osint, radar_kayit)
-    print(f"  ✓ Skor: {osint['degerlendirme']['skor']}/100 ({osint['degerlendirme']['seviye']}) → {rapor_yol}")
+    if kaydet:
+        OSINT_DIR.mkdir(parents=True, exist_ok=True)
+        slug = slugify(ad)
+        (OSINT_DIR / f"{slug}.json").write_text(json.dumps(osint, ensure_ascii=False, indent=2), encoding="utf-8")
+        rapor_yol = rapor_uret(osint, radar_kayit)
+        print(f"  ✓ Skor: {osint['degerlendirme']['skor']}/100 ({osint['degerlendirme']['seviye']}) → {rapor_yol}")
     return osint
 
 

@@ -100,6 +100,18 @@ tablosu (kriter bazında mevcut şirket vs adaylar).
 - `python scripts/radar.py export` → CSV + `raporlar/radar_ozet.md`
 - Komite / one-pager formatı için `rapor_sablonu.md` → "İki haftalık alan one-pager'ı".
 
+### Mod E — AJAN KUYRUĞU (`data/kuyruk.json`) İŞLEME
+
+Kullanıcı yerel web uygulamasından ("🤖 Kuyruğa Bırak" veya `/kesif.html` → Ajan Kuyruğu) derin araştırma görevi bıraktığında veya **"Kuyruktaki startup görevlerini işle"** dediğinde:
+
+1. `data/kuyruk.json` dosyasını oku ve `durum == "bekliyor"` olan görevleri listele.
+2. Her görev için:
+   - Görev durumunu `"isleniyor"` olarak güncelle.
+   - **Mod B (DERİN İNCELEME)** adımlarını, `odak` ve `not` alanlarındaki özel sorulara öncelik vererek çalıştır (web araması + patent/referans kontrolü + `python scripts/osint_enrich.py <domain> --ad "<ad>"`).
+   - Oluşturulan tam JSON kaydını `data/gelen/<slug>.json` dosyasına yaz ve `python scripts/radar.py add data/gelen/<slug>.json` + `python scripts/radar.py onepager "<ad>"` komutlarını çalıştır.
+   - Görev durumunu `data/kuyruk.json` içinde `"tamamlandi"` olarak güncelle.
+3. Sonunda `python scripts/radar.py verify` ve `python scripts/radar.py export` çalıştırıp tamamlanan görevlerin özetini kullanıcıya sun.
+
 ## 3. Entegre Alt Yetenekler (Ajan Ekosistemi)
 
 Startup Radar, derin inceleme ve doğrulama kalitesini artırmak için şu 5 uzman yetenekle (`startup-radar/.agents/skills/`) birlikte çalışır:

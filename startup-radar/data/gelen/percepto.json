@@ -1,0 +1,249 @@
+{
+  "ad": "Percepto",
+  "web": "https://percepto.co",
+  "ulke": "ABD / İsrail",
+  "kurulus_yili": "2014",
+  "calisan": "150-250",
+  "tip": "Scale-up",
+  "alan": "robotik-drone",
+  "alt_alan": "Otonom Drone-in-a-Box (Percepto Air) & Görsel/Termal/OGI Rafineri Denetim AI Platformu (AIM)",
+  "karar_durumu": "İnceleniyor",
+  "ozet": "Percepto, rafineri ve petrokimya tesislerinde 7/24 sahada konuşlu otonom Drone-in-a-Box (Percepto Air Max / OGI) istasyonları ve AIM görsel/termal AI yazılımıyla tank sahalarını, boru hatlarını, flare bacalarını ve çevre güvenliğini insan müdahalesiz denetler.",
+  "tupras_use_case": [
+    "Geniş tank sahaları, boru koridorları, iskele/liman hatları ve Kırıkkale GES sahasında otonom Drone-in-a-Box ile günlük termal, görsel ve gaz kaçağı (OGI) devriyesi",
+    "Fırtına, deprem veya acil durum sonrası üniteye insan sokmadan ilk 5 dakikada otonom durum tespiti",
+    "Sabit kamera, robot ve drone verilerini tek bir görsel AI denetim platformunda (AIM) birleştirme"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Delek US Holdings (Tyler ve El Dorado petrol rafinerilerinde otonom BVLOS drone denetimi + yatırımcı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://percepto.co"
+    },
+    {
+      "musteri": "Koch Industries / Koch Engineered Solutions (Endüstriyel tesislerde emisyon ve güvenlik izleme + yatırımcı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://percepto.co"
+    },
+    {
+      "musteri": "Florida Power & Light (FPL)",
+      "tur": "ticari",
+      "sektor": "enerji",
+      "kaynak_turu": "bağımsız",
+      "url": "https://percepto.co"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Yok",
+    "sertifika_detay": "Drone-in-a-Box istasyonu Zone dışı güvenli alana kurulur ve ünite/tank sahalarını güvenli irtifa/mesafeden (standoff OGI/termal zoom) tarar",
+    "ip_sicaklik": "IP55 (Drone) / ağır hava koşullarına dayanıklı baz istasyonu, -20°C .. +45°C",
+    "haberlesme": "LTE / 4G / 5G / Wi-Fi"
+  },
+  "mimari": {
+    "deployment": "Hibrit / Bulut ağırlıklı (AIM platformu bulut tabanlıdır; on-prem/özel kurulum seçenekleri BT ile teyit edilmelidir)",
+    "veri_lokasyonu": "ABD / AB bulut (on-prem kısıtı için özel mimari onayı gerekir)",
+    "entegrasyonlar": "REST API, SCADA, VMS, SAP PM"
+  },
+  "fon": {
+    "toplam": "120M+ USD",
+    "son_tur": "Series C (67M USD – Koch Disruptive Technologies & Delek US Holdings)",
+    "yatirimcilar": [
+      "Koch Disruptive Technologies",
+      "Delek US Holdings",
+      "US Venture Partners",
+      "Spider Capital"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Teyit edilmedi (SHGM otonom/BVLOS uçuş izinleri ve yerel operatör gereksinimi mevcuttur)",
+  "fiyat_bilgisi": "Drone-in-a-Box donanım + AIM yazılım paketi genellikle 50K+ USD seviyesindedir; yalnızca AIM yazılımı veya kısa süreli pilot için özel kapsam gerekir",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 2,
+    "veri_guvenligi": 2,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 2
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tank sahaları, boru koridorları ve GES sahasında otonom havadan termal/OGI denetim için güçlü bir senaryosu vardır.",
+    "referans_kanit": "Delek US rafinerilerinde ve Koch tesislerinde gerçek ticari kullanımı ve yatırımı kanıtlıdır.",
+    "saha_uygunlugu": "ATEX sertifikası yoktur; yalnızca Zone dışı konuşlandırma ve uzaktan optik zoom/OGI ile çalışabilir.",
+    "veri_guvenligi": "AIM platformunun bulut odaklı olması Tüpraş'ın rafineri görüntülerini dış buluta çıkarmama kuralıyla çelişebilir.",
+    "olgunluk": "TRL 9 seviyesinde, FAA BVLOS onaylı olgun sistem.",
+    "sirket_sagligi": "120M+ USD yatırım ve Koch/Delek desteğiyle çok güçlüdür.",
+    "ticari_uygulanabilirlik": "Türkiye'de rafineri üstü otonom uçuş (SHGM/güvenlik) izinleri, gümrük ve 30K EUR PoC bütçe tavanı açısından zorlayıcıdır."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "AIM yazılımının bulut bağımlılığı ve rafineri havadan görüntülerinin dış buluta çıkması Tüpraş BT/güvenlik kurallarına takılabilir",
+      "kritik": true
+    },
+    {
+      "bayrak": "Drone-in-a-Box ithalatı, SHGM/askeri güvenlik uçuş izinleri ve 30K EUR PoC bütçe sınırını aşma riski yüksektir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Percepto AIM platformu internet bağlantısı olmadan %100 Tüpraş on-prem sunucuları üzerinde çalışabiliyor mu?",
+    "Mevcut drone'larımızdan alınan görüntüleri yalnızca AIM yazılımıyla analiz etmek için 15–25K EUR bütçeli bir yazılım PoC'si mümkün mü?",
+    "Türkiye'de SHGM mevzuatına uygun saha kurulum ve bakım partneriniz var mı?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://percepto.co",
+      "baslik": "Percepto Resmi Web Sitesi – Autonomous Refinery Inspection",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.prnewswire.com",
+      "baslik": "PR Newswire – Percepto Koch & Delek Refinery Deployment",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/percepto.co",
+      "baslik": "percepto.co RDAP Domain Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Autonomous Drone-in-a-Box & AIM visual AI inspection",
+      "kaynak_url": "https://percepto.co",
+      "alinti": "Autonomous inspection and monitoring for refineries"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ABD / İsrail",
+      "kaynak_url": "https://percepto.co",
+      "alinti": "Operations in Austin, TX and Israel"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Standoff (Zone dışı) otonom uçuş ve optik/OGI zoom",
+      "kaynak_url": "https://percepto.co",
+      "alinti": "Standoff optical and OGI inspection from outside hazardous zones"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "120M+ USD (Koch & Delek US)",
+      "kaynak_url": "https://percepto.co",
+      "alinti": "Backed by Koch Disruptive Technologies and Delek US"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Doubt-Driven inceleme sonucunda kritik bulut/uçuş izni bayrağı nedeniyle 'Kısa liste'ye çekildi; donanım yerine yazılım veya Entek GES sahası için değerlendirilebilir.",
+  "skor": 72.0,
+  "oneri": "İzle",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 69.0,
+      "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)",
+      "aksiyon": "Yalnızca operasyonel PoC bazında değerlendirilmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 1,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "Geç Büyüme / Series B+ (120M+ USD – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Percepto, mevcut kanıtlarla 72.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Referans & kanıt (5/5), Teknoloji olgunluğu (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (2/5), Mimari & veri güvenliği (2/5). Aynı teknoloji alanında geçmiş havuzumuzda Flyability (Beklemede), Alerion (Teknik görüş bekleniyor), Kewazo (Teknik görüşme – ATEX yok) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🔴 NO-GO / İZLE",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Referans & kanıt (5/5)",
+      "Teknoloji olgunluğu (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (2/5)",
+      "Mimari & veri güvenliği (2/5)"
+    ],
+    "ilgili_ekipler": [
+      "Bakım & Muayene (NDT) Mühendisliği",
+      "Proses Emniyeti / İSG (ATEX)",
+      "Rafineri İşletme",
+      "BT / OT Ağ Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "Flyability (Beklemede)",
+      "Alerion (Teknik görüş bekleniyor)",
+      "Kewazo (Teknik görüşme – ATEX yok)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Bakım & Muayene (NDT) Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 69.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:40:06",
+      "skor": 72.0,
+      "cvc_skor": 69.0,
+      "oneri": "İzle",
+      "karar_durumu": "İnceleniyor",
+      "ozet": "PoC 72.0/100 (İzle) | CVC 69.0/100 | Durum: İnceleniyor"
+    },
+    {
+      "tarih": "2026-11-14T16:38:06",
+      "skor": 75.0,
+      "cvc_skor": 69.0,
+      "oneri": "Kısa liste",
+      "karar_durumu": "İnceleniyor",
+      "ozet": "PoC 75.0/100 (Kısa liste) | CVC 69.0/100 | Durum: İnceleniyor"
+    }
+  ]
+}

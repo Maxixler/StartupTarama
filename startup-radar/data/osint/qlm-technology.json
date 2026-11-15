@@ -1,0 +1,62 @@
+{
+  "ad": "QLM Technology",
+  "domain": "qlmtec.com",
+  "ulke": "Birleşik Krallık",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "qlmtec.com",
+    "aliases": [],
+    "ips": [
+      "44.245.86.112"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YE1",
+    "subject_cn": "qlmtec.com",
+    "not_before": "Oct 11 23:43:28 2026 GMT",
+    "not_after": "Jan  9 23:43:27 2027 GMT",
+    "sans": [
+      "qlmtec.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2016-12-11",
+    "expiration_date": "2031-12-11",
+    "last_changed": "2023-06-29",
+    "registrar": "GoDaddy.com, LLC",
+    "status": [
+      "client delete prohibited",
+      "client renew prohibited",
+      "client transfer prohibited",
+      "client update prohibited"
+    ]
+  },
+  "subdomains": [
+    "qlmtec.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://qlmtec.com/",
+    "server": "Caddy",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2016-12-11 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": []
+  }
+}

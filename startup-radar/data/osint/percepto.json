@@ -1,0 +1,80 @@
+{
+  "ad": "Percepto",
+  "domain": "percepto.co",
+  "ulke": "ABD / İsrail",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "percepto.co",
+    "aliases": [],
+    "ips": [
+      "172.66.41.18",
+      "172.66.42.238"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YE2",
+    "subject_cn": "percepto.co",
+    "not_before": "Sep 21 08:13:34 2026 GMT",
+    "not_after": "Dec 20 08:13:33 2026 GMT",
+    "sans": [
+      "percepto.co"
+    ]
+  },
+  "rdap": {
+    "found": false,
+    "registration_date": "RDAP kısıtlı (Ülke TLD)",
+    "registrar": "-",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "subdomains": [
+    "algo-tx2-httpserver.tele.percepto.co",
+    "base-1059-files.devices.percepto.co",
+    "base-2316-interface.tele.percepto.co",
+    "base-2384-interface.tele.percepto.co",
+    "base-advantech-2390-httpserver.devices.percepto.co",
+    "base-cop-ogi-2088-robot-server.tele.percepto.co",
+    "base-cop-ogi-2089-robot-server.tele.percepto.co",
+    "base-delek-big-springs-adv-2376-robot-server.tele.percepto.co",
+    "base-delek-el-dorado-2325-httpserver.devices.percepto.co",
+    "base-delek-el-dorado-2325-robot-server.tele.percepto.co",
+    "base-delek-tyler-2320-httpserver.devices.percepto.co",
+    "base-delek-tyler-ogi-2381-robot-server.tele.percepto.co",
+    "base-fedex-memphis-airport-2083-robot-server.tele.percepto.co",
+    "base-fhr-corpus-2384-adv-robot-server.tele.percepto.co",
+    "base-fhr-corpus-2385-ogi-robot-server.tele.percepto.co",
+    "base-fpl-acme-httpserver.devices.percepto.co",
+    "base-fpl-acme-robot-server.devices.percepto.co",
+    "base-fpl-hills-adv-interface.tele.percepto.co",
+    "base-fpl-interstate-2290-router.devices.percepto.co",
+    "base-fpl-interstate-robot-server.devices.percepto.co",
+    "base-fpl-martin-east-robot-server.devices.percepto.co",
+    "base-fpl-martin-west-robot-server.devices.percepto.co",
+    "base-fpl-sailfish-adv-httpserver.devices.percepto.co",
+    "base-fpl-sailfish-adv-httpserver.tele.percepto.co",
+    "base-gezer-3-httpserver.tele.percepto.co"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://percepto.com/",
+    "server": "cloudflare",
+    "hsts": true,
+    "csp": true,
+    "xfo": false,
+    "cloud_signals": [
+      "Cloudflare CDN/WAF"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 90,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Ülke TLD'si (.ch, .nl, .global vb.) gizlilik korumalı RDAP kullanıyor; resmi sicil numarası sözleşme öncesi teyit edilmeli."
+    ],
+    "riskler": []
+  }
+}

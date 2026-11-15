@@ -1,0 +1,244 @@
+{
+  "ad": "Voliro",
+  "web": "https://voliro.com",
+  "ulke": "İsviçre",
+  "kurulus_yili": "2019",
+  "calisan": "40-70",
+  "tip": "Startup / Scale-up (ETH Zürich Spin-off)",
+  "alan": "robotik-drone",
+  "alt_alan": "360° Eğilebilir Rotorlu Temaslı NDT (UT / PEC / EMAT) Muayene Dronu",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "ETH Zürich Autonomous Systems Lab spin-off'u olan Voliro, patentli 360° eğilebilir rotor mimarisiyle yüksek rafineri bacalarına, depolama tanklarına ve boru köprülerine fiziksel temas kurarak ultrasonik kalınlık (UT), darbeli girdap akımı (PEC - yalıtım altı CUI) ve 260°C sıcak yüzey NDT ölçümü yapan Voliro T dronunu üretir.",
+  "tupras_use_case": [
+    "İzmit, İzmir ve Kırıkkale rafinerilerinde yüksek baca (flare/stack), kolon ve depolama tanklarında iskele veya iple erişim olmadan UT et kalınlığı ve boya/kaplama DFT ölçümü",
+    "PEC (Pulsed Eddy Current) başlığı ile yalıtımı sökmeden yüksekteki boru hatlarında CUI (yalıtım altı korozyon) taraması",
+    "260°C'ye kadar sıcak yüzeylerde üniteyi durdurmadan çalışma sırasında NDT kalınlık kontrolü"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Chevron & Avrupa/ABD Rafineri NDT Servis Sağlayıcıları (Acuren, Mistras, Terra Drone, Bilfinger)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://voliro.com"
+    },
+    {
+      "musteri": "Holcim & Ağır Sanayi Tesisleri",
+      "tur": "ticari",
+      "sektor": "ağır-sanayi",
+      "kaynak_turu": "şirket beyanı",
+      "url": "https://voliro.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Yok",
+    "sertifika_detay": "ATEX sertifikası yok (gaz ölçüm/sniffer sensörü taşıyabilir; sıcak iş izni veya duruş/tank dışı güvenli pencere prosedürüyle kullanılır)",
+    "ip_sicaklik": "IP54 gövde, NDT probları -20°C .. +260°C sıcak yüzey temaslı",
+    "haberlesme": "Yerel şifreli RF kontrol linki, çevrimdışı tablet/SD kart kayıt (bulut zorunluluğu yok)"
+  },
+  "mimari": {
+    "deployment": "On-prem / Saha tableti üzerinde yerel kayıt ve çevrimdışı NDT raporlama (bulut senkronizasyonu kapatılabilir)",
+    "veri_lokasyonu": "Müşteri sahasında (yerel tablet/sunucu) veya İsviçre/AB bulut opsiyonu",
+    "entegrasyonlar": "Standart NDT A-scan / B-scan kalınlık çıktıları, CSV/PDF rapor, IDMS/SAP aktarımı"
+  },
+  "fon": {
+    "toplam": "23M USD",
+    "son_tur": "Series A + Uzatma (2024-2025, Cherry Ventures & noa)",
+    "yatirimcilar": [
+      "Cherry Ventures",
+      "noa (formerly A/O)",
+      "UBS",
+      "ETH Zurich Foundation"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Global NDT servis firmalarıyla (Mistras, Bilfinger, Terra Drone) çalışıyor; Türkiye'de yerel NDT servis partneri üzerinden PoC yapılabilir",
+  "fiyat_bilgisi": "Yıllık RaaS abonelik modeli veya 1–2 haftalık saha NDT servis PoC'si (15.000–25.000 EUR bandında kurgulanabilir)",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 2,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Yüksekte iskele kurmadan UT, EMAT ve yalıtım üstünden PEC (CUI) ölçümü yapabilmesi Tüpraş Muayene ekibi için doğrudan yüksek ROI sağlar.",
+    "referans_kanit": "Mistras, Acuren ve Terra Drone gibi küresel rafineri NDT servis devleri tarafından ticari olarak kullanılmaktadır.",
+    "saha_uygunlugu": "260°C sıcak yüzey ölçümü ve rüzgar direnci çok güçlüdür; ancak uçan drone olduğu için ATEX Zone 1 sertifikası yoktur (sıcak iş izni gerekir).",
+    "veri_guvenligi": "Uçuş ve A-scan NDT verileri yerel tablette çevrimdışı tutulabilir.",
+    "olgunluk": "TRL 9 seviyesinde, ticari abonelikle sahada çalışan olgun ürün.",
+    "sirket_sagligi": "23M USD Series A fonlaması ve ETH Zürich patentleriyle finansal ve teknik olarak çok güçlüdür.",
+    "ticari_uygulanabilirlik": "Doğrudan drone satın almak yerine 1 haftalık tank/baca NDT PoC hizmeti olarak 15-25K EUR bütçeyle hemen denenebilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "ATEX/IECEx sertifikası bulunmadığından aktif Zone 1 içinde yalnız gaz ölçümü + sıcak iş izni (Hot Work Permit) veya duruşta kullanılabilir",
+      "kritik": false
+    },
+    {
+      "bayrak": "Türkiye'ye drone ve LiPo batarya geçici ithalatı yerine Avrupa/Bölge NDT servis partneri üzerinden hizmet alımı tercih edilmelidir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Bulut senkronizasyonu tamamen kapatılarak tüm NDT A-scan ve kamera verileri yalnızca yerel tablette/on-prem ortamda tutulabiliyor mu?",
+    "Tüpraş İzmir veya İzmit rafinerisinde 5 depolama tankı + 1 baca için 1 haftalık UT ve PEC (CUI) PoC saha demosunun toplam maliyeti nedir?",
+    "Türkiye'de veya yakın bölgede Voliro T operatörü olan yetkili NDT servis partneriniz kimdir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://voliro.com",
+      "baslik": "Voliro Resmi Web Sitesi – Voliro T Airborne NDT Robot",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://voliro.com/blog/voliro-extends-series-a-to-23m/",
+      "baslik": "Voliro 23M USD Series A Yatırım Duyurusu",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.bindt.org",
+      "baslik": "BINDT – Voliro Ultrasonic & PEC Aerial Inspection",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Aerial NDT inspection drone (UT, PEC, EMAT)",
+      "kaynak_url": "https://voliro.com",
+      "alinti": "Voliro T: Aerial robotic inspection for NDT at height"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Zürih, İsviçre (ETH Zürich spin-off)",
+      "kaynak_url": "https://voliro.com",
+      "alinti": "ETH Zurich spin-off based in Zurich, Switzerland"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Uçan NDT dronu – ATEX sertifikası yok, sıcak iş izni ile kullanılır",
+      "kaynak_url": "https://voliro.com",
+      "alinti": "Non-ATEX aerial platform operated under site work permits"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "23M USD Series A",
+      "kaynak_url": "https://voliro.com/blog/voliro-extends-series-a-to-23m/",
+      "alinti": "Voliro extends Series A funding to $23M"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Portföydeki Flyability (kapalı alan görsel/UT) ve Alerion'u dış cephe temaslı PEC/yüksek sıcaklık NDT kabiliyetiyle tamamlar; ayrıca Tüpraş Ventures CVC için Series A aşamasında güçlü adaydır.",
+  "skor": 82.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Chevron & Avrupa/ABD Rafineri NDT Servis Sağlayıcıları (Acuren, Mistras, Terra Drone, Bilfinger) (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (15K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 91.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 4,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 4,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "İdeal CVC Aşaması (23M USD – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (Chevron & Avrupa/ABD Rafineri NDT Servis Sağlayıcıları (Acuren, Mistras, Terra Drone, Bilfinger) (ticari)).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Voliro, PoC teknik puanında 82.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Teknoloji olgunluğu (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Ticari uygulanabilirlik (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Flyability (Beklemede), Alerion (Teknik görüş bekleniyor), Kewazo (Teknik görüşme – ATEX yok) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🔴 NO-GO / İZLE",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Teknoloji olgunluğu (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Saha uygunluğu (ATEX vb.) (2/5)",
+      "Ticari uygulanabilirlik (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Bakım & Muayene (NDT) Mühendisliği",
+      "Proses Emniyeti / İSG (ATEX)",
+      "Rafineri İşletme",
+      "BT / OT Ağ Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "Flyability (Beklemede)",
+      "Alerion (Teknik görüş bekleniyor)",
+      "Kewazo (Teknik görüşme – ATEX yok)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Bakım & Muayene (NDT) Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 91.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:40:02",
+      "skor": 82.0,
+      "cvc_skor": 91.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 82.0/100 (Öncelikli) | CVC 91.0/100 | Durum: Kısa Liste"
+    },
+    {
+      "tarih": "2026-11-14T16:37:23",
+      "skor": 85.0,
+      "cvc_skor": 91.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 85.0/100 (Öncelikli) | CVC 91.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "ad": "Sorama",
+  "domain": "sorama.eu",
+  "ulke": "Hollanda",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "sorama.eu",
+    "aliases": [],
+    "ips": [
+      "199.60.103.17",
+      "199.60.103.117"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YE1",
+    "subject_cn": "94dd9120.sni.cloudflaressl.com",
+    "not_before": "Nov 13 20:15:18 2026 GMT",
+    "not_after": "Feb 11 20:15:17 2027 GMT",
+    "sans": [
+      "94dd9120.sni.cloudflaressl.com",
+      "sorama.eu"
+    ]
+  },
+  "rdap": {
+    "found": false,
+    "registration_date": "RDAP kısıtlı (Ülke TLD)",
+    "registrar": "-",
+    "error": "HTTP Error 404: Not Found"
+  },
+  "subdomains": [
+    "94dd9120.sni.cloudflaressl.com",
+    "sorama.eu"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://sorama.eu/",
+    "server": "cloudflare",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Cloudflare CDN/WAF"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 90,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Ülke TLD'si (.ch, .nl, .global vb.) gizlilik korumalı RDAP kullanıyor; resmi sicil numarası sözleşme öncesi teyit edilmeli.",
+      "Aktif SaaS/API alt alan adları tespit edildi (94dd9120.sni.cloudflaressl.com)."
+    ],
+    "riskler": [
+      "Dış bulut/portal alt alan adları mevcut – Tüpraş PoC'sinde 'Data Upload Off' veya On-Prem kurulum şartı sözleşmeye eklenmeli."
+    ]
+  }
+}

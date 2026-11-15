@@ -1,0 +1,251 @@
+{
+  "ad": "Inductosense",
+  "web": "https://www.inductosense.com",
+  "ulke": "Birleşik Krallık",
+  "kurulus_yili": "2015",
+  "calisan": "25-50",
+  "tip": "Startup / Scale-up (Üniversite Spin-off)",
+  "alan": "ndt-muayene",
+  "alt_alan": "Pilsiz (Pasif) ATEX/IECEx Ultrasonik Korozyon & Et Kalınlığı Sensörleri (WAND)",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "University of Bristol spin-off'u olan Inductosense, boru hatları ve basınçlı kaplarda yalıtım/kaplama altına kalıcı olarak yapıştırılan pilsiz (bataryasız), kablosuz ve ATEX/IECEx Zone 0/1 sertifikalı WAND ultrasonik et kalınlığı sensörleri geliştirir.",
+  "tupras_use_case": [
+    "İzmit ve İzmir rafinerilerinde yalıtım altı korozyon (CUI) ve iç erozyon/korozyon olan kritik dirseklerde iskele kurmadan ve yalıtımı sökmeden et kalınlığı takibi",
+    "6 ayda bir pil değişimi gerektiren aktif sensörlerin aksine pilsiz endüktif okuma (el probu, drone veya RDC) ile 10+ yıl bakım gerektirmeyen kalınlık izleme",
+    "Eddyfi ve 3-Sci PoC'lerine pilsiz ve düşük birim maliyetli alternatif oluşturma"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Saudi Aramco (6 tesiste onaylı + Aramco Ventures yatırımı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.inductosense.com/news"
+    },
+    {
+      "musteri": "BP (NZTC destekli WAND sensör dizisi saha denemesi)",
+      "tur": "pilot",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.bristol.ac.uk"
+    },
+    {
+      "musteri": "Chevron & Shell (DeepStar programı kapsamında saha/drone entegrasyonu)",
+      "tur": "pilot",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.inductosense.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX & IECEx Ex ia IIC (Zone 0 / Zone 1) kendinden emniyetli WAND sensör ve el tipi/uzaktan okuyucu",
+    "ip_sicaklik": "IP68, -40°C .. +210°C (yüksek sıcaklık sensör serisi)",
+    "haberlesme": "Pasif RFID/endüktif kuplaj (WAND-HDC el okuyucu veya WAND-RDC uzaktan toplayıcı)"
+  },
+  "mimari": {
+    "deployment": "On-prem / hibrit (iDART yazılımı yerel sunucu veya izole ağda çalışabilir; el okuyucu CSV/API dışa aktarım destekler)",
+    "veri_lokasyonu": "Müşteri sahası (On-prem) veya UK/AB bulut opsiyonu",
+    "entegrasyonlar": "iDART yazılımı, REST API, CSV/Excel, IDMS / Meridium / OSIsoft PI entegrasyonu"
+  },
+  "fon": {
+    "toplam": "12M+ USD",
+    "son_tur": "Series A / Stratejik Büyüme (Aramco Ventures liderliğinde)",
+    "yatirimcilar": [
+      "Aramco Ventures",
+      "University of Bristol Enterprise Fund",
+      "Maven Capital Partners",
+      "Net Zero Technology Centre"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Orta Doğu/Avrupa NDT distribütör ağı mevcut; Türkiye yerel distribütörü ilk görüşmede teyit edilecek",
+  "fiyat_bilgisi": "15.000 – 25.000 EUR aralığında başlangıç WAND sensör kiti + HDC okuyucu PoC paketi kurgulanabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş'ın CUI/et kalınlığı izleme ve sahada pil bitmesi problemine pilsiz ultrasonik sensörle doğrudan çözüm sunar.",
+    "referans_kanit": "Saudi Aramco (6 tesis onayı + CVC yatırımı), BP ve Chevron ile doğrulanmış petrol-gaz referansları mevcuttur.",
+    "saha_uygunlugu": "ATEX/IECEx Zone 0/1 sertifikalı ve sensör üstünde pil bulundurmadığı için Ex sahada sıfır ateşleme/bakım riski taşır.",
+    "veri_guvenligi": "Veri toplama el cihazı veya yerel RDC ile çevrimdışı yapılabilir; iDART on-prem kurulum teyidi kolaydır.",
+    "olgunluk": "TRL 9 seviyesinde, yüzlerce endüstriyel sahada ticari kullanımda olan olgun ürün.",
+    "sirket_sagligi": "Aramco Ventures gibi Tier-A enerji CVC'si tarafından desteklenmektedir.",
+    "ticari_uygulanabilirlik": "Sensörlerde lityum pil olmaması (HDC hariç) gümrük/nakliye sürecini kolaylaştırır; 10-30K EUR PoC bütçesine uygundur."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Tam sürekli (dakikalık) okuma istenirse WAND-RDC ünitesi gerekir ve RDC ünitesinin kendi bataryası/güç hattı vardır",
+      "kritik": false
+    },
+    {
+      "bayrak": "210°C üzeri çok sıcak rafineri hatlarında yapıştırıcı/epoksi ömrü saha koşullarında doğrulanmalıdır",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "iDART analiz yazılımı dış buluta hiç bağlanmadan %100 Tüpraş on-prem sunucusunda çalışabiliyor mu?",
+    "20–50 adet WAND sensör + 1 adet ATEX el okuyucu (HDC) içeren 6 aylık PoC paket fiyatı 15–25K EUR bandında mı?",
+    "Türkiye'de gümrükleme ve saha montajı yapabilecek yetkili NDT partneriniz var mı?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.inductosense.com",
+      "baslik": "Inductosense Resmi Ürün ve WAND ATEX Sayfası",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/news/2020/october/inductosense-investment.html",
+      "baslik": "University of Bristol – Aramco Ventures Inductosense Yatırım Duyurusu",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/inductosense.com",
+      "baslik": "inductosense.com RDAP Domain Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "WAND ultrasonic wall thickness & corrosion monitoring",
+      "kaynak_url": "https://www.inductosense.com",
+      "alinti": "Wireless and Non-Destructive (WAND) ultrasonic thickness monitoring sensors"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Bristol, UK merkezli University of Bristol spin-out",
+      "kaynak_url": "https://www.bristol.ac.uk",
+      "alinti": "University of Bristol spin-out Inductosense"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ATEX / IECEx Zone 0/1 Ex ia sertifikalı sensör ve okuyucu",
+      "kaynak_url": "https://www.inductosense.com",
+      "alinti": "ATEX and IECEx certified intrinsically safe WAND sensors and data collectors"
+    },
+    "deployment": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Yerel el okuyucu + iDART veri yönetimi",
+      "kaynak_url": "https://www.inductosense.com",
+      "alinti": "Handheld Data Collector (HDC) and iDART software"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Aramco Ventures liderliğinde çok milyon dolarlık yatırım",
+      "kaynak_url": "https://www.bristol.ac.uk",
+      "alinti": "Aramco Ventures led multi-million dollar investment round"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Hem Açık İnovasyon PoC hem Tüpraş Ventures CVC (Sweet Spot) açısından en güçlü adaylardan biri.",
+  "skor": 95.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Aramco Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Saudi Aramco (6 tesiste onaylı + Aramco Ventures yatırımı) (ticari)",
+        "Chevron & Shell (DeepStar programı kapsamında saha/drone entegrasyonu) (pilot)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 95.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 4,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "İdeal CVC Aşaması (12M+ USD – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Baker Hughes (Waygate), Eddyfi, Hexagon, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Inductosense, PoC teknik puanında 95.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Mimari & veri güvenliği (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Eddyfi (Deneme paketi önerildi), Mistras (Geri bildirim bekleniyor), UT Radar (Bilgi/bütçe talebi) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (5/5 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Mimari & veri güvenliği (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Muayene (NDT) & Korozyon Mühendisliği",
+      "Güvenilirlik & Bakım Planlama",
+      "Proses Emniyeti (ATEX)"
+    ],
+    "benzer_portfoy": [
+      "Eddyfi (Deneme paketi önerildi)",
+      "Mistras (Geri bildirim bekleniyor)",
+      "UT Radar (Bilgi/bütçe talebi)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Muayene (NDT) & Korozyon Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 95.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:05",
+      "skor": 95.0,
+      "cvc_skor": 95.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 95.0/100 (Öncelikli) | CVC 95.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

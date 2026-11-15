@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Geçmiş Portföy & Takip – Tüpraş Startup Radar</title>
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/common.js"></script>
 </head>
 <body>
 
@@ -18,29 +19,41 @@
       </div>
     </a>
     <nav class="nav-links">
-      <a href="/" class="nav-link">🔍 Startup Araştır & Değerlendir</a>
-      <a href="/radar.html" class="nav-link">🎯 Değerlendirilenler & Kıyaslama</a>
-      <a href="/takip.html" class="nav-link nav-link-secondary active">📁 Geçmiş Portföy & Takip</a>
-      <a href="/api/download/csv" class="btn btn-sm">⬇️ CSV</a>
+      <a href="/" class="nav-link"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Startup Araştır</a>
+      <a href="/kesif.html" class="nav-link"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Keşif & Havuz</a>
+      <a href="/radar.html" class="nav-link"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Değerlendirilenler</a>
+      <a href="/takip.html" class="nav-link nav-link-secondary active"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Portföy & Takip</a>
+      <a href="/api/download/csv" class="btn btn-sm"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV İndir</a>
     </nav>
   </div>
 </header>
 
 <main class="page-wrap">
   <div class="page-head">
-    <h1 class="page-title">Geçmiş Portföy & Takip Merkezi</h1>
-    <p class="page-desc">Kurumsal hafıza (`portfoy.csv`), Excel'den aktarılan kişisel aksiyonlar ve NDA/PoC sözleşme takibi bu ayrı alanda yer alır; yeni startup taramalarında otomatik mükerrer kontrol kaynağı olarak kullanılır.</p>
+    <div>
+      <h1 class="page-title">Geçmiş Portföy & Takip Merkezi</h1>
+      <p class="page-desc">Kurumsal hafıza (`portfoy.csv`), Excel'den aktarılan kişisel aksiyonlar ve NDA/PoC sözleşme takibi bu ayrı alanda yer alır; yeni startup taramalarında otomatik mükerrer kontrol kaynağı olarak kullanılır.</p>
+    </div>
   </div>
 
   <div class="seg-bar">
-    <button id="tBtnPortfoy" class="seg-btn active" onclick="switchTakipSub('portfoy')">📊 Geçmiş Portföy (<span id="cntPortfoy">60</span>)</button>
-    <button id="tBtnAksiyon" class="seg-btn" onclick="switchTakipSub('aksiyon')">📌 Aksiyonlarım (<span id="cntAksiyon">60</span>)</button>
-    <button id="tBtnSozlesme" class="seg-btn" onclick="switchTakipSub('sozlesme')">📑 NDA / PoC Sözleşmeleri & Notlar</button>
+    <button id="tBtnPortfoy" class="seg-btn active" onclick="switchTakipSub('portfoy')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg>
+      Geçmiş Portföy (<span id="cntPortfoy" class="mono-num">60</span>)
+    </button>
+    <button id="tBtnAksiyon" class="seg-btn" onclick="switchTakipSub('aksiyon')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+      Aksiyonlarım (<span id="cntAksiyon" class="mono-num">60</span>)
+    </button>
+    <button id="tBtnSozlesme" class="seg-btn" onclick="switchTakipSub('sozlesme')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      NDA / PoC Sözleşmeleri & Notlar
+    </button>
   </div>
 
   <!-- ALT SEKME 1: GEÇMİŞ PORTFÖY KANBAN -->
   <section id="subPortfoy">
-    <div class="card" style="padding:14px 18px;">
+    <div class="card" style="padding:12px 16px;">
       <div class="flex-gap" style="justify-content:space-between;">
         <div class="flex-gap" style="flex:1;">
           <input id="pfSearch" class="inp" style="max-width:260px;" placeholder="Portföyde şirket veya teknoloji ara..." oninput="renderPortfoy()" />
@@ -48,7 +61,10 @@
             <option value="">Tüm Teknoloji Alanları</option>
           </select>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="openPortfoyModal()">➕ Portföye Şirket Ekle</button>
+        <button class="btn btn-primary btn-sm" onclick="openPortfoyModal()">
+          <svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Portföye Şirket Ekle
+        </button>
       </div>
     </div>
     <div id="kanbanBoard" class="kanban-board"></div>
@@ -58,16 +74,16 @@
   <section id="subAksiyon" style="display:none;">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">📌 Kişisel Aksiyon Listesi (Excel + Canlı Takip)</h2>
-        <button class="btn btn-primary btn-sm" onclick="openAksiyonModal()">➕ Yeni Aksiyon</button>
+        <h2 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span> Kişisel Aksiyon Listesi (Excel + Canlı Takip)</h2>
+        <button class="btn btn-primary btn-sm" onclick="openAksiyonModal()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Yeni Aksiyon</button>
       </div>
       <div class="form-grid" style="margin-bottom:14px;">
         <input id="aksSearch" class="inp" placeholder="Şirket veya aksiyon ara..." oninput="renderAksiyonlar()" />
         <select id="aksPriority" class="inp" onchange="renderAksiyonlar()">
           <option value="">Tüm Öncelikler</option>
-          <option value="Yüksek">🔴 Yüksek Öncelik</option>
-          <option value="Orta">🟡 Orta Öncelik</option>
-          <option value="Düşük">🟢 Düşük Öncelik</option>
+          <option value="Yüksek">Yüksek Öncelik</option>
+          <option value="Orta">Orta Öncelik</option>
+          <option value="Düşük">Düşük Öncelik</option>
         </select>
         <select id="aksStatus" class="inp" onchange="renderAksiyonlar()">
           <option value="aktif">Açık Aksiyonlar</option>
@@ -84,14 +100,14 @@
   <section id="subSozlesme" style="display:none;">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">📑 NDA & PoC/Demo Sözleşme Matrisi (<span id="cntPoc">22</span>)</h2>
+        <h2 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></span> NDA & PoC/Demo Sözleşme Matrisi (<span id="cntPoc" class="mono-num">22</span>)</h2>
         <div class="flex-gap">
           <select id="pocFilter" class="inp" style="width:210px;" onchange="renderPocTable()">
             <option value="tumu">Tüm Sözleşmeler</option>
             <option value="acik">Açık Eksiği Olanlar</option>
             <option value="nda_eksik">NDA İmzasız / Eksik</option>
           </select>
-          <button class="btn btn-primary btn-sm" onclick="openPocModal()">➕ Yeni Satır</button>
+          <button class="btn btn-primary btn-sm" onclick="openPocModal()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Yeni Satır</button>
         </div>
       </div>
       <div class="tbl-wrap">
@@ -106,20 +122,20 @@
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-head"><h3 class="card-title">📝 Hızlı Toplantı Notları</h3></div>
+        <div class="card-head"><h3 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span> Hızlı Toplantı Notları</h3></div>
         <div class="form-grid">
           <input id="notSirket" class="inp" placeholder="Şirket / Konu" />
           <input id="notEtiket" class="inp" value="Toplantı Notu" />
         </div>
         <textarea id="notMetin" class="inp" placeholder="Notunuzu yazın..."></textarea>
-        <div style="margin-top:8px; text-align:right;"><button class="btn btn-primary btn-sm" onclick="addNote()">💾 Kaydet</button></div>
+        <div style="margin-top:8px; text-align:right;"><button class="btn btn-primary btn-sm" onclick="addNote()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Kaydet</button></div>
         <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
         <div id="notesList"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h3 class="card-title">📜 Değişiklik Günlüğü (<span id="cntLog">0</span>)</h3>
+          <h3 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> Değişiklik Günlüğü (<span id="cntLog" class="mono-num">0</span>)</h3>
           <input id="logSearch" class="inp" style="max-width:210px;" placeholder="Günlükte ara..." oninput="renderGunluk()" />
         </div>
         <div id="changelogList" style="max-height:60vh; overflow-y:auto;"></div>
@@ -131,7 +147,7 @@
 <!-- Portföy Modalı -->
 <div id="portfoyModal" class="modal-backdrop">
   <div class="modal-box">
-    <div class="card-head"><h3 class="card-title" id="pfModalTitle">Portföy Şirketi</h3><button class="btn btn-sm" onclick="closeModal('portfoyModal')">✖ Kapat</button></div>
+    <div class="card-head"><h3 class="card-title" id="pfModalTitle">Portföy Şirketi</h3><button class="btn btn-sm" onclick="closeModal('portfoyModal')"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Kapat</button></div>
     <div class="form-grid">
       <div><label class="lbl">Şirket Adı *</label><input id="m_pf_ad" class="inp" /></div>
       <div><label class="lbl">Diğer Adlar</label><input id="m_pf_diger" class="inp" /></div>
@@ -143,7 +159,7 @@
     <div class="field"><label class="lbl">Özet</label><textarea id="m_pf_ozet" class="inp"></textarea></div>
     <div class="flex-gap" style="justify-content:flex-end;">
       <button class="btn" onclick="closeModal('portfoyModal')">Vazgeç</button>
-      <button class="btn btn-primary" onclick="savePortfoyModal()">💾 Kaydet</button>
+      <button class="btn btn-primary" onclick="savePortfoyModal()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Kaydet</button>
     </div>
   </div>
 </div>
@@ -151,7 +167,7 @@
 <!-- Aksiyon Modalı -->
 <div id="aksiyonModal" class="modal-backdrop">
   <div class="modal-box">
-    <div class="card-head"><h3 class="card-title" id="aksModalTitle">Aksiyon Düzenle</h3><button class="btn btn-sm" onclick="closeModal('aksiyonModal')">✖ Kapat</button></div>
+    <div class="card-head"><h3 class="card-title" id="aksModalTitle">Aksiyon Düzenle</h3><button class="btn btn-sm" onclick="closeModal('aksiyonModal')"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Kapat</button></div>
     <input type="hidden" id="m_aks_id" />
     <div class="form-grid">
       <div><label class="lbl">Şirket *</label><input id="m_aks_sirket" class="inp" /></div>
@@ -166,7 +182,7 @@
     </div>
     <div class="flex-gap" style="justify-content:flex-end;">
       <button class="btn" onclick="closeModal('aksiyonModal')">Vazgeç</button>
-      <button class="btn btn-primary" onclick="saveAksiyonModal()">💾 Kaydet</button>
+      <button class="btn btn-primary" onclick="saveAksiyonModal()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Kaydet</button>
     </div>
   </div>
 </div>
@@ -174,7 +190,7 @@
 <!-- PoC Modalı -->
 <div id="pocModal" class="modal-backdrop">
   <div class="modal-box">
-    <div class="card-head"><h3 class="card-title">NDA & PoC Sözleşme Kaydı</h3><button class="btn btn-sm" onclick="closeModal('pocModal')">✖ Kapat</button></div>
+    <div class="card-head"><h3 class="card-title">NDA & PoC Sözleşme Kaydı</h3><button class="btn btn-sm" onclick="closeModal('pocModal')"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Kapat</button></div>
     <input type="hidden" id="m_poc_id" />
     <div class="form-grid">
       <div><label class="lbl">Şirket *</label><input id="m_poc_sirket" class="inp" /></div>
@@ -190,7 +206,7 @@
     <div class="field"><label class="lbl">Not</label><input id="m_poc_not" class="inp" /></div>
     <div class="flex-gap" style="justify-content:flex-end;">
       <button class="btn" onclick="closeModal('pocModal')">Vazgeç</button>
-      <button class="btn btn-primary" onclick="savePocModal()">💾 Kaydet</button>
+      <button class="btn btn-primary" onclick="savePocModal()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Kaydet</button>
     </div>
   </div>
 </div>
@@ -249,11 +265,11 @@ function renderPortfoy() {
   const q = (document.getElementById("pfSearch").value || "").toLowerCase();
   const alan = document.getElementById("pfAlanFilter").value;
   const cols = [
-    { key:"yaygin", title:"🚀 Yaygınlaştırma & Tamamlanan", items:[], color:"var(--green)" },
-    { key:"aktif", title:"⚙️ Kurulum / Saha Testi", items:[], color:"var(--teal)" },
-    { key:"sozlesme", title:"📝 Sözleşme / Onay / Teklif", items:[], color:"var(--amber)" },
-    { key:"ilk", title:"🔍 İlk Görüşme & Tarama", items:[], color:"var(--blue)" },
-    { key:"bekleme", title:"⏸️ Beklemede / No-Go", items:[], color:"var(--muted)" },
+    { key:"yaygin", title:"Yaygınlaştırma & Tamamlanan", dot:"dot-green", items:[], color:"var(--green)" },
+    { key:"aktif", title:"Kurulum / Saha Testi", dot:"dot-teal", items:[], color:"var(--teal)" },
+    { key:"sozlesme", title:"Sözleşme / Onay / Teklif", dot:"dot-amber", items:[], color:"var(--amber)" },
+    { key:"ilk", title:"İlk Görüşme & Tarama", dot:"dot-teal", items:[], color:"var(--blue)" },
+    { key:"bekleme", title:"Beklemede / No-Go", dot:"dot-muted", items:[], color:"var(--muted)" },
   ];
   STATE.portfoy.forEach((r) => {
     if (alan && r.alan !== alan) return;
@@ -263,15 +279,18 @@ function renderPortfoy() {
 
   document.getElementById("kanbanBoard").innerHTML = cols.map((col) => `
     <div class="kanban-col">
-      <div class="kanban-col-head"><span style="color:${col.color};">${col.title}</span><span class="badge b-gray">${col.items.length}</span></div>
+      <div class="kanban-col-head">
+        <span style="color:${col.color}; display:inline-flex; align-items:center; gap:6px;"><span class="status-dot ${col.dot}"></span>${col.title}</span>
+        <span class="badge b-gray mono-num">${col.items.length}</span>
+      </div>
       ${col.items.map((item) => `
         <div class="kanban-card">
           <div class="flex-gap" style="justify-content:space-between; margin-bottom:4px;">
             <strong style="font-size:13px;">${esc(item.ad)}</strong>
-            <button class="btn btn-sm" style="padding:2px 6px;" onclick='openPortfoyModal(${JSON.stringify(item).replace(/'/g,"&#39;")})'>✏️</button>
+            <button class="btn btn-sm" style="padding:2px 6px;" title="Düzenle" onclick='openPortfoyModal(${JSON.stringify(item).replace(/'/g,"&#39;")})'>${window.icon('edit', 12)}</button>
           </div>
           <span class="badge b-blue">${esc(STATE.alanlar[item.alan] || item.alan)}</span>
-          <div style="font-size:11px; color:var(--amber); margin:4px 0;">${esc(item.asama)}</div>
+          <div style="font-size:11px; color:var(--amber); margin:4px 0; font-weight:600;">${esc(item.asama)}</div>
           <div class="muted" style="font-size:11px;">${esc(item.ozet)}</div>
         </div>
       `).join("") || '<div class="muted" style="font-size:12px;">Kayıt yok</div>'}
@@ -285,9 +304,9 @@ function formatLinks(raw) {
   return String(raw).split(/\n+/).map((x) => x.trim()).filter(Boolean).map((line) => {
     if (/^https?:\/\//i.test(line)) {
       const lbl = line.includes("outlook") ? `E-posta #${idx++}` : line.includes("teams") ? `Teams #${idx++}` : line.includes("sharepoint") ? `SharePoint #${idx++}` : `Kanıt #${idx++}`;
-      return `<a class="badge b-blue" href="${esc(line)}" target="_blank" rel="noopener">🔗 ${lbl}</a> `;
+      return `<a class="badge b-blue" href="${esc(line)}" target="_blank" rel="noopener">${window.icon('link', 11)} ${lbl}</a> `;
     }
-    return `<span class="badge b-gray">📎 ${esc(line.slice(0,42))}</span> `;
+    return `<span class="badge b-gray">${window.icon('file', 11)} ${esc(line.slice(0,42))}</span> `;
   }).join("");
 }
 
@@ -307,23 +326,26 @@ function renderAksiyonlar() {
     return true;
   });
 
-  document.getElementById("aksiyonListContainer").innerHTML = list.map((a) => `
-    <div style="border:1px solid var(--border); border-radius:9px; padding:12px 14px; background:var(--surface); margin-bottom:10px; ${a.tamamlandi ? "opacity:0.55;" : ""}">
+  document.getElementById("aksiyonListContainer").innerHTML = list.map((a) => {
+    const cleanOncelik = window.stripLeadingEmoji ? window.stripLeadingEmoji(a.oncelik) : (a.oncelik || "");
+    const isHigh = (a.oncelik || "").includes("Yüksek");
+    return `
+    <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:12px 14px; background:var(--surface); margin-bottom:10px; ${a.tamamlandi ? "opacity:0.55;" : ""}">
       <div class="flex-gap" style="justify-content:space-between; margin-bottom:5px;">
         <div class="flex-gap">
-          <strong style="color:#fff;">${esc(a.sirket)}</strong>
-          <span class="badge ${(a.oncelik||"").includes("Yüksek") ? "b-red" : "b-amber"}">${esc(a.oncelik)}</span>
-          ${typeof a.kalan_gun === "number" ? `<span class="badge ${a.kalan_gun <= 0 ? "b-red" : "b-blue"}">${a.kalan_gun < 0 ? Math.abs(a.kalan_gun)+" gün geçti" : a.kalan_gun+" gün"}</span>` : ""}
+          <strong style="color:var(--text);">${esc(a.sirket)}</strong>
+          <span class="badge ${isHigh ? "b-red" : "b-amber"}"><span class="status-dot ${isHigh ? "dot-red" : "dot-amber"}"></span>${esc(cleanOncelik)}</span>
+          ${typeof a.kalan_gun === "number" ? `<span class="badge mono-num ${a.kalan_gun <= 0 ? "b-red" : "b-blue"}">${a.kalan_gun < 0 ? Math.abs(a.kalan_gun)+" gün geçti" : a.kalan_gun+" gün"}</span>` : ""}
         </div>
         <div class="flex-gap">
-          <button class="btn btn-sm" onclick="openAksiyonModal('${esc(a.id)}')">✏️ Düzenle</button>
-          <button class="btn btn-sm ${a.tamamlandi ? "" : "btn-primary"}" onclick="toggleAks('${esc(a.id)}', ${!a.tamamlandi})">${a.tamamlandi ? "↩️ Aç" : "✅ Tamamla"}</button>
+          <button class="btn btn-sm" onclick="openAksiyonModal('${esc(a.id)}')">${window.icon('edit', 12)} Düzenle</button>
+          <button class="btn btn-sm ${a.tamamlandi ? "" : "btn-primary"}" onclick="toggleAks('${esc(a.id)}', ${!a.tamamlandi})">${a.tamamlandi ? `${window.icon('undo', 12)} Aç` : `${window.icon('check', 12)} Tamamla`}</button>
         </div>
       </div>
       <div style="font-size:13px;">${esc(a.aksiyon)}</div>
       <div style="margin-top:6px;">${formatLinks(a.kanit_url)}</div>
-    </div>
-  `).join("") || '<div class="muted">Eşleşen aksiyon yok.</div>';
+    </div>`;
+  }).join("") || '<div class="muted">Eşleşen aksiyon yok.</div>';
 }
 
 function renderPocTable() {
@@ -341,15 +363,15 @@ function renderPocTable() {
       <td><span class="badge ${(r.poc_durumu||"").toLowerCase().includes("imzalı")?"b-green":"b-blue"}">${esc(r.poc_durumu||"-")}</span></td>
       <td style="max-width:300px;">${esc(r.acik_eksik||"-")}</td>
       <td style="max-width:250px; font-size:12px;" class="muted">${esc(r.dosya_yolu||"")}</td>
-      <td><button class="btn btn-sm" onclick='openPocModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>✏️</button></td>
+      <td><button class="btn btn-sm" title="Düzenle" onclick='openPocModal(${JSON.stringify(r).replace(/'/g,"&#39;")})'>${window.icon('edit', 12)}</button></td>
     </tr>
   `).join("");
 }
 
 function renderGunluk() {
   document.getElementById("notesList").innerHTML = (STATE.takip.hizli_notlar || []).map((n) => `
-    <div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.1); font-size:13px;">
-      <div class="flex-gap" style="justify-content:space-between;"><strong style="color:var(--teal);">${esc(n.sirket)}</strong><span class="badge b-gray">${esc(n.tarih)}</span></div>
+    <div style="padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:13px;">
+      <div class="flex-gap" style="justify-content:space-between;"><strong style="color:var(--teal);">${esc(n.sirket)}</strong><span class="badge b-gray mono-num">${esc(n.tarih)}</span></div>
       <div style="margin-top:3px;">${esc(n.metin)}</div>
     </div>
   `).join("");
@@ -359,8 +381,8 @@ function renderGunluk() {
   const q = (document.getElementById("logSearch").value || "").toLowerCase();
   const filtered = logs.filter((l) => !q || `${l.sirket} ${l.degisiklik} ${l.guncel_ozet}`.toLowerCase().includes(q));
   document.getElementById("changelogList").innerHTML = filtered.slice(0, 100).map((l) => `
-    <div style="padding:8px 0; border-bottom:1px solid rgba(148,163,184,0.1); font-size:12px;">
-      <div class="flex-gap" style="justify-content:space-between;"><strong>${esc(l.sirket)} <span class="badge b-blue">${esc(l.degisiklik)}</span></strong><span class="muted">${esc(l.tarih)}</span></div>
+    <div style="padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:12px;">
+      <div class="flex-gap" style="justify-content:space-between;"><strong>${esc(l.sirket)} <span class="badge b-blue">${esc(l.degisiklik)}</span></strong><span class="muted mono-num">${esc(l.tarih)}</span></div>
       <div>${esc(l.guncel_ozet)}</div>
     </div>
   `).join("");

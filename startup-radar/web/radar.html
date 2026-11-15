@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Değerlendirilenler & Kıyaslama – Tüpraş Startup Radar</title>
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/common.js"></script>
 </head>
 <body>
 
@@ -17,78 +18,172 @@
         <div class="brand-tag">Değerlendirilenler, Kıyaslama & CVC Yatırım Uyumu</div>
       </div>
     </a>
-    <nav class="nav-links">
-      <a href="/" class="nav-link">🔍 Startup Araştır & Değerlendir</a>
-      <a href="/radar.html" class="nav-link active">🎯 Değerlendirilenler & Kıyaslama</a>
-      <a href="/takip.html" class="nav-link nav-link-secondary">📁 Geçmiş Portföy & Takip</a>
-      <a href="/api/download/csv" class="btn btn-sm">⬇️ CSV</a>
+    <nav class="nav-links" aria-label="Ana Gezinme">
+      <a href="/" class="nav-link">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Startup Araştır</span>
+      </a>
+      <a href="/kesif.html" class="nav-link">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Keşif & Havuz</span>
+      </a>
+      <a href="/radar.html" class="nav-link active">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Değerlendirilenler</span>
+        <span id="navRadarCount" class="badge b-teal mono"></span>
+      </a>
+      <a href="/takip.html" class="nav-link nav-link-secondary">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span>Portföy & Takip</span>
+      </a>
+      <a href="/api/download/csv" class="btn btn-sm" title="Değerlendirilen startupları CSV olarak indir">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>CSV İndir</span>
+      </a>
     </nav>
   </div>
 </header>
 
 <main class="page-wrap">
-  <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+  <div class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap;">
     <div>
-      <h1 class="page-title">Değerlendirilen Startup'lar & Kıyaslama</h1>
-      <p class="page-desc">Derinlemesine incelenen startup'ları teknik/saha (PoC) ve Tüpraş Ventures (CVC) açılarından kıyaslayın, One-Pager & OSINT raporlarını okuyun veya komite sunumu açın.</p>
+      <h1 class="page-title">Değerlendirilen Startup'lar & Karar Matrisi</h1>
+      <p class="page-desc">Derinlemesine incelenen adayları yoğun veri tablosunda veya Bento kartlarında filtreleyin, PoC / Tüpraş Ventures (CVC) eksenlerinde yan yana kıyaslayın.</p>
     </div>
-    <button class="btn btn-primary" onclick="openPresentationMode()">🖥️ Tam Ekran Sunum Modu</button>
+    <div class="flex-gap no-print">
+      <a href="/api/download/csv" class="btn">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Excel / CSV Dışa Aktar</span>
+      </a>
+      <button class="btn btn-primary" onclick="openPresentationMode()">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        <span>Sunum Modu</span>
+      </button>
+    </div>
   </div>
 
+  <!-- KPI STRIP -->
   <div id="radarKpis" class="kpi-strip"></div>
 
-  <div class="seg-bar">
-    <button id="viewBtnKartlar" class="seg-btn active" onclick="switchRadarView('kartlar')">🎯 Startup Kartları & Yan Yana Kıyaslama</button>
-    <button id="viewBtnCvc" class="seg-btn" onclick="switchRadarView('cvc')">💰 Fincept Dual-Lens & Tüpraş Ventures (CVC)</button>
+  <!-- GÖRÜNÜM SEÇİCİ & FİLTRE ÇUBUĞU -->
+  <div class="card no-print" style="padding:12px 14px; margin-bottom:14px;">
+    <div class="flex-gap" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div class="seg-bar" style="margin-bottom:0;" role="tablist" aria-label="Görünüm Seçimi">
+        <button id="viewBtnTablo" class="seg-btn active" onclick="switchRadarView('tablo')" role="tab" aria-selected="true">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+          <span>Yoğun Tablo</span>
+        </button>
+        <button id="viewBtnKartlar" class="seg-btn" onclick="switchRadarView('kartlar')" role="tab" aria-selected="false">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>Bento Kartlar</span>
+        </button>
+        <button id="viewBtnCvc" class="seg-btn" onclick="switchRadarView('cvc')" role="tab" aria-selected="false">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Fincept Dual-Lens & CVC</span>
+        </button>
+      </div>
+
+      <div class="flex-gap" style="flex:1; justify-content:flex-end; flex-wrap:wrap;">
+        <input id="radarSearch" class="inp" style="max-width:210px;" aria-label="Startup, ülke veya use-case ara" placeholder="Startup, ülke, teknoloji ara..." oninput="renderAllViews()" />
+        <select id="radarAlanFilter" class="inp" style="max-width:175px;" aria-label="Teknoloji alanı filtresi" onchange="renderAllViews()">
+          <option value="">Tüm Teknoloji Alanları</option>
+        </select>
+        <select id="radarAtexFilter" class="inp" style="max-width:140px;" aria-label="ATEX filtresi" onchange="renderAllViews()">
+          <option value="">Tüm ATEX</option>
+          <option value="Var">ATEX: Var</option>
+          <option value="Süreçte">ATEX: Süreçte</option>
+          <option value="Gerekmez">ATEX: Gerekmez</option>
+          <option value="Teyit edilmedi">ATEX: Teyit edilmedi</option>
+          <option value="Yok">ATEX: Yok</option>
+        </select>
+        <select id="radarStatusFilter" class="inp" style="max-width:150px;" aria-label="Karar durumu filtresi" onchange="renderAllViews()">
+          <option value="">Tüm Durumlar</option>
+          <option value="Aday">Aday</option>
+          <option value="İnceleniyor">İnceleniyor</option>
+          <option value="Kısa Liste">Kısa Liste</option>
+          <option value="Görüşme Önerildi">Görüşme Önerildi</option>
+          <option value="Elendi">Elendi</option>
+        </select>
+        <select id="radarMinScore" class="inp" style="max-width:140px;" aria-label="Minimum puan filtresi" onchange="renderAllViews()">
+          <option value="0">Tüm Puanlar</option>
+          <option value="80">80+ (Öncelikli PoC)</option>
+          <option value="65">65+ (Kısa Liste)</option>
+        </select>
+        <select id="radarSortBy" class="inp" style="max-width:155px;" aria-label="Sıralama ölçütü" onchange="renderAllViews()">
+          <option value="poc_desc">Sırala: PoC Skoru ↓</option>
+          <option value="cvc_desc">Sırala: CVC Skoru ↓</option>
+          <option value="osint_desc">Sırala: OSINT Skoru ↓</option>
+          <option value="date_desc">Sırala: Tarih ↓</option>
+          <option value="name_asc">Sırala: İsim A-Z</option>
+        </select>
+      </div>
+    </div>
   </div>
 
-  <!-- GÖRÜNÜM A: STARTUP KARTLARI & KIYASLAMA -->
-  <section id="viewKartlar">
-    <div class="card" style="padding:14px 18px;">
-      <div class="flex-gap" style="justify-content:space-between;">
-        <div class="flex-gap" style="flex:1;">
-          <input id="radarSearch" class="inp" style="max-width:260px;" placeholder="Startup, ülke veya use-case ara..." oninput="renderCards()" />
-          <select id="radarAlanFilter" class="inp" style="max-width:210px;" onchange="renderCards()">
-            <option value="">Tüm Teknoloji Alanları</option>
-          </select>
-          <select id="radarMinScore" class="inp" style="max-width:170px;" onchange="renderCards()">
-            <option value="0">Tüm Puanlar</option>
-            <option value="80">80+ (Öncelikli PoC)</option>
-            <option value="65">65+ (Kısa Liste)</option>
-          </select>
-        </div>
-        <div class="flex-gap">
-          <span id="compareHint" class="muted" style="font-size:12px;">Yan yana kıyaslamak için en az 2 kutu işaretleyin</span>
-          <button class="btn btn-sm" onclick="clearCompare()">Seçimi Temizle</button>
-        </div>
+  <!-- YAN YANA KIYASLAMA KUTUSU (2+ Seçildiğinde Açılır) -->
+  <div id="compareBox" class="card" style="display:none; border-color:rgba(20,184,166,0.45);">
+    <div class="card-head">
+      <h2 class="card-title">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+        <span>Yan Yana Kıyaslama Matrisi & 7 Kriter Radar Grafiği</span>
+      </h2>
+      <div class="flex-gap no-print">
+        <span id="compareHint" class="muted" style="font-size:12px;"></span>
+        <button class="btn btn-sm" onclick="clearCompare()">Seçimi Temizle</button>
+        <button class="btn btn-primary btn-sm" onclick="openCommitteePack()">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>Komite Paketi & PDF</span>
+        </button>
       </div>
     </div>
+    <div id="compareSpiderWrap" style="margin-bottom:12px;"></div>
+    <div id="compareTableWrap" class="tbl-wrap"></div>
+  </div>
 
-    <div id="compareBox" class="card" style="display:none; border-color:rgba(20,184,166,0.4);">
-      <div class="card-head">
-        <h2 class="card-title">⚖️ Yan Yana Kıyaslama Matrisi</h2>
-      </div>
-      <div id="compareTableWrap" class="tbl-wrap"></div>
+  <!-- GÖRÜNÜM 1: YOĞUN VERİ TABLOSU (Data-Dense Table) -->
+  <section id="viewTablo">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px; text-align:center;" title="Yan yana kıyaslamak için seçin">Seç</th>
+            <th class="sortable" onclick="setSort('name_asc')">Startup & Ülke</th>
+            <th>Teknoloji Alanı</th>
+            <th class="sortable" onclick="setSort('poc_desc')">PoC Skoru</th>
+            <th class="sortable" onclick="setSort('cvc_desc')">CVC Skoru</th>
+            <th class="sortable" onclick="setSort('osint_desc')">OSINT</th>
+            <th>ATEX / Saha</th>
+            <th>Mimari & Fiyat</th>
+            <th>Uzman Kararı</th>
+            <th>Durum</th>
+            <th style="text-align:right;">İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="radarTableBody"></tbody>
+      </table>
     </div>
+  </section>
 
+  <!-- GÖRÜNÜM 2: BENTO KART GÖRÜNÜMÜ -->
+  <section id="viewKartlar" style="display:none;">
     <div id="radarCardsGrid" class="grid-cards"></div>
   </section>
 
-  <!-- GÖRÜNÜM B: FINCEPT DUAL-LENS & TÜPRAŞ VENTURES (CVC) -->
+  <!-- GÖRÜNÜM 3: FINCEPT DUAL-LENS & TÜPRAŞ VENTURES (CVC) -->
   <section id="viewCvc" style="display:none;">
-    <div class="card" style="border-left:4px solid var(--purple);">
-      <h2 class="card-title" style="margin-bottom:6px;">Çift Mercekli Finansal Değerlendirme (PoC TCO vs Tüpraş Ventures CVC)</h2>
-      <p class="muted" style="margin:0; font-size:13px;">
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <h2 class="card-title" style="margin-bottom:4px;">Çift Mercekli Finansal Değerlendirme (PoC TCO vs Tüpraş Ventures CVC)</h2>
+      <p class="muted" style="margin:0; font-size:12.5px;">
         <strong>Sol Mercek (Açık İnovasyon):</strong> 10–30K EUR rafineri PoC bütçe uyumu, RaaS/CAPEX ve gümrük TCO riski. &nbsp;|&nbsp;
         <strong>Sağ Mercek (Tüpraş Ventures):</strong> Yatırım aşaması, 4 rafineri sinerjisi, Emerald/CVC sendikasyonu ve M&A çıkış potansiyeli.
       </p>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h3 class="card-title">📊 İncelenen Startup'lar Dual-Lens & M&A Exit Tablosu</h3>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="card-head" style="padding:14px 18px 0;">
+        <h3 class="card-title">İncelenen Startup'lar Dual-Lens & M&A Exit Tablosu</h3>
       </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" style="border:none; border-radius:0;">
         <table>
           <thead>
             <tr>
@@ -108,13 +203,13 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-head">
-          <h3 class="card-title">🏛️ Mevcut Tüpraş Ventures Portföyü (Sinerji Referansı)</h3>
+          <h3 class="card-title">Mevcut Tüpraş Ventures Portföyü (Sinerji Referansı)</h3>
         </div>
         <div id="tvExistingPortfolio"></div>
       </div>
       <div class="card">
         <div class="card-head">
-          <h3 class="card-title">🌱 Portföyden Öne Çıkan CVC Yatırım Adayları</h3>
+          <h3 class="card-title">Portföyden Öne Çıkan CVC Yatırım Adayları</h3>
         </div>
         <div id="portfoyCvcCandidates"></div>
       </div>
@@ -122,37 +217,55 @@
   </section>
 </main>
 
+<!-- Yüzen Kıyaslama Çubuğu -->
+<div id="floatingCompareBar" class="compare-floating-bar no-print">
+  <span id="floatingCompareText" class="mono" style="font-size:12px; font-weight:700; color:var(--teal);">0 seçildi</span>
+  <button class="btn btn-sm btn-primary" onclick="document.getElementById('compareBox').scrollIntoView({behavior:'smooth'})">Kıyaslama Matrisine Git</button>
+  <button class="btn btn-sm" onclick="openCommitteePack()">Komite Paketi (PDF)</button>
+  <button class="btn btn-sm btn-ghost" onclick="clearCompare()">Temizle</button>
+</div>
+
 <!-- One-Pager & OSINT Rapor Modalı -->
 <div id="reportModal" class="modal-backdrop">
-  <div class="modal-box" style="max-width:900px;">
+  <div class="modal-box" style="max-width:940px;" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
     <div class="card-head">
       <h3 class="card-title" id="reportModalTitle">Rapor Önizleme</h3>
-      <button class="btn btn-sm" onclick="closeReportModal()">✖ Kapat</button>
+      <div class="flex-gap no-print">
+        <button class="btn btn-primary btn-sm" onclick="printCurrentModal()">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>Yazdır / PDF Kaydet</span>
+        </button>
+        <button class="btn btn-sm" onclick="closeReportModal()">Kapat</button>
+      </div>
     </div>
-    <div class="seg-bar">
-      <button id="repBtnOp" class="seg-btn active" onclick="showRepPane('op')">📄 Startup One-Pager</button>
-      <button id="repBtnOs" class="seg-btn" onclick="showRepPane('os')">🛰️ Flowsint OSINT & KoçDiligence</button>
+    <div class="seg-bar no-print" id="reportModalTabs">
+      <button id="repBtnOp" class="seg-btn active" onclick="showRepPane('op')">Startup One-Pager</button>
+      <button id="repBtnOs" class="seg-btn" onclick="showRepPane('os')">Flowsint OSINT & KoçDiligence</button>
+      <button id="repBtnHist" class="seg-btn" onclick="showRepPane('hist')">Sürüm Geçmişi</button>
     </div>
     <div id="repOpPre" class="md-pre"></div>
     <div id="repOsPre" class="md-pre" style="display:none;"></div>
+    <div id="repHistPre" class="md-pre" style="display:none;"></div>
   </div>
 </div>
 
 <!-- Tam Ekran Sunum Overlay -->
 <div id="presOverlay" class="pres-overlay">
-  <div style="display:flex; justify-content:space-between; align-items:center; max-width:1120px; width:100%; margin:0 auto;">
+  <div style="display:flex; justify-content:space-between; align-items:center; max-width:1160px; width:100%; margin:0 auto;">
     <div class="flex-gap">
       <span class="badge b-red">TÜPRAŞ AÇIK İNOVASYON & VENTURES</span>
-      <span id="presCounter" class="muted">1 / 4</span>
+      <span id="presCounter" class="muted mono">1 / 4</span>
     </div>
     <div class="flex-gap">
-      <button class="btn btn-sm" onclick="stepPres(-1)">◀ Önceki</button>
-      <button class="btn btn-sm" onclick="stepPres(1)">Sonraki ▶</button>
-      <button class="btn btn-sm" style="background:var(--red-soft); border-color:var(--red); color:#fca5a5;" onclick="closePres()">✖ Çık (ESC)</button>
+      <button class="btn btn-sm" onclick="stepPres(-1)">Önceki</button>
+      <button class="btn btn-sm" onclick="stepPres(1)">Sonraki</button>
+      <button class="btn btn-sm" onclick="closePres()">Çık (ESC)</button>
     </div>
   </div>
   <div id="presSlideBody" class="pres-slide"></div>
 </div>
+
+<div id="toast" class="toast"></div>
 
 <script>
 const STATE = {
@@ -166,59 +279,193 @@ const STATE = {
   compareSlugs: new Set(),
   presSlugs: [],
   presIdx: 0,
+  currentView: "tablo",
 };
 
-function esc(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
 function switchRadarView(view) {
+  STATE.currentView = view;
+  const t = document.getElementById("viewTablo");
   const k = document.getElementById("viewKartlar");
   const c = document.getElementById("viewCvc");
+  const bt = document.getElementById("viewBtnTablo");
   const bk = document.getElementById("viewBtnKartlar");
   const bc = document.getElementById("viewBtnCvc");
-  if (view === "kartlar") {
-    k.style.display = "block"; c.style.display = "none";
-    bk.classList.add("active"); bc.classList.remove("active");
-  } else {
-    k.style.display = "none"; c.style.display = "block";
-    bc.classList.add("active"); bk.classList.remove("active");
+
+  t.style.display = view === "tablo" ? "block" : "none";
+  k.style.display = view === "kartlar" ? "block" : "none";
+  c.style.display = view === "cvc" ? "block" : "none";
+
+  bt.classList.toggle("active", view === "tablo");
+  bk.classList.toggle("active", view === "kartlar");
+  bc.classList.toggle("active", view === "cvc");
+}
+
+function setSort(val) {
+  const sel = document.getElementById("radarSortBy");
+  if (sel) {
+    sel.value = val;
+    renderAllViews();
   }
 }
 
 function renderKpis() {
   const list = Object.values(STATE.radar);
+  const navCnt = document.getElementById("navRadarCount");
+  if (navCnt) navCnt.textContent = list.length;
+
   const oncelikli = list.filter((k) => (k.skor || 0) >= 80).length;
   const ortPoc = list.length ? (list.reduce((s, r) => s + (r.skor || 0), 0) / list.length).toFixed(1) : "0";
   const cvcAday = list.filter((k) => (((k.fincept || {}).tupras_ventures || {}).cvc_skor || 0) >= 80).length;
+  const atexVar = list.filter((k) => ((k.saha || {}).atex_iecex || "") === "Var").length;
 
   document.getElementById("radarKpis").innerHTML = `
-    <div class="kpi-box"><div class="kpi-lbl">İncelenen Startup</div><div class="kpi-num" style="color:var(--teal);">${list.length}</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">Öncelikli PoC (80+)</div><div class="kpi-num" style="color:var(--green);">${oncelikli}</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">Ortalama PoC Skoru</div><div class="kpi-num" style="color:var(--blue);">${ortPoc}</div></div>
-    <div class="kpi-box"><div class="kpi-lbl">Doğrudan CVC Adayı</div><div class="kpi-num" style="color:#d8b4fe;">${cvcAday}</div></div>
+    <div class="kpi-box">
+      <div class="kpi-lbl"><span>İncelenen Startup</span>${window.icon("layers", 14)}</div>
+      <div class="kpi-num" style="color:var(--teal);">${list.length}</div>
+      <div class="kpi-sub">${atexVar} ATEX Zone 1/2 Sertifikalı</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl"><span>Öncelikli PoC (80+)</span>${window.icon("check", 14)}</div>
+      <div class="kpi-num" style="color:var(--green);">${oncelikli}</div>
+      <div class="kpi-sub">Saha pilotuna hazır adaylar</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl"><span>Ortalama PoC Skoru</span>${window.icon("sliders", 14)}</div>
+      <div class="kpi-num" style="color:var(--blue);">${ortPoc}</div>
+      <div class="kpi-sub">100 üzerinden ağırlıklı ortalama</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-lbl"><span>Tüpraş Ventures Adayı</span>${window.icon("briefcase", 14)}</div>
+      <div class="kpi-num" style="color:var(--purple);">${cvcAday}</div>
+      <div class="kpi-sub">CVC Skoru ≥ 80 (Series A/B)</div>
+    </div>
   `;
 }
 
-function renderCards() {
+function getFilteredEntries() {
   const q = (document.getElementById("radarSearch").value || "").toLowerCase();
   const alan = document.getElementById("radarAlanFilter").value;
+  const atexF = document.getElementById("radarAtexFilter").value;
+  const statusF = document.getElementById("radarStatusFilter").value;
   const minS = parseFloat(document.getElementById("radarMinScore").value || "0");
+  const sortBy = (document.getElementById("radarSortBy") || {}).value || "poc_desc";
 
-  const entries = Object.entries(STATE.radar)
-    .sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0))
+  return Object.entries(STATE.radar)
     .filter(([slug, k]) => {
       if (alan && k.alan !== alan) return false;
+      if (atexF && ((k.saha || {}).atex_iecex || "") !== atexF) return false;
+      const kd = k.karar_durumu || ((k.skor || 0) >= 75 ? "Kısa Liste" : "İnceleniyor");
+      if (statusF && kd !== statusF) return false;
       if ((k.skor || 0) < minS) return false;
       if (q) {
         const hay = `${k.ad} ${k.ulke} ${k.ozet} ${k.alt_alan} ${(k.tupras_use_case || []).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
+    })
+    .sort((a, b) => {
+      const ka = a[1], kb = b[1];
+      if (sortBy === "cvc_desc") {
+        return ((((kb.fincept || {}).tupras_ventures || {}).cvc_skor) || 0) - ((((ka.fincept || {}).tupras_ventures || {}).cvc_skor) || 0);
+      }
+      if (sortBy === "osint_desc") {
+        const oa = ((STATE.osint[a[0]] || {}).degerlendirme || {}).skor || 0;
+        const ob = ((STATE.osint[b[0]] || {}).degerlendirme || {}).skor || 0;
+        return ob - oa;
+      }
+      if (sortBy === "date_desc") {
+        return String(kb.tarama_tarihi || "").localeCompare(String(ka.tarama_tarihi || ""));
+      }
+      if (sortBy === "name_asc") {
+        return String(ka.ad || "").localeCompare(String(kb.ad || ""), "tr");
+      }
+      return (kb.skor || 0) - (ka.skor || 0);
     });
+}
 
+function renderAllViews() {
+  const entries = getFilteredEntries();
+  renderTable(entries);
+  renderCards(entries);
+  renderCompareMatrix();
+}
+
+function renderTable(entries) {
+  const tbody = document.getElementById("radarTableBody");
+  if (!entries.length) {
+    tbody.innerHTML = `<tr><td colspan="11" class="muted" style="text-align:center; padding:24px;">Filtreye uyan startup kaydı bulunamadı.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = entries.map(([slug, k]) => {
+    const tv = ((k.fincept || {}).tupras_ventures) || {};
+    const os = STATE.osint[slug];
+    const osSkor = os && os.degerlendirme ? os.degerlendirme.skor : null;
+    const uy = k.uzman_yorumu || {};
+    const checked = STATE.compareSlugs.has(slug) ? "checked" : "";
+    const kararDurum = k.karar_durumu || ((k.skor || 0) >= 75 ? "Kısa Liste" : "İnceleniyor");
+    const atexVal = (k.saha || {}).atex_iecex || "?";
+    const atexCls = atexVal === "Var" ? "b-green" : atexVal === "Gerekmez" ? "b-blue" : atexVal === "Yok" ? "b-red" : "b-amber";
+    const dom = String(k.web || "").replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+
+    return `
+      <tr id="row_${esc(slug)}">
+        <td style="text-align:center;">
+          <input type="checkbox" aria-label="${esc(k.ad)} kıyasla" ${checked} onchange="toggleCompare('${esc(slug)}', this.checked)" style="cursor:pointer; width:15px; height:15px;" />
+        </td>
+        <td>
+          <div style="font-weight:700; color:var(--text-strong); display:flex; align-items:center; gap:6px;">
+            <a href="/?load=${encodeURIComponent(slug)}" style="color:inherit;">${esc(k.ad)}</a>
+            ${k.portfoyde ? `<span class="badge b-amber" style="font-size:10px; padding:1px 5px;">Portföy</span>` : ""}
+          </div>
+          <div class="muted mono" style="font-size:11px;">${esc(k.ulke)} • ${esc(dom)}</div>
+        </td>
+        <td>
+          <div style="font-weight:600; font-size:12px;">${esc(STATE.alanlar[k.alan] || k.alan)}</div>
+          <div class="muted" style="font-size:11px; max-width:210px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(k.alt_alan || "")}">${esc(k.alt_alan || "-")}</div>
+        </td>
+        <td>
+          <div class="flex-gap" style="gap:6px;">
+            <span class="score-pill">${k.skor || 0}</span>
+            <span class="muted" style="font-size:11px;">${esc(k.oneri || "")}</span>
+          </div>
+        </td>
+        <td>
+          <span class="score-pill score-pill-cvc">${tv.cvc_skor || "-"}</span>
+        </td>
+        <td>
+          ${osSkor !== null ? `<span class="mono" style="font-size:12px; font-weight:600; color:${osSkor >= 80 ? 'var(--green)' : osSkor >= 60 ? 'var(--amber)' : 'var(--red)'};">${osSkor}/100</span>` : `<span class="muted">-</span>`}
+        </td>
+        <td>
+          <span class="badge ${atexCls}">${esc(atexVal)}</span>
+        </td>
+        <td>
+          <div style="font-size:11.5px; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc((k.mimari || {}).deployment || "")}">${esc((k.mimari || {}).deployment || "-")}</div>
+          <div class="muted" style="font-size:11px; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(k.fiyat_bilgisi || "")}">${esc(k.fiyat_bilgisi || "-")}</div>
+        </td>
+        <td>
+          ${window.cleanDecisionBadge(uy.karar_etiketi || k.oneri)}
+        </td>
+        <td>
+          <select class="inp no-print" style="width:auto; padding:3px 7px; font-size:11.5px; height:27px;" aria-label="${esc(k.ad)} karar durumu" onchange="updateCardStatus('${esc(slug)}', this.value)">
+            ${["Aday", "İnceleniyor", "Kısa Liste", "Görüşme Önerildi", "Elendi"].map((st) => `<option value="${esc(st)}" ${kararDurum === st ? "selected" : ""}>${esc(st)}</option>`).join("")}
+          </select>
+        </td>
+        <td style="text-align:right; white-space:nowrap;">
+          <button class="btn btn-sm" onclick="openReportModal('${esc(slug)}')" title="One-Pager ve OSINT Raporu">
+            ${window.icon("file-text", 13)} <span>Rapor</span>
+          </button>
+          <a href="/?load=${encodeURIComponent(slug)}" class="btn btn-sm" title="Stüdyoda Düzenle">
+            ${window.icon("edit", 13)}
+          </a>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderCards(entries) {
+  if (!entries) entries = getFilteredEntries();
   document.getElementById("radarCardsGrid").innerHTML = entries.map(([slug, k]) => {
     const tv = ((k.fincept || {}).tupras_ventures) || {};
     const os = STATE.osint[slug];
@@ -226,111 +473,203 @@ function renderCards() {
     const uy = k.uzman_yorumu || {};
     const adim1 = (uy.ilerleme_adimlari || [])[0];
     const checked = STATE.compareSlugs.has(slug) ? "checked" : "";
-    const oneriCls = (k.oneri || "").includes("Öncelikli") ? "b-green" : (k.oneri || "").includes("Kısa") ? "b-teal" : "b-amber";
+    const kararDurum = k.karar_durumu || ((k.skor || 0) >= 75 ? "Kısa Liste" : "İnceleniyor");
+    const atexVal = (k.saha || {}).atex_iecex || "?";
 
     return `
       <div class="card" style="display:flex; flex-direction:column; gap:10px; margin-bottom:0;">
         <div class="flex-gap" style="justify-content:space-between; align-items:flex-start;">
           <div>
-            <div style="font-size:18px; font-weight:800; color:#fff;">${esc(k.ad)}</div>
+            <div style="font-size:16.5px; font-weight:700; color:var(--text-strong); display:flex; align-items:center; gap:6px;">
+              <span>${esc(k.ad)}</span>
+              ${k.portfoyde ? `<span class="badge b-amber">Portföyde</span>` : ""}
+            </div>
             <div class="muted" style="font-size:12px;">${esc(k.ulke)} • ${esc(STATE.alanlar[k.alan] || k.alan)}</div>
           </div>
-          <div style="text-align:right;">
-            <span class="score-pill">${k.skor || 0}</span>
-            <div style="margin-top:4px;"><span class="badge ${oneriCls}">${esc(k.oneri || "-")}</span></div>
+          <div class="flex-gap">
+            ${window.cleanDecisionBadge(uy.karar_etiketi || k.oneri)}
+            <select class="inp no-print" style="width:auto; padding:3px 7px; font-size:11px; height:26px;" aria-label="${esc(k.ad)} karar durumu" onchange="updateCardStatus('${esc(slug)}', this.value)">
+              ${["Aday", "İnceleniyor", "Kısa Liste", "Görüşme Önerildi", "Elendi"].map((st) => `<option value="${esc(st)}" ${kararDurum === st ? "selected" : ""}>${esc(st)}</option>`).join("")}
+            </select>
           </div>
         </div>
 
-        <div class="flex-gap">
-          <span class="badge b-blue">ATEX: ${esc((k.saha || {}).atex_iecex || "?")}</span>
-          ${tv.cvc_skor ? `<span class="badge b-purple">CVC: ${tv.cvc_skor}/100</span>` : ""}
-          ${osSkor !== null ? `<span class="badge b-teal">OSINT: ${osSkor}/100</span>` : ""}
-          ${k.portfoyde ? `<span class="badge b-amber">Portföyde Mevcut</span>` : ""}
+        <!-- 5 Hücreli Monospace Bento Metrik Şeridi -->
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <span class="m-lbl">PoC Skoru</span>
+            <span class="m-val" style="color:var(--teal);">${k.skor || 0}</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-lbl">CVC Skoru</span>
+            <span class="m-val" style="color:var(--purple);">${tv.cvc_skor || "-"}</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-lbl">OSINT</span>
+            <span class="m-val">${osSkor !== null ? osSkor : "-"}</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-lbl">ATEX</span>
+            <span class="m-val" style="color:${atexVal === 'Var' ? 'var(--green)' : atexVal === 'Yok' ? 'var(--red)' : 'var(--text)'};">${esc(atexVal)}</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-lbl">Olgunluk</span>
+            <span class="m-val">${esc(k.trl || "-")}</span>
+          </div>
         </div>
 
-        <div style="font-size:13px;">${esc(k.ozet)}</div>
-        <div class="muted" style="font-size:12px;">
+        <div style="font-size:12.5px; line-height:1.45;">${esc(k.ozet)}</div>
+        <div class="muted" style="font-size:11.5px;">
           <strong>Mimari:</strong> ${esc((k.mimari || {}).deployment || "-")} &nbsp;|&nbsp;
           <strong>Fiyat:</strong> ${esc(k.fiyat_bilgisi || "-")}
         </div>
 
         ${uy.ozet_gorus ? `
-          <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.2); border-radius:8px; padding:8px 10px; font-size:12px;">
-            <div style="font-weight:700; color:var(--blue); margin-bottom:3px;">🧭 Uzman Görüşü & İlk Adım</div>
-            <div style="color:#cbd5e1;">${esc(uy.ozet_gorus)}</div>
-            ${adim1 ? `<div class="muted" style="margin-top:4px;"><strong>${esc(adim1.adim)}:</strong> ${esc(adim1.detay)}</div>` : ""}
+          <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:6px; padding:8px 10px; font-size:12px;">
+            <div style="font-weight:700; color:var(--blue); margin-bottom:2px;">Uzman Görüşü & İlk Adım</div>
+            <div style="color:var(--text);">${esc(uy.ozet_gorus)}</div>
+            ${adim1 ? `<div class="muted" style="margin-top:3px;"><strong>${esc(adim1.adim)}:</strong> ${esc(adim1.detay)}</div>` : ""}
           </div>
         ` : ""}
 
-        <div>
-          ${Object.entries(STATE.agirliklar).slice(0, 4).map(([ck]) => {
-            const p = (k.puanlar || {})[ck] || 0;
-            return `<div style="margin-bottom:5px;">
-              <div style="display:flex; justify-content:space-between; font-size:11px;">
-                <span class="muted">${esc(STATE.kriterler[ck] || ck)}</span><span>${p}/5</span>
-              </div>
-              <div class="bar-bg"><div class="bar-fill" style="width:${p * 20}%;"></div></div>
-            </div>`;
-          }).join("")}
-        </div>
-
         <div class="flex-gap" style="justify-content:space-between; margin-top:auto; padding-top:8px; border-top:1px solid var(--border);">
-          <label style="font-size:12px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+          <label style="font-size:12px; cursor:pointer; display:flex; align-items:center; gap:6px; font-weight:600;">
             <input type="checkbox" ${checked} onchange="toggleCompare('${esc(slug)}', this.checked)" /> Kıyasla
           </label>
           <div class="flex-gap">
-            <button class="btn btn-sm" onclick="openReportModal('${esc(slug)}')">📄 One-Pager</button>
-            <a href="/?load=${encodeURIComponent(slug)}" class="btn btn-sm">✏️ Düzenle</a>
+            <button class="btn btn-sm" onclick="openReportModal('${esc(slug)}')">
+              ${window.icon("file-text", 13)} <span>One-Pager & OSINT</span>
+            </button>
+            <a href="/?load=${encodeURIComponent(slug)}" class="btn btn-sm">
+              ${window.icon("edit", 13)} <span>Düzenle</span>
+            </a>
           </div>
         </div>
       </div>
     `;
   }).join("") || '<div class="muted">Filtreye uyan kayıt bulunamadı.</div>';
+}
 
-  renderCompareMatrix();
+async function updateCardStatus(slug, yeniDurum) {
+  try {
+    const res = await apiPost("/api/radar/status", { slug, karar_durumu: yeniDurum });
+    if (STATE.radar[slug]) {
+      STATE.radar[slug].karar_durumu = res.karar_durumu;
+      STATE.radar[slug].gecmis = res.gecmis;
+    }
+    showToast(`${(STATE.radar[slug] || {}).ad || slug} karar durumu: ${yeniDurum}`);
+    renderAllViews();
+  } catch (err) {
+    showToast("Durum güncellenemedi: " + err.message, true);
+  }
 }
 
 function toggleCompare(slug, checked) {
   if (checked) STATE.compareSlugs.add(slug);
   else STATE.compareSlugs.delete(slug);
-  renderCompareMatrix();
+  renderAllViews();
 }
 
 function clearCompare() {
   STATE.compareSlugs.clear();
-  renderCards();
+  renderAllViews();
+}
+
+function renderSpiderSvg(recs) {
+  const keys = Object.keys(STATE.agirliklar);
+  if (!keys.length || !recs.length) return "";
+  const cx = 190, cy = 155, R = 105;
+  const N = keys.length;
+  const colors = ["#14b8a6", "#3b82f6", "#a855f7", "#f59e0b", "#ef4444"];
+
+  const angleOf = (i) => -Math.PI / 2 + (2 * Math.PI * i) / N;
+  const pt = (i, val5) => {
+    const r = (Math.max(0, Math.min(5, val5)) / 5) * R;
+    const a = angleOf(i);
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+
+  let gridSvg = "";
+  [1, 2, 3, 4, 5].forEach((lvl) => {
+    const pts = keys.map((_, i) => pt(i, lvl).map((n) => n.toFixed(1)).join(",")).join(" ");
+    gridSvg += `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1" />`;
+  });
+
+  let axesSvg = "";
+  keys.forEach((k, i) => {
+    const [x2, y2] = pt(i, 5);
+    const [lx, ly] = pt(i, 6.05);
+    const shortLbl = (STATE.kriterler[k] || k).split(" ")[0];
+    axesSvg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.28)" stroke-width="1" />`;
+    axesSvg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="currentColor" font-size="10.5" text-anchor="middle" dominant-baseline="middle">${esc(shortLbl)}</text>`;
+  });
+
+  let polySvg = "";
+  recs.forEach((rec, idx) => {
+    const col = colors[idx % colors.length];
+    const pts = keys.map((k, i) => pt(i, (rec.puanlar || {})[k] || 3).map((n) => n.toFixed(1)).join(",")).join(" ");
+    polySvg += `<polygon points="${pts}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2.2" />`;
+  });
+
+  const legendHtml = recs.map((rec, idx) => {
+    const col = colors[idx % colors.length];
+    return `<span class="flex-gap" style="font-size:12px;"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${col};"></span><strong>${esc(rec.ad)}</strong> <span class="mono">(${rec.skor}/100)</span></span>`;
+  }).join("");
+
+  return `
+    <div style="display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px;">
+      <svg width="380" height="310" viewBox="0 0 380 310" aria-label="7 Kriter PoC Radar Kıyaslama Grafiği">
+        ${gridSvg}${axesSvg}${polySvg}
+      </svg>
+      <div style="max-width:340px;">
+        <div style="font-size:13px; font-weight:700; color:var(--teal); margin-bottom:6px;">7 Kriterli PoC Radar Kıyaslaması</div>
+        <div class="muted" style="font-size:12px; margin-bottom:10px;">Dış çember 5/5 tam puanı temsil eder. Seçili adayların saha ve mimari boyutlarını üst üste gösterir.</div>
+        <div class="flex-gap" style="flex-direction:column; align-items:flex-start; gap:6px;">${legendHtml}</div>
+      </div>
+    </div>
+  `;
 }
 
 function renderCompareMatrix() {
   const slugs = Array.from(STATE.compareSlugs).filter((s) => STATE.radar[s]);
+  const floatBar = document.getElementById("floatingCompareBar");
+  const floatTxt = document.getElementById("floatingCompareText");
+  if (floatBar && floatTxt) {
+    floatTxt.textContent = `${slugs.length} startup seçildi`;
+    floatBar.classList.toggle("show", slugs.length >= 2);
+  }
+
   document.getElementById("compareHint").textContent = slugs.length
-    ? `${slugs.length} startup kıyaslama için seçildi`
-    : "Yan yana kıyaslamak için en az 2 kutu işaretleyin";
+    ? `${slugs.length} startup kıyaslanıyor`
+    : "";
   const box = document.getElementById("compareBox");
   if (slugs.length < 2) { box.style.display = "none"; return; }
   box.style.display = "block";
 
   const recs = slugs.map((s) => STATE.radar[s]);
+  document.getElementById("compareSpiderWrap").innerHTML = renderSpiderSvg(recs);
+
   const rows = [
-    ["PoC Skoru & Öneri", (k) => `<strong>${k.skor}/100</strong> (${esc(k.oneri)})`],
+    ["Karar Durumu & Uzman Kararı", (k) => `${window.kararDurumBadge(k.karar_durumu)} ${window.cleanDecisionBadge((k.uzman_yorumu || {}).karar_etiketi)}`],
+    ["PoC Skoru & Öneri", (k) => `<span class="score-pill">${k.skor}/100</span> <span class="muted">(${esc(k.oneri)})</span>`],
     ["CVC Skoru & Karar", (k) => {
       const tv = ((k.fincept || {}).tupras_ventures) || {};
-      return `<strong>${tv.cvc_skor || "-"}/100</strong><br/><span class="muted">${esc(tv.karar || "-")}</span>`;
+      return `<span class="score-pill score-pill-cvc">${tv.cvc_skor || "-"}/100</span><br/><span class="muted" style="font-size:11.5px;">${esc(window.stripLeadingEmoji(tv.karar || "-"))}</span>`;
     }],
     ["Teknoloji Alanı & Ülke", (k) => `${esc(STATE.alanlar[k.alan] || k.alan)} • ${esc(k.ulke)}`],
-    ["ATEX / IECEx & Saha", (k) => `${esc((k.saha || {}).atex_iecex)} – ${esc((k.saha || {}).sertifika_detay)}`],
+    ["ATEX / IECEx & Saha", (k) => `<strong>${esc((k.saha || {}).atex_iecex)}</strong> – ${esc((k.saha || {}).sertifika_detay)}`],
     ["OT / Deployment Mimarisi", (k) => `${esc((k.mimari || {}).deployment)}<br/><span class="muted">${esc((k.mimari || {}).entegrasyonlar)}</span>`],
     ["PoC Bütçe / TCO", (k) => {
       const tco = ((k.fincept || {}).poc_tco) || {};
-      return `${esc(k.fiyat_bilgisi || "-")}<br/><span class="muted">${esc(tco.bilet_uyumu || "")}</span>`;
+      return `${esc(k.fiyat_bilgisi || "-")}<br/><span class="muted">${esc(window.stripLeadingEmoji(tco.bilet_uyumu || ""))}</span>`;
     }],
     ["Fonlama", (k) => `${esc((k.fon || {}).toplam || "-")} (${esc((k.fon || {}).son_tur || "-")})`],
-    ["Kırmızı Bayraklar", (k) => (k.kirmizi_bayraklar || []).map((b) => (b.kritik ? "🔴 " : "🟡 ") + esc(b.bayrak)).join("<br/>") || "Yok"],
+    ["Kırmızı Bayraklar", (k) => (k.kirmizi_bayraklar || []).map((b) => `<div style="margin-bottom:3px;"><span class="status-dot ${b.kritik ? 'dot-red' : 'dot-amber'}"></span> ${esc(b.bayrak)}</div>`).join("") || "Yok"],
   ];
 
   document.getElementById("compareTableWrap").innerHTML = `
     <table>
-      <thead><tr><th>Kriter</th>${recs.map((k) => `<th>${esc(k.ad)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>Boyut</th>${recs.map((k) => `<th>${esc(k.ad)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(([lbl, fn]) => `<tr><td><strong>${esc(lbl)}</strong></td>${recs.map((k) => `<td>${fn(k)}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>
   `;
@@ -345,24 +684,24 @@ function renderCvcView() {
     return `
       <tr>
         <td><strong>${esc(k.ad)}</strong><div class="muted" style="font-size:11px;">${esc(k.ulke)}</div></td>
-        <td><span class="badge b-teal">${k.skor || 0}/100</span></td>
-        <td style="font-size:12px;"><strong>${esc(tco.model || "-")}</strong><br/><span class="muted">${esc(tco.bilet_uyumu || k.fiyat_bilgisi || "-")}</span></td>
+        <td><span class="score-pill">${k.skor || 0}</span></td>
+        <td style="font-size:12px;"><strong>${esc(window.stripLeadingEmoji(tco.model || "-"))}</strong><br/><span class="muted">${esc(window.stripLeadingEmoji(tco.bilet_uyumu || k.fiyat_bilgisi || "-"))}</span></td>
         <td style="font-size:12px;"><strong>${esc((k.fon || {}).toplam || "-")}</strong> (${esc((k.fon || {}).son_tur || "-")})<br/><span class="muted">${esc(((k.fon || {}).yatirimcilar || []).slice(0,3).join(", "))}</span></td>
-        <td><strong style="font-size:16px; color:#d8b4fe;">${tv.cvc_skor || "-"}</strong>/100</td>
-        <td style="font-size:12px;"><span class="badge b-purple">${esc(tv.karar || "-")}</span><div class="muted" style="margin-top:4px;"><strong>Exit:</strong> ${esc(tv.potansiyel_alicilar || "-")}</div></td>
+        <td><span class="score-pill score-pill-cvc">${tv.cvc_skor || "-"}</span></td>
+        <td style="font-size:12px;"><span class="badge b-purple">${esc(window.stripLeadingEmoji(tv.karar || "-"))}</span><div class="muted" style="margin-top:4px;"><strong>Exit:</strong> ${esc(tv.potansiyel_alicilar || "-")}</div></td>
       </tr>
     `;
   }).join("");
 
   document.getElementById("tvExistingPortfolio").innerHTML = (STATE.tupras_ventures_portfoy || []).map((p) => `
-    <div style="padding:9px 0; border-bottom:1px solid rgba(148,163,184,0.1);">
+    <div style="padding:8px 0; border-bottom:1px solid var(--border);">
       <div class="flex-gap" style="justify-content:space-between;"><strong>${esc(p.ad)}</strong><span class="badge b-blue">${esc(p.ulke)} • ${esc(p.alan)}</span></div>
       <div class="muted" style="font-size:12px; margin-top:2px;">${esc(p.odak)}</div>
     </div>
   `).join("");
 
   document.getElementById("portfoyCvcCandidates").innerHTML = (STATE.portfoy_cvc_adaylari || []).map((c) => `
-    <div style="padding:9px 0; border-bottom:1px solid rgba(148,163,184,0.1);">
+    <div style="padding:8px 0; border-bottom:1px solid var(--border);">
       <div class="flex-gap" style="justify-content:space-between;"><strong>${esc(c.ad)}</strong><span class="badge b-purple">${esc(c.cvc_acisi || c.asama)}</span></div>
       <div class="muted" style="font-size:12px; margin-top:2px;">${esc(c.neden || c.ozet)}</div>
     </div>
@@ -371,9 +710,14 @@ function renderCvcView() {
 
 async function openReportModal(slug) {
   const k = STATE.radar[slug];
-  document.getElementById("reportModalTitle").textContent = `${k ? k.ad : slug} – One-Pager & OSINT Raporu`;
+  document.getElementById("reportModalTitle").textContent = `${k ? k.ad : slug} – One-Pager, OSINT & Sürüm Geçmişi`;
+  document.getElementById("reportModalTabs").style.display = "inline-flex";
   document.getElementById("repOpPre").textContent = "Yükleniyor...";
   document.getElementById("repOsPre").textContent = "Yükleniyor...";
+  const gecmis = (k && Array.isArray(k.gecmis)) ? k.gecmis : [];
+  document.getElementById("repHistPre").textContent = gecmis.length
+    ? gecmis.map((g, i) => `${i + 1}. [${g.tarih || "-"}] ${g.ozet || ""} (PoC: ${g.skor ?? "-"}, CVC: ${g.cvc_skor ?? "-"}, Durum: ${g.karar_durumu || "-"})`).join("\n\n")
+    : "Henüz kayıtlı sürüm geçmişi bulunmuyor.";
   showRepPane("op");
   document.getElementById("reportModal").classList.add("open");
   try {
@@ -386,17 +730,68 @@ async function openReportModal(slug) {
   }
 }
 
+async function openCommitteePack() {
+  const slugs = Array.from(STATE.compareSlugs).filter((s) => STATE.radar[s]);
+  if (slugs.length < 2) {
+    showToast("Komite paketi için en az 2 startup seçin.", true);
+    return;
+  }
+  const recs = slugs.map((s) => STATE.radar[s]);
+  document.getElementById("reportModalTitle").textContent = `Komite Kıyaslama Paketi (${recs.map((r) => r.ad).join(" vs ")})`;
+  document.getElementById("reportModalTabs").style.display = "none";
+  document.getElementById("repOpPre").textContent = "Komite paketi hazırlanıyor...";
+  document.getElementById("repOsPre").style.display = "none";
+  document.getElementById("repHistPre").style.display = "none";
+  document.getElementById("repOpPre").style.display = "block";
+  document.getElementById("reportModal").classList.add("open");
+
+  const parcalar = [
+    `# TÜPRAŞ AÇIK İNOVASYON & VENTURES — KOMİTE KIYASLAMA PAKETİ`,
+    `Tarih: ${new Date().toISOString().slice(0, 10)} | Seçilen Aday Sayısı: ${recs.length}`,
+    ``,
+    `## 1. YÖNETİCİ ÖZETİ TABLOSU`,
+    `| Startup | Ülke | Alan | Karar Durumu | PoC Skoru | CVC Skoru | ATEX | Deployment |`,
+    `|---|---|---|---|---|---|---|---|`,
+    ...recs.map((k) => {
+      const tv = ((k.fincept || {}).tupras_ventures) || {};
+      return `| ${k.ad} | ${k.ulke} | ${STATE.alanlar[k.alan] || k.alan} | ${k.karar_durumu || "İnceleniyor"} | ${k.skor}/100 (${k.oneri}) | ${tv.cvc_skor || "-"}/100 | ${(k.saha || {}).atex_iecex || "-"} | ${(k.mimari || {}).deployment || "-"} |`;
+    }),
+    ``,
+  ];
+
+  for (const s of slugs) {
+    try {
+      const r = await fetch(`/api/onepager/${encodeURIComponent(s)}`);
+      const d = await r.json();
+      parcalar.push(`--------------------------------------------------------------------------------`);
+      parcalar.push(d.onepager_md || `# ${STATE.radar[s].ad}`);
+      parcalar.push(``);
+    } catch (_) {}
+  }
+  document.getElementById("repOpPre").textContent = parcalar.join("\n");
+}
+
+function printCurrentModal() {
+  document.body.classList.add("printing-modal");
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-modal"), 400);
+}
+
 function closeReportModal() { document.getElementById("reportModal").classList.remove("open"); }
 
 function showRepPane(which) {
-  const op = document.getElementById("repOpPre"), os = document.getElementById("repOsPre");
-  const b1 = document.getElementById("repBtnOp"), b2 = document.getElementById("repBtnOs");
-  if (which === "op") { op.style.display="block"; os.style.display="none"; b1.classList.add("active"); b2.classList.remove("active"); }
-  else { op.style.display="none"; os.style.display="block"; b2.classList.add("active"); b1.classList.remove("active"); }
+  const op = document.getElementById("repOpPre"), os = document.getElementById("repOsPre"), hs = document.getElementById("repHistPre");
+  const b1 = document.getElementById("repBtnOp"), b2 = document.getElementById("repBtnOs"), b3 = document.getElementById("repBtnHist");
+  op.style.display = which === "op" ? "block" : "none";
+  os.style.display = which === "os" ? "block" : "none";
+  hs.style.display = which === "hist" ? "block" : "none";
+  b1.classList.toggle("active", which === "op");
+  b2.classList.toggle("active", which === "os");
+  if (b3) b3.classList.toggle("active", which === "hist");
 }
 
 function openPresentationMode() {
-  const slugs = Object.entries(STATE.radar).sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0)).map(([s]) => s);
+  const slugs = getFilteredEntries().map(([s]) => s);
   if (!slugs.length) return;
   STATE.presSlugs = slugs;
   STATE.presIdx = 0;
@@ -423,60 +818,60 @@ function renderPresSlide() {
   document.getElementById("presSlideBody").innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px;">
       <div>
-        <h1 style="margin:0; font-size:30px; color:#fff;">${esc(k.ad)}</h1>
-        <div style="font-size:15px; color:var(--blue); margin-top:4px;">${esc(k.ulke)} • ${esc(STATE.alanlar[k.alan] || k.alan)} • ${esc(k.alt_alan || "")}</div>
+        <h1 style="margin:0; font-size:28px; color:var(--text-strong);">${esc(k.ad)}</h1>
+        <div style="font-size:14px; color:var(--blue); margin-top:4px;">${esc(k.ulke)} • ${esc(STATE.alanlar[k.alan] || k.alan)} • ${esc(k.alt_alan || "")}</div>
       </div>
       <div class="flex-gap">
-        <div style="text-align:center; padding:8px 16px; background:var(--teal-soft); border:1px solid var(--teal); border-radius:10px;">
-          <div style="font-size:11px; color:var(--muted);">AÇIK İNOVASYON (PoC)</div>
-          <div style="font-size:26px; font-weight:800; color:#5eead4;">${k.skor}/100</div>
-          <div style="font-size:12px; font-weight:700;">${esc(k.oneri)}</div>
+        <div style="text-align:center; padding:8px 16px; background:var(--teal-soft); border:1px solid var(--teal); border-radius:8px;">
+          <div style="font-size:10.5px; color:var(--muted);">AÇIK İNOVASYON (PoC)</div>
+          <div class="mono" style="font-size:24px; font-weight:700; color:var(--teal);">${k.skor}/100</div>
+          <div style="font-size:11.5px; font-weight:600;">${esc(k.oneri)}</div>
         </div>
-        <div style="text-align:center; padding:8px 16px; background:var(--purple-soft); border:1px solid var(--purple); border-radius:10px;">
-          <div style="font-size:11px; color:var(--muted);">TÜPRAŞ VENTURES (CVC)</div>
-          <div style="font-size:26px; font-weight:800; color:#d8b4fe;">${tv.cvc_skor || "-"}/100</div>
-          <div style="font-size:12px;">${esc(tv.karar || "-")}</div>
+        <div style="text-align:center; padding:8px 16px; background:var(--purple-soft); border:1px solid var(--purple); border-radius:8px;">
+          <div style="font-size:10.5px; color:var(--muted);">TÜPRAŞ VENTURES (CVC)</div>
+          <div class="mono" style="font-size:24px; font-weight:700; color:var(--purple);">${tv.cvc_skor || "-"}/100</div>
+          <div style="font-size:11.5px;">${esc(window.stripLeadingEmoji(tv.karar || "-"))}</div>
         </div>
-        <div style="text-align:center; padding:8px 14px; background:var(--blue-soft); border:1px solid var(--blue); border-radius:10px;">
-          <div style="font-size:11px; color:var(--muted);">OSINT</div>
-          <div style="font-size:26px; font-weight:800; color:#7dd3fc;">${osSkor}/100</div>
+        <div style="text-align:center; padding:8px 14px; background:var(--blue-soft); border:1px solid var(--blue); border-radius:8px;">
+          <div style="font-size:10.5px; color:var(--muted);">OSINT</div>
+          <div class="mono" style="font-size:24px; font-weight:700; color:var(--blue);">${osSkor}/100</div>
         </div>
       </div>
     </div>
     <div class="grid-2">
       <div>
-        <h3 style="color:var(--teal); margin-top:0;">🏭 Değer Önerisi & Rafineri Use-Case</h3>
-        <p style="font-size:15px;">${esc(k.ozet)}</p>
-        <ul>${(k.tupras_use_case || []).map((u) => `<li style="margin-bottom:5px;">${esc(u)}</li>`).join("")}</ul>
-        <h3>🛡️ Saha (ATEX) & OT Mimari</h3>
-        <div style="font-size:14px; line-height:1.7;">
+        <h3 style="color:var(--teal); margin-top:0; font-size:15px;">Değer Önerisi & Rafineri Use-Case</h3>
+        <p style="font-size:14px;">${esc(k.ozet)}</p>
+        <ul style="font-size:13px;">${(k.tupras_use_case || []).map((u) => `<li style="margin-bottom:5px;">${esc(u)}</li>`).join("")}</ul>
+        <h3 style="font-size:15px;">Saha (ATEX) & OT Mimari</h3>
+        <div style="font-size:13.5px; line-height:1.65;">
           <strong>ATEX / IECEx:</strong> ${esc((k.saha || {}).atex_iecex)} (${esc((k.saha || {}).sertifika_detay)})<br/>
           <strong>Deployment:</strong> ${esc((k.mimari || {}).deployment)}<br/>
           <strong>Entegrasyonlar:</strong> ${esc((k.mimari || {}).entegrasyonlar)}
         </div>
       </div>
       <div>
-        <h3 style="color:var(--amber); margin-top:0;">💰 PoC Bütçe / TCO & CVC Yatırım Açısı</h3>
-        <div style="font-size:14px; line-height:1.7; background:var(--surface); padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
-          <strong>Model:</strong> ${esc(tco.model || k.fiyat_bilgisi || "-")}<br/>
-          <strong>10-30K EUR PoC Uyumu:</strong> ${esc(tco.bilet_uyumu || "-")}<br/>
+        <h3 style="color:var(--amber); margin-top:0; font-size:15px;">PoC Bütçe / TCO & CVC Yatırım Açısı</h3>
+        <div style="font-size:13.5px; line-height:1.65; background:var(--surface); padding:12px 14px; border-radius:8px; border:1px solid var(--border); margin-bottom:14px;">
+          <strong>Model:</strong> ${esc(window.stripLeadingEmoji(tco.model || k.fiyat_bilgisi || "-"))}<br/>
+          <strong>10-30K EUR PoC Uyumu:</strong> ${esc(window.stripLeadingEmoji(tco.bilet_uyumu || "-"))}<br/>
           <strong>Exit Alıcıları:</strong> ${esc(tv.potansiyel_alicilar || "-")}
         </div>
-        <h3>🚩 Dikkat Noktaları & Komite Soruları</h3>
-        <ul style="font-size:13px;">
-          ${(k.kirmizi_bayraklar || []).map((b) => `<li><strong>${b.kritik ? "🔴 KRİTİK:" : "🟡"}</strong> ${esc(b.bayrak)}</li>`).join("")}
-          ${(k.acik_sorular || []).slice(0, 4).map((q) => `<li>❓ ${esc(q)}</li>`).join("")}
+        <h3 style="font-size:15px;">Dikkat Noktaları & Komite Soruları</h3>
+        <ul style="font-size:12.5px;">
+          ${(k.kirmizi_bayraklar || []).map((b) => `<li><strong>${b.kritik ? "[KRİTİK]" : "[Not]"}</strong> ${esc(b.bayrak)}</li>`).join("")}
+          ${(k.acik_sorular || []).slice(0, 4).map((q) => `<li>Soru: ${esc(q)}</li>`).join("")}
         </ul>
       </div>
     </div>
     ${uy.ozet_gorus ? `
-      <div style="margin-top:16px; background:var(--surface); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:14px 16px;">
-        <h3 style="margin:0 0 6px; color:var(--blue); font-size:15px;">🧭 Uzman Görüşü & İlerleme Yol Haritası</h3>
-        <div style="font-size:13.5px; margin-bottom:10px;">${esc(uy.ozet_gorus)}</div>
-        <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;">
+      <div style="margin-top:16px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px;">
+        <h3 style="margin:0 0 6px; color:var(--blue); font-size:14.5px;">Uzman Görüşü & İlerleme Yol Haritası</h3>
+        <div style="font-size:13px; margin-bottom:10px;">${esc(uy.ozet_gorus)}</div>
+        <div class="grid-3">
           ${(uy.ilerleme_adimlari || []).map((st) => `
-            <div style="background:rgba(15,23,42,0.7); border:1px solid var(--border); border-left:3px solid var(--teal); border-radius:8px; padding:8px 10px; font-size:12px;">
-              <strong style="display:block; color:#e2e8f0; margin-bottom:3px;">${esc(st.adim)}</strong>
+            <div class="step-box" style="margin-bottom:0;">
+              <strong>${esc(st.adim)}</strong>
               <span class="muted">${esc(st.detay)}</span>
             </div>
           `).join("")}
@@ -488,6 +883,10 @@ function renderPresSlide() {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { closePres(); closeReportModal(); }
+  else if (document.getElementById("presOverlay").classList.contains("open")) {
+    if (e.key === "ArrowRight") stepPres(1);
+    else if (e.key === "ArrowLeft") stepPres(-1);
+  }
 });
 
 (async function init() {
@@ -509,8 +908,14 @@ document.addEventListener("keydown", (e) => {
   });
 
   renderKpis();
-  renderCards();
+  renderAllViews();
   renderCvcView();
+
+  const params = new URLSearchParams(window.location.search);
+  const hl = params.get("highlight");
+  if (hl && STATE.radar[hl]) {
+    openReportModal(hl);
+  }
 })();
 </script>
 </body>

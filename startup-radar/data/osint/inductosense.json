@@ -1,0 +1,61 @@
+{
+  "ad": "Inductosense",
+  "domain": "inductosense.com",
+  "ulke": "Birleşik Krallık",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "inductosense.com",
+    "aliases": [],
+    "ips": [
+      "178.62.68.113"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YE2",
+    "subject_cn": "inductosense.com",
+    "not_before": "Oct  7 08:53:58 2026 GMT",
+    "not_after": "Jan  5 08:53:57 2027 GMT",
+    "sans": [
+      "inductosense.com",
+      "www.inductosense.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2014-11-10",
+    "expiration_date": "2027-11-10",
+    "last_changed": "2026-10-26",
+    "registrar": "Tucows Domains Inc.",
+    "status": [
+      "active"
+    ]
+  },
+  "subdomains": [
+    "inductosense.com",
+    "www.inductosense.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.inductosense.com",
+    "server": "nginx",
+    "hsts": true,
+    "csp": false,
+    "xfo": true,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2014-11-10 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": []
+  }
+}

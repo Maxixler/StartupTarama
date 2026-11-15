@@ -1,0 +1,240 @@
+{
+  "ad": "Seeq",
+  "web": "https://www.seeq.com",
+  "ulke": "ABD",
+  "kurulus_yili": "2013",
+  "calisan": "250-400",
+  "tip": "Scale-up",
+  "alan": "endustriyel-ai",
+  "alt_alan": "Historian (PI / PHD) Üstü İleri Proses Analitiği, Kestirimci Bakım & Endüstriyel AI Platformu",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Seattle merkezli Seeq, rafinerilerdeki mevcut zaman serisi veri tabanlarına (OSIsoft PI, Honeywell PHD, AspenTech IP.21) veriyi kopyalamadan doğrudan bağlanan; proses mühendislerinin koklaşma, katalizör yaşlanması, ısı değiştirici kirlenmesi, anomali tespiti ve emisyon analizlerini kendi başına yapmasını sağlayan endüstriyel analitik ve AI platformudur.",
+  "tupras_use_case": [
+    "Tüpraş rafinerilerindeki mevcut historian (PHD / PI) verileri üzerinde veriyi dışarı taşımadan (in-place connection) ısı değiştirici kirlenme (fouling), fırın koklaşma ve katalizör ömrü tahmini",
+    "Proses ve Bakım mühendisleri için kod yazmadan kök neden analizi (RCA) ve erken anomali tespiti (UptimeAI ve Archimetis'in takıldığı bulut/mimari engeline esnek hibrit/on-prem ajan alternatifi)",
+    "Enerji yoğun ünitelerde buhar, yakıt gazı ve Kapsam 1-2 emisyon optimizasyonu"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Saudi Aramco (Kurumsal yayılım anlaşması: koklaşma, korozyon ve katalizör analitiği + Aramco Ventures yatırımı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.seeq.com"
+    },
+    {
+      "musteri": "Chevron, Shell, Marathon Petroleum ve TotalEnergies rafinerileri",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.seeq.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kontrol odası / OT-IT DMZ veri analitiği yazılımı (fiziksel saha donanımı yok)",
+    "ip_sicaklik": "Yazılım platformu",
+    "haberlesme": "OPC UA, OSIsoft PI, Honeywell PHD, SQL, REST API"
+  },
+  "mimari": {
+    "deployment": "On-prem Remote Agent (veri historian'dan dışarı taşınmadan yerinde sorgulanır) veya müşteri özel sanal bulutu (VPC)",
+    "veri_lokasyonu": "Tüpraş içi historian sunucusu / DMZ veya AB veri merkezi",
+    "entegrasyonlar": "Honeywell Uniformance PHD, AVEVA/OSIsoft PI, SAP PM, Python/Jupyter (Seeq Data Lab)"
+  },
+  "fon": {
+    "toplam": "165M USD",
+    "son_tur": "Series D (Ağustos 2024 – 50M USD, Sixth Street, Aramco Ventures, Chevron Technology Ventures)",
+    "yatirimcilar": [
+      "Aramco Ventures",
+      "Chevron Technology Ventures",
+      "Sixth Street",
+      "Altira Group",
+      "Saudi Aramco Energy Ventures"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Avrupa/EMEA ekibi ve küresel otomasyon partnerleri (Honeywell, AVEVA, Emerson) üzerinden Türkiye desteği mevcut",
+  "fiyat_bilgisi": "Belirli sayıda proses mühendisi ve tek ünite historian bağlantılı 6-8 haftalık PoC paketi 20.000–30.000 EUR aralığında yapılandırılabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Tüpraş'ın kullandığı PHD/historian altyapısına doğrudan bağlanarak proses ve güvenilirlik mühendislerine anında değer üretir.",
+    "referans_kanit": "Saudi Aramco ve Chevron'un hem yatırımcısı hem de rafineri ölçeğinde müşterisi olduğu en güçlü referanslı platformdur.",
+    "saha_uygunlugu": "Saf yazılım çözümüdür; sahada ATEX veya donanım montajı gerektirmez.",
+    "veri_guvenligi": "Veriyi kopyalamadan yerinde sorgulayan (live connector) mimarisi vardır; ancak tam air-gapped on-prem kurulum seçeneği BT ile doğrulanmalıdır.",
+    "olgunluk": "TRL 9 seviyesinde, küresel rafineri standardı haline gelmiş olgun ürün.",
+    "sirket_sagligi": "165M USD fonlama ve Tier-A enerji CVC sendikasyonu ile finansal riski çok düşüktür.",
+    "ticari_uygulanabilirlik": "CVC yatırımı için geç aşamadadır (Series D); ancak Açık İnovasyon / PoC tedarikçisi olarak çok güçlüdür."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Seeq Vantage SaaS mimarisinde meta-verilerin buluta çıkıp çıkmadığı BT Port siber güvenlik ekibiyle incelenmeli; %100 on-prem kurulum talep edilmelidir",
+      "kritik": false
+    },
+    {
+      "bayrak": "165M USD Series D aşamasında olduğu için Tüpraş Ventures CVC yatırımı için geç evrededir (yalnızca PoC/Tedarikçi kulvarı)",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Tüpraş'ın OT/proses verisinin dış buluta çıkmama kuralı kapsamında Seeq sunucusunu %100 on-prem (rafineri içi sunucuda) çalıştırabiliyor muyuz?",
+    "Honeywell PHD historian sistemimizle hazır konnektörünüzün kurulumu kaç gün sürüyor?",
+    "10 kullanıcı ve 1 proses ünitesi için 2 aylık PoC lisans bedeliniz 20.000–30.000 EUR aralığında mı?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.seeq.com",
+      "baslik": "Seeq Resmi Web Sitesi – Industrial Analytics & AI for Oil & Gas",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.geekwire.com",
+      "baslik": "GeekWire – Seeq 50M USD Series D (Aramco Ventures & Chevron)",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/seeq.com",
+      "baslik": "seeq.com RDAP Domain Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Advanced analytics & AI for time-series process historian data",
+      "kaynak_url": "https://www.seeq.com",
+      "alinti": "Advanced analytics and AI for process manufacturing data"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Seattle, ABD",
+      "kaynak_url": "https://www.seeq.com",
+      "alinti": "Headquartered in Seattle, Washington"
+    },
+    "atex_iecex": {
+      "tur": "tahmin",
+      "etiket": "🧮 Tahmin",
+      "kanit": "Historian analitik yazılımı — ATEX gerekmez",
+      "kaynak_url": "https://www.seeq.com",
+      "alinti": "Software platform connecting to OSIsoft PI and PHD"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "165M USD (Series D, Aramco Ventures & Chevron)",
+      "kaynak_url": "https://www.seeq.com",
+      "alinti": "$50M Series D with Aramco Ventures and Chevron Technology Ventures"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Portföydeki UptimeAI ve Archimetis görüşmelerine güçlü, PHD/PI yerel konnektörlü alternatif.",
+  "skor": 95.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Aramco Ventures",
+        "Chevron Technology Ventures",
+        "Saudi Aramco Energy Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Saudi Aramco (Kurumsal yayılım anlaşması: koklaşma, korozyon ve katalizör analitiği + Aramco Ventures yatırımı) (ticari)",
+        "Chevron, Shell, Marathon Petroleum ve TotalEnergies rafinerileri (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 77.0,
+      "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)",
+      "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 1,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "CVC Yatırımı İçin Çok Geç (165M USD – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures, Chevron Technology Ventures, Saudi Aramco Energy Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Seeq, PoC teknik puanında 95.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Mimari & veri güvenliği (4/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Imubit (NDA imza) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (3/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Mimari & veri güvenliği (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Veri Analitiği & Dijital Dönüşüm",
+      "İlgili Rafineri Proses / Bakım Birimi",
+      "BT / Bilgi Güvenliği (SRM)"
+    ],
+    "benzer_portfoy": [
+      "UptimeAI (IT mimari – NDA/PoC teyidi)",
+      "Archimetis (PoC dış imzalı – KoçDiligence belge, mimari)",
+      "Imubit (NDA imza)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Veri Analitiği & Dijital Dönüşüm ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Sadece Tedarikçi / Venture Client Kulvarı: Şirket aşama/değerleme olarak Tüpraş Ventures yatırımı için geç evrede (165M USD). Yalnızca RaaS/yıllık abonelik PoC tedarikçisi olarak ilerlenmelidir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:58",
+      "skor": 95.0,
+      "cvc_skor": 77.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 95.0/100 (Öncelikli) | CVC 77.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

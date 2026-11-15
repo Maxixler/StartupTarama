@@ -1,0 +1,80 @@
+{
+  "ad": "Voliro",
+  "domain": "voliro.com",
+  "ulke": "İsviçre",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "voliro.com",
+    "aliases": [],
+    "ips": [
+      "151.101.2.159"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR1",
+    "subject_cn": "voliro.com",
+    "not_before": "Sep 20 05:02:28 2026 GMT",
+    "not_after": "Dec 19 05:02:27 2026 GMT",
+    "sans": [
+      "voliro.com",
+      "www.voliro.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2012-11-30",
+    "expiration_date": "2027-11-30",
+    "last_changed": "2026-09-11",
+    "registrar": "NameCheap, Inc.",
+    "status": [
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "analytics.voliro.com",
+    "api.voliro.com",
+    "auth.voliro.com",
+    "cdn.voliro.com",
+    "cloud.voliro.com",
+    "email.mailgun.voliro.com",
+    "help.voliro.com",
+    "mission.voliro.com",
+    "mt-link.cloud.voliro.com",
+    "mt-link.voliro.com",
+    "mta-sts.voliro.com",
+    "my-beta.voliro.com",
+    "my.voliro.com",
+    "reporting-v1.voliro.com",
+    "reporting-v2.voliro.com",
+    "reporting.voliro.com",
+    "robot.voliro.com",
+    "voliro.com",
+    "www.voliro.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://voliro.com/",
+    "server": "Flywheel/5.1.0",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 75,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "Domain köklü (2012-11-30 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük.",
+      "Aktif SaaS/API alt alan adları tespit edildi (api.voliro.com, cloud.voliro.com, mt-link.cloud.voliro.com)."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu).",
+      "Dış bulut/portal alt alan adları mevcut – Tüpraş PoC'sinde 'Data Upload Off' veya On-Prem kurulum şartı sözleşmeye eklenmeli."
+    ]
+  }
+}

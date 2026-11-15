@@ -1,0 +1,233 @@
+{
+  "ad": "Sensia Solutions",
+  "web": "https://www.sensia-solutions.com",
+  "ulke": "İspanya",
+  "kurulus_yili": "2014",
+  "calisan": "35-65",
+  "tip": "Startup / Scale-up (UC3M Spin-off)",
+  "alan": "goruntu-ai",
+  "alt_alan": "ATEX Zone 1/2 Kantitatif Optik Gaz Görüntüleme (QOGI) & AI Alev/Baca İzleme Kamerası",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Madrid Carlos III Üniversitesi (UC3M) kızılötesi laboratuvarı spin-off'u olan Sensia Solutions, RedLook gömülü AI platformu ve ATEX Zone 1/2 sertifikalı sabit/el tipi kızılötesi kameralarıyla (Mileva / Caroline / Agni) rafinerilerde metan/VOC gaz kaçaklarını otomatik tespit eder, kaçak debisini (g/s) ölçer ve flare (baca) yanma verimini izler.",
+  "tupras_use_case": [
+    "Rafineri proses üniteleri, tank sahaları ve LPG/hidrokarbon hatlarında 7/24 sabit ATEX OGI kamera ile otomatik gaz kaçağı ve alev tespiti",
+    "Flare (meşale/baca) yanma kalitesi, duman ve emisyon takibi (Agni serisi)",
+    "Portföydeki Grandperspective (FTIR) çözümüne daha kompakt, ATEX Zone 1/2 sertifikalı ve Avrupa (İspanya) merkezli alternatif/tamamlayıcı"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Repsol, Cepsa, Enagás ve Avrupa/Orta Doğu rafineri & LNG terminalleri",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.sensia-solutions.com"
+    },
+    {
+      "musteri": "Avrupa Komisyonu EIC Accelerator / Horizon 2020 RedLook QOGI projesi",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://cordis.europa.eu"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX Zone 1 ve Zone 2 (316L paslanmaz çelik Ex d sabit muhafaza + ATEX Zone 2 el tipi Mileva/Caroline OGI)",
+    "ip_sicaklik": "IP66 / IP67, -40°C .. +60°C",
+    "haberlesme": "Ethernet / Fiber, ONVIF, RTSP, Modbus TCP, MQTT"
+  },
+  "mimari": {
+    "deployment": "On-prem / Edge AI (RedLook yazılımı tamamen rafineri içi yerel sunucuda ve kamera üstü edge işlemcide çalışır)",
+    "veri_lokasyonu": "Müşteri sahası (%100 On-prem / Air-gapped kurulum desteklenir)",
+    "entegrasyonlar": "ONVIF, Modbus TCP, OPC UA, mevcut CCTV/VMS ve DCS/SCADA alarm sistemleri"
+  },
+  "fon": {
+    "toplam": "6M+ EUR",
+    "son_tur": "EIC Accelerator / AB Horizon + Büyüme Yatırımı",
+    "yatirimcilar": [
+      "European Innovation Council (EIC)",
+      "UC3M",
+      "CDTI Spain"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "İspanya merkezli; Türkiye'de endüstriyel gaz algılama entegratörleriyle proje bazlı çalışabilir",
+  "fiyat_bilgisi": "El tipi veya tek sabit kameralı RedLook PoC paketi 20.000–30.000 EUR bandında kurgulanabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Hem uçucu organik bileşik (VOC)/metan kaçağı tespiti hem de flare (meşale) yanma izleme ihtiyacını tek AI platformunda (RedLook) birleştirir.",
+    "referans_kanit": "AB CORDIS/EIC kayıtları ve İspanyol/Avrupa rafineri kullanımlarıyla doğrulanmıştır.",
+    "saha_uygunlugu": "ATEX Zone 1 ve Zone 2 sertifikalı paslanmaz çelik muhafazalı saha donanımına sahiptir.",
+    "veri_guvenligi": "RedLook tamamen on-prem sunucu ve edge üzerinde çalışır; mevcut VMS/SCADA'ya ONVIF/Modbus ile bağlanır.",
+    "olgunluk": "TRL 9 seviyesinde, OGMP 2.0 uyumlu ticari ürün.",
+    "sirket_sagligi": "AB EIC ve CDTI destekli, üniversite spin-off'u derin teknoloji şirketi.",
+    "ticari_uygulanabilirlik": "Avrupa (İspanya) Gümrük Birliği avantajı ve 20-30K EUR PoC bütçe uyumu mevcuttur."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Soğutmalı (cooled) OGI kameralarda soğutucu (cooler) bakım periyodu ve birim CAPEX maliyeti soğutmasız modellere göre yüksektir",
+      "kritik": false
+    },
+    {
+      "bayrak": "Buhar ve sıcak egzoz yoğun rafineri ortamında AI yanlış alarm (false positive) oranı sahada kalibre edilmelidir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Flare (meşale) izleme (Agni) veya sabit VOC gaz kaçağı izleme için 6 haftalık PoC kiralama bedeliniz 15–30K EUR aralığında mı?",
+    "RedLook yazılımı dış internete hiç çıkmadan %100 air-gapped on-prem Windows/Linux sunucuda çalışıyor mu?",
+    "Soğutmasız (uncooled) ve soğutmalı (cooled) ATEX kamera modellerinizin tespit edebildiği minimum hidrokarbon kaçak debisi nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.sensia-solutions.com",
+      "baslik": "Sensia Solutions Resmi Web Sitesi – RedLook AI & ATEX OGI",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.uc3m.es",
+      "baslik": "Universidad Carlos III de Madrid – Sensia Solutions Spin-off Profili",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://cordis.europa.eu",
+      "baslik": "EU CORDIS – Sensia RedLook Horizon 2020 / EIC Proje Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "AI-powered Optical Gas Imaging (OGI) & thermal monitoring",
+      "kaynak_url": "https://www.sensia-solutions.com",
+      "alinti": "RedLook AI-powered infrared optical gas imaging"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Madrid, İspanya (UC3M spin-off)",
+      "kaynak_url": "https://www.uc3m.es",
+      "alinti": "Sensia Solutions, spin-off of Universidad Carlos III de Madrid"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ATEX Zone 1 ve Zone 2 sertifikalı OGI kameralar",
+      "kaynak_url": "https://www.sensia-solutions.com",
+      "alinti": "ATEX Zone 1 and Zone 2 certified optical gas imaging cameras"
+    },
+    "deployment": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Edge AI + On-prem RedLook yazılımı",
+      "kaynak_url": "https://www.sensia-solutions.com",
+      "alinti": "Embedded edge AI and local RedLook server integration"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Grandperspective on-prem PoC'si ile kıyaslanabilecek çok güçlü Avrupa (İspanya) alternatifidir.",
+  "skor": 92.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Repsol, Cepsa, Enagás ve Avrupa/Orta Doğu rafineri & LNG terminalleri (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 84.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 4,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 3,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "İdeal CVC Aşaması (6M+ EUR – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (Repsol, Cepsa, Enagás ve Avrupa/Orta Doğu rafineri & LNG terminalleri (ticari)).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Sensia Solutions, PoC teknik puanında 92.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Saha uygunluğu (ATEX vb.) (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Şirket sağlığı & vaat (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Ramblr (Önceliklendirildi – ilk görüşme), Grandperspective (On-prem PoC IT/SRM onaylı), Khenda Vision (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Saha uygunluğu (ATEX vb.) (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Şirket sağlığı & vaat (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Proses Emniyeti / İSG & Kamera İzleme",
+      "Dijital Dönüşüm",
+      "BT / Bilgi Güvenliği (SRM)"
+    ],
+    "benzer_portfoy": [
+      "Ramblr (Önceliklendirildi – ilk görüşme)",
+      "Grandperspective (On-prem PoC IT/SRM onaylı)",
+      "Khenda Vision (Yeni firma)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Proses Emniyeti / İSG & Kamera İzleme ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 84.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:43",
+      "skor": 92.0,
+      "cvc_skor": 84.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 92.0/100 (Öncelikli) | CVC 84.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

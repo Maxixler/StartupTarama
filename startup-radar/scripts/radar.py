@@ -17,8 +17,10 @@ import datetime as dt
 import difflib
 import html
 import json
+import os
 import re
 import sys
+import threading
 from pathlib import Path
 
 try:
@@ -88,15 +90,34 @@ def normalize(s: str) -> str:
     return re.sub(r"\s+", "", s)
 
 
+DB_LOCK = threading.RLock()
+
+
 def db_yukle() -> dict:
-    if DB.exists():
-        return json.loads(DB.read_text(encoding="utf-8"))
-    return {"kayitlar": {}}
+    with DB_LOCK:
+        if DB.exists():
+            return json.loads(DB.read_text(encoding="utf-8"))
+        return {"kayitlar": {}}
 
 
 def db_kaydet(db: dict) -> None:
-    DB.parent.mkdir(parents=True, exist_ok=True)
-    DB.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+    with DB_LOCK:
+        DB.parent.mkdir(parents=True, exist_ok=True)
+        yedek_dir = DB.parent / "yedek"
+        yedek_dir.mkdir(parents=True, exist_ok=True)
+        yedek_yol = yedek_dir / f"radar_{dt.date.today().isoformat()}.json"
+        if DB.exists() and not yedek_yol.exists():
+            yedek_yol.write_text(DB.read_text(encoding="utf-8"), encoding="utf-8")
+        eskiler = sorted(yedek_dir.glob("radar_*.json"), reverse=True)
+        for eski in eskiler[14:]:
+            try:
+                eski.unlink()
+            except OSError:
+                pass
+        icerik = json.dumps(db, ensure_ascii=False, indent=2)
+        gecici = DB.with_suffix(".json.tmp")
+        gecici.write_text(icerik, encoding="utf-8")
+        os.replace(gecici, DB)
 
 
 def portfoy_yukle() -> list:
@@ -895,7 +916,8 @@ def cmd_export(a):
     portfoy = portfoy_yukle()
     bugun = dt.date.today().isoformat()
     csv_yol = RAPOR / f"radar_{bugun}.csv"
-    kolonlar = ["Skor", "Öneri", "Startup", "Web", "Ülke", "Kuruluş", "Tip", "Alan", "Alt alan", "Özet",
+    kolonlar = ["PoC Skoru", "Öneri", "CVC Skoru", "CVC Kararı", "Karar Durumu", "Uzman Kararı", "Önerilen Sonraki Adım",
+                "Startup", "Web", "Ülke", "Kuruluş", "Tip", "Alan", "Alt alan", "Özet",
                 "Tüpraş use case", "ATEX/IECEx", "Sertifika detay", "Deployment", "Veri lokasyonu",
                 "Entegrasyonlar", "Referanslar", "Toplam fon", "Son tur", "Yatırımcılar", "TRL",
                 "TR partner", "Fiyat bilgisi"] + [KRITER_AD[x] for x in AGIRLIKLAR] + [
@@ -905,8 +927,13 @@ def cmd_export(a):
         w.writerow(kolonlar)
         for k in ks:
             fon = k.get("fon", {}) or {}
+            tv = ((k.get("fincept") or {}).get("tupras_ventures")) or {}
+            uz = k.get("uzman_yorumu") or {}
             w.writerow([
-                str(k["skor"]).replace(".", ","), k["oneri"], k["ad"], k["web"], k["ulke"],
+                str(k["skor"]).replace(".", ","), k["oneri"],
+                str(tv.get("cvc_skor", "")).replace(".", ","), tv.get("karar", ""),
+                k.get("karar_durumu", "Aday"), uz.get("karar_etiketi", ""), uz.get("sonraki_adim", ""),
+                k["ad"], k["web"], k["ulke"],
                 k.get("kurulus_yili", ""), k.get("tip", ""), k["alan"], k.get("alt_alan", ""), k["ozet"],
                 " | ".join(k["tupras_use_case"]), k["saha"].get("atex_iecex", ""),
                 k["saha"].get("sertifika_detay", ""), k["mimari"].get("deployment", ""),

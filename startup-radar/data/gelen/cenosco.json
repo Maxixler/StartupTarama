@@ -1,0 +1,236 @@
+{
+  "ad": "Cenosco",
+  "web": "https://cenosco.com",
+  "ulke": "Hollanda",
+  "kurulus_yili": "2010",
+  "calisan": "150-250",
+  "tip": "Scale-up (Shell Spin-out)",
+  "alan": "ndt-muayene",
+  "alt_alan": "Risk Tabanlı Muayene (RBI API 581), Varlık Bütünlüğü (IMS) ve SIF/SIL Yönetim Yazılımı",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Hollanda Lahey merkezli Cenosco, Shell ile birlikte geliştirip IP haklarını devraldığı IMS (Integrity Management Suite) yazılımıyla rafinerilerde API 581 uyumlu Risk Tabanlı Muayene (RBI), korozyon döngüsü (Corrosion Loop), CUI tahmini ve güvenlik enstrümanlı sistem (SIF/SIL) bütünlüğünü yönetir.",
+  "tupras_use_case": [
+    "4 rafinerideki (İzmit, İzmir, Kırıkkale, Batman) statik ekipman, borulama ve basınçlı kap muayene planlarının API 581 RBI ve AI destekli korozyon modelleriyle optimizasyonu",
+    "Sahadaki UT/CUI sensörlerinden (Inductosense, Eddyfi, Sensorlink) ve SAP PM'den gelen kalınlık verilerini merkezi bütünlük ikizinde birleştirme",
+    "Çevrimdışı (offline) mobil saha muayene uygulamasıyla duruş (turnaround) muayene raporlamasını hızlandırma"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Shell (Küresel rafineri ve upstream tesislerinde standart IMS/RBI kullanımı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://cenosco.com"
+    },
+    {
+      "musteri": "PTTGC, Dangote Refinery ve 50+ ülkede 200+ petrol-gaz/kimya tesisi",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.verdantix.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kurumsal mühendislik ve bütünlük yazılımı (saha muayene uygulaması ATEX tabletlerde çevrimdışı çalışır)",
+    "ip_sicaklik": "Yazılım platformu (Donanım bağımsız)",
+    "haberlesme": "HTTPS / REST API / Çevrimdışı mobil senkronizasyon"
+  },
+  "mimari": {
+    "deployment": "On-prem / Özel Kurumsal Dağıtım veya ISO 27001 / SOC 2 sertifikalı AB (Avrupa) izole bulut",
+    "veri_lokasyonu": "Müşteri veri merkezi veya AB (Avrupa) veri merkezi",
+    "entegrasyonlar": "SAP S/4HANA & SAP PM (sertifikalı konnektör), OSIsoft PI, NDT kalınlık sensörleri, REST API"
+  },
+  "fon": {
+    "toplam": "60M+ EUR",
+    "son_tur": "Growth PE / Series B+ (Mart 2025, Summit Partners & Fortino Capital)",
+    "yatirimcilar": [
+      "Summit Partners",
+      "Fortino Capital",
+      "Shell (teknoloji kökeni)"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Hollanda ve Hırvatistan mühendislik merkezlerinden Türkiye'ye doğrudan destek verebiliyor",
+  "fiyat_bilgisi": "Tek ünite (ör. 1 kritik proses ünitesi RBI/CUI modülü) 6-8 haftalık yazılım PoC lisansı 15.000–25.000 EUR bandında kurgulanabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Shell rafinerilerinin standart RBI ve bütünlük yazılımı olarak Tüpraş Muayene ve Güvenilirlik birimlerinin ihtiyaçlarına tam uyumludur.",
+    "referans_kanit": "Shell ve Verdantix Green Quadrant raporlarıyla kanıtlanmış lider rafineri referanslarına sahiptir.",
+    "saha_uygunlugu": "Yazılım çözümüdür (ATEX gerekmez); çevrimdışı mobil uygulaması sahadaki Ex tabletlere kurulabilir.",
+    "veri_guvenligi": "ISO 27001/SOC 2 uyumlu; ancak Tüpraş için on-prem veya tek kiracılı (single-tenant) AB/yerel kurulum şartı masaya konulmalıdır.",
+    "olgunluk": "TRL 9 seviyesinde, 200'den fazla tesiste çalışan olgun platform.",
+    "sirket_sagligi": "Mart 2025'te Summit Partners liderliğinde yeni büyüme yatırımı almıştır.",
+    "ticari_uygulanabilirlik": "Donanım/gümrük engeli olmayan saf yazılım PoC'si olarak 10-30K EUR bütçeyle hızlı başlatılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Şirket son yıllarda SaaS/bulut modelini öne çıkarıyor; Tüpraş BT kuralları gereği on-prem veya izole kurulum seçeneği sözleşmede netleştirilmelidir",
+      "kritik": false
+    },
+    {
+      "bayrak": "Summit Partners büyüme yatırımı sonrası ölçek aşamasında olduğu için Tüpraş Ventures CVC yatırımı yerine PoC/tedarikçi kulvarına uygundur",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "IMS PEI (Pressure Equipment Integrity) modülünü dış buluta veri çıkarmadan Tüpraş on-prem ortamında veya izole kurumsal sunucuda çalıştırabiliyor muyuz?",
+    "Mevcut SAP S/4HANA PM ve geçmiş muayene verilerimizle 1 ünitelik RBI pilotunu kaç haftada ayağa kaldırabilirsiniz?",
+    "1 proses ünitesi kapsamlı 2 aylık PoC lisans ve kurulum bedeli 15.000–25.000 EUR aralığında sunulabiliyor mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://cenosco.com",
+      "baslik": "Cenosco Resmi Web Sitesi – IMS Asset Integrity & RBI Suite",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.verdantix.com",
+      "baslik": "Verdantix – Cenosco Asset Integrity & Shell IMS Analizi",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/cenosco.com",
+      "baslik": "cenosco.com RDAP Domain Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Risk-Based Inspection (RBI) & Asset Integrity Management software",
+      "kaynak_url": "https://cenosco.com",
+      "alinti": "IMS Suite for Risk-Based Inspection (RBI) and asset integrity"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Lahey (The Hague), Hollanda",
+      "kaynak_url": "https://cenosco.com",
+      "alinti": "Headquartered in The Hague, Netherlands"
+    },
+    "atex_iecex": {
+      "tur": "tahmin",
+      "etiket": "🧮 Tahmin",
+      "kanit": "Mühendislik yazılımı — saha Ex sertifikası gerekmez",
+      "kaynak_url": "https://cenosco.com",
+      "alinti": "Enterprise integrity software platform"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Summit Partners & Fortino Capital büyüme yatırımı (2025)",
+      "kaynak_url": "https://cenosco.com",
+      "alinti": "Growth investment led by Summit Partners with Fortino Capital"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Fiziksel NDT sensörlerinden gelen verileri API 581 RBI kararlarına dönüştüren en güçlü yazılım katmanı.",
+  "skor": 95.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Shell (teknoloji kökeni)"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Shell (Küresel rafineri ve upstream tesislerinde standart IMS/RBI kullanımı) (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 79.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 2,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "İdeal CVC Aşaması (60M+ EUR – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Shell (teknoloji kökeni)).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Baker Hughes (Waygate), Eddyfi, Hexagon, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Cenosco, PoC teknik puanında 95.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Mimari & veri güvenliği (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Eddyfi (Deneme paketi önerildi), Mistras (Geri bildirim bekleniyor), UT Radar (Bilgi/bütçe talebi) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (3/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Mimari & veri güvenliği (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Muayene (NDT) & Korozyon Mühendisliği",
+      "Güvenilirlik & Bakım Planlama",
+      "Proses Emniyeti (ATEX)"
+    ],
+    "benzer_portfoy": [
+      "Eddyfi (Deneme paketi önerildi)",
+      "Mistras (Geri bildirim bekleniyor)",
+      "UT Radar (Bilgi/bütçe talebi)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Muayene (NDT) & Korozyon Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 79.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:55",
+      "skor": 95.0,
+      "cvc_skor": 79.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 95.0/100 (Öncelikli) | CVC 79.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

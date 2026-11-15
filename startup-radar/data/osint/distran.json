@@ -1,0 +1,60 @@
+{
+  "ad": "Distran",
+  "domain": "distran.swiss",
+  "ulke": "İsviçre",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "distran.swiss",
+    "aliases": [],
+    "ips": [
+      "216.150.1.1"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR1",
+    "subject_cn": "distran.swiss",
+    "not_before": "Oct 10 01:55:12 2026 GMT",
+    "not_after": "Jan  8 01:55:11 2027 GMT",
+    "sans": [
+      "distran.swiss"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2019-05-16",
+    "expiration_date": "2027-05-16",
+    "last_changed": "2026-05-01",
+    "registrar": "OVH",
+    "status": [
+      "client delete prohibited",
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "distran.swiss"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://distran.swiss/en/",
+    "server": "Vercel",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Vercel"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2019-05-16 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": []
+  }
+}

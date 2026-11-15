@@ -47,3 +47,44 @@ python scripts/fincept_intel.py
 python scripts/radar.py verify
 python scripts/radar.py export
 ```
+
+---
+
+## Yerel Web Uygulaması (Kişisel Komuta Merkezi)
+
+Sıfır dış bağımlılıkla (`ThreadingHTTPServer`) çalışan 4 sayfalı yerel web uygulaması:
+
+```powershell
+cd startup-radar
+python scripts/web_app.py --port 8080
+```
+
+Tarayıcıda `http://127.0.0.1:8080` adresini açar:
+
+1. **🔍 Startup Araştır & Değerlendir (`/`)**:
+   - Tek URL veya yapıştırılan pitch deck/metin üzerinden çok sayfalı paralel tarama + Flowsint pasif OSINT + otomatik form doldurma.
+   - Her alanın yanında tıklanabilir kanıt rozeti (`🔗 Siteden`, `🛡️ OSINT`, `📁 Hafıza`, `🧮 Tahmin`, `✍️ Manuel`).
+   - Canlı `CONSTRAINTS.md` Kalite Kapısı kontrolü, **Uzman Görüşü & 3 Adımlı İlerleme Yol Haritası** (`🟢 GO / 🟡 KOŞULLU GO / 🔴 NO-GO`), PoC ve Tüpraş Ventures (CVC) çift puanlama stüdyosu.
+   - Tarayıcı yer işaretleri çubuğuna sürüklenebilen **Bookmarklet** ve **Antigravity Ajan Kuyruğuna Bırak** özelliği.
+2. **🧭 Keşif & Aday Havuzu (`/kesif.html`)**:
+   - **Toplu URL Tarama (Batch Scout)**: 5–30 startup web adresini arka planda paralel tarayıp ön-skor, CVC, OSINT ve iç portföy benzerleriyle sıralama.
+   - **Endüstriyel Haber & Yatırım Radarı**: Açık kaynak RSS/Atom akışlarından endüstriyel teknoloji/yatırım haberlerini filtreleme.
+   - **Antigravity Ajan Görev Kuyruğu (`data/kuyruk.json`)**: Web arayüzünden bırakılan derin araştırma görevlerini takip etme.
+3. **🎯 Değerlendirilenler & Kıyaslama (`/radar.html`)**:
+   - Karar durumu yönetimi (`Aday → İnceleniyor → Kısa Liste → Görüşme Önerildi → Elendi`), gelişmiş filtreleme (Alan, ATEX, Karar Durumu, Skor) ve çoklu sıralama (PoC, CVC, OSINT, Tarih, İsim).
+   - Seçilen 2–5 startup için **7 Kriterli SVG Radar (Örümcek) Kıyaslama Grafiği**, yan yana matris, **Sürüm Geçmişi** ve **Komite Kıyaslama Paketi & PDF/Yazdır** çıktısı.
+   - **Fincept Dual-Lens & Tüpraş Ventures (CVC)** görünümü ve **Tam Ekran Komite Sunum Modu**.
+4. **📁 Geçmiş Portföy & Takip (`/takip.html`)**:
+   - 60 şirketlik geçmiş değerlendirme hafızası (`portfoy.csv`), NDA/PoC sözleşme radarı, aksiyon panosu ve hızlı notlar.
+
+### Güvenlik, Veri Bütünlüğü ve Testler
+
+- **Gizlilik Duvarı**: `data/portfoy.csv` ve `data/kisisel_takip.json` yalnızca yerel eşleştirme için okunur; dış web/OSINT isteklerine asla eklenmez.
+- **SSRF & CSRF Koruması**: Özel/loopback IP bloklaması (`guvenli_dis_url_mi` + `SafeRedirectHandler`), `Host`/`Origin` doğrulaması ve oturum bazlı `X-Radar-Token` koruması.
+- **Atomik Kayıt & Günlük Yedekleme**: `radar.json` ve `kisisel_takip.json` kilitli (`RLock`) + `.tmp` atomik yazımla güncellenir; `data/yedek/` altında son 14 günün otomatik yedeği tutulur.
+
+```powershell
+# Birim ve güvenlik test paketini çalıştırma (gerçek data/ klasörünü kirletmez)
+python -m unittest discover -s tests -v
+```
+

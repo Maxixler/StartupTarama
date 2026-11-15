@@ -1,0 +1,40 @@
+{
+  "aktif": true,
+  "aralik_saat": 24,
+  "otomatik_havuza_ekle": true,
+  "profiller": [
+    {
+      "kod": "ut_ndt_korozyon",
+      "ad": "UT Ölçüm Probu & Korozyon Sensörleri",
+      "baglam": "Yüksek sıcaklık boru hatları ve tanklarda ultrasonik et kalınlığı (UT) ölçüm probu ve korozyon izleme",
+      "aktif": true
+    },
+    {
+      "kod": "ges_solar_yenilenebilir",
+      "ad": "GES (Güneş) & Rüzgar Otonom Muayene",
+      "baglam": "GES güneş enerji santrallerinde termal drone ile PV panel hotspot ve anomali tespiti",
+      "aktif": true
+    },
+    {
+      "kod": "gaz_kacak_akustik_ogi",
+      "ad": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+      "baglam": "ATEX sahada akustik kamera ve optik gaz görüntüleme ile metan, hidrojen ve buhar kaçağı tespiti",
+      "aktif": true
+    },
+    {
+      "kod": "atex_robot_drone_kapali_alan",
+      "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+      "baglam": "ATEX Zone 1 otonom saha robotu ve kapalı alan tank/baca muayene drone'u",
+      "aktif": true
+    },
+    {
+      "kod": "ot_siber_guvenlik",
+      "ad": "OT / SCADA Siber Güvenlik",
+      "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri ve anomali tespiti",
+      "aktif": false
+    }
+  ],
+  "son_calisma": "",
+  "sonraki_calisma": "2026-11-16T18:43:04",
+  "gecmis_calismalar": []
+}

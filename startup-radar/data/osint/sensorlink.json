@@ -1,0 +1,59 @@
+{
+  "ad": "Sensorlink",
+  "domain": "sensorlink.no",
+  "ulke": "Norveç",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "sensorlink.no",
+    "aliases": [],
+    "ips": [
+      "70.34.222.181"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR2",
+    "subject_cn": "sensorlink.no",
+    "not_before": "Oct 31 00:35:47 2026 GMT",
+    "not_after": "Jan 29 00:35:46 2027 GMT",
+    "sans": [
+      "sensorlink.no",
+      "www.sensorlink.no"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2025-03-28",
+    "expiration_date": "Teyit edilmedi",
+    "last_changed": "2026-08-20",
+    "registrar": "KLERI NORGE AS",
+    "status": []
+  },
+  "subdomains": [
+    "sensorlink.no",
+    "www.sensorlink.no"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://sensorlink.no/",
+    "server": "nginx",
+    "hsts": false,
+    "csp": false,
+    "xfo": false,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 60,
+    "seviye": "Orta Risk (Ek Belge Gerekir)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt)."
+    ],
+    "riskler": [
+      "HSTS başlığı eksik (orta seviye web güvenlik bulgusu).",
+      "Domain yeni (2025-03-28) – KoçDiligence için resmi ticaret sicili belgesi (Companies House / ZEFIX) mutlaka istenmeli."
+    ]
+  }
+}

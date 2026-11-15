@@ -1,0 +1,38 @@
+{
+  "akislar": [
+    {
+      "ad": "The Robot Report",
+      "url": "https://www.therobotreport.com/feed/"
+    },
+    {
+      "ad": "TechCrunch Startups",
+      "url": "https://techcrunch.com/category/startups/feed/"
+    },
+    {
+      "ad": "SecurityWeek",
+      "url": "https://www.securityweek.com/feed/"
+    }
+  ],
+  "anahtar_kelimeler": [
+    "refinery",
+    "petrochemical",
+    "oil and gas",
+    "atex",
+    "hazardous",
+    "inspection robot",
+    "inspection drone",
+    "ot security",
+    "industrial cybersecurity",
+    "ics security",
+    "predictive maintenance",
+    "industrial iot",
+    "wireless sensor",
+    "ndt",
+    "corrosion",
+    "leak detection",
+    "digital twin",
+    "edge ai",
+    "industrial ai",
+    "autonomous robot"
+  ]
+}

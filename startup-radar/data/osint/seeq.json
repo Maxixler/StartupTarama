@@ -1,0 +1,60 @@
+{
+  "ad": "Seeq",
+  "domain": "seeq.com",
+  "ulke": "ABD",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "seeq.com",
+    "aliases": [],
+    "ips": [
+      "104.18.24.101",
+      "104.18.25.101"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YE1",
+    "subject_cn": "seeq.com",
+    "not_before": "Sep 17 15:04:19 2026 GMT",
+    "not_after": "Dec 16 15:04:18 2026 GMT",
+    "sans": [
+      "seeq.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2003-12-12",
+    "expiration_date": "2027-12-12",
+    "last_changed": "2026-11-12",
+    "registrar": "NameCheap, Inc.",
+    "status": [
+      "client transfer prohibited"
+    ]
+  },
+  "subdomains": [
+    "seeq.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://www.seeq.com",
+    "server": "cloudflare",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Cloudflare CDN/WAF"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2003-12-12 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": []
+  }
+}

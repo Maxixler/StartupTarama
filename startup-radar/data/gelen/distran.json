@@ -1,0 +1,233 @@
+{
+  "ad": "Distran",
+  "web": "https://distran.swiss",
+  "ulke": "İsviçre",
+  "kurulus_yili": "2013",
+  "calisan": "30-60",
+  "tip": "Startup / Scale-up (ETH Zürich Spin-off)",
+  "alan": "iiot-sensor",
+  "alt_alan": "ATEX Sertifikalı Ultrasonik Akustik Gaz & Buhar Kaçağı Görüntüleme Kamerası",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "ETH Zürich spin-off'u Distran, 124 ultrasonik mikrofon dizisine sahip ATEX/IECEx sertifikalı Ultra Pro X akustik kamerasıyla rafinerilerde hidrojen, metan, basınçlı hava, azot ve buhar kaçaklarını 50-100 metre mesafeden gerçek zamanlı ses haritası olarak görüntüler ve kaçak debisini (L/h veya g/h) hesaplar.",
+  "tupras_use_case": [
+    "Rafineri hidrojen (H2), fuel-gas, buhar ve basınçlı hava hatlarında optik termal kameraların (OGI) göremediği hidrojen/azot/hava kaçaklarının uzaktan anlık tespiti",
+    "Ünite duruşları sonrası devreye alma (start-up) sırasında flanş ve vana sızıntılarının hızlı denetimi (Nexterity flanş robotu sonrası sızdırmazlık kontrolü)",
+    "İSG ve enerji verimliliği ekiplerinin rutin LDAR (Leak Detection and Repair) turlarında el tipi Ex-proof kullanım"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Shell, TotalEnergies, BP, Equinor ve SOCAR rafineri/petrokimya tesisleri",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://distran.swiss"
+    },
+    {
+      "musteri": "Avrupa Proses Güvenliği Merkezi (EPSC) vaka çalışmaları",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://epsc.be"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX / IECEx Ex ic IIC T5 Gc (Zone 2, Hidrojen IIC gaz grubu dahil) – Ultra Pro X",
+    "ip_sicaklik": "IP54 / IP65, -15°C .. +50°C",
+    "haberlesme": "Tamamen çevrimdışı yerel hafıza (USB/SD şifreli aktarım); ağ/bulut bağlantısı zorunlu değil"
+  },
+  "mimari": {
+    "deployment": "On-prem / Çevrimdışı cihaz üstü gerçek zamanlı akustik sinyal işleme ve yerel raporlama",
+    "veri_lokasyonu": "Cihaz üstü yerel depolama ve Tüpraş içi bilgisayar (bulutsuz kullanım desteklenir)",
+    "entegrasyonlar": "Yerel PDF/CSV LDAR rapor çıktısı, SAP PM iş emri eki"
+  },
+  "fon": {
+    "toplam": "5M+ CHF (Venture Kick, Innosuisse, ETH Zürich + organik kârlı büyüme)",
+    "son_tur": "Kârlı Ticari Büyüme / Seri Üretim",
+    "yatirimcilar": [
+      "Innosuisse",
+      "Venture Kick",
+      "ETH Zurich Spin-off Ekosistemi"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Türkiye'de yetkili distribütör/temsilci mevcut (Enotek / yerel endüstriyel test distribütörleri üzerinden hızlı saha demosu yapılabilir)",
+  "fiyat_bilgisi": "Saha demosu ücretsiz/düşük bedelli; cihaz satın alma veya PoC kiralama paketi 10.000–30.000 EUR PoC bütçesine tam uyumlu",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Optik kameraların göremediği hidrojen, buhar ve basınçlı gaz kaçaklarını uzaktan görselleştirerek rafineri enerji kaybını ve İSG riskini doğrudan azaltır.",
+    "referans_kanit": "Shell, TotalEnergies ve EPSC sunumlarında doğrulanmış çok sayıda rafineri referansı mevcuttur.",
+    "saha_uygunlugu": "Hidrojen (IIC) grubunu da kapsayan ATEX/IECEx sertifikasına sahiptir.",
+    "veri_guvenligi": "Ağ veya bulut bağlantısı gerektirmeden %100 çevrimdışı çalışabilir; BT güvenlik onayından hızla geçer.",
+    "olgunluk": "TRL 9 seviyesinde, küresel ölçekte yüzlerce tesiste kullanılan ticari donanım.",
+    "sirket_sagligi": "ETH Zürich kökenli, satış gelirleriyle büyüyen sağlam İsviçre şirketi.",
+    "ticari_uygulanabilirlik": "Türkiye'de yerel distribütör izi (enotek.com.tr) mevcuttur ve PoC bütçe tavanına tam uyumludur."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Mevcut ATEX sertifikası Zone 2 (Ex ic IIC) seviyesindedir; Zone 1 noktalarına güvenli mesafeden (5-50m uzaktan) bakılarak ölçüm yapılır",
+      "kritik": false
+    },
+    {
+      "bayrak": "El tipi periyodik denetim cihazıdır; 7/24 sabit izleme istenirse sabit kamera/sensör alternatifleriyle (Sorama L642Ex) birlikte değerlendirilmelidir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Türkiye'deki yetkili distribütörünüz üzerinden İzmit/İzmir rafinerisinde 1 haftalık saha demosu ve 1 aylık PoC kiralama bedeli nedir?",
+    "Raporlama yazılımı (Audalytics) internet bağlantısı olmadan tamamen yerel PC üzerinde çalışabiliyor mu?",
+    "Yüksek arka plan gürültüsü olan kompresör dairelerinde minimum tespit edilebilir hidrojen/metan kaçak debisi (g/h) nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://distran.swiss",
+      "baslik": "Distran Resmi Web Sitesi – Ultra Pro X ATEX Acoustic Camera",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.enotek.com.tr",
+      "baslik": "Distran Ultra Pro X Türkiye Teknik Temsilcilik Bilgileri",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/distran.swiss",
+      "baslik": "distran.swiss Resmi Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "124 mikrofonlu ultrasonik akustik gaz kaçağı kamerası",
+      "kaynak_url": "https://distran.swiss",
+      "alinti": "Ultrasonic acoustic camera for gas leak detection"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Zürih, İsviçre (ETH Zürich spin-off)",
+      "kaynak_url": "https://distran.swiss",
+      "alinti": "Founded in Zurich as an ETH spin-off"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ATEX / IECEx Ex ic IIC T5 Gc",
+      "kaynak_url": "https://distran.swiss",
+      "alinti": "ATEX and IECEx certified for IIC hydrogen environments"
+    },
+    "deployment": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Çevrimdışı cihaz üstü hesaplama",
+      "kaynak_url": "https://distran.swiss",
+      "alinti": "Real-time on-device leak rate quantification"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Türkiye'de distribütörü olması ve ağ/bulut bağlantısı gerektirmemesi nedeniyle en hızlı PoC başlatılabilecek adaylardan biridir.",
+  "skor": 98.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Shell, TotalEnergies, BP, Equinor ve SOCAR rafineri/petrokimya tesisleri (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 71.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 3,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "İdeal CVC Aşaması (5M+ CHF (Venture Kick, Innosuisse, ETH Zürich + organik kârlı büyüme) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Güçlü Deep-Tech VC ve endüstriyel müşteri referansı (Shell, TotalEnergies, BP, Equinor ve SOCAR rafineri/petrokimya tesisleri (ticari)).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Distran, PoC teknik puanında 98.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (4/5), Ticari uygulanabilirlik (5/5). Aynı teknoloji alanında geçmiş havuzumuzda Aloxy (PoC tamamlandı – yaygınlaştırma kararı), AEInnova (PoC – montaj/test), Blueit (Sözleşmeler imzalı – kurulum) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Şirket sağlığı & vaat (4/5)",
+      "Ticari uygulanabilirlik (5/5)"
+    ],
+    "ilgili_ekipler": [
+      "Otomasyon & Enstrümantasyon Ekibi",
+      "Güvenilirlik & Kestirimci Bakım",
+      "OT Network / BT Güvenlik"
+    ],
+    "benzer_portfoy": [
+      "Aloxy (PoC tamamlandı – yaygınlaştırma kararı)",
+      "AEInnova (PoC – montaj/test)",
+      "Blueit (Sözleşmeler imzalı – kurulum)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Otomasyon & Enstrümantasyon Ekibi ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 71.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:32",
+      "skor": 98.0,
+      "cvc_skor": 71.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 98.0/100 (Öncelikli) | CVC 71.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

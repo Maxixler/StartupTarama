@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keşif & Otomatik Startup Arama – Tüpraş Startup Radar</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/common.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="brand">
+      <div class="brand-mark">TR</div>
+      <div>
+        <div class="brand-name">Tüpraş Startup Radar</div>
+        <div class="brand-tag">Bağlam Odaklı Keşif, Periyodik Tarama & Aday Havuzu</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="/" class="nav-link"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Startup Araştır</a>
+      <a href="/kesif.html" class="nav-link active"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Keşif & Havuz</a>
+      <a href="/radar.html" class="nav-link"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Değerlendirilenler</a>
+      <a href="/takip.html" class="nav-link nav-link-secondary"><svg class="svg-icon" style="width:15px;height:15px" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Portföy & Takip</a>
+      <a href="/api/download/csv" class="btn btn-sm"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> CSV İndir</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Otomatik Startup Arama, Periyodik Tarama & Aday Havuzu</h1>
+      <p class="page-desc">Rafineriden, GES/RES sahalarından veya OT/BT ekiplerinden gelen teknik ihtiyaçları (ör. <em>"yüksek sıcaklık boru hattı için UT ölçüm probu"</em> veya <em>"GES termal drone panel muayenesi"</em>) yazarak anında uygun startup'ları keşfedin, periyodik tarama profillerini yönetin veya toplu URL ön değerlendirmesi çalıştırın.</p>
+    </div>
+  </div>
+
+  <div class="seg-bar">
+    <button id="tabBtnBaglam" class="seg-btn active" onclick="switchTab('baglam')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+      Bağlam Odaklı Startup Arama
+    </button>
+    <button id="tabBtnPeriyodik" class="seg-btn" onclick="switchTab('periyodik')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Periyodik Tarama <span id="periyodikBadge" class="badge b-green" style="margin-left:4px;">Aktif</span>
+    </button>
+    <button id="tabBtnToplu" class="seg-btn" onclick="switchTab('toplu')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      Aday Havuzu & Toplu URL <span id="havuzTabBadge" class="badge b-teal mono-num">0</span>
+    </button>
+    <button id="tabBtnHaber" class="seg-btn" onclick="switchTab('haber')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      RSS Haber İpuçları
+    </button>
+    <button id="tabBtnKuyruk" class="seg-btn" onclick="switchTab('kuyruk')">
+      <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+      Ajan Kuyruğu <span id="kuyrukBadge" class="badge b-purple" style="display:none;"></span>
+    </button>
+  </div>
+
+  <!-- ==================== SEKME 1: BAĞLAM ODAKLI ANLIK STARTUP ARAMA ==================== -->
+  <section id="tabBaglam">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          Saha İhtiyacı / Bağlam Odaklı Anlık Startup Keşfi
+        </h2>
+        <span class="badge b-green" title="CONSTRAINTS.md gereği iç şirket/rafineri adları dış aramaya çıkmadan önce otomatik maskelenir">
+          <span class="status-dot dot-green"></span>Gizlilik Kalkanı Aktif
+        </span>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <span class="lbl" style="margin-bottom:6px;">Hızlı Saha İhtiyacı Şablonları (Tek Tıkla Doldur):</span>
+        <div class="flex-gap" style="margin-top:4px;">
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ut')">UT Ölçüm Probu (Yüksek Sıcaklık / Kablosuz NDT)</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ges')">GES Termal Drone & PV Panel Hotspot</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('kacak')">ATEX Akustik & OGI Gaz/Buhar Kaçağı</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('tank')">Tank & Kapalı Alan Muayene Robotu / Drone</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('esanjor')">Eşanjör & Fırın Borusu Tıkanıklık/Korozyon</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ot')">OT / SCADA Pasif Siber Güvenlik</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Saha İhtiyacı / Araştırma Bağlamı *</label>
+        <textarea id="baglamInput" class="inp" style="min-height:78px;" placeholder="Ör: Rafineride yüksek sıcaklık boru hatlarında izolasyon sökmeden korozyon ve et kalınlığı takibi için kablosuz UT ölçüm probu araştırmam gerekiyor..."></textarea>
+      </div>
+
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="lbl">Problem Kümesi (Otomatik Algılanır veya Seçilebilir)</label>
+          <select id="baglamKategori" class="inp">
+            <option value="">Otomatik Algıla (Bağlam Metnine Göre)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-bottom:8px;">
+            <input type="checkbox" id="baglamOtoHavuz" checked style="width:15px; height:15px; accent-color:var(--teal);" />
+            <span>Yeni keşfedilen startup'ları otomatik <strong>Aday Havuzuna</strong> gönder ve canlı ön skorlarını hesapla</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex-gap" style="margin-top:6px;">
+        <button id="baglamBtn" class="btn btn-primary" onclick="baglamAraCalistir()">
+          <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          İhtiyaca Uygun Startup'ları Keşfet & Tara
+        </button>
+        <span id="baglamDurum" class="muted" style="font-size:12.5px;"></span>
+      </div>
+    </div>
+
+    <!-- Bağlam Analiz & Gizlilik Kalkanı Özeti -->
+    <div id="baglamSonucAlan" style="display:none;">
+      <div class="card" id="baglamAnalizBox" style="border-color:var(--border-strong);"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+            İhtiyaca Eşleşen Endüstriyel Startup Adayları <span id="baglamAdaySayi" class="badge b-teal mono-num">0</span>
+          </h2>
+          <div class="flex-gap">
+            <button class="btn btn-sm btn-primary" onclick="secilenAdaylariHavuzaGonder()">
+              <svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Tüm Yeni Adayları Havuzda Canlı Puanla
+            </button>
+          </div>
+        </div>
+        <div id="baglamAdayBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            Canlı Açık Web, Sektör Basını & Akademik Spin-Off Sinyalleri <span id="baglamCanliSayi" class="badge b-blue mono-num">0</span>
+          </h2>
+          <span class="muted" style="font-size:12px;">Google News • Bing Industrial • OpenAlex Ar-Ge/Spin-Off API</span>
+        </div>
+        <div id="baglamCanliBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEKME 2: PERİYODİK OTOMATİK TARAMA ==================== -->
+  <section id="tabPeriyodik" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          Periyodik Otomatik Startup Tarama Zamanlayıcısı
+        </h2>
+        <div class="flex-gap">
+          <button id="periyodikCalistirBtn" class="btn btn-primary btn-sm" onclick="periyodikSimdiCalistir()">
+            <svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Şimdi Periyodik Taramayı Çalıştır
+          </button>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px; margin-top:0;">
+        Seçtiğiniz odak profilleri arka planda belirlenen saat aralığında otomatik taranır. Yeni keşfedilen startup adayları otomatik olarak <strong>Aday Havuzuna (`data/aday_havuzu.json`)</strong> eklenir, web siteleri + OSINT verileri çekilerek ön PoC ve CVC skorları hesaplanır.
+      </p>
+
+      <div class="metric-strip" style="grid-template-columns:repeat(4,1fr); margin-bottom:14px;">
+        <div class="metric-cell">
+          <span class="lbl">Zamanlayıcı Durumu</span>
+          <div class="val" id="perDurumVal" style="font-size:16px;">Aktif</div>
+          <div class="sub">Arka plan daemon</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">Tarama Sıklığı</span>
+          <div class="val" id="perAralikVal" style="font-size:16px;">24 Saat</div>
+          <div class="sub">Otomatik döngü</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">Son Çalışma</span>
+          <div class="val" id="perSonVal" style="font-size:13px;">-</div>
+          <div class="sub">Tarih & saat</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">Sonraki Otomatik Tarama</span>
+          <div class="val" id="perSonrakiVal" style="font-size:13px; color:var(--teal);">-</div>
+          <div class="sub">Planlanan zaman</div>
+        </div>
+      </div>
+
+      <div class="form-grid" style="align-items:end;">
+        <div>
+          <label class="lbl">Otomatik Tarama Durumu</label>
+          <select id="perAktifSelect" class="inp" onchange="periyodikAyarKaydet()">
+            <option value="1">Aktif (Arka Planda Otomatik Çalışsın)</option>
+            <option value="0">Duraklatıldı (Yalnızca Manuel Tetikleme)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Tarama Periyodu (Saat)</label>
+          <select id="perAralikSelect" class="inp" onchange="periyodikAyarKaydet()">
+            <option value="6">Her 6 Saatte Bir</option>
+            <option value="12">Her 12 Saatte Bir</option>
+            <option value="24">Her 24 Saatte Bir (Günlük)</option>
+            <option value="72">Her 3 Günde Bir</option>
+            <option value="168">Haftada Bir (168 Saat)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Yeni Aday İşlemi</label>
+          <select id="perOtoHavuzSelect" class="inp" onchange="periyodikAyarKaydet()">
+            <option value="1">Yeni Adayları Otomatik Havuza Ekle ve Canlı Puanla</option>
+            <option value="0">Yalnızca Tarama Günlüğüne Kaydet</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">İzlenen Saha & Teknoloji Profilleri</h3>
+        </div>
+        <div id="perProfillerBox"></div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <div class="lbl" style="margin-bottom:6px;">Yeni Periyodik İzleme Profili Ekle</div>
+        <div class="form-grid">
+          <input id="yeniProfAd" class="inp" placeholder="Profil Adı (ör. Eşanjör & Fırın NDT)" />
+          <input id="yeniProfBaglam" class="inp" placeholder="Arama Bağlamı (ör. heat exchanger fouling tube inspection)" />
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="periyodikProfilEkle()">+ Profil Ekle</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Periyodik Tarama Geçmişi</h3>
+        </div>
+        <div id="perGecmisBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEKME 3: TOPLU URL & ADAY HAVUZU ==================== -->
+  <section id="tabToplu" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> Toplu Adres Listesi ile Ön Değerlendirme</h2>
+      </div>
+      <textarea id="topluInput" class="inp" style="min-height:95px; font-family:var(--font-mono);" placeholder="Her satıra bir adres yazın (en fazla 25):&#10;ionixadvancedtechnologies.co.uk&#10;Raptor Maps | https://raptormaps.com&#10;..."></textarea>
+      <div class="flex-gap" style="margin-top:10px;">
+        <button id="topluBtn" class="btn btn-primary" onclick="topluBaslat()">
+          <svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+          Ön Değerlendirmeyi Başlat
+        </button>
+        <span id="topluDurum" class="muted" style="font-size:13px;"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Aday Havuzu <span id="havuzSayi" class="badge b-teal mono-num">0</span></h2>
+        <span class="muted" style="font-size:12px;">Ön skora göre sıralı • Tarama sürerken liste kendiliğinden güncellenir</span>
+      </div>
+      <div id="havuzBox"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SEKME 4: RSS HABER İPUÇLARI ==================== -->
+  <section id="tabHaber" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></span> Haber Akışlarından Keşif İpuçları</h2>
+        <div class="flex-gap">
+          <button class="btn btn-sm" onclick="toggleKaynakEditor()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Kaynakları Düzenle</button>
+          <button id="haberBtn" class="btn btn-primary btn-sm" onclick="haberTara()"><svg class="svg-icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Akışları Tara</button>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px; margin-top:0;">Ücretsiz RSS/Atom akışları, odak alanı anahtar kelimeleriyle filtrelenir.</p>
+
+      <div id="kaynakEditor" style="display:none; margin-bottom:14px;">
+        <div class="form-grid">
+          <div>
+            <label class="lbl">Akışlar (her satır: Ad | RSS adresi)</label>
+            <textarea id="akisInput" class="inp" style="min-height:110px; font-family:var(--font-mono);"></textarea>
+          </div>
+          <div>
+            <label class="lbl">Anahtar kelimeler (virgülle)</label>
+            <textarea id="kelimeInput" class="inp" style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-sm" style="margin-top:8px;" onclick="kaynaklariKaydet()">Kaydet</button>
+      </div>
+
+      <div id="haberDurum" class="muted" style="font-size:13px;"></div>
+      <div id="haberBox"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SEKME 5: AJAN KUYRUĞU ==================== -->
+  <section id="tabKuyruk" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="card-title-icon"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></span> Derin Araştırma Görevi Oluştur</h2>
+      </div>
+      <p class="muted" style="font-size:13px; margin-top:0;">Görev <code>data/kuyruk.json</code> dosyasına yazılır. Antigravity'de <strong>"Kuyruktaki startup görevlerini işle"</strong> dediğinizde ajan web araştırmasını yapıp sonucu radara ekler.</p>
+      <div class="form-grid">
+        <div><label class="lbl">Şirket Adı *</label><input id="kAd" class="inp" /></div>
+        <div><label class="lbl">Web Adresi</label><input id="kUrl" class="inp" placeholder="https://..." style="font-family:var(--font-mono);" /></div>
+      </div>
+      <div class="form-grid">
+        <div><label class="lbl">Odak (isteğe bağlı)</label><input id="kOdak" class="inp" placeholder="Ör: ATEX durumu, Türkiye referansı, fiyat" /></div>
+        <div><label class="lbl">Not (isteğe bağlı)</label><input id="kNot" class="inp" /></div>
+      </div>
+      <button class="btn btn-primary" onclick="kuyrukEkle()"><svg class="svg-icon" style="width:14px;height:14px" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Kuyruğa Ekle</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2 class="card-title">Görevler</h2></div>
+      <div id="kuyrukBox"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let HAVUZ = [], KUYRUK = [], KAYNAK = {}, PERIYODIK = {}, KATEGORILER = [], SON_BAGLAM_ADAYLARI = [], pollTimer = null;
+
+const ORNEK_BAGLAMLAR = {
+  ut: {
+    baglam: "Rafineride yüksek sıcaklık boru hatlarında ve basınçlı kaplarda izolasyon sökmeden (CUI) korozyon ve et kalınlığı takibi için kablosuz veya yüksek sıcaklık UT (ultrasonik kalınlık) ölçüm probu araştırmam gerekiyor.",
+    kategori: "ut_ndt_korozyon"
+  },
+  ges: {
+    baglam: "GES (Güneş Enerji Santrali) sahalarında termal drone uçuşları ile fotovoltaik (PV) panellerde hotspot, diyot arızası ve mikro-çatlak tespiti yapan yapay zekâ yazılımları araştırıyorum.",
+    kategori: "ges_solar_yenilenebilir"
+  },
+  kacak: {
+    baglam: "ATEX Zone 1/2 rafineri sahasında hidrojen, metan, VOC ve buhar kaçaklarını uzaktan görselleştiren akustik kamera veya Optik Gaz Görüntüleme (OGI / TDLAS) sensör girişimleri.",
+    kategori: "gaz_kacak_akustik_ogi"
+  },
+  tank: {
+    baglam: "Depolama tankları, bacalar ve kapalı alanlarda iskele kurmadan (scaffold-free) duvar kalınlığı (UT) ve görsel muayene yapabilen manyetik tırmanıcı robot veya kafesli/temaslı drone.",
+    kategori: "atex_robot_drone_kapali_alan"
+  },
+  esanjor: {
+    baglam: "Rafineri duruşlarında (turnaround) eşanjör tüp demetlerinde ve fırın borularında iç korozyon, delinme ve tıkanıklık (fouling) tespiti yapan hızlı akustik/ndt muayene teknolojileri.",
+    kategori: "esanjor_firin_boru_ici"
+  },
+  ot: {
+    baglam: "Endüstriyel OT / ICS / SCADA ve PLC ağlarında döngüyü bozmadan %100 pasif varlık envanteri, anomali tespiti ve güvenli uzaktan erişim sağlayan siber güvenlik çözümleri.",
+    kategori: "ot_siber_guvenlik"
+  }
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function showToast(msg, isError = false) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.borderColor = isError ? "var(--red)" : "var(--teal)";
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 3800);
+}
+async function api(url, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const res = await fetch(url, opt);
+  const data = await res.json();
+  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
+  return data;
+}
+
+function switchTab(t) {
+  ["Baglam", "Periyodik", "Toplu", "Haber", "Kuyruk"].forEach((n) => {
+    const sec = document.getElementById("tab" + n);
+    const btn = document.getElementById("tabBtn" + n);
+    if (sec) sec.style.display = n.toLowerCase() === t ? "block" : "none";
+    if (btn) btn.classList.toggle("active", n.toLowerCase() === t);
+  });
+}
+
+function ornekBaglamSec(kod) {
+  const o = ORNEK_BAGLAMLAR[kod];
+  if (!o) return;
+  document.getElementById("baglamInput").value = o.baglam;
+  document.getElementById("baglamKategori").value = o.kategori;
+  baglamAraCalistir();
+}
+
+/* ---------- Bağlam Odaklı Startup Arama ---------- */
+async function baglamAraCalistir() {
+  const baglam = document.getElementById("baglamInput").value.trim();
+  const kategori = document.getElementById("baglamKategori").value;
+  const otoHavuz = document.getElementById("baglamOtoHavuz").checked;
+  if (!baglam && !kategori) {
+    showToast("Lütfen bir saha ihtiyacı / bağlam yazın veya yukarıdan hazır şablon seçin.", true);
+    return;
+  }
+  const btn = document.getElementById("baglamBtn");
+  const durum = document.getElementById("baglamDurum");
+  btn.disabled = true;
+  durum.textContent = "Gizlilik kalkanı kontrol ediliyor, katalog ve canlı web kaynakları taranıyor...";
+  try {
+    const r = await api("/api/kesif/baglam_ara", {
+      baglam,
+      kategori,
+      otomatik_havuza_ekle: otoHavuz
+    });
+    SON_BAGLAM_ADAYLARI = r.adaylar || [];
+    renderBaglamSonuc(r);
+    if (r.havuza_eklenenler && r.havuza_eklenenler.length) {
+      showToast(`${r.adaylar.length} uygun startup bulundu; ${r.havuza_eklenenler.length} yeni aday havuzda canlı ön puanlamaya alındı.`);
+    } else {
+      showToast(`${r.adaylar.length} uygun startup adayı ve ${r.canli_ipuclari.length} canlı sinyal bulundu.`);
+    }
+    await yenile(true);
+  } catch (e) {
+    showToast(e.message, true);
+  } finally {
+    btn.disabled = false;
+    durum.textContent = "";
+  }
+}
+
+function renderBaglamSonuc(r) {
+  document.getElementById("baglamSonucAlan").style.display = "block";
+  const an = r.analiz || {};
+  const maskelenen = (an.maskelenen_ic_terimler || []);
+  const sorgular = (an.dis_sorgular || []);
+
+  document.getElementById("baglamAnalizBox").innerHTML = `
+    <div class="flex-gap" style="justify-content:space-between; margin-bottom:8px;">
+      <div class="flex-gap">
+        <span class="badge b-teal">${esc(an.kategori_baslik || "Endüstriyel Keşif")}</span>
+        <span class="badge b-blue">${esc(an.saha_ortami || "")}</span>
+      </div>
+      <span class="badge b-green">
+        <span class="status-dot dot-green"></span>
+        ${maskelenen.length ? `Gizlilik Kalkanı: "${esc(maskelenen.join(", "))}" dış aramadan maskelendi` : "Gizlilik Kalkanı: İç veri sızıntısı yok"}
+      </span>
+    </div>
+    <div style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">
+      <strong style="color:var(--text);">Saha & Mühendislik Kriteri:</strong> ${esc(an.saha_ipucu || "")}
+    </div>
+    <div class="flex-gap" style="font-size:11.5px;">
+      <span class="muted">Dış Web Sorguları:</span>
+      ${sorgular.map((q) => `<code style="background:var(--bg); padding:2px 8px; border-radius:4px; border:1px solid var(--border); font-family:var(--font-mono); color:var(--teal);">${esc(q)}</code>`).join("")}
+    </div>
+  `;
+
+  const adaylar = r.adaylar || [];
+  document.getElementById("baglamAdaySayi").textContent = adaylar.length;
+  if (!adaylar.length) {
+    document.getElementById("baglamAdayBox").innerHTML = '<div class="muted">Eşleşen katalog adayı bulunamadı. Aşağıdaki canlı web sinyallerinden şirket ekleyebilirsiniz.</div>';
+  } else {
+    document.getElementById("baglamAdayBox").innerHTML = `<div class="tbl-wrap"><table>
+      <thead>
+        <tr>
+          <th>Startup</th>
+          <th>Uyum</th>
+          <th>Saha / ATEX</th>
+          <th>TRL</th>
+          <th>Neden Bu İhtiyaca Uygun?</th>
+          <th>Durum</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${adaylar.map((a) => {
+          const badgeCls = a.radarda ? "b-green" : a.portfoyde ? "b-amber" : a.havuzda ? "b-teal" : "b-purple";
+          return `<tr>
+            <td>
+              <strong>${esc(a.ad)}</strong>
+              <div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain)} • ${esc(a.ulke)}</div>
+            </td>
+            <td><span class="score-pill">${a.uyum_puani}%</span></td>
+            <td><span class="badge ${a.atex.includes('Zone 1') ? 'b-green' : a.atex.includes('Zone 2') ? 'b-teal' : 'b-gray'}">${esc(a.atex)}</span></td>
+            <td class="mono-num"><span class="badge b-blue">${esc(a.trl)}</span></td>
+            <td style="max-width:410px; font-size:12.5px; color:var(--text-secondary);">${esc(a.neden_uygun)}</td>
+            <td>
+              <span class="badge ${badgeCls}">${esc(a.durum_etiketi)}</span>
+              ${a.mevcut_skor != null ? `<div class="muted mono-num" style="font-size:11px; margin-top:3px;">Skor: ${a.mevcut_skor}/100</div>` : ""}
+            </td>
+            <td style="white-space:nowrap;">
+              <a class="btn btn-xs btn-primary" href="/?url=${encodeURIComponent(a.web)}&ad=${encodeURIComponent(a.ad)}">Stüdyoda Analiz Et</a>
+              ${!a.radarda ? `<button class="btn btn-xs" onclick="tekAdayHavuzaEkle('${esc(a.ad)}','${esc(a.web)}')">Havuza Ekle</button>` : `<a class="btn btn-xs" href="/radar.html">Radarda Gör</a>`}
+            </td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table></div>`;
+  }
+
+  const canli = r.canli_ipuclari || [];
+  document.getElementById("baglamCanliSayi").textContent = canli.length;
+  document.getElementById("baglamCanliBox").innerHTML = canli.length ? canli.map((c, idx) => `
+    <div style="padding:9px 0; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+      <div style="max-width:72%;">
+        <div class="flex-gap" style="margin-bottom:3px;">
+          <span class="badge ${c.kanal.includes('Akademik') ? 'b-purple' : 'b-blue'}">${esc(c.kanal)}</span>
+          <span class="muted" style="font-size:11.5px;">${esc(c.kaynak)} ${c.tarih ? "• " + esc(c.tarih) : ""}</span>
+        </div>
+        <a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--text); font-weight:600; font-size:13px;">${esc(c.baslik)}</a>
+        ${c.ozet ? `<div class="muted" style="font-size:12px; margin-top:2px;">${esc(c.ozet)}</div>` : ""}
+      </div>
+      <div class="flex-gap">
+        <input id="canliDom${idx}" class="inp" style="width:190px; padding:5px 8px; font-size:12px; font-family:var(--font-mono);" value="${esc(c.aday_domain || '')}" placeholder="şirket-domain.com" />
+        <button class="btn btn-xs btn-primary" onclick="canliIpucuHavuzaEkle(${idx})">Havuza Ekle</button>
+      </div>
+    </div>
+  `).join("") : '<div class="muted" style="font-size:13px;">Canlı dış sinyal bulunamadı.</div>';
+}
+
+async function tekAdayHavuzaEkle(ad, web) {
+  try {
+    const r = await api("/api/kesif/toplu", { urls: `${ad} | ${web}` });
+    showToast(`${ad} aday havuzuna eklendi ve canlı ön değerlendirme başlatıldı.`);
+    await yenile(true);
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function secilenAdaylariHavuzaGonder() {
+  const yeniler = SON_BAGLAM_ADAYLARI.filter((a) => !a.radarda).map((a) => `${a.ad} | ${a.web}`);
+  if (!yeniler.length) {
+    showToast("Listedeki tüm adaylar zaten radarda kayıtlı.");
+    return;
+  }
+  try {
+    const r = await api("/api/kesif/toplu", { urls: yeniler.join("\n") });
+    showToast(`${r.eklenen.length} aday havuza gönderildi; canlı ön skorlar hesaplanıyor.`);
+    switchTab("toplu");
+    await yenile(true);
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function canliIpucuHavuzaEkle(idx) {
+  const v = (document.getElementById("canliDom" + idx).value || "").trim();
+  if (!v) { showToast("Önce şirket web adresini (ör. firma.com) yazın.", true); return; }
+  await tekAdayHavuzaEkle("", v);
+}
+
+/* ---------- Periyodik Otomatik Tarama ---------- */
+function renderPeriyodik() {
+  const p = PERIYODIK || {};
+  const aktif = Boolean(p.aktif);
+  const badge = document.getElementById("periyodikBadge");
+  if (badge) {
+    badge.textContent = aktif ? `Aktif (${p.aralik_saat || 24}s)` : "Duraklatıldı";
+    badge.className = "badge " + (aktif ? "b-green" : "b-gray");
+  }
+  document.getElementById("perDurumVal").innerHTML = aktif
+    ? '<span style="color:var(--green);">Aktif</span>'
+    : '<span style="color:var(--muted);">Duraklatıldı</span>';
+  document.getElementById("perAralikVal").textContent = `${p.aralik_saat || 24} Saat`;
+  document.getElementById("perSonVal").textContent = (p.son_calisma || "Henüz çalışmadı").replace("T", " ");
+  document.getElementById("perSonrakiVal").textContent = aktif
+    ? (p.sonraki_calisma || "Planlanıyor").replace("T", " ")
+    : "Kapalı";
+
+  document.getElementById("perAktifSelect").value = aktif ? "1" : "0";
+  document.getElementById("perAralikSelect").value = String(p.aralik_saat || 24);
+  document.getElementById("perOtoHavuzSelect").value = p.otomatik_havuza_ekle === false ? "0" : "1";
+
+  const profiller = p.profiller || [];
+  document.getElementById("perProfillerBox").innerHTML = profiller.map((pr, i) => `
+    <div style="padding:8px 10px; border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--surface);">
+      <div>
+        <div style="font-weight:600; font-size:13px;">${esc(pr.ad)}</div>
+        <div class="muted" style="font-size:11.5px;">${esc(pr.baglam)}</div>
+      </div>
+      <div class="flex-gap" style="flex-shrink:0;">
+        <button class="btn btn-xs ${pr.aktif ? 'btn-primary' : ''}" onclick="periyodikProfilToggle(${i})">${pr.aktif ? 'İzleniyor' : 'Pasif'}</button>
+        <button class="btn btn-xs" title="Şimdi Bu Profili Ara" onclick="profilHemenAra(${i})">Ara</button>
+      </div>
+    </div>
+  `).join("") || '<div class="muted">Profil yok.</div>';
+
+  const gecmis = p.gecmis_calismalar || [];
+  document.getElementById("perGecmisBox").innerHTML = gecmis.length ? gecmis.map((g) => `
+    <div style="padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:12.5px;">
+      <div class="flex-gap" style="justify-content:space-between;">
+        <strong class="mono-num">${esc((g.tarih || "").replace("T", " "))}</strong>
+        <span class="badge b-teal mono-num">${g.bulunan_aday_sayisi || 0} aday • ${(g.havuza_eklenen_yeni || []).length} yeni havuz</span>
+      </div>
+      <div class="muted" style="font-size:11.5px; margin-top:3px;">
+        ${(g.detaylar || []).map((d) => `${esc(d.profil)}: ${d.aday_sayisi} aday (${d.canli_ipucu} haber)`).join(" • ")}
+      </div>
+    </div>
+  `).join("") : '<div class="muted" style="font-size:12.5px;">Henüz periyodik tarama kaydı yok. Yukarıdaki "Şimdi Periyodik Taramayı Çalıştır" butonuna basarak ilk taramayı başlatabilirsiniz.</div>';
+}
+
+async function periyodikAyarKaydet() {
+  try {
+    const r = await api("/api/kesif/periyodik_ayar", {
+      aktif: document.getElementById("perAktifSelect").value === "1",
+      aralik_saat: parseInt(document.getElementById("perAralikSelect").value, 10) || 24,
+      otomatik_havuza_ekle: document.getElementById("perOtoHavuzSelect").value === "1",
+      profiller: PERIYODIK.profiller || []
+    });
+    PERIYODIK = r.periyodik;
+    renderPeriyodik();
+    showToast("Periyodik tarama ayarları kaydedildi.");
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function periyodikProfilToggle(idx) {
+  if (!PERIYODIK.profiller || !PERIYODIK.profiller[idx]) return;
+  PERIYODIK.profiller[idx].aktif = !PERIYODIK.profiller[idx].aktif;
+  await periyodikAyarKaydet();
+}
+
+async function periyodikProfilEkle() {
+  const ad = document.getElementById("yeniProfAd").value.trim();
+  const baglam = document.getElementById("yeniProfBaglam").value.trim();
+  if (!ad || !baglam) { showToast("Profil adı ve arama bağlamı zorunludur.", true); return; }
+  PERIYODIK.profiller = PERIYODIK.profiller || [];
+  PERIYODIK.profiller.push({ kod: "", ad, baglam, aktif: true });
+  document.getElementById("yeniProfAd").value = "";
+  document.getElementById("yeniProfBaglam").value = "";
+  await periyodikAyarKaydet();
+}
+
+function profilHemenAra(idx) {
+  const pr = (PERIYODIK.profiller || [])[idx];
+  if (!pr) return;
+  document.getElementById("baglamInput").value = pr.baglam || "";
+  document.getElementById("baglamKategori").value = pr.kod || "";
+  switchTab("baglam");
+  baglamAraCalistir();
+}
+
+async function periyodikSimdiCalistir() {
+  const btn = document.getElementById("periyodikCalistirBtn");
+  btn.disabled = true;
+  btn.textContent = "Periyodik Tarama Çalışıyor...";
+  try {
+    const r = await api("/api/kesif/periyodik_calistir", {});
+    PERIYODIK = r.periyodik;
+    renderPeriyodik();
+    const yeniSayi = ((r.ozet || {}).havuza_eklenen_yeni || []).length;
+    showToast(`Periyodik tarama tamamlandı: ${r.ozet.bulunan_aday_sayisi} aday incelendi, ${yeniSayi} yeni startup havuza eklendi.`);
+    await yenile(true);
+  } catch (e) {
+    showToast(e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Şimdi Periyodik Taramayı Çalıştır";
+  }
+}
+
+/* ---------- Havuz ---------- */
+const DURUM = {
+  bekliyor: ["Sırada", "b-gray", "dot-muted"],
+  taraniyor: ["Taranıyor", "b-blue", "dot-amber"],
+  tamam: ["Hazır", "b-green", "dot-green"],
+  hata: ["Hata", "b-red", "dot-red"],
+};
+
+function renderHavuz() {
+  document.getElementById("havuzSayi").textContent = HAVUZ.length;
+  const tabB = document.getElementById("havuzTabBadge");
+  if (tabB) tabB.textContent = HAVUZ.length;
+  const box = document.getElementById("havuzBox");
+  if (!HAVUZ.length) {
+    box.innerHTML = '<div class="muted" style="font-size:13px;">Havuz boş. Bağlam Odaklı Arama sekmesinden veya yukarıya adres listesi yapıştırarak başlatın.</div>';
+    return;
+  }
+  box.innerHTML = `<div class="tbl-wrap"><table>
+    <thead><tr><th>Aday</th><th>Durum</th><th>Ön Skor</th><th>Ön CVC</th><th>OSINT</th><th>Sinyal</th><th>Not</th><th>İşlem</th></tr></thead>
+    <tbody>${HAVUZ.map((a) => {
+      const d = DURUM[a.durum] || ["-", "b-gray", "dot-muted"];
+      const ready = a.durum === "tamam";
+      const uyar = [];
+      if (a.radarda) uyar.push(`<span class="badge b-amber">Radarda: ${esc(a.radarda)}</span>`);
+      (a.ic_eslesme || []).forEach((e) => uyar.push(`<span class="badge b-amber">Hafızada: ${esc(e)}</span>`));
+      (a.benzer_portfoy || []).forEach((b) => uyar.push(`<span class="badge b-purple" title="Aynı teknoloji alanındaki geçmiş portföy kaydı">Benzer: ${esc(b)}</span>`));
+      if (a.uyari) uyar.push(`<span class="badge b-gray" title="${esc(a.uyari)}">Site korumalı</span>`);
+      if (a.hata) uyar.push(`<span class="badge b-red" title="${esc(a.hata)}">${esc(a.hata.slice(0, 40))}</span>`);
+      return `<tr>
+        <td><strong>${esc(a.ad || a.id)}</strong><div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain || a.id)}${a.ulke ? " • " + esc(a.ulke) : ""}</div>
+          ${ready && a.ozet ? `<div class="muted" style="font-size:11.5px; max-width:340px; margin-top:3px;">${esc(a.ozet.slice(0, 140))}</div>` : ""}</td>
+        <td><span class="badge ${d[1]}"><span class="status-dot ${d[2]}"></span>${d[0]}</span></td>
+        <td>${ready && a.on_skor != null ? `<span class="score-pill">${a.on_skor}</span>` : "-"}</td>
+        <td>${ready && a.on_cvc != null ? `<span class="score-pill score-pill-cvc">${a.on_cvc}</span>` : "-"}</td>
+        <td class="mono-num">${ready && a.osint_skor != null ? esc(a.osint_skor) : "-"}</td>
+        <td class="mono-num">${ready ? esc(a.sinyal_sayisi) : "-"}</td>
+        <td><div class="flex-gap">${uyar.join("") || '<span class="muted">-</span>'}</div></td>
+        <td style="white-space:nowrap;">
+          ${ready ? `<a class="btn btn-sm btn-primary" href="/?havuz=${encodeURIComponent(a.id)}">Stüdyoda Aç</a>` : ""}
+          <button class="btn btn-sm" title="Derin araştırma görevi" onclick="kuyrugaGonder('${esc(a.id)}')">${window.icon('bot', 13)}</button>
+          <button class="btn btn-sm" title="Havuzdan sil" onclick="havuzSil('${esc(a.id)}')">${window.icon('trash', 13)}</button>
+        </td></tr>`;
+    }).join("")}</tbody></table></div>`;
+}
+
+async function yenile(sessiz) {
+  try {
+    const d = await api("/api/kesif/havuz");
+    HAVUZ = d.adaylar || [];
+    KUYRUK = d.kuyruk || [];
+    KAYNAK = d.kaynaklar || {};
+    PERIYODIK = d.periyodik || {};
+    if (d.kategoriler && d.kategoriler.length && !KATEGORILER.length) {
+      KATEGORILER = d.kategoriler;
+      const sel = document.getElementById("baglamKategori");
+      KATEGORILER.forEach((k) => {
+        const o = document.createElement("option");
+        o.value = k.kod;
+        o.textContent = k.baslik;
+        sel.appendChild(o);
+      });
+    }
+    renderHavuz();
+    renderKuyruk();
+    renderPeriyodik();
+    const aktif = HAVUZ.some((a) => a.durum === "bekliyor" || a.durum === "taraniyor");
+    const bit = HAVUZ.filter((a) => a.durum === "tamam" || a.durum === "hata").length;
+    document.getElementById("topluDurum").textContent = aktif ? `${bit}/${HAVUZ.length} tamamlandı…` : "";
+    clearTimeout(pollTimer);
+    if (aktif) pollTimer = setTimeout(() => yenile(true), 2500);
+  } catch (e) { if (!sessiz) showToast(e.message, true); }
+}
+
+async function topluBaslat() {
+  const urls = document.getElementById("topluInput").value;
+  const btn = document.getElementById("topluBtn");
+  btn.disabled = true;
+  try {
+    const r = await api("/api/kesif/toplu", { urls });
+    showToast(`${r.eklenen.length} aday sıraya alındı` + (r.atlanan.length ? `, ${r.atlanan.length} atlandı` : ""));
+    document.getElementById("topluInput").value = "";
+    await yenile();
+  } catch (e) { showToast(e.message, true); } finally { btn.disabled = false; }
+}
+
+async function havuzSil(id) {
+  await api("/api/kesif/sil", { id });
+  await yenile();
+}
+
+/* ---------- Haber ---------- */
+function toggleKaynakEditor() {
+  const el = document.getElementById("kaynakEditor");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+  document.getElementById("akisInput").value = (KAYNAK.akislar || []).map((a) => `${a.ad} | ${a.url}`).join("\n");
+  document.getElementById("kelimeInput").value = (KAYNAK.anahtar_kelimeler || []).join(", ");
+}
+async function kaynaklariKaydet() {
+  const akislar = document.getElementById("akisInput").value.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => {
+    const i = l.indexOf("|");
+    return i > -1 ? { ad: l.slice(0, i).trim(), url: l.slice(i + 1).trim() } : { ad: "", url: l };
+  });
+  const anahtar_kelimeler = document.getElementById("kelimeInput").value.split(",").map((s) => s.trim()).filter(Boolean);
+  const r = await api("/api/kesif/kaynaklar", { akislar, anahtar_kelimeler });
+  KAYNAK = r.kaynaklar;
+  showToast("Kaynaklar kaydedildi.");
+}
+async function haberTara() {
+  const btn = document.getElementById("haberBtn");
+  btn.disabled = true; btn.innerHTML = `${window.icon('refresh', 13)} Taranıyor...`;
+  try {
+    const r = await api("/api/kesif/haberler", {});
+    const ok = r.sonuclar.filter((s) => s.ok).length;
+    document.getElementById("haberDurum").innerHTML = `${ok}/${r.sonuclar.length} akış okundu. ` +
+      r.sonuclar.filter((s) => !s.ok).map((s) => `<span class="badge b-red" title="${esc(s.hata)}">${esc(s.kaynak)} okunamadı</span>`).join(" ");
+    const ogeler = r.sonuclar.flatMap((s) => s.ogeler);
+    document.getElementById("haberBox").innerHTML = ogeler.map((o, i) => `
+      <div style="padding:10px 0; border-bottom:1px solid var(--border-subtle);">
+        <div class="flex-gap" style="justify-content:space-between; align-items:flex-start;">
+          <div style="max-width:70%;">
+            <a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--text); font-weight:700;">${esc(o.baslik)}</a>
+            <div class="muted" style="font-size:12px;">${esc(o.kaynak)} • ${esc(o.tarih)}</div>
+            <div class="muted" style="font-size:12px; margin-top:3px;">${esc(o.ozet)}</div>
+            <div class="flex-gap" style="margin-top:4px;">${o.eslesen.map((k) => `<span class="badge b-teal">${esc(k)}</span>`).join("")}</div>
+          </div>
+          <div class="flex-gap">
+            <input id="hUrl${i}" class="inp" style="width:210px; padding:6px 9px; font-size:12px; font-family:var(--font-mono);" placeholder="Şirket adresi: firma.com" />
+            <button class="btn btn-sm btn-primary" onclick="havuzaEkle(${i})">Havuza Ekle</button>
+          </div>
+        </div>
+      </div>`).join("") || '<div class="muted">Eşleşen haber bulunamadı. Anahtar kelimeleri genişletmeyi deneyin.</div>';
+  } catch (e) { showToast(e.message, true); } finally { btn.disabled = false; btn.innerHTML = `${window.icon('refresh', 13)} Akışları Tara`; }
+}
+async function havuzaEkle(i) {
+  const v = document.getElementById("hUrl" + i).value.trim();
+  if (!v) { showToast("Önce şirket adresini yazın.", true); return; }
+  document.getElementById("topluInput").value = v;
+  switchTab("toplu");
+  await topluBaslat();
+}
+
+/* ---------- Kuyruk ---------- */
+function kuyrugaGonder(id) {
+  const a = HAVUZ.find((x) => x.id === id);
+  if (!a) return;
+  document.getElementById("kAd").value = a.ad || id;
+  document.getElementById("kUrl").value = a.url || "";
+  switchTab("kuyruk");
+}
+async function kuyrukEkle() {
+  try {
+    await api("/api/kuyruk/ekle", {
+      ad: document.getElementById("kAd").value, url: document.getElementById("kUrl").value,
+      odak: document.getElementById("kOdak").value, not: document.getElementById("kNot").value,
+    });
+    ["kAd", "kUrl", "kOdak", "kNot"].forEach((id) => (document.getElementById(id).value = ""));
+    showToast("Görev kuyruğa eklendi.");
+    await yenile();
+  } catch (e) { showToast(e.message, true); }
+}
+async function kuyrukDurum(id, durum) { await api("/api/kuyruk/durum", { id, durum }); await yenile(); }
+function renderKuyruk() {
+  const bekleyen = KUYRUK.filter((g) => g.durum === "bekliyor" && !g.radarda).length;
+  const b = document.getElementById("kuyrukBadge");
+  b.style.display = bekleyen ? "inline-flex" : "none"; b.textContent = bekleyen;
+  document.getElementById("kuyrukBox").innerHTML = KUYRUK.length ? `<div class="tbl-wrap"><table>
+    <thead><tr><th>Şirket</th><th>Odak / Not</th><th>Durum</th><th>Tarih</th><th></th></tr></thead>
+    <tbody>${KUYRUK.map((g) => `<tr>
+      <td><strong>${esc(g.ad)}</strong><div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(g.url)}</div></td>
+      <td style="font-size:12px;">${esc(g.odak)}${g.not ? `<div class="muted">${esc(g.not)}</div>` : ""}</td>
+      <td>${g.radarda ? '<span class="badge b-green"><span class="status-dot dot-green"></span>Radarda</span>' : `<span class="badge ${g.durum === "bekliyor" ? "b-amber" : g.durum === "iptal" ? "b-gray" : "b-blue"}">${esc(g.durum)}</span>`}</td>
+      <td class="muted mono-num" style="font-size:12px;">${esc((g.olusturma || "").slice(0, 16).replace("T", " "))}</td>
+      <td><button class="btn btn-sm" onclick="kuyrukDurum('${esc(g.id)}','iptal')">İptal</button></td></tr>`).join("")}</tbody></table></div>`
+    : '<div class="muted" style="font-size:13px;">Görev yok.</div>';
+}
+
+yenile();
+</script>
+</body>
+</html>

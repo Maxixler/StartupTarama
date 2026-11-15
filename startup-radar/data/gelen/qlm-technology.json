@@ -1,0 +1,245 @@
+{
+  "ad": "QLM Technology",
+  "web": "https://qlmtec.com",
+  "ulke": "Birleşik Krallık",
+  "kurulus_yili": "2017",
+  "calisan": "25-50",
+  "tip": "Startup (University of Bristol / Quantum Spin-off)",
+  "alan": "goruntu-ai",
+  "alt_alan": "Kuantum Tunable Diode LiDAR (TDLS) 3B Metan & Sera Gazı Görüntüleme Kamerası",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "İngiltere Bristol merkezli QLM Technology, tek foton algılamalı kuantum gaz LiDAR (TDLS) kamerasıyla rafineri ve gaz tesislerinde metan ve sera gazı kaçaklarını 100–200 metre mesafeden 3 boyutlu olarak görüntüler ve hassas kaçak miktarını (kg/h) ölçer.",
+  "tupras_use_case": [
+    "Rafineri doğal gaz / fuel-gas istasyonları, tank sahaları ve arıtma/proses ünitelerinde OGMP 2.0 standartlarında sürekli metan kaçağı izleme ve niceliklendirme",
+    "Tüpraş 2050 Stratejik Dönüşüm ve emisyon azaltım hedefleri kapsamında Kapsam 1 kaçak emisyonların kuantum LiDAR ile doğrulanması",
+    "Hem saha PoC'si hem de Tüpraş Ventures CVC (Series A aşaması, SLB & Green Angel Syndicate ortaklığı) için çift kulvar değerlendirmesi"
+  ],
+  "referanslar": [
+    {
+      "musteri": "SLB (Schlumberger – küresel stratejik ortaklık ve yatırım: SEnilia metan izleme entegrasyonu)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://qlmtec.com"
+    },
+    {
+      "musteri": "TotalEnergies (AUSEA/metan kuantifikasyon test merkezi doğrulamaları) & National Grid",
+      "tur": "pilot",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://qlmtec.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX / IECEx Zone 2 / Class I Div 2 saha kurulumlu sabit Quantum Gas Lidar ünitesi",
+    "ip_sicaklik": "IP66, -20°C .. +50°C",
+    "haberlesme": "Ethernet, 4G/LTE, Modbus / yerel API"
+  },
+  "mimari": {
+    "deployment": "Edge işleme + On-prem yerel veri aktarımı veya QLM/SLB bulut",
+    "veri_lokasyonu": "Müşteri yerel ağı (On-prem) veya UK/AB bulut",
+    "entegrasyonlar": "Modbus TCP, REST API, SCADA ve emisyon raporlama platformları"
+  },
+  "fon": {
+    "toplam": "15M+ GBP (~19M USD)",
+    "son_tur": "Series A (12M GBP – SLB / Schlumberger & Green Angel Ventures liderliğinde)",
+    "yatirimcilar": [
+      "SLB (Schlumberger)",
+      "Green Angel Ventures",
+      "Enterprise100",
+      "Innovate UK"
+    ]
+  },
+  "trl": "TRL 8",
+  "tr_partner": "SLB (Schlumberger) küresel saha ağı üzerinden Türkiye'ye erişim imkanı; doğrudan TR distribütörü teyit edilecek",
+  "fiyat_bilgisi": "Tek ünite sabit Quantum Gas Lidar 6-8 haftalık saha PoC kiralaması 20.000–30.000 EUR bandında görüşülebilir",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 4,
+    "veri_guvenligi": 4,
+    "olgunluk": 4,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafineri metan ve sera gazı kaçaklarını uzaktan niceliksel (kg/h) ölçerek emisyon azaltım ve İSG hedeflerine hizmet eder.",
+    "referans_kanit": "SLB (Schlumberger) stratejik ortaklığı/yatırımı ve National Grid/TotalEnergies testleriyle doğrulanmıştır.",
+    "saha_uygunlugu": "Hazardous area (Zone 2) ve IP66 dış ortam koşullarına uygun sabit kamera yapısındadır.",
+    "veri_guvenligi": "Cihaz üstü (edge) kuantifikasyon yapar ve yerel Modbus/API ile on-prem ağa veri verebilir.",
+    "olgunluk": "TRL 8-9 seviyesinde, SLB ile ticarileşmiş derin teknoloji ürünü.",
+    "sirket_sagligi": "12M GBP Series A ve SLB ortaklığıyla güçlü finansal piste sahiptir.",
+    "ticari_uygulanabilirlik": "Hem 20-30K EUR PoC hem de Tüpraş Ventures Series A/B CVC radarı için çok uygun aşamadadır."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "TDLS LiDAR dalga boyu öncelikle metan (CH4) ve belirli sera gazlarına ayarlıdır; ağır hidrokarbonlar (C3+) için Sensia OGI ile karşılaştırılmalıdır",
+      "kritik": false
+    },
+    {
+      "bayrak": "Lazer sınıfı (Eye-safe Class 1) ve ATEX sertifika kapsamı rafineri İSG ekibiyle teyit edilmelidir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "QLM Quantum Gas Lidar metan (CH4) dışında rafineri LPG/bütan/propan ve H2S kaçaklarını da algılayabiliyor mu?",
+    "SLB Türkiye ekibi üzerinden İzmit/İzmir rafinerisinde 6 haftalık bir PoC kurulumu ve yerel (on-prem) veri çıkışı sağlanabiliyor mu?",
+    "Bir sonraki yatırım turu (Series B) planınız ve stratejik enerji CVC'lerine açıklığınız nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://qlmtec.com",
+      "baslik": "QLM Technology Resmi Web Sitesi – Quantum Gas Lidar",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.slb.com",
+      "baslik": "SLB – QLM Technology Stratejik Yatırım ve Metan LiDAR Ortaklığı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/qlmtec.com",
+      "baslik": "qlmtec.com RDAP Domain Sicil Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Quantum Tunable Diode Lidar (TDLS) gas imaging camera",
+      "kaynak_url": "https://qlmtec.com",
+      "alinti": "Quantum Gas Lidar for methane and greenhouse gas quantification"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Bristol / Cardiff, Birleşik Krallık",
+      "kaynak_url": "https://qlmtec.com",
+      "alinti": "UK-based photonics and quantum sensing company"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Hazardous area (Zone 2 / Class I Div 2) saha kurulumu",
+      "kaynak_url": "https://qlmtec.com",
+      "alinti": "Certified for hazardous industrial environments"
+    },
+    "fon_toplam": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "12M GBP Series A (SLB liderliğinde)",
+      "kaynak_url": "https://qlmtec.com",
+      "alinti": "£12M Series A funding led by SLB"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Tüpraş Ventures CVC merceğinde (Series A, SLB sendikasyonu, kuantum fotonik patent hendeği) en yüksek puanlı derin teknoloji adaylarından biridir.",
+  "skor": 82.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [
+        "SLB (Schlumberger)"
+      ],
+      "tier_c": [],
+      "stratejik_ref": [
+        "SLB (Schlumberger – küresel stratejik ortaklık ve yatırım: SEnilia metan izleme entegrasyonu) (ticari)",
+        "TotalEnergies (AUSEA/metan kuantifikasyon test merkezi doğrulamaları) & National Grid (pilot)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 95.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "İdeal CVC Aşaması (15M+ GBP (~19M USD) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (SLB (Schlumberger)).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "QLM Technology, PoC teknik puanında 82.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Şirket sağlığı & vaat (5/5), Use case uyumu (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Ramblr (Önceliklendirildi – ilk görüşme), Grandperspective (On-prem PoC IT/SRM onaylı), Khenda Vision (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Şirket sağlığı & vaat (5/5)",
+      "Use case uyumu (4/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Proses Emniyeti / İSG & Kamera İzleme",
+      "Dijital Dönüşüm",
+      "BT / Bilgi Güvenliği (SRM)"
+    ],
+    "benzer_portfoy": [
+      "Ramblr (Önceliklendirildi – ilk görüşme)",
+      "Grandperspective (On-prem PoC IT/SRM onaylı)",
+      "Khenda Vision (Yeni firma)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Proses Emniyeti / İSG & Kamera İzleme ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 95.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:40:14",
+      "skor": 82.0,
+      "cvc_skor": 95.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 82.0/100 (Öncelikli) | CVC 95.0/100 | Durum: Kısa Liste"
+    },
+    {
+      "tarih": "2026-11-14T16:38:08",
+      "skor": 82.0,
+      "cvc_skor": 95.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 82.0/100 (Öncelikli) | CVC 95.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

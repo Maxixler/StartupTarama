@@ -1,0 +1,62 @@
+{
+  "ad": "Cenosco",
+  "domain": "cenosco.com",
+  "ulke": "Hollanda",
+  "tarih": "2026-11-14",
+  "dns": {
+    "hostname": "cenosco.com",
+    "aliases": [],
+    "ips": [
+      "37.139.0.9"
+    ]
+  },
+  "ssl": {
+    "valid": true,
+    "issuer_org": "Let's Encrypt",
+    "issuer_cn": "YR1",
+    "subject_cn": "cenosco.com",
+    "not_before": "Oct  2 13:51:47 2026 GMT",
+    "not_after": "Dec 31 13:51:46 2026 GMT",
+    "sans": [
+      "cenosco.com",
+      "www.cenosco.com"
+    ]
+  },
+  "rdap": {
+    "found": true,
+    "registration_date": "2007-03-14",
+    "expiration_date": "2027-03-14",
+    "last_changed": "2026-02-13",
+    "registrar": "Tucows Domains Inc.",
+    "status": [
+      "client transfer prohibited",
+      "client update prohibited"
+    ]
+  },
+  "subdomains": [
+    "cenosco.com",
+    "www.cenosco.com"
+  ],
+  "tech": {
+    "reachable": true,
+    "final_url": "https://cenosco.com/",
+    "server": "LiteSpeed",
+    "hsts": true,
+    "csp": true,
+    "xfo": true,
+    "cloud_signals": [
+      "Standart / Özel Barındırma"
+    ]
+  },
+  "degerlendirme": {
+    "skor": 100,
+    "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+    "bulgular": [
+      "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+      "HSTS (Strict-Transport-Security) aktif.",
+      "CSP / X-Frame-Options güvenlik başlıkları tanımlı.",
+      "Domain köklü (2007-03-14 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+    ],
+    "riskler": []
+  }
+}

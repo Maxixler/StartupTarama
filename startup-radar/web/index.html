@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Startup Araştır & Değerlendir – Tüpraş Startup Radar</title>
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/common.js"></script>
 </head>
 <body>
 
@@ -17,11 +18,28 @@
         <div class="brand-tag">Yeni Teknoloji Araştırma & Değerlendirme Stüdyosu</div>
       </div>
     </a>
-    <nav class="nav-links">
-      <a href="/" class="nav-link active">🔍 Startup Araştır & Değerlendir</a>
-      <a href="/radar.html" class="nav-link">🎯 Değerlendirilenler & Kıyaslama <span id="navRadarCount" class="badge b-teal"></span></a>
-      <a href="/takip.html" class="nav-link nav-link-secondary">📁 Geçmiş Portföy & Takip</a>
-      <a href="/api/download/csv" class="btn btn-sm" title="Radar CSV indir">⬇️ CSV</a>
+    <nav class="nav-links" aria-label="Ana Gezinme">
+      <a href="/" class="nav-link active">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Startup Araştır</span>
+      </a>
+      <a href="/kesif.html" class="nav-link">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Keşif & Havuz</span>
+      </a>
+      <a href="/radar.html" class="nav-link">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Değerlendirilenler</span>
+        <span id="navRadarCount" class="badge b-teal mono"></span>
+      </a>
+      <a href="/takip.html" class="nav-link nav-link-secondary">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span>Portföy & Takip</span>
+      </a>
+      <a href="/api/download/csv" class="btn btn-sm" title="Radar CSV indir">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>CSV İndir</span>
+      </a>
     </nav>
   </div>
 </header>
@@ -32,35 +50,48 @@
     <p class="page-desc">Harici bir startup web adresini tarayın; ATEX/OT sinyallerini, Flowsint pasif OSINT ön-kontrolünü ve PoC / Tüpraş Ventures skorunu tek akışta çıkarın.</p>
   </div>
 
-  <!-- BÖLÜM 1: ODAKLI ARAMA & TARAMA KUTUSU -->
+  <!-- BÖLÜM 1: ODAKLI ARAMA & TARAMA KOMUT ÇUBUĞU -->
   <section class="card card-hero">
-    <div style="display:grid; grid-template-columns: 2fr 1.1fr auto; gap:12px; align-items:end;">
+    <div style="display:grid; grid-template-columns: 2fr 1.1fr auto; gap:10px; align-items:end;">
       <div>
-        <label class="lbl">Startup Web Sitesi (URL veya Domain)</label>
-        <input id="scoutUrlInput" class="inp" type="text" placeholder="Örn: https://www.claroty.com" onkeydown="if(event.key==='Enter') runAutoScout()" />
+        <label class="lbl" for="scoutUrlInput">Startup Web Sitesi (URL veya Domain)</label>
+        <input id="scoutUrlInput" class="inp mono" type="text" placeholder="https://www.inductosense.com" onkeydown="if(event.key==='Enter') runAutoScout()" />
       </div>
       <div>
-        <label class="lbl">Startup Adı (Opsiyonel)</label>
-        <input id="scoutNameInput" class="inp" type="text" placeholder="Örn: Claroty" onkeydown="if(event.key==='Enter') runAutoScout()" />
+        <label class="lbl" for="scoutNameInput">Startup Adı (İsteğe Bağlı)</label>
+        <input id="scoutNameInput" class="inp" type="text" placeholder="Örn: Inductosense" onkeydown="if(event.key==='Enter') runAutoScout()" />
       </div>
       <div class="flex-gap">
-        <button id="scoutRunBtn" class="btn btn-primary btn-lg" onclick="runAutoScout()">🔍 Araştır & Analiz Et</button>
+        <button id="scoutRunBtn" class="btn btn-primary btn-lg" onclick="runAutoScout()">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Araştır & Analiz Et</span>
+        </button>
+        <button type="button" id="sendQueueBtn" class="btn btn-lg" onclick="sendCurrentToAgentQueue()" title="Derin web/patent araştırması için Antigravity ajan kuyruğuna ekle">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+          <span>Kuyruğa Bırak</span>
+        </button>
       </div>
     </div>
 
     <div class="chip-row" id="quickLoadChips">
-      <span class="muted" style="font-size:12px;">Hızlı Yükle:</span>
+      <span class="muted" style="font-size:11.5px;">Kayıtlılardan Yükle:</span>
     </div>
 
     <details class="clean-details">
-      <summary>📋 PDF Sunum / E-posta Metni Yapıştır veya Bookmarklet Aracı (Opsiyonel)</summary>
+      <summary>
+        <span>PDF Sunum / E-posta Metni Yapıştır veya Bookmarklet Aracı (İsteğe Bağlı)</span>
+        <span class="muted" style="font-size:11px;">Aç / Kapat</span>
+      </summary>
       <div class="field">
-        <label class="lbl">Metin / Pitch Deck / Tarayıcı Seçimi (Site otomatik erişimi HTTP 403 ile engellerse veya elinizde doküman metni varsa buraya yapıştırın)</label>
-        <textarea id="scoutPastedInput" class="inp" style="min-height:66px;" placeholder="Ör: ATEX IECEx Zone 1 certified autonomous inspection robot, on-prem deployment, Shell & Aramco references, Series A $20M..."></textarea>
+        <label class="lbl" for="scoutPastedInput">Metin / Pitch Deck / Tarayıcı Seçimi (Site otomatik erişimi HTTP 403 ile engellerse veya elinizde doküman metni varsa buraya yapıştırın)</label>
+        <textarea id="scoutPastedInput" class="inp" style="min-height:60px;" placeholder="Ör: ATEX IECEx Zone 1 certified autonomous inspection robot, on-prem deployment, Shell & Aramco references, Series A $20M..."></textarea>
       </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:6px;">
-        <span class="muted" style="font-size:12px;">Tarayıcıda gezinirken tek tıkla aktarmak için yanındaki düğmeyi Yer İşaretleri Çubuğuna sürükleyin:</span>
-        <a id="bookmarkletAnchor" href="#" class="btn btn-sm" style="cursor:grab;" onclick="event.preventDefault(); showToast('Bu bağlantıyı sürükleyip tarayıcı Yer İşaretleri çubuğuna bırakın.');">⚡ Tüpraş Radar'a Aktar (Bookmarklet)</a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:4px;">
+        <span class="muted" style="font-size:11.5px;">Tarayıcıda gezinirken tek tıkla aktarmak için yanındaki düğmeyi Yer İşaretleri Çubuğuna sürükleyin:</span>
+        <a id="bookmarkletAnchor" href="#" class="btn btn-sm" style="cursor:grab;" onclick="event.preventDefault(); showToast('Bu bağlantıyı sürükleyip tarayıcı Yer İşaretleri çubuğuna bırakın.');">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Tüpraş Radar'a Aktar (Bookmarklet)</span>
+        </a>
       </div>
     </details>
   </section>
@@ -69,150 +100,249 @@
   <section id="scoutResultsBox" class="card" style="display:none; border-color:rgba(56,189,248,0.35);">
     <div class="card-head">
       <div>
-        <h2 class="card-title">🛰️ Otomatik İstihbarat Özeti</h2>
-        <div id="scoutPageSummary" class="muted" style="font-size:12px;"></div>
+        <h2 class="card-title">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          <span>Otomatik İstihbarat Özeti</span>
+        </h2>
+        <div id="scoutPageSummary" class="muted mono" style="font-size:11.5px; margin-top:2px;"></div>
       </div>
-      <span id="scoutStatusBadge" class="badge b-teal"></span>
+      <span id="scoutStatusBadge" class="badge b-teal mono"></span>
     </div>
 
-    <div id="scoutDuplicateBanner" style="margin-bottom:14px;"></div>
+    <div id="scoutDuplicateBanner" style="margin-bottom:12px;"></div>
 
     <div class="grid-2">
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px;">
-        <h3 style="margin:0 0 10px; font-size:14px; color:var(--blue);">⚙️ Yakalanan Teknik & Rafineri Sinyalleri</h3>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px;">
+        <h3 style="margin:0 0 8px; font-size:13px; color:var(--blue); display:flex; align-items:center; gap:6px;">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
+          <span>Yakalanan Teknik & Rafineri Sinyalleri</span>
+        </h3>
         <div id="scoutSignalsBox"></div>
       </div>
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px;">
-        <div class="flex-gap" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0; font-size:14px; color:var(--teal);">🛡️ Flowsint OSINT & KoçDiligence Ön-Kontrol</h3>
-          <span id="osintScoreBadge" class="badge b-gray"></span>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px;">
+        <div class="flex-gap" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="margin:0; font-size:13px; color:var(--teal); display:flex; align-items:center; gap:6px;">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <span>Flowsint OSINT & KoçDiligence Ön-Kontrol</span>
+          </h3>
+          <span id="osintScoreBadge" class="badge b-gray mono"></span>
         </div>
         <div id="scoutOsintBox"></div>
       </div>
     </div>
+
+    <div id="scoutGapsWrap" class="gaps-box" style="display:none;">
+      <div class="flex-gap" style="justify-content:space-between; margin-bottom:6px;">
+        <strong style="font-size:12.5px; color:var(--amber);">Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)</strong>
+        <button type="button" class="btn btn-sm" onclick="addGapsToQuestions()">Açık Sorulara Aktar</button>
+      </div>
+      <ul id="scoutGapsBox" style="margin:0; padding-left:18px; font-size:12px;"></ul>
+    </div>
+
+    <div id="scoutExtLinksBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);"></div>
   </section>
 
-  <!-- BÖLÜM 3: SADELEŞTİRİLMİŞ DEĞERLENDİRME KARTI -->
+  <!-- BÖLÜM 3: DEĞERLENDİRME STÜDYOSU (2 SÜTUN) -->
   <section class="grid-studio">
-    <!-- Sol: Temel Künye & Teknik Değerlendirme -->
+    <!-- Sol: Yapılandırılmış Künye & Teknik Değerlendirme -->
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">1. Temel Değerlendirme Bilgileri</h2>
-        <button class="btn btn-sm" onclick="resetStudio()">🧹 Formu Temizle</button>
+        <h2 class="card-title">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          <span>1. Temel Değerlendirme Bilgileri</span>
+        </h2>
+        <button class="btn btn-sm btn-ghost" onclick="resetStudio()">Formu Temizle</button>
       </div>
 
+      <div id="srcProofDetailBox" class="proof-pop" style="display:none; margin-bottom:10px;"></div>
+
+      <div class="section-subhead" style="margin-top:0;">Kimlik & Konum</div>
       <div class="form-grid">
-        <div><label class="lbl">Startup Adı *</label><input id="st_ad" class="inp" placeholder="Şirket adı" /></div>
-        <div><label class="lbl">Web URL *</label><input id="st_web" class="inp" placeholder="https://..." /></div>
-      </div>
-      <div class="form-grid">
-        <div><label class="lbl">Teknoloji Alanı *</label><select id="st_alan" class="inp"></select></div>
-        <div><label class="lbl">Ülke</label><input id="st_ulke" class="inp" placeholder="Ör: ABD / Türkiye / İsviçre" /></div>
+        <div><label class="lbl" for="st_ad"><span>Startup Adı *</span></label><input id="st_ad" class="inp" placeholder="Şirket adı" /></div>
+        <div><label class="lbl" for="st_web"><span>Web URL *</span></label><input id="st_web" class="inp mono" placeholder="https://..." /></div>
       </div>
       <div class="form-grid">
         <div>
-          <label class="lbl">ATEX / IECEx Durumu</label>
-          <select id="st_atex" class="inp">
-            <option value="Var">Var (Zone 1 / Zone 2)</option>
-            <option value="Kısmi">Kısmi</option>
-            <option value="Yok">Yok</option>
-            <option value="Belirsiz" selected>Belirsiz</option>
-          </select>
+          <label class="lbl" for="st_alan">
+            <span>Teknoloji Alanı *</span>
+            <span id="src_alan" class="src-badge" onclick="showProofDetail('alan')"></span>
+          </label>
+          <select id="st_alan" class="inp" onchange="markFieldManual('alan'); recalcLiveScores()"></select>
         </div>
-        <div><label class="lbl">Deployment (On-Prem / Cloud)</label><input id="st_deploy" class="inp" placeholder="Ör: %100 on-prem / air-gapped" /></div>
+        <div>
+          <label class="lbl" for="st_ulke">
+            <span>Ülke</span>
+            <span id="src_ulke" class="src-badge" onclick="showProofDetail('ulke')"></span>
+          </label>
+          <input id="st_ulke" class="inp" oninput="markFieldManual('ulke')" placeholder="Ör: İsviçre / Birleşik Krallık" />
+        </div>
       </div>
 
+      <div class="section-subhead">Saha (ATEX) & OT Mimarisi</div>
+      <div class="form-grid">
+        <div>
+          <label class="lbl" for="st_atex">
+            <span>ATEX / IECEx Durumu</span>
+            <span id="src_atex_iecex" class="src-badge" onclick="showProofDetail('atex_iecex')"></span>
+          </label>
+          <select id="st_atex" class="inp" onchange="markFieldManual('atex_iecex'); recalcLiveScores()">
+            <option value="Var">Var (Zone 1 / Zone 2)</option>
+            <option value="Süreçte">Süreçte / Kısmi</option>
+            <option value="Yok">Yok</option>
+            <option value="Gerekmez">Gerekmez (Yazılım / Ofis)</option>
+            <option value="Teyit edilmedi" selected>Teyit edilmedi</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="st_deploy">
+            <span>Deployment (On-Prem / Cloud)</span>
+            <span id="src_deployment" class="src-badge" onclick="showProofDetail('deployment')"></span>
+          </label>
+          <input id="st_deploy" class="inp" oninput="markFieldManual('deployment'); recalcLiveScores()" placeholder="Ör: %100 on-prem / air-gapped" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="lbl" for="st_karar_durumu"><span>Karar & İlerleme Durumu</span></label>
+          <select id="st_karar_durumu" class="inp">
+            <option value="Aday">Aday</option>
+            <option value="İnceleniyor" selected>İnceleniyor</option>
+            <option value="Kısa Liste">Kısa Liste</option>
+            <option value="Görüşme Önerildi">Görüşme Önerildi</option>
+            <option value="Elendi">Elendi</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="st_guven"><span>Veri Güvenilirliği</span></label>
+          <select id="st_guven" class="inp">
+            <option value="Yüksek">Yüksek (Çoklu birincil kanıt)</option>
+            <option value="Orta" selected>Orta (Web + OSINT)</option>
+            <option value="Düşük">Düşük (İlk sinyal)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-subhead">Değer Önerisi & Şeytanın Avukatı (Doubt-Driven)</div>
       <div class="field">
-        <label class="lbl">Kısa Yönetici Özeti *</label>
+        <label class="lbl" for="st_ozet"><span>Kısa Yönetici Özeti *</span></label>
         <textarea id="st_ozet" class="inp" placeholder="Startup ne üretiyor, rafineri operasyonunda neyi çözüyor?"></textarea>
       </div>
       <div class="field">
-        <label class="lbl">Tüpraş Kullanım Senaryoları (Her satıra 1 senaryo)</label>
+        <label class="lbl" for="st_usecase"><span>Tüpraş Kullanım Senaryoları (Her satıra 1 senaryo)</span></label>
         <textarea id="st_usecase" class="inp" placeholder="Ör: İzmit / İzmir rafinerisinde insansız sızıntı ve sıcaklık muayenesi"></textarea>
       </div>
       <div class="field">
-        <label class="lbl">İlk Görüşmede Sorulacak Açık Sorular (Şeytanın Avukatı)</label>
-        <textarea id="st_sorular" class="inp" placeholder="Doğrulanmamış ATEX/on-prem/referans soruları..."></textarea>
+        <label class="lbl" for="st_sorular"><span>İlk Görüşmede Sorulacak Açık Sorular</span></label>
+        <textarea id="st_sorular" class="inp" oninput="recalcLiveScores()" placeholder="Doğrulanmamış ATEX/on-prem/referans soruları..."></textarea>
       </div>
       <div class="field">
-        <label class="lbl">Kırmızı Bayraklar (Kritik olanların başına [KRİTİK] yazın)</label>
-        <textarea id="st_bayraklar" class="inp" style="min-height:58px;" oninput="recalcLiveScores()" placeholder="Ör: [KRİTİK] On-prem sürümü bulunmuyor&#10;Türkiye saha servisi teyit edilmedi"></textarea>
+        <label class="lbl" for="st_bayraklar"><span>Kırmızı Bayraklar (Kritik olanların başına [KRİTİK] yazın)</span></label>
+        <textarea id="st_bayraklar" class="inp" style="min-height:54px;" oninput="recalcLiveScores()" placeholder="Ör: [KRİTİK] On-prem sürümü bulunmuyor&#10;Türkiye saha servisi teyit edilmedi"></textarea>
       </div>
 
       <details class="clean-details">
-        <summary>➕ Ek Teknik, Saha & Finansal Detaylar (Opsiyonel)</summary>
+        <summary>
+          <span>Ek Teknik, Saha & Finansal Detaylar (TRL, Fonlama, Sertifika, Partner)</span>
+          <span class="muted" style="font-size:11px;">Aç / Kapat</span>
+        </summary>
         <div class="form-grid">
-          <div><label class="lbl">Alt Alan</label><input id="st_alt_alan" class="inp" /></div>
-          <div><label class="lbl">TRL Seviyesi</label><input id="st_trl" class="inp" value="TRL 7-8" /></div>
-          <div><label class="lbl">Kuruluş Yılı</label><input id="st_kurulus" class="inp" /></div>
-          <div><label class="lbl">Çalışan</label><input id="st_calisan" class="inp" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl">Sertifika Detayı</label><input id="st_sertifika" class="inp" placeholder="IECEx Zone 1, II 2G" /></div>
-          <div><label class="lbl">IP & Sıcaklık</label><input id="st_ip" class="inp" placeholder="IP67, -20..+55°C" /></div>
-          <div><label class="lbl">Haberleşme</label><input id="st_hab" class="inp" placeholder="LoRaWAN / WirelessHART / Wi-Fi" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl">Veri Lokasyonu</label><input id="st_verilok" class="inp" placeholder="Müşteri rafineri içi" /></div>
-          <div><label class="lbl">Entegrasyonlar</label><input id="st_enteg" class="inp" placeholder="SAP PM, OPC UA, OSIsoft PI" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl">Toplam Fonlama</label><input id="st_fon_toplam" class="inp" placeholder="Ör: 25M USD" /></div>
-          <div><label class="lbl">Son Tur</label><input id="st_fon_tur" class="inp" placeholder="Ör: Series A" /></div>
-          <div><label class="lbl">Yatırımcılar (virgülle)</label><input id="st_yatirimcilar" class="inp" placeholder="Emerald, ABB, Rockwell" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl">Türkiye Partneri</label><input id="st_tr" class="inp" /></div>
-          <div><label class="lbl">PoC Bütçe / Fiyat Bilgisi</label><input id="st_fiyat" class="inp" placeholder="Ör: 15.000 EUR PoC / RaaS" /></div>
+          <div><label class="lbl" for="st_alt_alan"><span>Alt Alan</span></label><input id="st_alt_alan" class="inp" /></div>
+          <div>
+            <label class="lbl" for="st_trl">
+              <span>TRL Seviyesi</span>
+              <span id="src_trl" class="src-badge" onclick="showProofDetail('trl')"></span>
+            </label>
+            <input id="st_trl" class="inp mono" value="TRL 7-8" oninput="markFieldManual('trl')" />
+          </div>
+          <div><label class="lbl" for="st_kurulus"><span>Kuruluş Yılı</span></label><input id="st_kurulus" class="inp mono" /></div>
+          <div><label class="lbl" for="st_calisan"><span>Çalışan</span></label><input id="st_calisan" class="inp mono" /></div>
         </div>
         <div class="form-grid">
           <div>
-            <label class="lbl">Veri Güvenilirliği</label>
-            <select id="st_guven" class="inp">
-              <option value="Yüksek">Yüksek (Çoklu birincil kanıt)</option>
-              <option value="Orta" selected>Orta (Web + OSINT)</option>
-              <option value="Düşük">Düşük (İlk sinyal)</option>
-            </select>
+            <label class="lbl" for="st_sertifika">
+              <span>Sertifika Detayı</span>
+              <span id="src_sertifika_detay" class="src-badge" onclick="showProofDetail('sertifika_detay')"></span>
+            </label>
+            <input id="st_sertifika" class="inp" oninput="markFieldManual('sertifika_detay')" placeholder="IECEx Zone 1, II 2G" />
           </div>
-          <div><label class="lbl">Kişisel Not</label><input id="st_notlar" class="inp" /></div>
+          <div><label class="lbl" for="st_ip"><span>IP & Sıcaklık</span></label><input id="st_ip" class="inp" placeholder="IP67, -20..+55°C" /></div>
+          <div><label class="lbl" for="st_hab"><span>Haberleşme</span></label><input id="st_hab" class="inp" placeholder="LoRaWAN / WirelessHART / Wi-Fi" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl" for="st_verilok"><span>Veri Lokasyonu</span></label><input id="st_verilok" class="inp" placeholder="Müşteri rafineri içi" /></div>
+          <div><label class="lbl" for="st_enteg"><span>Entegrasyonlar</span></label><input id="st_enteg" class="inp" placeholder="SAP PM, OPC UA, OSIsoft PI" /></div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="lbl" for="st_fon_toplam">
+              <span>Toplam Fonlama</span>
+              <span id="src_fon_toplam" class="src-badge" onclick="showProofDetail('fon_toplam')"></span>
+            </label>
+            <input id="st_fon_toplam" class="inp mono" oninput="markFieldManual('fon_toplam')" placeholder="Ör: 25M USD" />
+          </div>
+          <div><label class="lbl" for="st_fon_tur"><span>Son Tur</span></label><input id="st_fon_tur" class="inp" placeholder="Ör: Series A" /></div>
+          <div><label class="lbl" for="st_yatirimcilar"><span>Yatırımcılar (virgülle)</span></label><input id="st_yatirimcilar" class="inp" placeholder="Emerald, Aramco Ventures, SLB" /></div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl" for="st_tr"><span>Türkiye Partneri</span></label><input id="st_tr" class="inp" /></div>
+          <div>
+            <label class="lbl" for="st_fiyat">
+              <span>PoC Bütçe / Fiyat Bilgisi</span>
+              <span id="src_fiyat_bilgisi" class="src-badge" onclick="showProofDetail('fiyat_bilgisi')"></span>
+            </label>
+            <input id="st_fiyat" class="inp" oninput="markFieldManual('fiyat_bilgisi')" placeholder="Ör: 15.000 EUR PoC / RaaS" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div><label class="lbl" for="st_notlar"><span>Analist Notu</span></label><input id="st_notlar" class="inp" /></div>
         </div>
       </details>
     </div>
 
-    <!-- Sağ: Uzman Görüşü & Puanlama Kutusu -->
-    <div>
+    <!-- Sağ: Sabit (Sticky) Uzman Görüşü & Puanlama Konsolu -->
+    <div class="sticky-pane">
       <!-- Uzman Görüşü & İlerleme Planı -->
       <div class="expert-card">
-        <div class="card-head" style="margin-bottom:10px; padding-bottom:10px;">
-          <h2 class="card-title">🧭 Uzman Görüşü & Nasıl İlerlemeliyiz?</h2>
-          <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">🔄 Puanlara Göre Yenile</button>
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2 class="card-title">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Uzman Görüşü & Nasıl İlerlemeliyiz?</span>
+          </h2>
+          <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span>Puanlara Göre Yenile</span>
+          </button>
         </div>
 
-        <div id="expertEmptyHint" class="muted" style="font-size:13px; line-height:1.6;">
+        <div id="expertEmptyHint" class="muted" style="font-size:12.5px; line-height:1.55;">
           Üstten bir startup web sitesi araştırdığınızda veya kayıtlı bir aday seçtiğinizde burada <strong>Tüpraş Açık İnovasyon / Ventures uzman değerlendirmesi, ilgili birimler ve 3 adımlı ilerleme planı</strong> otomatik oluşur.
         </div>
 
         <div id="expertBody" style="display:none;">
-          <div class="field" style="margin-bottom:10px;">
-            <label class="lbl">Uzman Yönetici Görüşü (Düzenlenebilir)</label>
-            <textarea id="expertOzetInput" class="inp" style="min-height:68px; font-size:13px;"></textarea>
+          <div id="expertHeaderBadges" class="flex-gap" style="margin-bottom:8px; flex-wrap:wrap;"></div>
+          <div class="field" style="margin-bottom:8px;">
+            <label class="lbl" for="expertOzetInput"><span>Uzman Yönetici Görüşü (Düzenlenebilir)</span></label>
+            <textarea id="expertOzetInput" class="inp" style="min-height:60px; font-size:12.5px;"></textarea>
           </div>
 
-          <div id="expertTeamsRow" class="flex-gap" style="margin-bottom:10px;"></div>
-          <div id="expertPeersRow" class="muted" style="font-size:12px; margin-bottom:10px;"></div>
+          <div id="expertTeamsRow" class="flex-gap" style="margin-bottom:8px;"></div>
+          <div id="expertPeersRow" class="muted" style="font-size:11.5px; margin-bottom:8px;"></div>
 
-          <div style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:6px;">ÖNERİLEN İLERLEME YOL HARİTASI</div>
+          <div class="section-subhead" style="margin-top:6px;">Önerilen İlerleme Yol Haritası</div>
           <div id="expertStepsBox"></div>
 
-          <div id="expertCvcBox" style="background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.25); border-radius:8px; padding:9px 11px; font-size:12.5px; margin-top:8px;"></div>
-          <ul id="expertThresholdsBox" style="margin:8px 0 0; padding-left:18px; font-size:12px; color:#fca5a5;"></ul>
+          <div id="expertCvcBox" style="background:var(--purple-soft); border:1px solid rgba(168,85,247,0.28); border-radius:6px; padding:8px 10px; font-size:12px; margin-top:8px;"></div>
+          <ul id="expertThresholdsBox" style="margin:6px 0 0; padding-left:18px; font-size:11.5px; color:var(--red);"></ul>
         </div>
       </div>
 
       <!-- Kompakt Puanlama & Kayıt -->
       <div class="card">
-        <div class="card-head" style="margin-bottom:10px; padding-bottom:10px;">
-          <h2 class="card-title">2. Puanlama & Kayıt</h2>
+        <div class="card-head" style="margin-bottom:10px;">
+          <h2 class="card-title">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
+            <span>2. Puanlama & Kayıt</span>
+          </h2>
           <div class="score-mini-row">
             <span class="muted" style="font-size:11px;">PoC:</span>
             <span id="livePocScore" class="score-pill">60.0</span>
@@ -224,18 +354,21 @@
         </div>
 
         <div class="seg-bar">
-          <button id="segBtnPoc" class="seg-btn active" onclick="switchScorePane('poc')">🏭 Teknik & Saha (PoC)</button>
-          <button id="segBtnCvc" class="seg-btn" onclick="switchScorePane('cvc')">💰 Tüpraş Ventures (CVC)</button>
+          <button id="segBtnPoc" class="seg-btn active" onclick="switchScorePane('poc')">Teknik & Saha (PoC – 7 Kriter)</button>
+          <button id="segBtnCvc" class="seg-btn" onclick="switchScorePane('cvc')">Tüpraş Ventures (CVC – 5 Kriter)</button>
         </div>
 
         <div id="pocSlidersPane"></div>
         <div id="cvcSlidersPane" style="display:none;"></div>
 
-        <button id="saveRadarBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;" onclick="saveRadarRecord()">
-          💾 Değerlendirmeyi Kaydet & One-Pager Üret
+        <div id="qualityGateBox" class="qgate-box qgate-ok"></div>
+
+        <button id="saveRadarBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:10px;" onclick="saveRadarRecord()">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Değerlendirmeyi Kaydet & One-Pager Üret</span>
         </button>
-        <div id="afterSaveHint" style="display:none; margin-top:10px; text-align:center;">
-          <a href="/radar.html" class="btn btn-sm">🎯 Değerlendirilenler & Kıyaslama Sayfasına Git →</a>
+        <div id="afterSaveHint" style="display:none; margin-top:8px; text-align:center;">
+          <a href="/radar.html" class="btn btn-sm">Değerlendirilenler & Kıyaslama Matrisine Git →</a>
         </div>
       </div>
     </div>
@@ -251,6 +384,9 @@ const STATE = {
   kriterler: {},
   agirliklar: {},
   currentExpert: null,
+  currentKaynaklar: null,
+  currentAlanKanitlari: {},
+  currentGaps: [],
 };
 
 const CVC_CRITERIA = [
@@ -260,39 +396,6 @@ const CVC_CRITERIA = [
   { key: "teknolojik_hendek_moat", label: "Teknolojik Hendek, IP & RaaS/ARR Modeli", weight: 15 },
   { key: "cikis_exit_potansiyeli", label: "Stratejik M&A Çıkış (Exit) Potansiyeli", weight: 15 },
 ];
-
-function esc(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-function showToast(msg, isError = false) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.style.borderColor = isError ? "var(--red)" : "var(--teal)";
-  t.classList.add("show");
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
-}
-
-async function apiGet(url) {
-  const res = await fetch(url);
-  const data = await res.json();
-  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
-  return data;
-}
-
-async function apiPost(url, body) {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok || data.ok === false) throw new Error(data.error || "API hatası");
-  return data;
-}
 
 function switchScorePane(which) {
   const p = document.getElementById("pocSlidersPane");
@@ -314,6 +417,14 @@ function setupBookmarklet() {
   document.getElementById("bookmarkletAnchor").href = code;
 }
 
+function setCriterionScore(prefix, key, val) {
+  const rng = document.getElementById(`${prefix}_rng_${key}`);
+  if (rng) {
+    rng.value = val;
+    recalcLiveScores();
+  }
+}
+
 function buildSliders() {
   const pocPane = document.getElementById("pocSlidersPane");
   if (!pocPane.children.length) {
@@ -321,13 +432,17 @@ function buildSliders() {
       const lbl = STATE.kriterler[k] || k;
       const div = document.createElement("div");
       div.className = "slider-item";
+      const stepBtns = [1, 2, 3, 4, 5].map((n) => `<button type="button" id="poc_btn_${k}_${n}" class="step-num-btn" onclick="setCriterionScore('poc','${k}',${n})">${n}</button>`).join("");
       div.innerHTML = `
         <div class="slider-top">
           <span>${esc(lbl)} <span class="weight-txt">(%${w})</span></span>
-          <strong id="poc_val_${k}" style="color:var(--teal); font-size:12px;">3/5</strong>
+          <strong id="poc_val_${k}" class="mono" style="color:var(--teal); font-size:12px;">3/5</strong>
         </div>
-        <input id="poc_rng_${k}" type="range" min="1" max="5" step="1" value="3" oninput="recalcLiveScores()" />
-        <input id="poc_ger_${k}" class="inp" style="margin-top:4px; padding:4px 8px; font-size:11.5px;" placeholder="Kriter gerekçesi (isteğe bağlı)..." />
+        <div class="slider-controls-row">
+          <input id="poc_rng_${k}" type="range" min="1" max="5" step="1" value="3" aria-label="${esc(lbl)} puanı" oninput="recalcLiveScores()" />
+          <div class="score-steps">${stepBtns}</div>
+        </div>
+        <input id="poc_ger_${k}" class="inp" style="margin-top:5px; padding:4px 8px; font-size:11.5px;" aria-label="${esc(lbl)} gerekçesi" placeholder="Kriter gerekçesi (isteğe bağlı)..." />
       `;
       pocPane.appendChild(div);
     });
@@ -338,12 +453,16 @@ function buildSliders() {
     CVC_CRITERIA.forEach((c) => {
       const div = document.createElement("div");
       div.className = "slider-item";
+      const stepBtns = [1, 2, 3, 4, 5].map((n) => `<button type="button" id="cvc_btn_${c.key}_${n}" class="step-num-btn" onclick="setCriterionScore('cvc','${c.key}',${n})">${n}</button>`).join("");
       div.innerHTML = `
         <div class="slider-top">
           <span>${esc(c.label)} <span class="weight-txt">(%${c.weight})</span></span>
-          <strong id="cvc_val_${c.key}" style="color:#d8b4fe; font-size:12px;">3/5</strong>
+          <strong id="cvc_val_${c.key}" class="mono" style="color:var(--purple); font-size:12px;">3/5</strong>
         </div>
-        <input id="cvc_rng_${c.key}" type="range" min="1" max="5" step="1" value="3" oninput="recalcLiveScores()" />
+        <div class="slider-controls-row">
+          <input id="cvc_rng_${c.key}" type="range" min="1" max="5" step="1" value="3" aria-label="${esc(c.label)} puanı" oninput="recalcLiveScores()" />
+          <div class="score-steps">${stepBtns}</div>
+        </div>
       `;
       cvcPane.appendChild(div);
     });
@@ -359,6 +478,10 @@ function recalcLiveScores() {
     if (!rng) return;
     const v = parseInt(rng.value || "3", 10);
     if (lbl) lbl.textContent = `${v}/5`;
+    [1, 2, 3, 4, 5].forEach((n) => {
+      const b = document.getElementById(`poc_btn_${k}_${n}`);
+      if (b) b.classList.toggle("active", n === v);
+    });
     pocSum += v * w;
     pocWeight += w;
   });
@@ -381,6 +504,10 @@ function recalcLiveScores() {
     if (!rng) return;
     const v = parseInt(rng.value || "3", 10);
     if (lbl) lbl.textContent = `${v}/5`;
+    [1, 2, 3, 4, 5].forEach((n) => {
+      const b = document.getElementById(`cvc_btn_${c.key}_${n}`);
+      if (b) b.classList.toggle("active-cvc", n === v);
+    });
     if (c.key === "asama_degerleme_uyumu") stageVal = v;
     cvcSum += v * c.weight;
   });
@@ -388,10 +515,40 @@ function recalcLiveScores() {
   document.getElementById("liveCvcScore").textContent = cvcScore;
   const cEl = document.getElementById("liveCvcKarar");
   const nCvc = parseFloat(cvcScore);
-  if (stageVal <= 1) { cEl.textContent = "🏢 Yatırım İçin Geç"; cEl.className = "badge b-gray"; }
-  else if (nCvc >= 80 && stageVal >= 4) { cEl.textContent = "🎯 IC Yatırım Adayı"; cEl.className = "badge b-green"; }
-  else if (nCvc >= 68) { cEl.textContent = "👀 Stratejik İzleme"; cEl.className = "badge b-purple"; }
-  else { cEl.textContent = "⏸️ PoC Odaklı Kal"; cEl.className = "badge b-amber"; }
+  if (stageVal <= 1) { cEl.textContent = "Yatırım İçin Geç"; cEl.className = "badge b-gray"; }
+  else if (nCvc >= 80 && stageVal >= 4) { cEl.textContent = "IC Yatırım Adayı"; cEl.className = "badge b-green"; }
+  else if (nCvc >= 68) { cEl.textContent = "Stratejik İzleme"; cEl.className = "badge b-purple"; }
+  else { cEl.textContent = "PoC Odaklı Kal"; cEl.className = "badge b-amber"; }
+
+  const qBox = document.getElementById("qualityGateBox");
+  if (qBox) {
+    const alanV = (document.getElementById("st_alan") || {}).value || "";
+    const atexV = (document.getElementById("st_atex") || {}).value || "Teyit edilmedi";
+    const depV = ((document.getElementById("st_deploy") || {}).value || "").toLowerCase();
+    const bayrakSay = ((document.getElementById("st_bayraklar") || {}).value || "").split(/\n+/).filter((x) => x.trim()).length;
+    const soruSay = ((document.getElementById("st_sorular") || {}).value || "").split(/\n+/).filter((x) => x.trim()).length;
+    const srcSay = Array.isArray(STATE.currentKaynaklar) ? STATE.currentKaynaklar.length : 3;
+    const uyarilar = [];
+    if (["robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge"].includes(alanV) && atexV !== "Var") {
+      uyarilar.push("Saha/proses alanı seçili ancak ATEX/IECEx 'Var' değil (Kural 2: Zone 1/2 teyidi gerekir).");
+    }
+    if (depV && !depV.includes("on-prem") && !depV.includes("air-gap") && !depV.includes("pasif") && !depV.includes("yerel")) {
+      uyarilar.push("Deployment alanında on-prem / air-gapped ifadesi yok (Kural 3: OT verisi dış buluta çıkamaz).");
+    }
+    if (nPoc >= 60 && (bayrakSay < 2 || soruSay < 2)) {
+      uyarilar.push(`Doubt-Driven Kuralı (Skor ≥ 60): En az 2 kırmızı bayrak (${bayrakSay}/2) ve 2 açık soru (${soruSay}/2) önerilir (kayıtta eksikse otomatik tamamlanır).`);
+    }
+    if (srcSay < 2) {
+      uyarilar.push("Source-Driven Kuralı: En az 2 bağımsız kaynak bulunmalıdır.");
+    }
+    if (uyarilar.length) {
+      qBox.className = "qgate-box qgate-warn";
+      qBox.innerHTML = `<strong>CONSTRAINTS.md Kalite Kapısı Uyarısı:</strong><ul style="margin:4px 0 0; padding-left:18px;">${uyarilar.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`;
+    } else {
+      qBox.className = "qgate-box qgate-ok";
+      qBox.innerHTML = `<strong>CONSTRAINTS.md Kalite Kapısı Uygun:</strong> Kaynak (${srcSay}), Doubt-Driven (${bayrakSay} bayrak / ${soruSay} soru) ve saha kuralları tamam.`;
+    }
+  }
 }
 
 function populateSelectsAndChips() {
@@ -406,8 +563,8 @@ function populateSelectsAndChips() {
   const entries = Object.entries(STATE.radar).sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0));
   document.getElementById("navRadarCount").textContent = entries.length;
   const chipsEl = document.getElementById("quickLoadChips");
-  chipsEl.innerHTML = '<span class="muted" style="font-size:12px;">Kayıtlılardan Yükle:</span>' +
-    entries.map(([slug, k]) => `<button class="chip-btn" onclick="loadExistingToForm('${esc(slug)}')">${esc(k.ad)} (${k.skor})</button>`).join("");
+  chipsEl.innerHTML = '<span class="muted" style="font-size:11.5px;">Kayıtlılardan Yükle:</span>' +
+    entries.map(([slug, k]) => `<button type="button" class="chip-btn" onclick="loadExistingToForm('${esc(slug)}')"><span>${esc(k.ad)}</span><span class="chip-score">${k.skor}</span></button>`).join("");
 }
 
 async function runAutoScout() {
@@ -420,7 +577,17 @@ async function runAutoScout() {
   }
   const btn = document.getElementById("scoutRunBtn");
   btn.disabled = true;
-  btn.textContent = "⏳ Taranıyor...";
+  const adimlar = [
+    "1/3 Ana sayfa & alt sayfalar taranıyor...",
+    "2/3 Flowsint DNS/RDAP/SSL OSINT sorgulanıyor...",
+    "3/3 Fincept & Uzman Görüşü hesaplanıyor...",
+  ];
+  let idx = 0;
+  btn.innerHTML = `${window.icon("refresh", 14)} <span>${adimlar[0]}</span>`;
+  const stepTimer = setInterval(() => {
+    idx = (idx + 1) % adimlar.length;
+    btn.innerHTML = `${window.icon("refresh", 14)} <span>${adimlar[idx]}</span>`;
+  }, 1400);
   try {
     const res = await apiPost("/api/scout", { url, ad, pasted_text });
     const s = res.scout;
@@ -430,8 +597,9 @@ async function runAutoScout() {
   } catch (err) {
     showToast("Tarama hatası: " + err.message, true);
   } finally {
+    clearInterval(stepTimer);
     btn.disabled = false;
-    btn.textContent = "🔍 Araştır & Analiz Et";
+    btn.innerHTML = `${window.icon("search", 15)} <span>Araştır & Analiz Et</span>`;
   }
 }
 
@@ -445,17 +613,17 @@ function renderScoutResults(s) {
   let bannerHtml = "";
   if ((s.ic_eslesmeler || []).length) {
     const mStr = s.ic_eslesmeler.map((m) => `<strong>${esc(m.ad)}</strong> (${esc(m.kaynak)}: ${esc(m.asama)})`).join(" • ");
-    bannerHtml += `<div style="background:var(--amber-soft); border:1px solid rgba(245,158,11,0.35); border-radius:9px; padding:10px 14px; margin-bottom:8px;">
-      <strong>⚠️ Kurumsal Hafızada Mevcut:</strong> ${mStr}
+    bannerHtml += `<div style="background:var(--amber-soft); border:1px solid rgba(245,158,11,0.35); border-radius:7px; padding:9px 13px; margin-bottom:8px;">
+      <strong>Kurumsal Hafızada Mevcut:</strong> ${mStr}
     </div>`;
   } else {
-    bannerHtml += `<div style="background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:9px; padding:10px 14px; margin-bottom:8px;">
-      <strong>✨ Yeni Startup Adayı:</strong> Geçmiş 60'lık portföyde veya mevcut radarda kaydı bulunmuyor.
+    bannerHtml += `<div style="background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:7px; padding:9px 13px; margin-bottom:8px;">
+      <strong>Yeni Startup Adayı:</strong> Geçmiş 60'lık portföyde veya mevcut radarda kaydı bulunmuyor.
     </div>`;
   }
   if (s.engellenen_uyari) {
-    bannerHtml += `<div style="background:var(--blue-soft); border:1px solid rgba(56,189,248,0.35); border-radius:9px; padding:10px 14px; font-size:13px;">
-      ℹ️ ${esc(s.engellenen_uyari)}
+    bannerHtml += `<div style="background:var(--blue-soft); border:1px solid rgba(56,189,248,0.35); border-radius:7px; padding:9px 13px; font-size:12.5px;">
+      ${esc(s.engellenen_uyari)}
     </div>`;
   }
   dupEl.innerHTML = bannerHtml;
@@ -470,26 +638,145 @@ function renderScoutResults(s) {
   let sigHtml = "";
   Object.entries(s.sinyaller || {}).forEach(([k, arr]) => {
     if (!arr.length) return;
-    sigHtml += `<div style="margin-bottom:9px;">
-      <div style="font-size:12px; font-weight:700; color:#cbd5e1; margin-bottom:3px;">${esc(katAd[k] || k)}</div>
+    sigHtml += `<div style="margin-bottom:8px;">
+      <div style="font-size:11.5px; font-weight:700; color:var(--text-strong); margin-bottom:3px;">${esc(katAd[k] || k)}</div>
       ${arr.map((b) => `<div style="font-size:12px; margin-bottom:3px;"><span class="badge b-teal">${esc(b.anahtar)}</span> <span class="muted">${esc(b.baglam)}</span></div>`).join("")}
     </div>`;
   });
-  document.getElementById("scoutSignalsBox").innerHTML = sigHtml || '<span class="muted" style="font-size:13px;">Otomatik anahtar kelime eşleşmesi yakalanamadı; varsa PDF/web metnini üstteki kutuya yapıştırarak tekrar tarayın.</span>';
+  document.getElementById("scoutSignalsBox").innerHTML = sigHtml || '<span class="muted" style="font-size:12.5px;">Otomatik anahtar kelime eşleşmesi yakalanamadı; varsa PDF/web metnini üstteki kutuya yapıştırarak tekrar tarayın.</span>';
 
   const os = s.osint || {};
   const deg = os.degerlendirme || {};
   document.getElementById("osintScoreBadge").textContent = `${deg.skor || 0}/100 • ${deg.seviye || "-"}`;
-  document.getElementById("osintScoreBadge").className = `badge ${deg.skor >= 80 ? "b-green" : deg.skor >= 60 ? "b-amber" : "b-red"}`;
+  document.getElementById("osintScoreBadge").className = `badge mono ${deg.skor >= 80 ? "b-green" : deg.skor >= 60 ? "b-amber" : "b-red"}`;
   document.getElementById("scoutOsintBox").innerHTML = `
-    <div style="font-size:13px; line-height:1.65;">
-      <div><strong>Domain:</strong> ${esc(os.domain || s.domain)} &nbsp;|&nbsp; <strong>IP:</strong> ${esc(((os.dns || {}).ips || []).slice(0,2).join(", ") || "-")}</div>
-      <div><strong>RDAP Kayıt:</strong> ${esc((os.rdap || {}).registration_date || "-")} &nbsp;|&nbsp; <strong>TLS:</strong> ${os.ssl && os.ssl.valid ? "✅ " + esc(os.ssl.issuer_org) : "❌ Doğrulanamadı"}</div>
+    <div style="font-size:12.5px; line-height:1.6;">
+      <div><strong>Domain:</strong> <span class="mono">${esc(os.domain || s.domain)}</span> &nbsp;|&nbsp; <strong>IP:</strong> <span class="mono">${esc(((os.dns || {}).ips || []).slice(0,2).join(", ") || "-")}</span></div>
+      <div><strong>RDAP Kayıt:</strong> <span class="mono">${esc((os.rdap || {}).registration_date || "-")}</span> &nbsp;|&nbsp; <strong>TLS:</strong> ${os.ssl && os.ssl.valid ? esc(os.ssl.issuer_org) : "Doğrulanamadı"}</div>
       <div><strong>Bulut / Altyapı:</strong> ${esc(((os.tech || {}).cloud_signals || []).join(", ") || "-")}</div>
-      ${(deg.bulgular || []).length ? `<div style="margin-top:8px;">${deg.bulgular.map((x) => `✅ ${esc(x)}`).join("<br/>")}</div>` : ""}
-      ${(deg.riskler || []).length ? `<div style="margin-top:6px; color:#fca5a5;">${deg.riskler.map((x) => `⚠️ ${esc(x)}`).join("<br/>")}</div>` : ""}
+      ${(deg.bulgular || []).length ? `<div style="margin-top:6px; color:var(--green);">${deg.bulgular.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
+      ${(deg.riskler || []).length ? `<div style="margin-top:6px; color:var(--red);">${deg.riskler.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
     </div>
   `;
+
+  STATE.currentGaps = s.eksik_bilgiler || [];
+  const gapsWrap = document.getElementById("scoutGapsWrap");
+  const gapsBox = document.getElementById("scoutGapsBox");
+  if (STATE.currentGaps.length) {
+    gapsWrap.style.display = "block";
+    gapsBox.innerHTML = STATE.currentGaps.map((g) => `<li style="margin-bottom:3px;">${esc(g)}</li>`).join("");
+  } else {
+    gapsWrap.style.display = "none";
+    gapsBox.innerHTML = "";
+  }
+
+  const extBox = document.getElementById("scoutExtLinksBox");
+  const disLinks = s.dis_arastirma_linkleri || [];
+  const pdfs = s.pdf_belgeler || [];
+  if (disLinks.length || pdfs.length) {
+    extBox.style.display = "block";
+    const disHtml = disLinks.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener" class="btn btn-sm" title="${esc(d.aciklama || "")}">${esc(window.stripLeadingEmoji(d.etiket))} ${window.icon("external", 12)}</a>`).join(" ");
+    const pdfHtml = pdfs.length
+      ? `<div style="margin-top:8px; font-size:12px;"><strong style="color:var(--teal);">Sitede Bulunan PDF Dokümanlar:</strong> ${pdfs.map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="badge b-blue" style="margin-left:6px; text-decoration:none;">${esc(p.baslik)}</a>`).join("")}</div>`
+      : "";
+    extBox.innerHTML = `<div class="flex-gap" style="flex-wrap:wrap; align-items:center;"><span class="muted" style="font-size:11.5px; font-weight:600;">Derin Patent & Açık Kaynak Sorguları:</span>${disHtml}</div>${pdfHtml}`;
+  } else {
+    extBox.style.display = "none";
+    extBox.innerHTML = "";
+  }
+}
+
+const SRC_KEYS = ["alan", "ulke", "atex_iecex", "deployment", "trl", "sertifika_detay", "fon_toplam", "fiyat_bilgisi"];
+
+function applySourceBadges(kanitlar) {
+  STATE.currentAlanKanitlari = Object.assign({}, kanitlar || {});
+  const detailBox = document.getElementById("srcProofDetailBox");
+  if (detailBox) detailBox.style.display = "none";
+  SRC_KEYS.forEach((k) => {
+    const el = document.getElementById(`src_${k}`);
+    if (!el) return;
+    const item = STATE.currentAlanKanitlari[k];
+    if (!item || !item.etiket) {
+      el.textContent = "";
+      el.className = "src-badge";
+      el.removeAttribute("title");
+      return;
+    }
+    el.textContent = window.cleanSourceLabel(item.etiket);
+    el.className = `src-badge src-${item.tur || "tahmin"}`;
+    el.title = `${item.kanit || ""} (Detay için tıklayın)`;
+  });
+}
+
+function showProofDetail(key) {
+  const item = (STATE.currentAlanKanitlari || {})[key];
+  const box = document.getElementById("srcProofDetailBox");
+  if (!box || !item) return;
+  const urlPart = item.kaynak_url
+    ? (item.kaynak_url.startsWith("http")
+        ? `<a href="${esc(item.kaynak_url)}" target="_blank" rel="noopener" style="color:var(--blue);">${esc(item.kaynak_url)}</a>`
+        : `<code>${esc(item.kaynak_url)}</code>`)
+    : `<span class="muted">Belirtilmedi</span>`;
+  box.style.display = "block";
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div><strong>${esc(window.cleanSourceLabel(item.etiket))} (${esc(key)}):</strong> ${esc(item.alinti || item.kanit || "-")}</div>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('srcProofDetailBox').style.display='none'">Kapat</button>
+    </div>
+    <div style="margin-top:4px; font-size:11px;" class="muted">Kaynak: ${urlPart}</div>
+  `;
+}
+
+function markFieldManual(key) {
+  if (!STATE.currentAlanKanitlari) STATE.currentAlanKanitlari = {};
+  STATE.currentAlanKanitlari[key] = {
+    tur: "manuel",
+    etiket: "Manuel",
+    kanit: "Değerlendirme Stüdyosu'nda kullanıcı tarafından manuel düzenlendi.",
+    kaynak_url: "Kullanıcı Girişi (Stüdyo)",
+    alinti: "Kullanıcı tarafından doğrulandı / değiştirildi.",
+  };
+  const el = document.getElementById(`src_${key}`);
+  if (el) {
+    el.textContent = "Manuel";
+    el.className = "src-badge src-manuel";
+    el.title = "Kullanıcı tarafından manuel düzenlendi (Detay için tıklayın)";
+  }
+}
+
+function addGapsToQuestions() {
+  if (!STATE.currentGaps.length) return;
+  const el = document.getElementById("st_sorular");
+  const existing = (el.value || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const merged = existing.slice();
+  STATE.currentGaps.forEach((g) => {
+    if (!merged.some((e) => e.toLowerCase() === g.toLowerCase())) merged.push(g);
+  });
+  el.value = merged.join("\n");
+  recalcLiveScores();
+  showToast("Bilgi boşlukları açık sorular listesine eklendi.");
+}
+
+async function sendCurrentToAgentQueue() {
+  const ad = (document.getElementById("st_ad").value || document.getElementById("scoutNameInput").value || "").trim();
+  const url = (document.getElementById("st_web").value || document.getElementById("scoutUrlInput").value || "").trim();
+  if (!ad && !url) {
+    showToast("Kuyruğa göndermek için en az Startup Adı veya Web URL girin.", true);
+    return;
+  }
+  const sorular = (document.getElementById("st_sorular").value || "").split(/\n+/).slice(0, 3).join(" | ");
+  const odak = document.getElementById("st_alan").value || "";
+  try {
+    await apiPost("/api/kuyruk/ekle", {
+      ad: ad || url,
+      url,
+      odak,
+      not: sorular || "Derin web/patent/referans araştırması",
+    });
+    showToast("Görev Antigravity ajan kuyruğuna eklendi (Keşif > Ajan Kuyruğu).");
+  } catch (err) {
+    showToast("Kuyruk hatası: " + err.message, true);
+  }
 }
 
 function renderExpertOpinion(y) {
@@ -505,14 +792,27 @@ function renderExpertOpinion(y) {
   emptyEl.style.display = "none";
   bodyEl.style.display = "block";
 
+  const hdrEl = document.getElementById("expertHeaderBadges");
+  if (hdrEl) {
+    const karar = y.karar_etiketi || "KOŞULLU GO";
+    const guven = y.kanit_guveni || "Orta";
+    const guclu = (y.guclu_kriterler || []).length ? `<span class="badge b-teal" title="En güçlü 2 PoC kriteri">Güçlü: ${esc(y.guclu_kriterler.join(" • "))}</span>` : "";
+    const zayif = (y.zayif_kriterler || []).length ? `<span class="badge b-gray" title="Geliştirilecek/teyit edilecek 2 kriter">İncele: ${esc(y.zayif_kriterler.join(" • "))}</span>` : "";
+    hdrEl.innerHTML = `
+      ${window.cleanDecisionBadge(karar)}
+      <span class="badge b-blue" title="Alan bazlı açık kaynak kanıt oranı">Kanıt Güveni: ${esc(guven)}</span>
+      ${guclu}${zayif}
+    `;
+  }
+
   document.getElementById("expertOzetInput").value = y.ozet_gorus || "";
   document.getElementById("expertTeamsRow").innerHTML = (y.ilgili_ekipler || [])
-    .map((t) => `<span class="badge b-blue">👥 ${esc(t)}</span>`)
+    .map((t) => `<span class="badge b-blue">${esc(t)}</span>`)
     .join("");
 
   const peers = y.benzer_portfoy || [];
   document.getElementById("expertPeersRow").innerHTML = peers.length
-    ? `📚 <strong>İç Portföy Benzerleri:</strong> ${peers.map((p) => esc(p)).join(" • ")}`
+    ? `<strong>İç Portföy Benzerleri:</strong> ${peers.map((p) => esc(p)).join(" • ")}`
     : "";
 
   document.getElementById("expertStepsBox").innerHTML = (y.ilerleme_adimlari || []).map((st) => `
@@ -522,7 +822,7 @@ function renderExpertOpinion(y) {
     </div>
   `).join("");
 
-  document.getElementById("expertCvcBox").innerHTML = `<strong>💼 Ticari & Ventures Stratejisi:</strong> ${esc(y.ticari_ve_cvc_stratejisi || "-")}`;
+  document.getElementById("expertCvcBox").innerHTML = `<strong>Ticari & Ventures Stratejisi:</strong> ${esc(y.ticari_ve_cvc_stratejisi || "-")}`;
   document.getElementById("expertThresholdsBox").innerHTML = (y.kritik_esikler || [])
     .map((e) => `<li>${esc(e)}</li>`)
     .join("");
@@ -552,7 +852,6 @@ async function refreshExpertOpinion() {
   const ad = document.getElementById("st_ad").value.trim() || document.getElementById("scoutNameInput").value.trim() || "Aday Startup";
   const btn = document.getElementById("refreshExpertBtn");
   btn.disabled = true;
-  btn.textContent = "⏳ Yenileniyor...";
   try {
     const { puanlar, cvc_puanlar, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
     const res = await apiPost("/api/expert_opinion", {
@@ -581,17 +880,24 @@ async function refreshExpertOpinion() {
     showToast("Görüş üretme hatası: " + err.message, true);
   } finally {
     btn.disabled = false;
-    btn.textContent = "🔄 Puanlara Göre Yenile";
   }
+}
+
+function normalizeAtexSelect(val) {
+  if (val === "Belirsiz") return "Teyit edilmedi";
+  if (val === "Kısmi") return "Süreçte";
+  return ["Var", "Süreçte", "Yok", "Gerekmez", "Teyit edilmedi"].includes(val) ? val : "Teyit edilmedi";
 }
 
 function prefillFromScout(s) {
   const p = s.prefill || {};
   document.getElementById("st_ad").value = p.ad || s.ad || "";
   document.getElementById("st_web").value = p.web || s.url || "";
-  document.getElementById("st_alan").value = p.alan || s.tahmini_alan || "ai-analitik";
+  const alanVal = p.alan || s.tahmini_alan || "endustriyel-ai";
+  const alanSel = document.getElementById("st_alan");
+  alanSel.value = Array.from(alanSel.options).some((o) => o.value === alanVal) ? alanVal : "endustriyel-ai";
   document.getElementById("st_ulke").value = p.ulke || "";
-  document.getElementById("st_atex").value = p.atex_iecex || s.atex_tahmin || "Belirsiz";
+  document.getElementById("st_atex").value = normalizeAtexSelect(p.atex_iecex || s.atex_tahmin || "Teyit edilmedi");
   document.getElementById("st_deploy").value = p.deployment || "";
   document.getElementById("st_ozet").value = p.ozet || s.aciklama || s.baslik || "";
   document.getElementById("st_usecase").value = Array.isArray(p.tupras_use_case) ? p.tupras_use_case.join("\n") : (p.tupras_use_case || "");
@@ -613,6 +919,7 @@ function prefillFromScout(s) {
   document.getElementById("st_tr").value = p.tr_partner || "";
   document.getElementById("st_fiyat").value = p.fiyat_bilgisi || "";
   document.getElementById("st_guven").value = p.guven || "Orta";
+  document.getElementById("st_karar_durumu").value = p.karar_durumu || "Aday";
   document.getElementById("st_notlar").value = p.notlar || "";
 
   const puanMap = p.puanlar || s.tahmini_puanlar || {};
@@ -630,8 +937,10 @@ function prefillFromScout(s) {
     if (r && cvcMap[c.key] !== undefined) r.value = cvcMap[c.key];
   });
 
+  STATE.currentKaynaklar = Array.isArray(p.kaynaklar) ? p.kaynaklar : null;
   recalcLiveScores();
   renderExpertOpinion(s.uzman_yorumu || null);
+  applySourceBadges(s.alan_kanitlari || {});
 }
 
 function loadExistingToForm(slug) {
@@ -641,9 +950,9 @@ function loadExistingToForm(slug) {
   document.getElementById("scoutNameInput").value = k.ad || "";
   document.getElementById("st_ad").value = k.ad || "";
   document.getElementById("st_web").value = k.web || "";
-  document.getElementById("st_alan").value = k.alan || "ai-analitik";
+  document.getElementById("st_alan").value = k.alan || "endustriyel-ai";
   document.getElementById("st_ulke").value = k.ulke || "";
-  document.getElementById("st_atex").value = (k.saha || {}).atex_iecex || "Belirsiz";
+  document.getElementById("st_atex").value = normalizeAtexSelect((k.saha || {}).atex_iecex || "Teyit edilmedi");
   document.getElementById("st_deploy").value = (k.mimari || {}).deployment || "";
   document.getElementById("st_ozet").value = k.ozet || "";
   document.getElementById("st_usecase").value = (k.tupras_use_case || []).join("\n");
@@ -665,6 +974,7 @@ function loadExistingToForm(slug) {
   document.getElementById("st_tr").value = k.tr_partner || "";
   document.getElementById("st_fiyat").value = k.fiyat_bilgisi || "";
   document.getElementById("st_guven").value = k.guven || "Orta";
+  document.getElementById("st_karar_durumu").value = k.karar_durumu || (k.skor >= 75 ? "Kısa Liste" : "İnceleniyor");
   document.getElementById("st_notlar").value = k.notlar || "";
 
   Object.entries(k.puanlar || {}).forEach(([ck, val]) => {
@@ -678,8 +988,10 @@ function loadExistingToForm(slug) {
     const r = document.getElementById(`cvc_rng_${ck}`);
     if (r) r.value = val;
   });
+  STATE.currentKaynaklar = Array.isArray(k.kaynaklar) ? k.kaynaklar : null;
   recalcLiveScores();
   renderExpertOpinion(k.uzman_yorumu || null);
+  applySourceBadges(k.alan_kanitlari || {});
   showToast(`${k.ad} forma yüklendi.`);
 }
 
@@ -689,9 +1001,14 @@ function resetStudio() {
     if (el) el.value = "";
   });
   document.getElementById("st_trl").value = "TRL 7-8";
-  document.getElementById("st_atex").value = "Belirsiz";
+  document.getElementById("st_atex").value = "Teyit edilmedi";
+  document.getElementById("st_karar_durumu").value = "Aday";
   document.getElementById("scoutResultsBox").style.display = "none";
   document.getElementById("afterSaveHint").style.display = "none";
+  STATE.currentKaynaklar = null;
+  STATE.currentAlanKanitlari = {};
+  STATE.currentGaps = [];
+  applySourceBadges({});
   Object.keys(STATE.agirliklar).forEach((k) => {
     const r = document.getElementById(`poc_rng_${k}`);
     const g = document.getElementById(`poc_ger_${k}`);
@@ -753,6 +1070,9 @@ async function saveRadarRecord() {
     acik_sorular: document.getElementById("st_sorular").value,
     kirmizi_bayraklar,
     puanlar, puan_gerekceleri, cvc_puanlar,
+    kaynaklar: STATE.currentKaynaklar,
+    alan_kanitlari: STATE.currentAlanKanitlari,
+    karar_durumu: document.getElementById("st_karar_durumu").value,
     uzman_yorumu,
     guven: document.getElementById("st_guven").value,
     notlar: document.getElementById("st_notlar").value.trim(),
@@ -765,7 +1085,7 @@ async function saveRadarRecord() {
     showToast(`${res.kayit.ad} kaydedildi! PoC: ${res.kayit.skor}/100 | CVC: ${res.kayit.fincept.tupras_ventures.cvc_skor}/100`);
     document.getElementById("afterSaveHint").style.display = "block";
     renderExpertOpinion(res.kayit.uzman_yorumu || null);
-    const fresh = await apiGet("/api/state");
+    const fresh = await apiGet("/api/radar");
     STATE.radar = fresh.radar || {};
     populateSelectsAndChips();
   } catch (err) {
@@ -777,7 +1097,7 @@ async function saveRadarRecord() {
 
 (async function init() {
   try {
-    const data = await apiGet("/api/state");
+    const data = await apiGet("/api/radar");
     STATE.radar = data.radar || {};
     STATE.alanlar = data.alanlar || {};
     STATE.kriterler = data.kriterler || {};
@@ -788,12 +1108,23 @@ async function saveRadarRecord() {
 
     const params = new URLSearchParams(window.location.search);
     const loadSlug = params.get("load");
-    const sUrl = params.get("scout_url");
+    const havuzId = params.get("havuz");
+    const sUrl = params.get("scout_url") || params.get("url");
+    const sName = params.get("scout_name") || params.get("ad");
     if (loadSlug && STATE.radar[loadSlug]) {
       loadExistingToForm(loadSlug);
+    } else if (havuzId) {
+      const hRes = await apiGet(`/api/kesif/aday/${encodeURIComponent(havuzId)}`);
+      if (hRes && hRes.scout) {
+        document.getElementById("scoutUrlInput").value = hRes.scout.url || "";
+        document.getElementById("scoutNameInput").value = hRes.scout.ad || "";
+        renderScoutResults(hRes.scout);
+        prefillFromScout(hRes.scout);
+        showToast(`${hRes.scout.ad} aday havuzundan Stüdyo'ya yüklendi.`);
+      }
     } else if (sUrl) {
       document.getElementById("scoutUrlInput").value = sUrl;
-      if (params.get("scout_name")) document.getElementById("scoutNameInput").value = params.get("scout_name");
+      if (sName) document.getElementById("scoutNameInput").value = sName;
       if (params.get("scout_sel")) document.getElementById("scoutPastedInput").value = params.get("scout_sel");
       await runAutoScout();
     }

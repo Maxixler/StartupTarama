@@ -1,0 +1,246 @@
+{
+  "ad": "Taurob",
+  "web": "https://taurob.com",
+  "ulke": "Avusturya",
+  "kurulus_yili": "2010",
+  "calisan": "30-60",
+  "tip": "Startup / Scale-up",
+  "alan": "robotik-drone",
+  "alt_alan": "ATEX / IECEx Zone 1 Sertifikalı Paletli Otonom Rafineri Denetim Robotu",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Viyana merkezli Taurob, TotalEnergies ARGOS yarışmasını kazanarak geliştirdiği ATEX/IECEx Zone 1 sertifikalı paletli otonom yer robotu (Taurob Inspector) ile rafineri ve offshore tesislerde otonom gaz kaçağı, termal, akustik ve gösterge okuma devriyesi yapar.",
+  "tupras_use_case": [
+    "İzmit ve İzmir rafinerileri Zone 1 proses ünitelerinde gece/vardiya otonom operatör turu, akustik sızıntı ve termal anomali tespiti",
+    "ATEX sertifikalı otonom şarj istasyonu (docking station) ile insan müdahalesiz sürekli saha görevi",
+    "ANYbotics (bacaklı) ve ExRobotics (tekerlekli/paletli) ile doğrudan teknik/ticari kıyaslama adayı"
+  ],
+  "referanslar": [
+    {
+      "musteri": "TotalEnergies (ARGOS Challenge birincisi + Shetland & Kuzey Denizi saha dağıtımı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://totalenergies.com"
+    },
+    {
+      "musteri": "Equinor (Johan Sverdrup ve offshore otonom robot ortaklığı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.offshore-energy.biz"
+    },
+    {
+      "musteri": "OGCI / Net Zero Technology Centre (OGRIP ortak endüstri projesi)",
+      "tur": "pilot",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://taurob.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX / IECEx Zone 1 (II 2G Ex db eb ib pxb IIB+H2 T4 Gb) – hidrojen (H2) ortamı dahil tam sertifikalı",
+    "ip_sicaklik": "IP67, -20°C .. +60°C",
+    "haberlesme": "Endüstriyel Wi-Fi, Private 4G/LTE / 5G, çevrimdışı otonom görev tamamlama"
+  },
+  "mimari": {
+    "deployment": "On-prem / yerel kontrol odası sunucusu ve edge AI işleme",
+    "veri_lokasyonu": "Rafineri içi yerel sunucu (OT/SCADA ağı içinde izole çalışabilir)",
+    "entegrasyonlar": "ROS, REST API, OPC UA, SAP PM, OSIsoft PI, dijital ikiz platformları"
+  },
+  "fon": {
+    "toplam": "15M+ EUR (JIP + OGCI / TotalEnergies / Equinor kontrat ve yatırım desteği)",
+    "son_tur": "Stratejik Endüstriyel Ortaklık / Büyüme",
+    "yatirimcilar": [
+      "TotalEnergies",
+      "Equinor",
+      "Net Zero Technology Centre (NZTC)",
+      "FFG Austria"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Avusturya merkezli doğrudan Avrupa saha mühendisliği desteği; Türkiye yerel partneri teyit edilecek",
+  "fiyat_bilgisi": "Kısa dönemli saha demosu veya RaaS kiralama modeli görüşmede netleştirilecek (CAPEX yüksek, PoC kiralaması 25-35K EUR bandında müzakere edilmeli)",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafineri Zone 1 ünitelerinde otonom rutin devriye ve hidrojen/gaz kaçağı izleme ihtiyacına birebir uyumludur.",
+    "referans_kanit": "TotalEnergies ARGOS birinciliği ve Equinor ile gerçek saha kullanımları bağımsız kaynaklarla kanıtlıdır.",
+    "saha_uygunlugu": "ATEX/IECEx Zone 1 IIB+H2 sertifikası ve ATEX şarj istasyonu ile en üst düzey saha güvenliğine sahiptir.",
+    "veri_guvenligi": "On-prem kontrol sunucusu ile dış buluta veri çıkarmadan çalışabilir.",
+    "olgunluk": "TRL 9 ticari sistem; uzun süreli saha testlerinden geçmiştir.",
+    "sirket_sagligi": "TotalEnergies ve Equinor gibi devlerle uzun vadeli JIP kontratlarına sahiptir.",
+    "ticari_uygulanabilirlik": "Ağır Ex-proof robot ve batarya lojistiği/gümrüğü ile 30K EUR PoC tavanına sığması için kısa süreli RaaS/demo paketi şarttır."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Ağır Ex-proof bataryalı robotun Türkiye'ye geçici ithalatı (ATA Karnesi / UN 3480) ve PoC bütçe tavanı (30K EUR) aşım riski",
+      "kritik": false
+    },
+    {
+      "bayrak": "Türkiye içinde yerleşik bakım/servis ekibi bulunmuyor; arıza halinde Viyana'dan destek gerekiyor",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "ATEX Zone 1 (IIB+H2) sertifika numarasını ve otonom şarj istasyonunun Ex belgesini paylaşabilir misiniz?",
+    "Tüpraş rafinerisinde 4 haftalık saha PoC'si için tüm lojistik dahil 25.000–30.000 EUR aralığında kiralama modeliniz var mı?",
+    "Robotun topladığı görüntü ve LiDAR verileri %100 rafineri içi on-prem sunucuda saklanabiliyor mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://taurob.com",
+      "baslik": "Taurob Resmi Web Sitesi – Taurob Inspector ATEX Zone 1",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://totalenergies.com",
+      "baslik": "TotalEnergies ARGOS Challenge & OGRIP Otonom Robot Programı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.therobotreport.com",
+      "baslik": "The Robot Report – Taurob & Equinor Offshore/Refinery Robotics",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Autonomous ATEX Zone 1 inspection robot for oil & gas",
+      "kaynak_url": "https://taurob.com",
+      "alinti": "Taurob Inspector: ATEX Zone 1 autonomous inspection robot"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Viyana, Avusturya merkezli",
+      "kaynak_url": "https://taurob.com",
+      "alinti": "Headquartered in Vienna, Austria"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ATEX ve IECEx Zone 1 sertifikalı robot ve şarj istasyonu",
+      "kaynak_url": "https://taurob.com",
+      "alinti": "Certified for ATEX and IECEx Zone 1 hazardous areas"
+    },
+    "deployment": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Yerel kontrol odası ve SCADA/OPC UA entegrasyonu",
+      "kaynak_url": "https://taurob.com",
+      "alinti": "On-site control room and local SCADA integration"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "ANYbotics ve ExRobotics ile birlikte dünyadaki 3 gerçek Zone 1 otonom yer robotundan biri.",
+  "skor": 91.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "TotalEnergies",
+        "Equinor"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "TotalEnergies (ARGOS Challenge birincisi + Shetland & Kuzey Denizi saha dağıtımı) (ticari)",
+        "Equinor (Johan Sverdrup ve offshore otonom robot ortaklığı) (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (15K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 87.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "İdeal CVC Aşaması (15M+ EUR (JIP + OGCI / TotalEnergies / Equinor kontrat ve yatırım desteği) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (TotalEnergies, Equinor).",
+      "moat_not": "Çok yüksek giriş bariyeri (ATEX/IECEx Zone 1 sertifikası + donanım/yazılım RaaS tekrarlayan gelir modeli).",
+      "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Taurob, PoC teknik puanında 91.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Flyability (Beklemede), Alerion (Teknik görüş bekleniyor), Kewazo (Teknik görüşme – ATEX yok) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Şirket sağlığı & vaat (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Bakım & Muayene (NDT) Mühendisliği",
+      "Proses Emniyeti / İSG (ATEX)",
+      "Rafineri İşletme",
+      "BT / OT Ağ Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "Flyability (Beklemede)",
+      "Alerion (Teknik görüş bekleniyor)",
+      "Kewazo (Teknik görüşme – ATEX yok)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Bakım & Muayene (NDT) Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 87.0/100 (👀 Stratejik İzleme / Follow-on Adayı). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:14",
+      "skor": 91.0,
+      "cvc_skor": 87.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 91.0/100 (Öncelikli) | CVC 87.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}

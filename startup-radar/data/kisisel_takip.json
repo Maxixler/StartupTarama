@@ -4,7 +4,8 @@
     "ice_aktarim_tarihi": "2026-11-14T00:18:44",
     "aksiyon_sayisi": 60,
     "poc_sozlesme_sayisi": 22,
-    "degisiklik_sayisi": 247
+    "degisiklik_sayisi": 261,
+    "son_guncelleme": "2026-11-14T16:40:24"
   },
   "aksiyonlar": [
     {
@@ -1137,6 +1138,132 @@
     }
   ],
   "degisiklik_gunlugu": [
+    {
+      "id": "log-20261114164024",
+      "sirket": "QLM Technology",
+      "degisiklik": "Radar Güncellendi",
+      "onceki_ozet": "Önceki PoC: 82.0",
+      "guncel_ozet": "PoC Skor: 82.0/100 (Öncelikli) | CVC: 95.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://qlmtec.com"
+    },
+    {
+      "id": "log-20261114164014",
+      "sirket": "Percepto",
+      "degisiklik": "Radar Güncellendi",
+      "onceki_ozet": "Önceki PoC: 75.0",
+      "guncel_ozet": "PoC Skor: 72.0/100 (İzle) | CVC: 69.0/100 | Durum: İnceleniyor",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://percepto.co"
+    },
+    {
+      "id": "log-20261114164006",
+      "sirket": "Voliro",
+      "degisiklik": "Radar Güncellendi",
+      "onceki_ozet": "Önceki PoC: 85.0",
+      "guncel_ozet": "PoC Skor: 82.0/100 (Öncelikli) | CVC: 91.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://voliro.com"
+    },
+    {
+      "id": "log-20261114163810",
+      "sirket": "QLM Technology",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 82.0/100 (Öncelikli) | CVC: 95.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://qlmtech.com"
+    },
+    {
+      "id": "log-20261114163807",
+      "sirket": "Percepto",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 75.0/100 (Kısa liste) | CVC: 69.0/100 | Durum: İnceleniyor",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://percepto.co"
+    },
+    {
+      "id": "log-20261114163806",
+      "sirket": "Seeq",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 95.0/100 (Öncelikli) | CVC: 77.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://www.seeq.com"
+    },
+    {
+      "id": "log-20261114163758",
+      "sirket": "Cenosco",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 95.0/100 (Öncelikli) | CVC: 79.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://cenosco.com"
+    },
+    {
+      "id": "log-20261114163755",
+      "sirket": "Sensorlink",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 94.0/100 (Öncelikli) | CVC: 83.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://sensorlink.no"
+    },
+    {
+      "id": "log-20261114163745",
+      "sirket": "Sensia Solutions",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 92.0/100 (Öncelikli) | CVC: 84.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://www.sensia-solutions.com"
+    },
+    {
+      "id": "log-20261114163743",
+      "sirket": "Sorama",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 89.0/100 (Öncelikli) | CVC: 76.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://www.sorama.eu"
+    },
+    {
+      "id": "log-20261114163734",
+      "sirket": "Distran",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 98.0/100 (Öncelikli) | CVC: 71.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://distran.swiss"
+    },
+    {
+      "id": "log-20261114163732",
+      "sirket": "Voliro",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 85.0/100 (Öncelikli) | CVC: 91.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://voliro.com"
+    },
+    {
+      "id": "log-20261114163723",
+      "sirket": "Taurob",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 91.0/100 (Öncelikli) | CVC: 87.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://taurob.com"
+    },
+    {
+      "id": "log-20261114163714",
+      "sirket": "Inductosense",
+      "degisiklik": "Radara Eklendi",
+      "onceki_ozet": "Yeni tarama",
+      "guncel_ozet": "PoC Skor: 95.0/100 (Öncelikli) | CVC: 95.0/100 | Durum: Kısa Liste",
+      "tarih": "2026-11-14",
+      "kanit_url": "https://www.inductosense.com"
+    },
     {
       "id": "log-247",
       "satir_no": 250,

@@ -1,0 +1,236 @@
+{
+  "ad": "Sensorlink",
+  "web": "https://sensorlink.no",
+  "ulke": "Norveç",
+  "kurulus_yili": "2010",
+  "calisan": "25-50",
+  "tip": "Startup / Scale-up",
+  "alan": "ndt-muayene",
+  "alt_alan": "Yüksek Sıcaklık (550°C) & ATEX Kelepçeli Ultrasonik Korozyon/Erozyon İzleme (PipeMonit / Swarm)",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Norveç Trondheim merkezli Sensorlink, boru hatlarına kaynak veya delme gerektirmeden kelepçelenen (non-intrusive), ATEX sertifikalı ve 550°C'ye kadar yüksek sıcaklıklarda sürekli duvar kalınlığı, iç korozyon ve erozyon takibi yapan PipeMonit® ve Swarm® ultrasonik sensör sistemlerini geliştirir.",
+  "tupras_use_case": [
+    "Ham petrol (Crude), vakum, FCC ve hidrokraker ünitelerinde 300°C–550°C arası yüksek sıcaklıklı boru dirseklerinde sürekli et kalınlığı ve naftenik asit/sülfidasyon korozyonu takibi",
+    "Tüpraş'ın karbon yakalama (CCUS) ve CO2 taşıma projelerinde ıslak CO2 asit korozyonu izleme (Northern Lights referansı)",
+    "Eddyfi smartPIMS ve Emerson Permasense sistemlerine yüksek sıcaklık dayanımlı Norveç alternatifi"
+  ],
+  "referanslar": [
+    {
+      "musteri": "Equinor, Shell & TotalEnergies (Northern Lights CO2 projesi ATEX PipeMonit/Swarm kontratı)",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://sensorlink.no"
+    },
+    {
+      "musteri": "Equinor / Aker BP Kuzey Denizi platform ve boru hattı izleme",
+      "tur": "ticari",
+      "sektor": "petrol-gaz",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.offshore-mag.com"
+    }
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX / IECEx Zone 1 / Zone 2 onaylı PipeMonit® ve Swarm® saha sensör üniteleri",
+    "ip_sicaklik": "IP66/67, boru yüzey sıcaklığı -40°C .. +550°C",
+    "haberlesme": "WirelessHART, Kablolu Modbus/HART veya yerel veri kaydedici (datalogger)"
+  },
+  "mimari": {
+    "deployment": "On-prem / Yerel WirelessHART ağ geçidi ve kontrol odası sunucusu",
+    "veri_lokasyonu": "Müşteri rafineri ağı (On-prem DCS / Historian)",
+    "entegrasyonlar": "WirelessHART, Modbus, OPC UA, OSIsoft PI / PHD historian"
+  },
+  "fon": {
+    "toplam": "8M+ USD",
+    "son_tur": "Stratejik Endüstriyel Büyüme (Norveç Enerji Ekosistemi)",
+    "yatirimcilar": [
+      "Investinor",
+      "Innovation Norway",
+      "Equinor Technology R&D"
+    ]
+  },
+  "trl": "TRL 9",
+  "tr_partner": "Küresel enerji servis partnerleri (IEV Group vb.) ile çalışıyor; Türkiye yerel partneri teyit edilecek",
+  "fiyat_bilgisi": "Kritik 1-2 yüksek sıcaklık dirseği için başlangıç PipeMonit/Swarm PoC paketi 20.000–30.000 EUR bandında değerlendirilebilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "550°C'ye kadar yüksek sıcaklıktaki rafineri hatlarında sürekli ultrasonik et kalınlığı ölçebilmesi ağır rafinaj üniteleri için kritik bir yetenektir.",
+    "referans_kanit": "Equinor, Shell ve TotalEnergies ortaklığı olan Northern Lights projesine seçilmiş olması güçlü Tier-1 kanıttır.",
+    "saha_uygunlugu": "ATEX Zone 1/2 ve WirelessHART desteği Tüpraş BT ve Enstrüman standartlarıyla tam uyumludur.",
+    "veri_guvenligi": "Veriler doğrudan yerel WirelessHART gateway ve on-prem historian'a akar; dış bulut zorunluluğu yoktur.",
+    "olgunluk": "TRL 9 seviyesinde, Kuzey Denizi'nin en zorlu koşullarında kanıtlanmış sistem.",
+    "sirket_sagligi": "Norveç devlet fonu (Investinor) ve enerji majörleriyle istikrarlı büyüme.",
+    "ticari_uygulanabilirlik": "Yüksek sıcaklık waveguide donanımının birim maliyeti ve Norveç'ten ithalat süresi PoC başında netleştirilmelidir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "550°C yüksek sıcaklık sensör montajında boru çapına özel kelepçe/waveguide üretimi teslim süresini (lead time) uzatabilir",
+      "kritik": false
+    },
+    {
+      "bayrak": "Türkiye'de yerleşik saha montaj partneri bulunmuyor; uzaktan süpervizyon veya Avrupa mühendis ziyareti gerekir",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "350°C–500°C sıcaklıktaki vakum/ham petrol boru dirsekleri için Swarm/PipeMonit sensörlerinin montajı ünite çalışırken (canlı) yapılabiliyor mu?",
+    "Mevcut Emerson WirelessHART gateway altyapımıza doğrudan bağlanabiliyor musunuz?",
+    "5 ölçüm noktalı bir rafineri PoC paketinin toplam donanım + lisans maliyeti 30.000 EUR tavanının altında kalıyor mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://sensorlink.no",
+      "baslik": "Sensorlink Resmi Web Sitesi – PipeMonit & Swarm Ultrasonic Monitoring",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://www.offshore-mag.com",
+      "baslik": "Offshore Magazine – Sensorlink Ultrasonic Corrosion Monitoring",
+      "tier": 2,
+      "tarih": "2026-11-14"
+    },
+    {
+      "url": "https://rdap.org/domain/sensorlink.no",
+      "baslik": "sensorlink.no Alan Adı Kaydı",
+      "tier": 1,
+      "tarih": "2026-11-14"
+    }
+  ],
+  "alan_kanitlari": {
+    "alan": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Non-intrusive ultrasonic corrosion & erosion monitoring up to 550°C",
+      "kaynak_url": "https://sensorlink.no",
+      "alinti": "PipeMonit and Swarm non-intrusive ultrasonic wall thickness monitoring"
+    },
+    "ulke": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "Trondheim, Norveç",
+      "kaynak_url": "https://sensorlink.no",
+      "alinti": "Headquartered in Trondheim, Norway"
+    },
+    "atex_iecex": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "ATEX onaylı PipeMonit / Swarm",
+      "kaynak_url": "https://sensorlink.no",
+      "alinti": "ATEX-approved ultrasonic monitoring systems"
+    },
+    "deployment": {
+      "tur": "site",
+      "etiket": "🔗 Siteden",
+      "kanit": "WirelessHART / yerel kontrol sistemi entegrasyonu",
+      "kaynak_url": "https://sensorlink.no",
+      "alinti": "Direct integration via WirelessHART and local control systems"
+    }
+  },
+  "guven": "Yüksek",
+  "tarama_tarihi": "2026-11-14",
+  "notlar": "Yüksek sıcaklık (550°C) UT izlemede Inductosense'in ulaşamadığı çok sıcak fırın/kolon çıkış hatlarını tamamlar.",
+  "skor": 94.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-11-14",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Equinor Technology R&D"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Equinor, Shell & TotalEnergies (Northern Lights CO2 projesi ATEX PipeMonit/Swarm kontratı) (ticari)",
+        "Equinor / Aker BP Kuzey Denizi platform ve boru hattı izleme (ticari)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 83.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 4,
+        "teknolojik_hendek_moat": 5,
+        "cikis_exit_potansiyeli": 4
+      },
+      "stage_not": "İdeal CVC Aşaması (8M+ USD – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Equinor Technology R&D).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Baker Hughes (Waygate), Eddyfi, Hexagon, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Sensorlink, PoC teknik puanında 94.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Eddyfi (Deneme paketi önerildi), Mistras (Geri bildirim bekleniyor), UT Radar (Bilgi/bütçe talebi) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Yüksek (4/4 alan kanıtlı)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Şirket sağlığı & vaat (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Muayene (NDT) & Korozyon Mühendisliği",
+      "Güvenilirlik & Bakım Planlama",
+      "Proses Emniyeti (ATEX)"
+    ],
+    "benzer_portfoy": [
+      "Eddyfi (Deneme paketi önerildi)",
+      "Mistras (Geri bildirim bekleniyor)",
+      "UT Radar (Bilgi/bütçe talebi)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Muayene (NDT) & Korozyon Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "KoçDiligence ön-skoru (60/100) düşük veya belirsizse ortaklık/kurumsal belgeler erkenden talep edilmeli; olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 83.0/100 (👀 Stratejik İzleme / Follow-on Adayı). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "gecmis": [
+    {
+      "tarih": "2026-11-14T16:37:45",
+      "skor": 94.0,
+      "cvc_skor": 83.0,
+      "oneri": "Öncelikli",
+      "karar_durumu": "Kısa Liste",
+      "ozet": "PoC 94.0/100 (Öncelikli) | CVC 83.0/100 | Durum: Kısa Liste"
+    }
+  ]
+}
