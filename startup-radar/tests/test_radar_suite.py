@@ -21,6 +21,7 @@ SCRIPTS_DIR = KOK / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import atlas_intel  # noqa: E402
 import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
 import radar  # noqa: E402
@@ -198,6 +199,87 @@ class RadarSecurityAndCoreTests(unittest.TestCase):
         adaylar_ges = kesif._katalogdan_eslestir(analiz_ges, ham_ges, radar)
         ges_adlari = [a["ad"] for a in adaylar_ges]
         self.assertIn("Raptor Maps", ges_adlari)
+
+    def test_atlas_import_profile_filtering_and_standalone_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_json = atlas_intel.ATLAS_DATA_JSON
+            try:
+                atlas_intel.ATLAS_DATA_JSON = Path(tmp) / "atlas_data.json"
+                imported = atlas_intel.import_from_atls_html()
+                self.assertEqual(len(imported["themes"]), 5)
+                self.assertEqual(len(imported["benchmarks"]), 6)
+                self.assertEqual(len(imported["regulations"]), 8)
+                self.assertGreaterEqual(len(imported["news"]), 696)
+                self.assertEqual(len(imported["companies"]), 165)
+                self.assertEqual(len(imported["rounds"]), 196)
+
+                team_view = atlas_intel.get_atlas_view("team")
+                pub_view = atlas_intel.get_atlas_view("public")
+                self.assertTrue(team_view["profile"]["licensed"])
+                self.assertFalse(pub_view["profile"]["licensed"])
+                self.assertEqual(len(team_view["companies"]), 165)
+                self.assertEqual(len(pub_view["companies"]), 22)
+                self.assertEqual(len(pub_view["rounds"]), 25)
+                self.assertTrue(all(not c.get("licensed") for c in pub_view["companies"]))
+                self.assertTrue(all(not r.get("licensed") for r in pub_view["rounds"]))
+
+                pub_html = atlas_intel.export_standalone_html("public")
+                self.assertIn("default-src 'none'", pub_html)
+                self.assertIn('"licensed": false', pub_html)
+                # 'Antora' has url=None and licensed=True in team data; must NOT leak into public export
+                self.assertNotIn('"company": "Antora"', pub_html)
+            finally:
+                atlas_intel.ATLAS_DATA_JSON = orig_json
+
+    def test_atlas_signal_and_theme_classifier(self):
+        self.assertEqual(atlas_intel.classify_theme("Green hydrogen PEM electrolyzer raises $25M Series A"), "hydrogen")
+        self.assertEqual(atlas_intel.classify_theme("Direct air capture CO2 mineralization CCUS plant opens"), "ccus")
+        self.assertEqual(atlas_intel.classify_theme("Sustainable aviation fuel AtJ SAF refinery offtake deal"), "low_carbon_fuels")
+        self.assertEqual(atlas_intel.classify_theme("Thermal energy storage heat battery for industrial steam"), "storage_heat")
+        self.assertEqual(atlas_intel.classify_theme("Membrane separation reduces industrial distillation energy"), "industrial_efficiency")
+
+        self.assertEqual(atlas_intel.classify_signal_type("Startup raises $18M in Series B funding"), "funding")
+        self.assertEqual(atlas_intel.classify_signal_type("EU CBAM regulation phased in with new threshold"), "regulatory_signal")
+        self.assertEqual(atlas_intel.classify_signal_type("New pilot demonstration unit at refinery"), "pilot")
+        self.assertEqual(atlas_intel.classify_signal_type("Academic study on catalysis", is_academic=True), "publication")
+
+    def test_kesif_decarbonization_context_and_atlas_catalog_match(self):
+        ham = "Tüpraş için yeşil hidrojen elektrolizör ve karbon yakalama teknolojisi"
+        analiz = kesif.baglamdan_sorgu_uret(ham)
+        self.assertGreaterEqual(len(analiz["maskelenen_ic_terimler"]), 1)
+        for q in analiz["dis_sorgular"]:
+            self.assertNotIn("tüpraş", q.lower())
+            self.assertNotIn("tupras", q.lower())
+        self.assertIn(analiz["kategori_kodu"], ("hidrojen_elektroliz", "ccus_karbon_yakalama"))
+
+        adaylar = kesif._katalogdan_eslestir(analiz, ham, radar)
+        adlar = [a["ad"] for a in adaylar]
+        self.assertTrue(any(x in adlar for x in ("H2SITE", "Stargate Hydrogen", "NewHydrogen")))
+
+    def test_atlas_pubdate_clamps_future_and_noise_filter(self):
+        import datetime as dt
+
+        today_s = dt.date.today().isoformat()
+        self.assertLessEqual(atlas_intel._parse_pubdate("2027-09-30"), today_s)
+        self.assertLessEqual(atlas_intel._parse_pubdate("2099-01-01"), today_s)
+        self.assertEqual(atlas_intel._parse_pubdate("2026-11-10"), min("2026-11-10", today_s))
+
+        self.assertIsNotNone(atlas_intel._NOISE_EXCLUDE_RE.search("Hyundai IONIQ 3 named European Car of the Year"))
+        self.assertIsNotNone(atlas_intel._NOISE_EXCLUDE_RE.search("New BYD Dolphin electric car SUV review"))
+        self.assertIsNone(atlas_intel._NOISE_EXCLUDE_RE.search("Green hydrogen PEM electrolyzer raises $30M Series B"))
+        self.assertEqual(atlas_intel.classify_theme("Grid-scale BESS 200 MWh storage project reaches financial close"), "storage_heat")
+        self.assertEqual(atlas_intel.classify_theme("Refinery post-combustion flue gas amine CCUS capture unit"), "ccus")
+
+    def test_web_app_radar_csv_uret_selected_slugs(self):
+        db = radar.db_yukle().get("kayitlar", {})
+        self.assertGreaterEqual(len(db), 2)
+        all_csv = web_app.radar_csv_uret(db)
+        self.assertTrue(all_csv.startswith(b"\xef\xbb\xbf"))
+        sel_csv = web_app.radar_csv_uret(db, ["distran", "claroty"])
+        lines = [ln for ln in sel_csv.decode("utf-8-sig").splitlines() if ln.strip()]
+        self.assertEqual(len(lines), 3)
+        self.assertIn("Distran", lines[1] + lines[2])
+        self.assertIn("Claroty", lines[1] + lines[2])
 
 
 if __name__ == "__main__":

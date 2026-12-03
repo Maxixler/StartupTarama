@@ -32,9 +32,235 @@
       "ad": "OT / SCADA Siber Güvenlik",
       "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri ve anomali tespiti",
       "aktif": false
+    },
+    {
+      "kod": "hidrojen_elektroliz",
+      "ad": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+      "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak taşıma girişimleri",
+      "aktif": true
+    },
+    {
+      "kod": "ccus_karbon_yakalama",
+      "ad": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
+      "baglam": "Endüstriyel baca gazı karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
+      "aktif": true
+    },
+    {
+      "kod": "saf_dusuk_karbon_yakit",
+      "ad": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+      "baglam": "Sürdürülebilir havacılık yakıtı SAF, AtJ, HEFA ve e-metanol üretim teknolojileri",
+      "aktif": true
+    },
+    {
+      "kod": "enerji_depolama_isi",
+      "ad": "Termal Enerji Depolama & Endüstriyel Isı",
+      "baglam": "Endüstriyel yüksek sıcaklık termal enerji depolama, ısı bataryası ve LDES çözümleri",
+      "aktif": true
     }
   ],
-  "son_calisma": "",
-  "sonraki_calisma": "2026-11-16T18:43:04",
-  "gecmis_calismalar": []
+  "son_calisma": "2026-12-03T18:11:17",
+  "sonraki_calisma": "2026-12-04T18:11:17",
+  "gecmis_calismalar": [
+    {
+      "tarih": "2026-12-03T18:11:17",
+      "taranan_profil_sayisi": 8,
+      "bulunan_aday_sayisi": 174,
+      "havuza_eklenen_yeni": [
+        "ionixadvancedtechnologies.co.uk",
+        "tribosonics.com",
+        "dolphitech.com",
+        "guided-ultrasonics.com",
+        "sonomatic.com",
+        "invertrobotics.com",
+        "flyability.com",
+        "distran.ch",
+        "raptormaps.com",
+        "abovesurveying.com",
+        "sitemark.com",
+        "zeitview.com",
+        "nozominetworks.com",
+        "sensiasolutions.com",
+        "qlmtech.com",
+        "talcyon.com",
+        "greenzoenergyindia.com",
+        "h2site.eu",
+        "stargatehydrogen.com",
+        "fusion-fuel.eu",
+        "huadehydrogen.com",
+        "dynelectro.dk",
+        "hygenco.in",
+        "caravel.bio",
+        "unisieve.com",
+        "m2x.energy",
+        "cotierra.com",
+        "reduciner.com",
+        "vaulteddeep.com",
+        "jeevantech.io",
+        "curaclimate.com",
+        "methaplanet.com",
+        "greenjoules.in",
+        "cvegroup.com"
+      ],
+      "canli_haber_ipucu": 109,
+      "atlas_yeni_haber": 0,
+      "detaylar": [
+        {
+          "profil": "UT Ölçüm Probu & Korozyon Sensörleri",
+          "aday_sayisi": 13,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "GES (Güneş) & Rüzgar Otonom Muayene",
+          "aday_sayisi": 11,
+          "yeni_havuz": 5,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+          "aday_sayisi": 12,
+          "yeni_havuz": 3,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+          "aday_sayisi": 19,
+          "yeni_havuz": 0,
+          "canli_ipucu": 11
+        },
+        {
+          "profil": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 7,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+          "aday_sayisi": 22,
+          "yeni_havuz": 3,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Termal Enerji Depolama & Endüstriyel Isı",
+          "aday_sayisi": 27,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        }
+      ]
+    },
+    {
+      "tarih": "2026-12-03T18:10:03",
+      "taranan_profil_sayisi": 8,
+      "bulunan_aday_sayisi": 174,
+      "havuza_eklenen_yeni": [
+        "ionixadvancedtechnologies.co.uk",
+        "tribosonics.com",
+        "dolphitech.com",
+        "guided-ultrasonics.com",
+        "sonomatic.com",
+        "invertrobotics.com",
+        "flyability.com",
+        "distran.ch",
+        "raptormaps.com",
+        "abovesurveying.com",
+        "sitemark.com",
+        "zeitview.com",
+        "nozominetworks.com",
+        "sensiasolutions.com",
+        "qlmtech.com",
+        "talcyon.com",
+        "greenzoenergyindia.com",
+        "h2site.eu",
+        "stargatehydrogen.com",
+        "hvrenergy.com",
+        "fusion-fuel.eu",
+        "huadehydrogen.com",
+        "dynelectro.dk",
+        "hygenco.in",
+        "caravel.bio",
+        "unisieve.com",
+        "m2x.energy",
+        "cotierra.com",
+        "reduciner.com",
+        "vaulteddeep.com",
+        "jeevantech.io",
+        "curaclimate.com",
+        "methaplanet.com",
+        "greenjoules.in",
+        "cvegroup.com",
+        "biofuelcircle.com",
+        "novillarng.com",
+        "gpsrenewables.com",
+        "amphiform.com",
+        "spiralhydrogen.com",
+        "epyr.co",
+        "certainenergy.co.uk",
+        "hydrostor.ca",
+        "antora.com",
+        "sne.tech",
+        "xlbatteries.com",
+        "nocenergy.com",
+        "mgathermal.com"
+      ],
+      "canli_haber_ipucu": 109,
+      "atlas_yeni_haber": 0,
+      "detaylar": [
+        {
+          "profil": "UT Ölçüm Probu & Korozyon Sensörleri",
+          "aday_sayisi": 13,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "GES (Güneş) & Rüzgar Otonom Muayene",
+          "aday_sayisi": 11,
+          "yeni_havuz": 5,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+          "aday_sayisi": 12,
+          "yeni_havuz": 3,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+          "aday_sayisi": 19,
+          "yeni_havuz": 0,
+          "canli_ipucu": 11
+        },
+        {
+          "profil": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+          "aday_sayisi": 22,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Termal Enerji Depolama & Endüstriyel Isı",
+          "aday_sayisi": 27,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        }
+      ]
+    }
+  ],
+  "atlas_yenile": true
 }

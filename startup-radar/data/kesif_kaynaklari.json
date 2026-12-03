@@ -11,6 +11,82 @@
     {
       "ad": "SecurityWeek",
       "url": "https://www.securityweek.com/feed/"
+    },
+    {
+      "ad": "Canary Media",
+      "url": "https://www.canarymedia.com/rss.rss"
+    },
+    {
+      "ad": "CleanTechnica",
+      "url": "https://cleantechnica.com/feed/"
+    },
+    {
+      "ad": "Power Magazine",
+      "url": "https://www.powermag.com/feed/"
+    },
+    {
+      "ad": "Bioenergy International",
+      "url": "https://bioenergyinternational.com/feed/"
+    },
+    {
+      "ad": "TechCrunch Climate",
+      "url": "https://techcrunch.com/category/climate/feed/"
+    },
+    {
+      "ad": "Energy Storage News",
+      "url": "https://www.energy-storage.news/feed/"
+    },
+    {
+      "ad": "pv magazine",
+      "url": "https://www.pv-magazine.com/feed/"
+    },
+    {
+      "ad": "Utility Dive",
+      "url": "https://www.utilitydive.com/feeds/news/"
+    },
+    {
+      "ad": "ESG Today",
+      "url": "https://www.esgtoday.com/feed/"
+    },
+    {
+      "ad": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/feed/"
+    },
+    {
+      "ad": "Chemical Engineering Online",
+      "url": "https://www.chemengonline.com/feed/"
+    },
+    {
+      "ad": "Hydrogen Central",
+      "url": "https://hydrogen-central.com/feed/"
+    },
+    {
+      "ad": "Offshore Energy",
+      "url": "https://www.offshore-energy.biz/feed/"
+    },
+    {
+      "ad": "Sifted Climate Tech",
+      "url": "https://sifted.eu/feed"
+    },
+    {
+      "ad": "Latitude Media",
+      "url": "https://www.latitudemedia.com/feed/"
+    },
+    {
+      "ad": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/feed/"
+    },
+    {
+      "ad": "Hydrogen Europe",
+      "url": "https://hydrogeneurope.eu/feed/"
+    },
+    {
+      "ad": "SAF Investor",
+      "url": "https://www.safinvestor.com/feed/"
+    },
+    {
+      "ad": "gasworld",
+      "url": "https://www.gasworld.com/feed/"
     }
   ],
   "anahtar_kelimeler": [
@@ -33,6 +109,20 @@
     "digital twin",
     "edge ai",
     "industrial ai",
-    "autonomous robot"
+    "autonomous robot",
+    "ultrasonic thickness",
+    "solar inspection",
+    "photovoltaic",
+    "hydrogen",
+    "electrolyzer",
+    "ccus",
+    "carbon capture",
+    "saf",
+    "e-fuel",
+    "thermal storage",
+    "cbam",
+    "rfnbo",
+    "membrane",
+    "decarbonization"
   ]
 }

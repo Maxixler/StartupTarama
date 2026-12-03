@@ -33,6 +33,11 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+try:
+    import atlas_intel
+except Exception:  # pragma: no cover
+    atlas_intel = None  # type: ignore
+
 KOK = Path(__file__).resolve().parent.parent
 DATA = KOK / "data"
 HAVUZ_JSON = DATA / "aday_havuzu.json"
@@ -82,6 +87,25 @@ VARSAYILAN_KAYNAKLAR = {
         {"ad": "The Robot Report", "url": "https://www.therobotreport.com/feed/"},
         {"ad": "TechCrunch Startups", "url": "https://techcrunch.com/category/startups/feed/"},
         {"ad": "SecurityWeek", "url": "https://www.securityweek.com/feed/"},
+        {"ad": "Canary Media", "url": "https://www.canarymedia.com/rss.rss"},
+        {"ad": "CleanTechnica", "url": "https://cleantechnica.com/feed/"},
+        {"ad": "Power Magazine", "url": "https://www.powermag.com/feed/"},
+        {"ad": "Bioenergy International", "url": "https://bioenergyinternational.com/feed/"},
+        {"ad": "TechCrunch Climate", "url": "https://techcrunch.com/category/climate/feed/"},
+        {"ad": "Energy Storage News", "url": "https://www.energy-storage.news/feed/"},
+        {"ad": "pv magazine", "url": "https://www.pv-magazine.com/feed/"},
+        {"ad": "Utility Dive", "url": "https://www.utilitydive.com/feeds/news/"},
+        {"ad": "ESG Today", "url": "https://www.esgtoday.com/feed/"},
+        {"ad": "Fuel Cells Works", "url": "https://fuelcellsworks.com/feed/"},
+        {"ad": "Chemical Engineering Online", "url": "https://www.chemengonline.com/feed/"},
+        {"ad": "Hydrogen Central", "url": "https://hydrogen-central.com/feed/"},
+        {"ad": "Offshore Energy", "url": "https://www.offshore-energy.biz/feed/"},
+        {"ad": "Sifted Climate Tech", "url": "https://sifted.eu/feed"},
+        {"ad": "Latitude Media", "url": "https://www.latitudemedia.com/feed/"},
+        {"ad": "Carbon Brief", "url": "https://www.carbonbrief.org/feed/"},
+        {"ad": "Hydrogen Europe", "url": "https://hydrogeneurope.eu/feed/"},
+        {"ad": "SAF Investor", "url": "https://www.safinvestor.com/feed/"},
+        {"ad": "gasworld", "url": "https://www.gasworld.com/feed/"},
     ],
     "anahtar_kelimeler": [
         "refinery", "petrochemical", "oil and gas", "atex", "hazardous", "inspection robot",
@@ -89,6 +113,8 @@ VARSAYILAN_KAYNAKLAR = {
         "predictive maintenance", "industrial iot", "wireless sensor", "ndt", "corrosion",
         "leak detection", "digital twin", "edge ai", "industrial ai", "autonomous robot",
         "ultrasonic thickness", "solar inspection", "photovoltaic",
+        "hydrogen", "electrolyzer", "ccus", "carbon capture", "saf", "e-fuel",
+        "thermal storage", "cbam", "rfnbo", "membrane", "decarbonization",
     ],
 }
 
@@ -103,7 +129,7 @@ BAGLAM_KURAL_SETI = [
             "ndt", "tahribatsız", "tahribatsiz", "korozyon", "corrosion", "emat", "paut", "phased array",
             "waveguide", "boru et", "wall loss", "erosion", "erozyon", "cui", "izolasyon altı",
         ],
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "sorgular": [
             "ultrasonic thickness sensor wireless probe corrosion monitoring startup",
             "non-destructive testing ultrasonic probe high temperature pipeline inspection",
@@ -118,7 +144,7 @@ BAGLAM_KURAL_SETI = [
             "hotspot", "termal drone", "inverter", "santral", "res", "rüzgar", "ruzgar", "wind turbine",
             "kanat", "blade", "el görüntüleme", "electroluminescence",
         ],
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "sorgular": [
             "solar PV inspection thermal drone anomaly detection startup",
             "photovoltaic plant electroluminescence hotspot AI software",
@@ -133,7 +159,7 @@ BAGLAM_KURAL_SETI = [
             "buhar", "steam", "kondenstop", "akustik", "acoustic", "ogi", "termal kamera", "tdlas", "lidar",
             "emisyon", "emission", "ldar", "flanş", "flans", "vana",
         ],
-        "alan": "akilli-sensorler",
+        "alan": "iiot-sensor",
         "sorgular": [
             "optical gas imaging acoustic leak detection camera industrial startup",
             "methane VOC fugitive emissions TDLAS LiDAR sensor refinery",
@@ -148,7 +174,7 @@ BAGLAM_KURAL_SETI = [
             "tank", "kazan", "baca", "flare", "kapalı alan", "confined space", "iskele", "scaffolding",
             "tırmanan", "climbing", "manyetik", "magnetic", "devriye", "manometre", "atex",
         ],
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "sorgular": [
             "ATEX Zone 1 inspection robot quadruped magnetic crawler startup",
             "confined space tank inspection drone ultrasonic payload",
@@ -163,7 +189,7 @@ BAGLAM_KURAL_SETI = [
             "fouling", "tıkanıklık", "tikaniklik", "kireçlenme", "boru içi", "in-line", "pig", "pigging",
             "demet", "bundle", "iris", "eddy current", "girdap akımı",
         ],
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "sorgular": [
             "heat exchanger tube inspection fouling monitoring startup",
             "furnace tube internal crawler ultrasonic pigging inspection",
@@ -177,7 +203,7 @@ BAGLAM_KURAL_SETI = [
             "siber", "cyber", "ot", "ics", "scada", "dcs", "plc", "modbus", "opc", "purdue",
             "güvenlik duvarı", "firewall", "anomali", "zero trust", "uzaktan erişim", "iec 62443", "nis2",
         ],
-        "alan": "ot-siber-guvenlik",
+        "alan": "ot-siber",
         "sorgular": [
             "OT cybersecurity ICS SCADA passive asset discovery startup",
             "industrial network anomaly detection IEC 62443 on-premise",
@@ -192,12 +218,82 @@ BAGLAM_KURAL_SETI = [
             "pompa", "pump", "kompresör", "compressor", "türbin", "rulman", "bearing",
             "dijital ikiz", "digital twin", "anomali", " zaman serisi", "time series", "historian", "rbi",
         ],
-        "alan": "kestirimci-bakim",
+        "alan": "endustriyel-ai",
         "sorgular": [
             "industrial predictive maintenance rotating equipment vibration AI startup",
             "process industry digital twin time series analytics on-premise",
         ],
         "saha_ipucu": "Mevcut OSIsoft PI / Honeywell / SAP PM altyapısıyla OPC-UA veya REST üzerinden konuşabilen, yanlış alarm oranı düşük fizik-destekli (hybrid AI) modeller tercih edilir.",
+    },
+    {
+        "kod": "hidrojen_elektroliz",
+        "baslik": "Hidrojen Ekonomisi, Elektrolizör (PEM/AEM/SOEC) & Amonyak/H₂ Taşıma",
+        "tetikleyiciler": [
+            "hidrojen", "hydrogen", "h2", "elektroliz", "electrolyzer", "electrolysis",
+            "pem", "aem", "soec", "yeşil hidrojen", "green hydrogen", "amonyak", "ammonia", "rfnbo",
+        ],
+        "alan": "enerji-dekarb",
+        "sorgular": [
+            "green hydrogen electrolyzer PEM AEM SOEC startup",
+            "industrial clean hydrogen production ammonia cracking technology",
+        ],
+        "saha_ipucu": "AB RFNBO (≤3,38 kgCO₂e/kg H₂) saatlik yenilenebilir eşleşme kriteri, elektrolizör spesifik enerji tüketimi (kWh/kg) ve mevcut rafineri hidrojen şebekesine entegrasyon kritiktir.",
+    },
+    {
+        "kod": "ccus_karbon_yakalama",
+        "baslik": "CCUS, Karbon Yakalama (Baca Gazı / DAC / Membran) & CO₂ Kullanımı",
+        "tetikleyiciler": [
+            "ccus", "ccs", "karbon yakalama", "carbon capture", "co2", "dac",
+            "direct air capture", "karbon", "baca gazı", "flue gas", "mineralizasyon", "cbam",
+        ],
+        "alan": "enerji-dekarb",
+        "sorgular": [
+            "point source carbon capture flue gas CCUS startup",
+            "CO2 capture utilization mineralization industrial decarbonization",
+        ],
+        "saha_ipucu": "Rafineri FCC/SMR seyreltik baca gazlarında ($40–120/tCO₂ bandı) rejenerasyon ısısı ihtiyacı, amin kaybı/korozyon direnci ve CBAM maliyet avantajı değerlendirilir.",
+    },
+    {
+        "kod": "saf_dusuk_karbon_yakit",
+        "baslik": "Düşük Karbonlu Yakıtlar (SAF, HEFA, AtJ, e-SAF, e-Metanol)",
+        "tetikleyiciler": [
+            "saf", "e-yakıt", "e-fuel", "e-metanol", "e-methanol", "biyoyakıt", "biofuel",
+            "hefa", "atj", "havacılık yakıtı", "sustainable aviation", "fischer-tropsch", "refueleu", "corsia",
+        ],
+        "alan": "enerji-dekarb",
+        "sorgular": [
+            "sustainable aviation fuel SAF AtJ e-SAF production startup",
+            "power-to-liquids e-methanol synthetic fuel catalyst technology",
+        ],
+        "saha_ipucu": "ReFuelEU Aviation (2030 %6 SAF / %1,2 sentetik alt hedefi) ve ICAO CORSIA (≥%10 azaltım) uyumu ile mevcut hidro-işleme ünitelerine co-processing uygunluğu önceliklidir.",
+    },
+    {
+        "kod": "endustriyel_verimlilik_ayristirma",
+        "baslik": "Endüstriyel Verimlilik, Membran Ayrıştırma & Proses Isı Geri Kazanımı",
+        "tetikleyiciler": [
+            "membran", "membrane", "ayrıştırma", "separation", "desalination", "tuzsuzlaştırma",
+            "atık ısı", "waste heat", "orc", "verimlilik", "efficiency", "jeotermal", "geothermal",
+        ],
+        "alan": "enerji-dekarb",
+        "sorgular": [
+            "industrial membrane separation waste heat recovery startup",
+            "process intensification chemical separation low energy technology",
+        ],
+        "saha_ipucu": "Distilasyon/kurutma yerine membran veya gelişmiş ayırma kullanarak spesifik buhar/elektrik tüketimini düşüren ve mevcut boru hattına modüler eklenen çözümler aranır.",
+    },
+    {
+        "kod": "enerji_depolama_isi",
+        "baslik": "Termal Enerji Depolama (TES), Endüstriyel Isı Pompası & LDES",
+        "tetikleyiciler": [
+            "termal depolama", "thermal storage", "ısı bataryası", "heat battery", "ısı pompası",
+            "heat pump", "endüstriyel ısı", "industrial heat", "ldes", "enerji depolama", "energy storage", "batarya",
+        ],
+        "alan": "enerji-dekarb",
+        "sorgular": [
+            "industrial thermal energy storage heat battery high temperature steam startup",
+            "industrial high temperature heat pump long duration storage",
+        ],
+        "saha_ipucu": "Rafineri proses buharı (150°C–1000°C+) için yenilenebilir elektrikle şarj olan termal batarya / yüksek sıcaklık ısı pompası CAPEX ve pik tarife arbitrajı ile analiz edilir.",
     },
 ]
 
@@ -209,7 +305,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://ionixadvancedtechnologies.co.uk",
         "ulke": "Birleşik Krallık",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "yüksek sıcaklık", "kalınlık", "korozyon", "atex", "ndt", "paut"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -220,7 +316,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.inductosense.com",
         "ulke": "Birleşik Krallık",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "kablosuz", "kalınlık", "korozyon", "cui", "izolasyon altı", "atex", "ndt"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -231,7 +327,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.sensorlink.no",
         "ulke": "Norveç",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "kalınlık", "korozyon", "erozyon", "boru", "atex", "ndt"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -242,7 +338,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.tribosonics.com",
         "ulke": "Birleşik Krallık",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "aşınma", "kalınlık", "sensör", "triboloji", "ndt", "kompresör"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 8",
@@ -253,7 +349,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.dolphitech.com",
         "ulke": "Norveç",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "ndt", "matris", "2d", "3d", "korozyon", "kompozit", "boru"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -264,7 +360,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.guided-ultrasonics.com",
         "ulke": "Birleşik Krallık",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "guided wave", "kılavuzlu dalga", "boru", "korozyon", "cui", "atex", "ndt"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 9",
@@ -275,7 +371,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://sonomatic.com",
         "ulke": "Birleşik Krallık",
         "kategori": "ut_ndt_korozyon",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "tofd", "paut", "robotik ndt", "korozyon", "tank", "boru"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 9",
@@ -286,7 +382,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://voliro.com",
         "ulke": "İsviçre",
         "kategori": "ut_ndt_korozyon",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["ut", "ultrasonik", "prob", "probe", "drone", "emat", "kalınlık", "iskele", "yüksekte", "ndt", "baca", "tank"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -298,7 +394,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://raptormaps.com",
         "ulke": "ABD",
         "kategori": "ges_solar_yenilenebilir",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["ges", "güneş", "solar", "pv", "panel", "hotspot", "termal drone", "dijital ikiz", "anomali"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -309,7 +405,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.abovesurveying.com",
         "ulke": "Birleşik Krallık",
         "kategori": "ges_solar_yenilenebilir",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["ges", "güneş", "solar", "pv", "panel", "hotspot", "termal", "mikro çatlak", "drone"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -320,7 +416,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.sitemark.com",
         "ulke": "Belçika",
         "kategori": "ges_solar_yenilenebilir",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["ges", "güneş", "solar", "pv", "panel", "termal", "drone", "santral", "anomali"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -331,7 +427,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.zeitview.com",
         "ulke": "ABD",
         "kategori": "ges_solar_yenilenebilir",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["ges", "güneş", "solar", "pv", "rüzgar", "res", "el görüntüleme", "termal", "kanat"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -343,7 +439,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://distran.ch",
         "ulke": "İsviçre",
         "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "akilli-sensorler",
+        "alan": "iiot-sensor",
         "etiketler": ["kaçak", "gaz", "buhar", "akustik", "kamera", "ultrasonik", "atex", "metan", "hidrojen", "vana"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 9",
@@ -354,7 +450,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://sensiasolutions.com",
         "ulke": "İspanya",
         "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "akilli-sensorler",
+        "alan": "iiot-sensor",
         "etiketler": ["kaçak", "gaz", "ogi", "termal kamera", "metan", "voc", "atex", "emisyon", "flare"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -365,7 +461,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://qlmtech.com",
         "ulke": "Birleşik Krallık",
         "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "akilli-sensorler",
+        "alan": "iiot-sensor",
         "etiketler": ["kaçak", "metan", "gaz", "tdlas", "lidar", "emisyon", "atex", "kantifikasyon"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 8",
@@ -376,7 +472,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://sorama.eu",
         "ulke": "Hollanda",
         "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "akilli-sensorler",
+        "alan": "iiot-sensor",
         "etiketler": ["akustik", "kamera", "kaçak", "buhar", "basınçlı hava", "titreşim", "robot payload"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -388,7 +484,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.anybotics.com",
         "ulke": "İsviçre",
         "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["robot", "bacaklı", "atex", "devriye", "manometre", "termal", "akustik", "zone 1"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -399,7 +495,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://taurob.com",
         "ulke": "Avusturya",
         "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["robot", "paletli", "atex", "zone 1", "devriye", "gaz", "termal"],
         "atex": "ATEX Zone 1",
         "trl": "TRL 9",
@@ -410,7 +506,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.invertrobotics.com",
         "ulke": "İrlanda",
         "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["robot", "tırmanan", "tank", "kapalı alan", "ut", "ndt", "iskele", "vakumlu"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 9",
@@ -421,7 +517,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.geckorobotics.com",
         "ulke": "ABD",
         "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["robot", "tırmanan", "manyetik", "tank", "kazan", "boru", "ut", "ultrasonik", "kalınlık", "ndt"],
         "atex": "ATEX Zone 2",
         "trl": "TRL 9",
@@ -432,7 +528,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.flyability.com",
         "ulke": "İsviçre",
         "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "drone-robotik",
+        "alan": "robotik-drone",
         "etiketler": ["drone", "kapalı alan", "kafesli", "tank", "kazan", "baca", "ut", "lidar", "ndt"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -444,7 +540,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.talcyon.com",
         "ulke": "Singapur",
         "kategori": "esanjor_firin_boru_ici",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["eşanjör", "esanjor", "heat exchanger", "boru içi", "akustik", "ndt", "tıkanıklık", "delik"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -455,7 +551,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.tubemaster.com",
         "ulke": "ABD",
         "kategori": "esanjor_firin_boru_ici",
-        "alan": "akilli-sensorler",
+        "alan": "ndt-muayene",
         "etiketler": ["fırın", "reformer", "eşanjör", "katalizör", "boru içi", "muayene"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -467,7 +563,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://claroty.com",
         "ulke": "ABD",
         "kategori": "ot_siber_guvenlik",
-        "alan": "ot-siber-guvenlik",
+        "alan": "ot-siber",
         "etiketler": ["ot", "siber", "ics", "scada", "dcs", "plc", "pasif", "uzaktan erişim"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -478,7 +574,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://www.nozominetworks.com",
         "ulke": "ABD",
         "kategori": "ot_siber_guvenlik",
-        "alan": "ot-siber-guvenlik",
+        "alan": "ot-siber",
         "etiketler": ["ot", "siber", "ics", "scada", "anomali", "pasif", "iot"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -489,7 +585,7 @@ ENDUSTRIYEL_STARTUP_KATALOGU = [
         "web": "https://cenosco.com",
         "ulke": "Hollanda",
         "kategori": "kestirimci_bakim_ai_ikiz",
-        "alan": "kestirimci-bakim",
+        "alan": "endustriyel-ai",
         "etiketler": ["rbi", "korozyon", "mekanik bütünlük", "ims", "ut", "kalınlık", "sib", "sil"],
         "atex": "Muaf / Saha dışı",
         "trl": "TRL 9",
@@ -642,8 +738,31 @@ def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
     }
 
 
+_ATLAS_KAT_HARITA = {
+    "hydrogen": ("hidrojen_elektroliz", "Hidrojen Ekonomisi"),
+    "ccus": ("ccus_karbon_yakalama", "Karbon Yakalama & CCUS"),
+    "low_carbon_fuels": ("saf_dusuk_karbon_yakit", "SAF / e-Yakıt"),
+    "industrial_efficiency": ("endustriyel_verimlilik_ayristirma", "Endüstriyel Verimlilik & Ayrıştırma"),
+    "storage_heat": ("enerji_depolama_isi", "Enerji Depolama & Endüstriyel Isı"),
+}
+
+
+def _fmt_usd_kisa(v) -> str:
+    try:
+        val = float(v)
+    except Exception:
+        return ""
+    if val >= 1e9:
+        return f"{val/1e9:.1f} mlr $"
+    if val >= 1e6:
+        return f"{val/1e6:.1f} mn $"
+    if val >= 1e3:
+        return f"{round(val/1e3)} bin $"
+    return f"{round(val)} $"
+
+
 def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]:
-    """Küratörlü Endüstriyel Deep-Tech Katalogu içinden bağlama en uygun startup'ları puanlayarak döndürür."""
+    """Küratörlü Endüstriyel Deep-Tech Katalogu + Atlas şirketleri içinden bağlama en uygun startup'ları döndürür."""
     kucuk = (analiz.get("temiz_baglam") or ham_baglam or "").lower()
     hedef_kat = analiz.get("kategori_kodu", "")
 
@@ -652,7 +771,27 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
     portfoy_list = radar_mod.portfoy_yukle() if (radar_mod and hasattr(radar_mod, "portfoy_yukle")) else []
     havuz_map = havuz_yukle().get("adaylar", {})
 
+    def _durum_bul(ad_v: str, dom_v: str):
+        r_kayit = radar_domain_map.get(dom_v)
+        pf_kayit = next(
+            (p for p in portfoy_list if radar_mod.normalize(p.get("ad", "")) == radar_mod.normalize(ad_v)),
+            None,
+        ) if radar_mod else None
+        h_kayit = havuz_map.get(dom_v)
+        durum_etiketi = "Yeni Keşif Adayı"
+        mevcut_skor = None
+        if r_kayit:
+            durum_etiketi = f"Radarda ({r_kayit.get('oneri', 'İnceleniyor')})"
+            mevcut_skor = r_kayit.get("skor")
+        elif pf_kayit:
+            durum_etiketi = f"Portföyde ({pf_kayit.get('asama', 'Kayıtlı')})"
+        elif h_kayit and h_kayit.get("durum") == "tamam":
+            durum_etiketi = "Aday Havuzunda Hazır"
+            mevcut_skor = h_kayit.get("on_skor")
+        return r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor
+
     sonuclar = []
+    gorulen_dom: set[str] = set()
     for aday in ENDUSTRIYEL_STARTUP_KATALOGU:
         skor = 0
         eslesen_etiketler = []
@@ -670,23 +809,8 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             continue
 
         dom = _alan_adi(aday["web"])
-        r_kayit = radar_domain_map.get(dom)
-        pf_kayit = next(
-            (p for p in portfoy_list if radar_mod.normalize(p.get("ad", "")) == radar_mod.normalize(aday["ad"])),
-            None,
-        ) if radar_mod else None
-        h_kayit = havuz_map.get(dom)
-
-        durum_etiketi = "Yeni Keşif Adayı"
-        mevcut_skor = None
-        if r_kayit:
-            durum_etiketi = f"Radarda ({r_kayit.get('oneri', 'İnceleniyor')})"
-            mevcut_skor = r_kayit.get("skor")
-        elif pf_kayit:
-            durum_etiketi = f"Portföyde ({pf_kayit.get('asama', 'Kayıtlı')})"
-        elif h_kayit and h_kayit.get("durum") == "tamam":
-            durum_etiketi = "Aday Havuzunda Hazır"
-            mevcut_skor = h_kayit.get("on_skor")
+        gorulen_dom.add(dom)
+        r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor = _durum_bul(aday["ad"], dom)
 
         sonuclar.append({
             "ad": aday["ad"],
@@ -707,8 +831,70 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             "kaynak_tipi": "Endüstriyel Deep-Tech Katalogu",
         })
 
+    # Atlas Dekarbonizasyon Radarı şirketlerini bağlam veya şirket adıyla eşleştir
+    if atlas_intel is not None:
+        try:
+            atlas_d = atlas_intel.load_atlas_data()
+            for ac in atlas_d.get("companies", []):
+                web_u = (ac.get("website") or "").strip()
+                if not web_u:
+                    continue
+                dom = _alan_adi(web_u)
+                if not dom or dom in gorulen_dom:
+                    continue
+                th = ac.get("theme") or ""
+                kat_kod, th_label = _ATLAS_KAT_HARITA.get(th, ("", "Dekarbonizasyon"))
+                ad_v = (ac.get("name") or "").strip()
+                skor = 0
+                eslesen_etiketler = []
+                if kat_kod and kat_kod == hedef_kat:
+                    skor += 40
+                    eslesen_etiketler.append(th_label)
+                if ad_v and ad_v.lower() in kucuk:
+                    skor += 55
+                    eslesen_etiketler.append(ad_v)
+                elif th_label.lower() in kucuk or (th and th in kucuk):
+                    skor += 24
+                    eslesen_etiketler.append(th_label)
+                if skor <= 0:
+                    continue
+
+                gorulen_dom.add(dom)
+                r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor = _durum_bul(ad_v, dom)
+                tur_str = ac.get("latest_round") or "Tur bilgisi"
+                amt_str = _fmt_usd_kisa(ac.get("latest_round_usd"))
+                dt_str = ac.get("latest_round_date") or ""
+                neden = f"Atlas Dekarbonizasyon Radarı ({th_label}) adayı"
+                if ac.get("latest_round") or amt_str:
+                    neden += f" — Son tur: {tur_str}" + (f" · {amt_str}" if amt_str else "") + (f" ({dt_str})" if dt_str else "")
+                if ac.get("description"):
+                    neden += f". {str(ac['description'])[:150]}"
+                if ac.get("latest_round_usd"):
+                    skor += 6
+
+                sonuclar.append({
+                    "ad": ad_v,
+                    "web": web_u,
+                    "domain": dom,
+                    "ulke": ac.get("country") or "Teyit edilecek",
+                    "alan": "enerji-dekarb",
+                    "atex": "Teyit edilmedi",
+                    "trl": "TRL 7-9",
+                    "neden_uygun": neden,
+                    "eslesen_etiketler": eslesen_etiketler or [th_label],
+                    "uyum_puani": min(96, 52 + skor // 2),
+                    "durum_etiketi": durum_etiketi,
+                    "radarda": bool(r_kayit),
+                    "portfoyde": bool(pf_kayit),
+                    "havuzda": bool(h_kayit),
+                    "mevcut_skor": mevcut_skor,
+                    "kaynak_tipi": "Atlas Dekarbonizasyon Radarı",
+                })
+        except Exception:
+            pass
+
     sonuclar.sort(key=lambda x: (not x["radarda"], x["uyum_puani"]), reverse=True)
-    return sonuclar
+    return sonuclar[:35]
 
 
 def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handler_cls=None) -> list[dict]:
@@ -872,6 +1058,7 @@ VARSAYILAN_PERIYODIK_AYAR = {
     "aktif": True,
     "aralik_saat": 24,
     "otomatik_havuza_ekle": True,
+    "atlas_yenile": True,
     "profiller": [
         {
             "kod": "ut_ndt_korozyon",
@@ -895,6 +1082,30 @@ VARSAYILAN_PERIYODIK_AYAR = {
             "kod": "atex_robot_drone_kapali_alan",
             "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
             "baglam": "ATEX Zone 1 otonom saha robotu ve kapalı alan tank/baca muayene drone'u",
+            "aktif": True,
+        },
+        {
+            "kod": "hidrojen_elektroliz",
+            "ad": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+            "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak taşıma girişimleri",
+            "aktif": True,
+        },
+        {
+            "kod": "ccus_karbon_yakalama",
+            "ad": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
+            "baglam": "Endüstriyel baca gazı karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
+            "aktif": True,
+        },
+        {
+            "kod": "saf_dusuk_karbon_yakit",
+            "ad": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+            "baglam": "Sürdürülebilir havacılık yakıtı SAF, AtJ, HEFA ve e-metanol üretim teknolojileri",
+            "aktif": True,
+        },
+        {
+            "kod": "enerji_depolama_isi",
+            "ad": "Termal Enerji Depolama & Endüstriyel Isı",
+            "baglam": "Endüstriyel yüksek sıcaklık termal enerji depolama, ısı bataryası ve LDES çözümleri",
             "aktif": True,
         },
         {
@@ -928,6 +1139,8 @@ def periyodik_ayar_kaydet(ayar: dict) -> dict:
             mevcut["aralik_saat"] = max(1, min(720, int(ayar["aralik_saat"])))
         if "otomatik_havuza_ekle" in ayar:
             mevcut["otomatik_havuza_ekle"] = bool(ayar["otomatik_havuza_ekle"])
+        if "atlas_yenile" in ayar:
+            mevcut["atlas_yenile"] = bool(ayar["atlas_yenile"])
         if isinstance(ayar.get("profiller"), list):
             mevcut["profiller"] = ayar["profiller"]
 
@@ -951,7 +1164,8 @@ def periyodik_tarama_calistir(
 ) -> dict:
     """
     Aktif tüm periyodik izleme profillerini sırayla tarar, yeni startup adaylarını
-    Aday Havuzuna (`aday_havuzu.json`) ekler ve çalışma özetini `periyodik_tarama.json` içine kaydeder.
+    Aday Havuzuna (`aday_havuzu.json`) ekler, Atlas canlı haber kaynaklarını günceller
+    ve çalışma özetini `periyodik_tarama.json` içine kaydeder.
     """
     durum = periyodik_durum_yukle()
     aktif_profiller = [p for p in durum.get("profiller", []) if p.get("aktif")]
@@ -988,6 +1202,14 @@ def periyodik_tarama_calistir(
             "canli_ipucu": len(sonuc.get("canli_ipuclari", [])),
         })
 
+    atlas_yeni = 0
+    if durum.get("atlas_yenile", True) and atlas_intel is not None:
+        try:
+            ar = atlas_intel.refresh_atlas_live(ua=ua, url_kontrol_fn=url_kontrol_fn, redirect_handler_cls=redirect_handler_cls)
+            atlas_yeni = int(ar.get("added_news", 0))
+        except Exception:
+            atlas_yeni = 0
+
     simdi_dt = dt.datetime.now()
     sonraki_dt = simdi_dt + dt.timedelta(hours=max(1, int(durum.get("aralik_saat", 24))))
     kayit_log = {
@@ -996,6 +1218,7 @@ def periyodik_tarama_calistir(
         "bulunan_aday_sayisi": toplam_aday,
         "havuza_eklenen_yeni": toplam_yeni_havuz,
         "canli_haber_ipucu": toplam_haber,
+        "atlas_yeni_haber": atlas_yeni,
         "detaylar": profil_ozetleri,
     }
 
@@ -1211,7 +1434,7 @@ def _akis_cek(akis: dict, kelimeler: list[str], ua: str, url_kontrol_fn=None, re
         req = urllib.request.Request(akis["url"], headers={"User-Agent": ua, "Accept": "application/rss+xml, application/atom+xml, text/xml, */*"})
         opener = urllib.request.build_opener(redirect_handler_cls()) if redirect_handler_cls else urllib.request.build_opener()
         with opener.open(req, timeout=8) as r:
-            ham = r.read(1_500_000)
+            ham = r.read(2_500_000)
         kok = ET.fromstring(ham)
     except Exception as e:  # noqa: BLE001
         return {"kaynak": akis["ad"], "ok": False, "hata": str(e)[:120], "ogeler": []}

@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Startup Araştır & Değerlendir – Tüpraş Startup Radar</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <title>Startup Araştır & Değerlendir: Tüpraş Startup Radar</title>
+  <meta name="description" content="Endüstriyel teknoloji ve dekarbonizasyon girişimlerini web taraması, pasif OSINT ve PoC/CVC skorlama stüdyosuyla değerlendirin." />
+  <link rel="stylesheet" href="styles.css" />
   <script src="/common.js"></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="/" class="brand">
+    <a href="/" class="brand" aria-label="Tüpraş Startup Radar ana sayfa">
       <div class="brand-mark">TR</div>
       <div>
         <div class="brand-name">Tüpraş Startup Radar</div>
@@ -20,24 +21,28 @@
     </a>
     <nav class="nav-links" aria-label="Ana Gezinme">
       <a href="/" class="nav-link active">
-        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <span>Startup Araştır</span>
       </a>
       <a href="/kesif.html" class="nav-link">
-        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         <span>Keşif & Havuz</span>
       </a>
       <a href="/radar.html" class="nav-link">
-        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
         <span>Değerlendirilenler</span>
         <span id="navRadarCount" class="badge b-teal mono"></span>
       </a>
+      <a href="/atlas.html" class="nav-link">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Atlas İstihbarat</span>
+      </a>
       <a href="/takip.html" class="nav-link nav-link-secondary">
-        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span>Portföy & Takip</span>
       </a>
       <a href="/api/download/csv" class="btn btn-sm" title="Radar CSV indir">
-        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         <span>CSV İndir</span>
       </a>
     </nav>
@@ -52,7 +57,7 @@
 
   <!-- BÖLÜM 1: ODAKLI ARAMA & TARAMA KOMUT ÇUBUĞU -->
   <section class="card card-hero">
-    <div style="display:grid; grid-template-columns: 2fr 1.1fr auto; gap:10px; align-items:end;">
+    <div class="scout-url-grid">
       <div>
         <label class="lbl" for="scoutUrlInput">Startup Web Sitesi (URL veya Domain)</label>
         <input id="scoutUrlInput" class="inp mono" type="text" placeholder="https://www.inductosense.com" onkeydown="if(event.key==='Enter') runAutoScout()" />
@@ -63,66 +68,66 @@
       </div>
       <div class="flex-gap">
         <button id="scoutRunBtn" class="btn btn-primary btn-lg" onclick="runAutoScout()">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Araştır & Analiz Et</span>
         </button>
         <button type="button" id="sendQueueBtn" class="btn btn-lg" onclick="sendCurrentToAgentQueue()" title="Derin web/patent araştırması için Antigravity ajan kuyruğuna ekle">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+          <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
           <span>Kuyruğa Bırak</span>
         </button>
       </div>
     </div>
 
     <div class="chip-row" id="quickLoadChips">
-      <span class="muted" style="font-size:11.5px;">Kayıtlılardan Yükle:</span>
+      <span class="muted">Kayıtlılardan Yükle:</span>
     </div>
 
     <details class="clean-details">
       <summary>
         <span>PDF Sunum / E-posta Metni Yapıştır veya Bookmarklet Aracı (İsteğe Bağlı)</span>
-        <span class="muted" style="font-size:11px;">Aç / Kapat</span>
+        <span class="muted">Aç / Kapat</span>
       </summary>
       <div class="field">
         <label class="lbl" for="scoutPastedInput">Metin / Pitch Deck / Tarayıcı Seçimi (Site otomatik erişimi HTTP 403 ile engellerse veya elinizde doküman metni varsa buraya yapıştırın)</label>
         <textarea id="scoutPastedInput" class="inp" style="min-height:60px;" placeholder="Ör: ATEX IECEx Zone 1 certified autonomous inspection robot, on-prem deployment, Shell & Aramco references, Series A $20M..."></textarea>
       </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:4px;">
-        <span class="muted" style="font-size:11.5px;">Tarayıcıda gezinirken tek tıkla aktarmak için yanındaki düğmeyi Yer İşaretleri Çubuğuna sürükleyin:</span>
+      <div class="row-between pt-sm">
+        <span class="muted">Tarayıcıda gezinirken tek tıkla aktarmak için yanındaki düğmeyi Yer İşaretleri Çubuğuna sürükleyin:</span>
         <a id="bookmarkletAnchor" href="#" class="btn btn-sm" style="cursor:grab;" onclick="event.preventDefault(); showToast('Bu bağlantıyı sürükleyip tarayıcı Yer İşaretleri çubuğuna bırakın.');">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-          <span>Tüpraş Radar'a Aktar (Bookmarklet)</span>
+          <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Tüpraş Radar’a Aktar (Bookmarklet)</span>
         </a>
       </div>
     </details>
   </section>
 
   <!-- BÖLÜM 2: CANLI İSTİHBARAT ÖZETİ (Tarama yapıldığında görünür) -->
-  <section id="scoutResultsBox" class="card" style="display:none; border-color:rgba(56,189,248,0.35);">
+  <section id="scoutResultsBox" class="card" style="display:none;">
     <div class="card-head">
       <div>
         <h2 class="card-title">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          <svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
           <span>Otomatik İstihbarat Özeti</span>
         </h2>
-        <div id="scoutPageSummary" class="muted mono" style="font-size:11.5px; margin-top:2px;"></div>
+        <div id="scoutPageSummary" class="muted mono mt-2xs"></div>
       </div>
       <span id="scoutStatusBadge" class="badge b-teal mono"></span>
     </div>
 
-    <div id="scoutDuplicateBanner" style="margin-bottom:12px;"></div>
+    <div id="scoutDuplicateBanner" class="mb-sm"></div>
 
     <div class="grid-2">
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px;">
-        <h3 style="margin:0 0 8px; font-size:13px; color:var(--blue); display:flex; align-items:center; gap:6px;">
-          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
+      <div class="sub-well">
+        <h3 class="sub-well-title">
+          <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
           <span>Yakalanan Teknik & Rafineri Sinyalleri</span>
         </h3>
         <div id="scoutSignalsBox"></div>
       </div>
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px;">
-        <div class="flex-gap" style="justify-content:space-between; margin-bottom:8px;">
-          <h3 style="margin:0; font-size:13px; color:var(--teal); display:flex; align-items:center; gap:6px;">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <div class="sub-well">
+        <div class="row-between mb-xs">
+          <h3 class="sub-well-title mb-0">
+            <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
             <span>Flowsint OSINT & KoçDiligence Ön-Kontrol</span>
           </h3>
           <span id="osintScoreBadge" class="badge b-gray mono"></span>
@@ -132,14 +137,14 @@
     </div>
 
     <div id="scoutGapsWrap" class="gaps-box" style="display:none;">
-      <div class="flex-gap" style="justify-content:space-between; margin-bottom:6px;">
-        <strong style="font-size:12.5px; color:var(--amber);">Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)</strong>
+      <div class="row-between mb-xs">
+        <strong>Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)</strong>
         <button type="button" class="btn btn-sm" onclick="addGapsToQuestions()">Açık Sorulara Aktar</button>
       </div>
-      <ul id="scoutGapsBox" style="margin:0; padding-left:18px; font-size:12px;"></ul>
+      <ul id="scoutGapsBox"></ul>
     </div>
 
-    <div id="scoutExtLinksBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);"></div>
+    <div id="scoutExtLinksBox" class="mt-sm pt-sm" style="display:none; border-top:var(--rule-hair) solid var(--color-rule);"></div>
   </section>
 
   <!-- BÖLÜM 3: DEĞERLENDİRME STÜDYOSU (2 SÜTUN) -->
@@ -148,7 +153,7 @@
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">
-          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          <svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
           <span>1. Temel Değerlendirme Bilgileri</span>
         </h2>
         <button class="btn btn-sm btn-ghost" onclick="resetStudio()">Formu Temizle</button>
@@ -303,59 +308,59 @@
     <div class="sticky-pane">
       <!-- Uzman Görüşü & İlerleme Planı -->
       <div class="expert-card">
-        <div class="card-head" style="margin-bottom:8px;">
+        <div class="card-head mb-xs">
           <h2 class="card-title">
-            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
             <span>Uzman Görüşü & Nasıl İlerlemeliyiz?</span>
           </h2>
           <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
             <span>Puanlara Göre Yenile</span>
           </button>
         </div>
 
-        <div id="expertEmptyHint" class="muted" style="font-size:12.5px; line-height:1.55;">
+        <div id="expertEmptyHint" class="muted">
           Üstten bir startup web sitesi araştırdığınızda veya kayıtlı bir aday seçtiğinizde burada <strong>Tüpraş Açık İnovasyon / Ventures uzman değerlendirmesi, ilgili birimler ve 3 adımlı ilerleme planı</strong> otomatik oluşur.
         </div>
 
         <div id="expertBody" style="display:none;">
-          <div id="expertHeaderBadges" class="flex-gap" style="margin-bottom:8px; flex-wrap:wrap;"></div>
-          <div class="field" style="margin-bottom:8px;">
+          <div id="expertHeaderBadges" class="flex-gap mb-xs"></div>
+          <div class="field mb-xs">
             <label class="lbl" for="expertOzetInput"><span>Uzman Yönetici Görüşü (Düzenlenebilir)</span></label>
-            <textarea id="expertOzetInput" class="inp" style="min-height:60px; font-size:12.5px;"></textarea>
+            <textarea id="expertOzetInput" class="inp" style="min-height:60px;"></textarea>
           </div>
 
-          <div id="expertTeamsRow" class="flex-gap" style="margin-bottom:8px;"></div>
-          <div id="expertPeersRow" class="muted" style="font-size:11.5px; margin-bottom:8px;"></div>
+          <div id="expertTeamsRow" class="flex-gap mb-xs"></div>
+          <div id="expertPeersRow" class="muted mb-xs"></div>
 
-          <div class="section-subhead" style="margin-top:6px;">Önerilen İlerleme Yol Haritası</div>
+          <div class="section-subhead mt-xs">Önerilen İlerleme Yol Haritası</div>
           <div id="expertStepsBox"></div>
 
-          <div id="expertCvcBox" style="background:var(--purple-soft); border:1px solid rgba(168,85,247,0.28); border-radius:6px; padding:8px 10px; font-size:12px; margin-top:8px;"></div>
-          <ul id="expertThresholdsBox" style="margin:6px 0 0; padding-left:18px; font-size:11.5px; color:var(--red);"></ul>
+          <div id="expertCvcBox" class="cvc-well"></div>
+          <ul id="expertThresholdsBox" class="mt-xs"></ul>
         </div>
       </div>
 
       <!-- Kompakt Puanlama & Kayıt -->
       <div class="card">
-        <div class="card-head" style="margin-bottom:10px;">
+        <div class="card-head mb-sm">
           <h2 class="card-title">
-            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
+            <svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
             <span>2. Puanlama & Kayıt</span>
           </h2>
           <div class="score-mini-row">
-            <span class="muted" style="font-size:11px;">PoC:</span>
+            <span class="muted">PoC:</span>
             <span id="livePocScore" class="score-pill">60.0</span>
             <span id="livePocOneri" class="badge b-amber">İzle</span>
-            <span class="muted" style="font-size:11px; margin-left:4px;">CVC:</span>
+            <span class="muted">CVC:</span>
             <span id="liveCvcScore" class="score-pill score-pill-cvc">60.0</span>
             <span id="liveCvcKarar" class="badge b-purple">Stratejik İzleme</span>
           </div>
         </div>
 
         <div class="seg-bar">
-          <button id="segBtnPoc" class="seg-btn active" onclick="switchScorePane('poc')">Teknik & Saha (PoC – 7 Kriter)</button>
-          <button id="segBtnCvc" class="seg-btn" onclick="switchScorePane('cvc')">Tüpraş Ventures (CVC – 5 Kriter)</button>
+          <button id="segBtnPoc" class="seg-btn active" onclick="switchScorePane('poc')">Teknik & Saha (PoC, 7 Kriter)</button>
+          <button id="segBtnCvc" class="seg-btn" onclick="switchScorePane('cvc')">Tüpraş Ventures (CVC, 5 Kriter)</button>
         </div>
 
         <div id="pocSlidersPane"></div>
@@ -363,12 +368,12 @@
 
         <div id="qualityGateBox" class="qgate-box qgate-ok"></div>
 
-        <button id="saveRadarBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:10px;" onclick="saveRadarRecord()">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M20 6 9 17l-5-5"/></svg>
+        <button id="saveRadarBtn" class="btn btn-primary btn-lg w-full mt-sm" onclick="saveRadarRecord()">
+          <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 6 9 17l-5-5"/></svg>
           <span>Değerlendirmeyi Kaydet & One-Pager Üret</span>
         </button>
-        <div id="afterSaveHint" style="display:none; margin-top:8px; text-align:center;">
-          <a href="/radar.html" class="btn btn-sm">Değerlendirilenler & Kıyaslama Matrisine Git →</a>
+        <div id="afterSaveHint" class="mt-xs text-center" style="display:none;">
+          <a href="/radar.html" class="btn btn-sm">Değerlendirilenler & Kıyaslama Matrisine Git</a>
         </div>
       </div>
     </div>
@@ -612,17 +617,26 @@ function renderScoutResults(s) {
   const dupEl = document.getElementById("scoutDuplicateBanner");
   let bannerHtml = "";
   if ((s.ic_eslesmeler || []).length) {
-    const mStr = s.ic_eslesmeler.map((m) => `<strong>${esc(m.ad)}</strong> (${esc(m.kaynak)}: ${esc(m.asama)})`).join(" • ");
-    bannerHtml += `<div style="background:var(--amber-soft); border:1px solid rgba(245,158,11,0.35); border-radius:7px; padding:9px 13px; margin-bottom:8px;">
+    const mStr = s.ic_eslesmeler.map((m) => `<strong>${esc(m.ad)}</strong> (${esc(m.kaynak)}: ${esc(m.asama)})`).join(" · ");
+    bannerHtml += `<div class="qgate-box qgate-warn mb-xs">
       <strong>Kurumsal Hafızada Mevcut:</strong> ${mStr}
     </div>`;
   } else {
-    bannerHtml += `<div style="background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:7px; padding:9px 13px; margin-bottom:8px;">
-      <strong>Yeni Startup Adayı:</strong> Geçmiş 60'lık portföyde veya mevcut radarda kaydı bulunmuyor.
+    bannerHtml += `<div class="qgate-box qgate-ok mb-xs">
+      <strong>Yeni Startup Adayı:</strong> Geçmiş 60’lık portföyde veya mevcut radarda kaydı bulunmuyor.
+    </div>`;
+  }
+  if (s.atlas_eslesme) {
+    const ae = s.atlas_eslesme;
+    const roundCnt = (ae.rounds || []).length;
+    const newsCnt = (ae.recent_news || []).length;
+    const fAmt = ae.total_funding_usd ? ` · Toplam Fon: $${(ae.total_funding_usd / 1e6).toFixed(1)}M` : "";
+    bannerHtml += `<div class="cvc-well mb-xs">
+      <strong>Atlas Dekarbonizasyon Radarı Eşleşmesi:</strong> Tema <code>${esc(ae.theme || "-")}</code> · ${esc(ae.latest_round || "Tur kaydı")} (${roundCnt} fon turu, ${newsCnt} haber${esc(fAmt)}) — <a href="/atlas.html">Atlas’ta İncele</a>
     </div>`;
   }
   if (s.engellenen_uyari) {
-    bannerHtml += `<div style="background:var(--blue-soft); border:1px solid rgba(56,189,248,0.35); border-radius:7px; padding:9px 13px; font-size:12.5px;">
+    bannerHtml += `<div class="proof-pop">
       ${esc(s.engellenen_uyari)}
     </div>`;
   }

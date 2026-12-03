@@ -18,6 +18,7 @@ import argparse
 import csv
 import datetime as dt
 import html.parser
+import io
 import ipaddress
 import json
 import os
@@ -47,6 +48,7 @@ KOK = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import atlas_intel  # noqa: E402
 import fincept_intel  # noqa: E402
 import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
@@ -232,6 +234,85 @@ def son_csv_bul() -> str:
         return ""
     dosyalar = sorted(rapor_dir.glob("radar_*.csv"), reverse=True)
     return dosyalar[0].name if dosyalar else ""
+
+
+def radar_csv_uret(kayitlar: dict, sluglar: list[str] | None = None) -> bytes:
+    """Radar kayıtlarını (isteğe bağlı slug listesine göre filtreli) Türkçe Excel uyumlu CSV baytları olarak üretir."""
+    if sluglar:
+        secilen_set = {s.strip() for s in sluglar if s and s.strip()}
+        ks = [v for slug_k, v in kayitlar.items() if slug_k in secilen_set]
+    else:
+        ks = list(kayitlar.values())
+    ks.sort(key=lambda x: x.get("skor", 0), reverse=True)
+
+    kolonlar = (
+        [
+            "PoC Skoru", "Öneri", "CVC Skoru", "CVC Kararı", "Karar Durumu",
+            "Uzman Kararı", "Önerilen Sonraki Adım", "Startup", "Web", "Ülke",
+            "Kuruluş", "Tip", "Alan", "Alt alan", "Özet", "Tüpraş use case",
+            "ATEX/IECEx", "Sertifika detay", "Deployment", "Veri lokasyonu",
+            "Entegrasyonlar", "Referanslar", "Toplam fon", "Son tur",
+            "Yatırımcılar", "TRL", "TR partner", "Fiyat bilgisi",
+        ]
+        + [radar.KRITER_AD[x] for x in radar.AGIRLIKLAR]
+        + ["Kırmızı bayraklar", "Açık sorular", "Güven", "Portföyde", "Tarama tarihi", "Kaynaklar"]
+    )
+
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter=";")
+    w.writerow(kolonlar)
+    for k in ks:
+        fon = k.get("fon", {}) or {}
+        tv = ((k.get("fincept") or {}).get("tupras_ventures")) or {}
+        uz = k.get("uzman_yorumu") or {}
+        saha = k.get("saha", {}) or {}
+        mim = k.get("mimari", {}) or {}
+        puanlar = k.get("puanlar", {}) or {}
+        w.writerow(
+            [
+                str(k.get("skor", 0)).replace(".", ","),
+                k.get("oneri", ""),
+                str(tv.get("cvc_skor", "")).replace(".", ","),
+                tv.get("karar", ""),
+                k.get("karar_durumu", "Aday"),
+                uz.get("karar_etiketi", ""),
+                uz.get("sonraki_adim", ""),
+                k.get("ad", ""),
+                k.get("web", ""),
+                k.get("ulke", ""),
+                k.get("kurulus_yili", ""),
+                k.get("tip", ""),
+                k.get("alan", ""),
+                k.get("alt_alan", ""),
+                k.get("ozet", ""),
+                " | ".join(k.get("tupras_use_case") or []),
+                saha.get("atex_iecex", ""),
+                saha.get("sertifika_detay", ""),
+                mim.get("deployment", ""),
+                mim.get("veri_lokasyonu", ""),
+                mim.get("entegrasyonlar", ""),
+                " | ".join(
+                    f"{r.get('musteri')} ({r.get('tur')}, {r.get('kaynak_turu')})"
+                    for r in (k.get("referanslar") or [])
+                ),
+                fon.get("toplam", ""),
+                fon.get("son_tur", ""),
+                ", ".join(fon.get("yatirimcilar") or []),
+                k.get("trl", ""),
+                k.get("tr_partner", ""),
+                k.get("fiyat_bilgisi", ""),
+            ]
+            + [puanlar.get(x, "") for x in radar.AGIRLIKLAR]
+            + [
+                radar._bayrak_metni(k),
+                " | ".join(k.get("acik_sorular") or []),
+                k.get("guven", ""),
+                "Evet" if k.get("portfoyde") else "Hayır",
+                k.get("tarama_tarihi", ""),
+                " | ".join(s.get("url", "") for s in (k.get("kaynaklar") or [])),
+            ]
+        )
+    return buf.getvalue().encode("utf-8-sig")
 
 
 _DISALLOWED_HOST_SUFFIXES = (".local", ".internal", ".lan", ".localhost", ".home", ".arpa")
@@ -895,6 +976,28 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
     ulke = (mevcut_radar or {}).get("ulke") or _ulke_tahmin_et(domain, birlesik_metin)
     detay = _teknik_detay_cikar(tahmini_alan, birlesik_metin, osint, ulke)
 
+    # Atlas Dekarbonizasyon Radarı çapraz zenginleştirme
+    try:
+        atlas_eslesme = atlas_intel.lookup_company_in_atlas(tahmini_ad, temiz_url)
+    except Exception:
+        atlas_eslesme = None
+    if atlas_eslesme and not mevcut_radar:
+        if alan_eslesme == "Varsayılan sınıflandırma" and atlas_eslesme.get("theme"):
+            tahmini_alan = "enerji-dekarb"
+            alan_eslesme = "Atlas Dekarbonizasyon Radarı"
+        if atlas_eslesme.get("total_funding_usd") and (
+            not detay["fon_toplam"] or "doğrulanacak" in detay["fon_toplam"].lower()
+        ):
+            amt = float(atlas_eslesme["total_funding_usd"])
+            detay["fon_toplam"] = f"${amt/1e9:.2f}B" if amt >= 1e9 else (f"${amt/1e6:.1f}M" if amt >= 1e6 else f"${round(amt/1e3)}K")
+        if atlas_eslesme.get("latest_round") and (
+            not detay["son_tur"] or "doğrulanacak" in detay["son_tur"].lower() or "belirtil" in detay["son_tur"].lower()
+        ):
+            lr_dt = f" ({atlas_eslesme['latest_round_date']})" if atlas_eslesme.get("latest_round_date") else ""
+            detay["son_tur"] = f"{atlas_eslesme['latest_round']}{lr_dt}"
+        if atlas_eslesme.get("investors") and not detay["yatirimcilar"]:
+            detay["yatirimcilar"] = list(atlas_eslesme["investors"])
+
     # Radarda mevcut kayıt varsa doğrulanmış alanları önceliklendir
     if mevcut_radar:
         saha_mr = mevcut_radar.get("saha") or {}
@@ -1101,7 +1204,9 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
         else:
             alan_kanitlari["deployment"] = _kanit("tahmin", "Metinde on-prem/cloud dağılımı belirtilmemiş")
 
-        if detay["fon_toplam"] != "Açık kaynakta doğrulanacak":
+        if atlas_eslesme and atlas_eslesme.get("total_funding_usd"):
+            alan_kanitlari["fon_toplam"] = _kanit("hafiza", f"Atlas Fonlama Radarı: {detay['fon_toplam']} ({detay['son_tur']})")
+        elif detay["fon_toplam"] != "Açık kaynakta doğrulanacak":
             alan_kanitlari["fon_toplam"] = _kanit("site", f"Metinden yakalanan fon tutarı: {detay['fon_toplam']}")
         else:
             alan_kanitlari["fon_toplam"] = _kanit("tahmin", "Kamuya açık finansman tutarı bulunamadı")
@@ -1206,6 +1311,7 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
         "eksik_bilgiler": eksik_bilgiler,
         "pdf_belgeler": pdf_belgeler,
         "dis_arastirma_linkleri": dis_arastirma_linkleri,
+        "atlas_eslesme": atlas_eslesme,
         "prefill": prefill,
         "uzman_yorumu": uzman_yorumu,
     }
@@ -1418,6 +1524,8 @@ class RadarHandler(BaseHTTPRequestHandler):
             "/takip.html": ("takip.html", "text/html; charset=utf-8"),
             "/kesif": ("kesif.html", "text/html; charset=utf-8"),
             "/kesif.html": ("kesif.html", "text/html; charset=utf-8"),
+            "/atlas": ("atlas.html", "text/html; charset=utf-8"),
+            "/atlas.html": ("atlas.html", "text/html; charset=utf-8"),
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
             "/common.js": ("common.js", "application/javascript; charset=utf-8"),
         }
@@ -1439,6 +1547,52 @@ class RadarHandler(BaseHTTPRequestHandler):
                 ).encode("utf-8")
                 icerik = icerik.replace(b"</head>", enjekte, 1)
             self._send_bytes(200, ctype, icerik)
+            return
+
+        if yol == "/api/atlas":
+            try:
+                qs = urllib.parse.parse_qs(parsed.query)
+                prof = (qs.get("profile") or ["team"])[0]
+                view = atlas_intel.get_atlas_view(profile=prof)
+                radar_db = radar.db_yukle().get("kayitlar", {})
+                radar_domains = {
+                    osint_enrich.clean_domain(r.get("web") or ""): {"slug": sk, "ad": r.get("ad"), "skor": r.get("skor"), "oneri": r.get("oneri")}
+                    for sk, r in radar_db.items()
+                    if r.get("web")
+                }
+                radar_names = {radar.normalize(r.get("ad", "")): sk for sk, r in radar_db.items()}
+                portfoy_names = {radar.normalize(p.get("ad", "")): p.get("asama", "") for p in radar.portfoy_yukle()}
+                self._send_json(
+                    200,
+                    {
+                        "ok": True,
+                        **view,
+                        "signal_types": atlas_intel.SIGNAL_TYPES,
+                        "radar_domains": radar_domains,
+                        "radar_names": radar_names,
+                        "portfoy_names": portfoy_names,
+                    },
+                )
+            except Exception as e:
+                traceback.print_exc()
+                self._send_json(500, {"ok": False, "error": str(e)})
+            return
+
+        if yol == "/api/atlas/export":
+            try:
+                qs = urllib.parse.parse_qs(parsed.query)
+                prof = "public" if (qs.get("profile") or ["team"])[0].lower() == "public" else "team"
+                html_str = atlas_intel.export_standalone_html(profile=prof)
+                fname = f"atlas_radar_{prof}_{dt.date.today().isoformat()}.html"
+                self._send_bytes(
+                    200,
+                    "text/html; charset=utf-8",
+                    html_str.encode("utf-8"),
+                    {"Content-Disposition": f'attachment; filename="{fname}"'},
+                )
+            except Exception as e:
+                traceback.print_exc()
+                self._send_json(500, {"ok": False, "error": str(e)})
             return
 
         if yol == "/api/kesif/havuz":
@@ -1563,17 +1717,26 @@ class RadarHandler(BaseHTTPRequestHandler):
             return
 
         if yol == "/api/download/csv":
-            csv_name = son_csv_bul()
-            if not csv_name:
-                self._send_json(404, {"ok": False, "error": "Henüz üretilmiş CSV yok"})
-                return
-            dosya = KOK / "raporlar" / csv_name
-            self._send_bytes(
-                200,
-                "text/csv; charset=utf-8",
-                dosya.read_bytes(),
-                {"Content-Disposition": f'attachment; filename="{csv_name}"'},
-            )
+            try:
+                qs = urllib.parse.parse_qs(parsed.query)
+                slugs_raw = (qs.get("slugs") or [""])[0]
+                slug_list = [s.strip() for s in slugs_raw.split(",") if s.strip()] if slugs_raw else None
+                kayitlar, _ = self._zengin_radar_kayitlari()
+                csv_bytes = radar_csv_uret(kayitlar, slug_list)
+                bugun_s = dt.date.today().isoformat()
+                if slug_list:
+                    csv_name = f"radar_secilenler_{len(slug_list)}_{bugun_s}.csv"
+                else:
+                    csv_name = f"radar_{bugun_s}.csv"
+                self._send_bytes(
+                    200,
+                    "text/csv; charset=utf-8",
+                    csv_bytes,
+                    {"Content-Disposition": f'attachment; filename="{csv_name}"'},
+                )
+            except Exception as e:
+                traceback.print_exc()
+                self._send_json(500, {"ok": False, "error": str(e)})
             return
 
         if yol.startswith("/api/onepager/"):
@@ -1669,6 +1832,31 @@ class RadarHandler(BaseHTTPRequestHandler):
 
             if yol == "/api/kesif/kaynaklar":
                 self._send_json(200, {"ok": True, "kaynaklar": kesif.kaynaklari_kaydet(body, guvenli_dis_url_mi)})
+                return
+
+            if yol == "/api/atlas/refresh":
+                res = atlas_intel.refresh_atlas_live(
+                    ua=BROWSER_UA,
+                    url_kontrol_fn=guvenli_dis_url_mi,
+                    redirect_handler_cls=SafeRedirectHandler,
+                )
+                self._send_json(200, res)
+                return
+
+            if yol == "/api/atlas/benchmark/save":
+                grp = atlas_intel.save_benchmark_item(
+                    group_name=str(body.get("group") or ""),
+                    item_dict=body.get("item") or body,
+                    unit=body.get("unit"),
+                    scale_max=body.get("scale_max"),
+                    threshold=body.get("threshold"),
+                )
+                self._send_json(200, {"ok": True, "group": grp})
+                return
+
+            if yol == "/api/atlas/regulation/save":
+                reg = atlas_intel.save_regulation(body)
+                self._send_json(200, {"ok": True, "regulation": reg})
                 return
 
             if yol == "/api/kuyruk/ekle":

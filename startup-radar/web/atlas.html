@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Dekarbonizasyon & Pazar İstihbaratı: Tüpraş Startup Radar</title>
+  <meta name="description" content="Hidrojen, SAF, CCUS, biyorafineri ve enerji depolama için aylık haber akışı, şirketler, fonlama turları ve mevzuat takibi." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/common.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="brand" aria-label="Tüpraş Startup Radar ana sayfa">
+      <div class="brand-mark">TR</div>
+      <div>
+        <div class="brand-name">Tüpraş Startup Radar</div>
+        <div class="brand-tag">Atlas Endüstriyel Dekarbonizasyon & Pazar İstihbaratı</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Ana Gezinme">
+      <a href="/" class="nav-link">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Startup Araştır</span>
+      </a>
+      <a href="/kesif.html" class="nav-link">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Keşif & Havuz</span>
+      </a>
+      <a href="/radar.html" class="nav-link">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Değerlendirilenler</span>
+      </a>
+      <a href="/atlas.html" class="nav-link active">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Atlas İstihbarat</span>
+      </a>
+      <a href="/takip.html" class="nav-link nav-link-secondary">
+        <svg class="ui-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span>Portföy & Takip</span>
+      </a>
+      <a href="/api/download/csv" class="btn btn-sm" title="Radar CSV indir">
+        <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>CSV İndir</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <div class="page-head page-head-row">
+    <div>
+      <h1 class="page-title">Atlas Dekarbonizasyon & Pazar İstihbaratı</h1>
+      <p class="page-desc" id="atlasSubtitle">Endüstriyel dekarbonizasyon: haberler, şirketler, fonlama turları, maliyet kıyaslamaları ve mevzuat takibi</p>
+      <div class="flex-gap mt-xs" id="atlasMetaPills"></div>
+    </div>
+    <div class="flex-gap no-print">
+      <select id="profileSelect" class="inp w-auto" style="min-width:210px;" onchange="changeProfile()" aria-label="Görünüm Profili">
+        <option value="team">Ekip İçi Profili (Tam Veri)</option>
+        <option value="public">Dış Paylaşım (Kamuya Açık)</option>
+      </select>
+      <button id="refreshBtn" class="btn btn-primary" onclick="refreshLive()">
+        <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <span>Canlı Kaynakları Güncelle</span>
+      </button>
+      <a href="/api/atlas/export?profile=team" class="btn btn-sm" title="Tek dosya bağımsız HTML (Ekip İçi)">
+        <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Ekip İçi HTML</span>
+      </a>
+      <a href="/api/atlas/export?profile=public" class="btn btn-sm" title="Dış paylaşım için kamuya açık tek dosya HTML">
+        <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Dış Paylaşım HTML</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="licenseBanner" class="qgate-box qgate-warn mb-md"></div>
+  <div id="atlasRefreshInfo" class="qgate-box qgate-ok mb-md" style="display:none;"></div>
+
+  <div class="seg-bar">
+    <button id="aBtnOzet" class="seg-btn active" onclick="switchAtlasTab('ozet')">Özet</button>
+    <button id="aBtnHaber" class="seg-btn" onclick="switchAtlasTab('haber')">Haberler & Sinyaller <span id="aCntHaber" class="badge b-blue mono-num">0</span></button>
+    <button id="aBtnSirket" class="seg-btn" onclick="switchAtlasTab('sirket')">Şirketler & Kıyaslama <span id="aCntSirket" class="badge b-teal mono-num">0</span></button>
+    <button id="aBtnFonlama" class="seg-btn" onclick="switchAtlasTab('fonlama')">Fonlama Turları <span id="aCntFon" class="badge b-purple mono-num">0</span></button>
+    <button id="aBtnMaliyet" class="seg-btn" onclick="switchAtlasTab('maliyet')">Maliyet & Karbon <span id="aCntBench" class="badge b-amber mono-num">0</span></button>
+    <button id="aBtnMevzuat" class="seg-btn" onclick="switchAtlasTab('mevzuat')">Mevzuat Takibi <span id="aCntReg" class="badge b-green mono-num">0</span></button>
+  </div>
+
+  <!-- TAB 1: ÖZET -->
+  <section id="secOzet"></section>
+
+  <!-- TAB 2: HABERLER & SİNYALLER -->
+  <section id="secHaber" style="display:none;"></section>
+
+  <!-- TAB 3: ŞİRKETLER & KIYASLAMA -->
+  <section id="secSirket" style="display:none;"></section>
+
+  <!-- TAB 4: FONLAMA TURLARI -->
+  <section id="secFonlama" style="display:none;"></section>
+
+  <!-- TAB 5: MALİYET & KARBON -->
+  <section id="secMaliyet" style="display:none;"></section>
+
+  <!-- TAB 6: MEVZUAT TAKİBİ -->
+  <section id="secMevzuat" style="display:none;"></section>
+</main>
+
+<!-- Benchmark Ekle / Güncelle Modalı -->
+<div id="bmModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2 class="card-title">Maliyet / Karbon Kıyaslaması Ekle veya Güncelle</h2>
+      <button class="btn btn-sm" onclick="closeModal('bmModal')">Kapat</button>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">Grup Adı *</label><input id="bmGroup" class="inp" list="bmGroupList" placeholder="Hidrojen / SAF / Karbon yakalama..." /><datalist id="bmGroupList"></datalist></div>
+      <div><label class="lbl">Birim</label><input id="bmUnit" class="inp" placeholder="USD/kg, USD/t, USD/MWh..." /></div>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">Gösterge / Teknoloji Yolu *</label><input id="bmName" class="inp" placeholder="Ör: PEM elektroliz, Türkiye" /></div>
+      <div><label class="lbl">Kaynak & Tarih</label><input id="bmSource" class="inp" placeholder="IEA GHR 2026" /></div>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">Alt Değer (Low) *</label><input id="bmLow" type="number" step="any" class="inp mono-num" /></div>
+      <div><label class="lbl">Üst Değer (High) *</label><input id="bmHigh" type="number" step="any" class="inp mono-num" /></div>
+      <div><label class="lbl">Güvenilirlik</label>
+        <select id="bmConf" class="inp">
+          <option value="high">Birincil kaynak (high)</option>
+          <option value="medium" selected>Dolaylı kaynak (medium)</option>
+          <option value="low">İkincil kaynak (low)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div><label class="lbl">Yıl / As of</label><input id="bmAsOf" class="inp" value="2026" /></div>
+      <div><label class="lbl">Not (isteğe bağlı)</label><input id="bmNote" class="inp" /></div>
+    </div>
+    <div class="flex-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn" onclick="closeModal('bmModal')">Vazgeç</button>
+      <button class="btn btn-primary" onclick="saveBenchmarkModal()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mevzuat Ekle / Güncelle Modalı -->
+<div id="regModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-head">
+      <h2 class="card-title">Mevzuat Kaydı Ekle veya Güncelle</h2>
+      <button class="btn btn-sm" onclick="closeModal('regModal')">Kapat</button>
+    </div>
+    <input type="hidden" id="regId" />
+    <div class="form-grid">
+      <div><label class="lbl">Mevzuat Adı *</label><input id="regName" class="inp" /></div>
+      <div><label class="lbl">Bölge</label><input id="regRegion" class="inp" placeholder="AB, Türkiye, ABD, Küresel, UK" /></div>
+      <div><label class="lbl">Durum</label>
+        <select id="regStatus" class="inp">
+          <option value="in_force">Yürürlükte</option>
+          <option value="adopted">Kabul edildi</option>
+          <option value="phasing_in">Kademeli geçiş</option>
+          <option value="pilot">Pilot</option>
+          <option value="sunset">Sona eriyor</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label class="lbl">Eşik / Temel Kriter</label><input id="regThreshold" class="inp" placeholder="Ör: ≥%70 azaltım → ≤28,2 gCO₂e/MJ" /></div>
+    <div class="field"><label class="lbl">Özet</label><textarea id="regSummary" class="inp" style="min-height:70px;"></textarea></div>
+    <div class="form-grid">
+      <div><label class="lbl">Resmî URL</label><input id="regUrl" class="inp" placeholder="https://..." /></div>
+      <div><label class="lbl">Yaklaşan Kilometre Taşı (YYYY-AA-GG | Açıklama)</label><input id="regMilestone" class="inp" placeholder="2030-01-01 | Saatlik eşleşme zorunlu" /></div>
+    </div>
+    <div class="flex-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn" onclick="closeModal('regModal')">Vazgeç</button>
+      <button class="btn btn-primary" onclick="saveRegModal()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let D = null;
+let TH = {}, THC = {};
+const TYPES = {
+  funding: "Fonlama", facility_opening: "Tesis", customer_announcement: "Müşteri / anlaşma",
+  publication: "Yayın", regulatory_signal: "Mevzuat", partnership: "Ortaklık",
+  weak_signal: "Erken sinyal", pilot: "Pilot", government_grant: "Hibe",
+  commercial_deployment: "Ticari kurulum", patent: "Patent"
+};
+const STL = { in_force: "Yürürlükte", adopted: "Kabul edildi", phasing_in: "Kademeli geçiş", pilot: "Pilot", sunset: "Sona eriyor" };
+const CONF = { high: "birincil kaynak", medium: "dolaylı kaynak", low: "ikincil kaynak" };
+const nf1 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+const num = (v) => (Math.abs(v) < 10 ? nf2 : nf1).format(v);
+const usd = (v) => {
+  if (v == null || v === "" || isNaN(v)) return "—";
+  v = +v; const a = Math.abs(v);
+  return a >= 1e9 ? `${num(v / 1e9)} mlr $` : a >= 1e6 ? `${num(v / 1e6)} mn $` : a >= 1e3 ? `${Math.round(v / 1e3)} bin $` : `${num(v)} $`;
+};
+const dtFmt = (d) => d ? (d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4)) : "—";
+const ty = (t) => TYPES[t] || t || "Haber";
+const tl = (id) => TH[id] ? TH[id].label : "Diğer";
+const tc = (id) => TH[id] ? THC[id] : "var(--tx)";
+const link = (u, t) => u && /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t);
+const themeDot = (id) => `<span><i class="atlas-theme-dot" style="background:${tc(id)}"></i>${esc(tl(id))}</span>`;
+const normName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const cleanDom = (u) => { try { return new URL(u.includes("://") ? u : "https://" + u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+
+let ACTIVE_TAB = "ozet";
+let CHART_RANGE = "12m";
+const SEL_CMP = new Set();
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function switchAtlasTab(t) {
+  ACTIVE_TAB = t;
+  const map = { ozet: ["secOzet", "aBtnOzet"], haber: ["secHaber", "aBtnHaber"], sirket: ["secSirket", "aBtnSirket"], fonlama: ["secFonlama", "aBtnFonlama"], maliyet: ["secMaliyet", "aBtnMaliyet"], mevzuat: ["secMevzuat", "aBtnMevzuat"] };
+  Object.entries(map).forEach(([k, [secId, btnId]]) => {
+    document.getElementById(secId).style.display = k === t ? "block" : "none";
+    document.getElementById(btnId).classList.toggle("active", k === t);
+  });
+}
+
+function daysAgo(n) {
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const lastDate = (D.news || []).reduce((m, x) => (x.date && x.date > m && x.date <= todayIso) ? x.date : m, "");
+  const ref = lastDate ? new Date(lastDate) : new Date();
+  ref.setDate(ref.getDate() - n);
+  return ref.toISOString().slice(0, 10);
+}
+
+function setChartRange(rng) {
+  CHART_RANGE = rng;
+  renderOzet();
+}
+
+function renderStackedSvg(rows, title) {
+  const xsAll = [...new Set(rows.map((r) => r.m))].sort();
+  const xs = CHART_RANGE === "all" ? xsAll : xsAll.slice(-12);
+  const ids = (D.themes || []).map((t) => t.id).concat(["_"]);
+  const agg = {};
+  rows.forEach((r) => {
+    const t = TH[r.theme] ? r.theme : "_";
+    (agg[r.m] = agg[r.m] || {})[t] = (agg[r.m][t] || 0) + 1;
+  });
+  const tot = xs.map((k) => ids.reduce((s, t) => s + ((agg[k] && agg[k][t]) || 0), 0));
+  const max = Math.max(1, ...tot);
+  const W = 720, H = 235, P = { l: 38, b: 28, t: 18 };
+  const plotW = W - P.l - 12;
+  const bw = plotW / Math.max(1, xs.length);
+  const w = Math.max(6, Math.min(28, bw * 0.66));
+  const step = Math.max(1, Math.ceil((xs.length * 46) / plotW));
+  const lastCx = P.l + (xs.length - 1) * bw + bw / 2;
+
+  let s = `<svg class="atlas-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(title)}">`;
+  for (let i = 0; i <= 3; i++) {
+    const y = P.t + (H - P.t - P.b) * (1 - i / 3);
+    s += `<line x1="${P.l}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--color-rule)" stroke-width="1"/><text x="${P.l - 6}" y="${y + 4}" text-anchor="end">${Math.round(max * i / 3)}</text>`;
+  }
+  xs.forEach((k, i) => {
+    let base = 0;
+    const cx = P.l + i * bw + bw / 2;
+    const colTotal = tot[i] || 0;
+    ids.forEach((t) => {
+      const v = (agg[k] && agg[k][t]) || 0;
+      if (!v) return;
+      const h = (H - P.t - P.b) * v / max;
+      s += `<rect x="${(cx - w / 2).toFixed(1)}" y="${(H - P.b - base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, h - 1.5).toFixed(1)}" rx="1" fill="${t === "_" ? "var(--tx)" : THC[t]}"><title>${esc(k)} · ${esc(t === "_" ? "Diğer" : TH[t].label)}: ${v}</title></rect>`;
+      base += h;
+    });
+    if (bw >= 30 && colTotal > 0) {
+      s += `<text x="${cx.toFixed(1)}" y="${Math.max(10, H - P.b - base - 4).toFixed(1)}" text-anchor="middle">${colTotal}</text>`;
+    }
+    const isLast = i === xs.length - 1;
+    const showLbl = isLast || (i % step === 0 && (lastCx - cx) >= 36);
+    if (showLbl) {
+      s += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc(k.slice(5) + "/" + k.slice(2, 4))}</text>`;
+    }
+  });
+  s += "</svg>";
+  s += `<div class="atlas-legend">${(D.themes || []).map((t) => `<span><i class="atlas-theme-dot" style="background:${THC[t.id]}"></i>${esc(t.label)}</span>`).join("")}<span><i class="atlas-theme-dot" style="background:var(--tx)"></i>Diğer</span></div>`;
+  return s;
+}
+
+function renderHBars(items) {
+  const max = Math.max(1, ...items.map((i) => i.v));
+  return items.map((i) => `<div class="atlas-hb"><span>${esc(i.l)}</span><div class="atlas-hb-track"><i style="width:${100 * i.v / max}%"></i></div><span class="atlas-hb-n">${i.v}</span></div>`).join("");
+}
+
+function renderNewsRow(n, compact = false) {
+  const coMatch = n.company ? (D.companies || []).find((c) => normName(c.name) === normName(n.company)) : null;
+  const coSite = coMatch && coMatch.website ? coMatch.website : "";
+  let actionBtn = "";
+  if (!compact) {
+    if (coSite) {
+      actionBtn = `<a class="btn btn-xs btn-primary" href="/?url=${encodeURIComponent(coSite)}&ad=${encodeURIComponent(n.company)}">Stüdyoda Analiz Et</a>`;
+    } else if (n.url && /^https?:\/\//i.test(n.url)) {
+      actionBtn = `<a class="btn btn-xs" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${window.icon("external", 12)} Kaynağa Git</a>`;
+    }
+  }
+  return `<div class="atlas-news-row" ${compact ? 'style="grid-template-columns:92px 1fr;"' : ""}>
+    <time datetime="${esc(n.date)}">${dtFmt(n.date)}</time>
+    <div>
+      <h3>${link(n.url, n.title)}</h3>
+      <div class="atlas-news-meta">
+        ${themeDot(n.theme)}
+        <span class="badge b-gray">${esc(ty(n.type))}</span>
+        ${n.company ? `<span class="badge b-teal">${esc(n.company)}</span>` : ""}
+        <span>${esc(n.publisher)}</span>
+      </div>
+    </div>
+    ${!compact ? `<div class="no-print">${actionBtn}</div>` : ""}
+  </div>`;
+}
+
+function renderOzet() {
+  const d30 = daysAgo(30), d365 = daysAgo(365), d90 = daysAgo(90);
+  const n30 = (D.news || []).filter((n) => n.date >= d30);
+  const f30 = n30.filter((n) => n.type === "funding");
+  const r12 = (D.rounds || []).filter((r) => r.date >= d365);
+  const r12Usd = r12.reduce((s, r) => s + (+r.amount_usd || 0), 0);
+
+  const cTypes = {};
+  (D.news || []).filter((n) => n.date >= d90).forEach((n) => { cTypes[n.type] = (cTypes[n.type] || 0) + 1; });
+  const hbItems = Object.entries(cTypes).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, v]) => ({ l: ty(k), v }));
+
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = (D.regulations || [])
+    .flatMap((r) => (r.milestones || []).map((m) => ({ ...m, reg: r.name })))
+    .filter((m) => m.date >= today)
+    .sort((a, b) => (a.date < b.date ? -1 : 1))
+    .slice(0, 8);
+
+  document.getElementById("secOzet").innerHTML = `
+    <div class="metric-strip" style="grid-template-columns:repeat(5,1fr); margin-bottom:14px;">
+      <div class="metric-cell"><span class="lbl">Son 30 Günde Haber</span><div class="val">${n30.length}</div><div class="sub">${dtFmt(d30)} sonrası</div></div>
+      <div class="metric-cell"><span class="lbl">Fonlama Haberi</span><div class="val">${f30.length}</div><div class="sub">Son 30 gün</div></div>
+      <div class="metric-cell"><span class="lbl">Fonlama Turu (12 Ay)</span><div class="val">${r12.length}</div><div class="sub">${usd(r12Usd)}</div></div>
+      <div class="metric-cell"><span class="lbl">Şirket Profili</span><div class="val">${(D.companies || []).length}</div><div class="sub">${esc((D.profile || {}).label || "")}</div></div>
+      <div class="metric-cell"><span class="lbl">Takip Edilen Mevzuat</span><div class="val">${(D.regulations || []).length}</div><div class="sub">AB, küresel, Türkiye</div></div>
+    </div>
+    <div class="atlas-overview-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Aylık Haber Akışı (Tema Bazında)</h2>
+          <div class="flex-gap no-print">
+            <button class="atlas-chip ${CHART_RANGE === '12m' ? 'on' : ''}" onclick="setChartRange('12m')">Son 12 Ay</button>
+            <button class="atlas-chip ${CHART_RANGE === 'all' ? 'on' : ''}" onclick="setChartRange('all')">Tümü</button>
+          </div>
+        </div>
+        ${renderStackedSvg((D.news || []).filter((n) => n.date).map((n) => ({ m: n.date.slice(0, 7), theme: n.theme })), "Aylık haber sayısı")}
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">Haber & Sinyal Türleri (Son 90 Gün)</h2></div>
+        ${renderHBars(hbItems)}
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">Son Gelişmeler (En Yeni 8 Başlık)</h2><button class="btn btn-xs" onclick="switchAtlasTab('haber')">Tümünü Gör</button></div>
+        ${(D.news || []).slice(0, 8).map((n) => renderNewsRow(n, true)).join("") || '<div class="muted">Haber yok</div>'}
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">Yaklaşan Mevzuat Tarihleri</h2><button class="btn btn-xs" onclick="switchAtlasTab('mevzuat')">Tüm Mevzuat</button></div>
+        ${upcoming.map((m) => `<div class="atlas-news-row" style="grid-template-columns:92px 1fr;"><time>${dtFmt(m.date)}</time><div><h3 style="font-size:13.5px;">${esc(m.text)}</h3><div class="atlas-news-meta">${esc(m.reg)}</div></div></div>`).join("") || '<div class="muted">Yaklaşan tarih yok</div>'}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- TAB 2: HABERLER ---------- */
+let N_Q = "", N_TH = "", N_TP = "", N_PUB = "", N_DAYS = 0, N_CO_ONLY = false, N_SHOWN = 40;
+function renderHaberler() {
+  const types = [...new Set((D.news || []).map((n) => n.type).filter(Boolean))].sort((a, b) => ty(a).localeCompare(ty(b), "tr"));
+  const pubCounts = {};
+  (D.news || []).forEach((n) => {
+    if (n.publisher) pubCounts[n.publisher] = (pubCounts[n.publisher] || 0) + 1;
+  });
+  const pubs = Object.entries(pubCounts).sort((a, b) => b[1] - a[1]);
+
+  document.getElementById("secHaber").innerHTML = `
+    <div class="card">
+      <div class="flex-gap" style="margin-bottom:10px; flex-wrap:wrap;">
+        <input id="nSearchInp" class="inp" style="flex:1 1 240px;" placeholder="Başlık, şirket veya yayın ara..." value="${esc(N_Q)}" oninput="N_Q=this.value.trim().toLowerCase(); N_SHOWN=40; drawNewsList();" />
+        <select id="nTypeSel" class="inp" style="max-width:190px;" onchange="N_TP=this.value; N_SHOWN=40; drawNewsList();">
+          <option value="">Tüm Sinyal Türleri</option>
+          ${types.map((t) => `<option value="${esc(t)}" ${N_TP === t ? "selected" : ""}>${esc(ty(t))}</option>`).join("")}
+        </select>
+        <select id="nPubSel" class="inp" style="max-width:215px;" onchange="N_PUB=this.value; N_SHOWN=40; drawNewsList();">
+          <option value="">Tüm Yayınlar (${pubs.length})</option>
+          ${pubs.map(([p, cnt]) => `<option value="${esc(p)}" ${N_PUB === p ? "selected" : ""}>${esc(p)} (${cnt})</option>`).join("")}
+        </select>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer; padding:4px 8px; border:1px solid var(--border); border-radius:6px;">
+          <input type="checkbox" ${N_CO_ONLY ? "checked" : ""} onchange="N_CO_ONLY=this.checked; N_SHOWN=40; drawNewsList();" style="accent-color:var(--teal);" />
+          <span>Sadece Şirket Eşleşenler</span>
+        </label>
+        <span id="nCountSpan" class="muted mono-num" style="font-size:12.5px; margin-left:auto;"></span>
+      </div>
+      <div class="flex-gap" style="margin-bottom:8px; justify-content:space-between; flex-wrap:wrap;">
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button class="atlas-chip ${!N_TH ? 'on' : ''}" onclick="N_TH=''; N_SHOWN=40; renderHaberler();">Tümü</button>
+          ${(D.themes || []).map((t) => `<button class="atlas-chip ${N_TH === t.id ? 'on' : ''}" onclick="N_TH='${esc(t.id)}'; N_SHOWN=40; renderHaberler();"><i class="atlas-theme-dot" style="background:${tc(t.id)}"></i>${esc(t.label)}</button>`).join("")}
+        </div>
+        <div class="flex-gap">
+          <button class="atlas-chip ${N_DAYS === 0 ? 'on' : ''}" onclick="N_DAYS=0; N_SHOWN=40; renderHaberler();">Tüm Tarihler</button>
+          <button class="atlas-chip ${N_DAYS === 7 ? 'on' : ''}" onclick="N_DAYS=7; N_SHOWN=40; renderHaberler();">Son 7 Gün</button>
+          <button class="atlas-chip ${N_DAYS === 30 ? 'on' : ''}" onclick="N_DAYS=30; N_SHOWN=40; renderHaberler();">Son 30 Gün</button>
+          <button class="atlas-chip ${N_DAYS === 90 ? 'on' : ''}" onclick="N_DAYS=90; N_SHOWN=40; renderHaberler();">Son 90 Gün</button>
+        </div>
+      </div>
+      <div id="atlasNewsList"></div>
+      <div style="text-align:center; margin-top:12px;"><button id="nMoreBtn" class="btn btn-sm" onclick="N_SHOWN+=40; drawNewsList();">Daha fazla göster</button></div>
+    </div>`;
+  drawNewsList();
+}
+function drawNewsList() {
+  const cutoff = N_DAYS > 0 ? daysAgo(N_DAYS) : "";
+  const filtered = (D.news || []).filter((n) =>
+    (!N_TH || n.theme === N_TH) &&
+    (!N_TP || n.type === N_TP) &&
+    (!N_PUB || n.publisher === N_PUB) &&
+    (!N_CO_ONLY || Boolean(n.company)) &&
+    (!cutoff || (n.date || "") >= cutoff) &&
+    (!N_Q || `${n.title || ""} ${n.company || ""} ${n.publisher || ""}`.toLowerCase().includes(N_Q))
+  );
+  document.getElementById("atlasNewsList").innerHTML = filtered.slice(0, N_SHOWN).map((n) => renderNewsRow(n, false)).join("") || '<div class="muted">Bu filtrelere uyan haber bulunamadı.</div>';
+  document.getElementById("nCountSpan").textContent = `${filtered.length} haber`;
+  document.getElementById("nMoreBtn").style.display = filtered.length > N_SHOWN ? "inline-flex" : "none";
+}
+
+/* ---------- TAB 3: ŞİRKETLER & KIYASLAMA ---------- */
+let C_Q = "", C_TH = "", C_SORT = "latest_round_date", C_DIR = -1, C_SHOWN = 50;
+function renderSirketler() {
+  document.getElementById("secSirket").innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Yan Yana Şirket Kıyaslama (En Fazla 4 Şirket)</h2>
+          <p class="muted" style="font-size:12px; margin:2px 0 0;">Aşağıdaki tablodan seçerek karşılaştırın veya doğrudan Stüdyo'da PoC/CVC analizine alın.</p>
+        </div>
+        <button class="btn btn-xs" onclick="SEL_CMP.clear(); drawCmp(); drawCompanyTable();">Seçimi Temizle</button>
+      </div>
+      <div id="atlasCmpBox" class="atlas-cmp-grid"></div>
+    </div>
+    <div class="card">
+      <div class="flex-gap" style="margin-bottom:12px;">
+        <input id="cSearchInp" class="inp" style="flex:1 1 260px;" placeholder="Şirket adı veya tur ara..." value="${esc(C_Q)}" oninput="C_Q=this.value.trim().toLowerCase(); C_SHOWN=50; drawCompanyTable();" />
+        <select id="cThemeSel" class="inp" style="max-width:240px;" onchange="C_TH=this.value; C_SHOWN=50; drawCompanyTable();">
+          <option value="">Tüm Temalar</option>
+          ${(D.themes || []).map((t) => `<option value="${esc(t.id)}" ${C_TH === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
+        </select>
+        <span id="cCountSpan" class="muted mono-num" style="font-size:12.5px;"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Seç</th>
+            <th style="cursor:pointer" onclick="sortCompany('name')">Şirket</th>
+            <th style="cursor:pointer" onclick="sortCompany('theme')">Tema</th>
+            <th style="cursor:pointer" onclick="sortCompany('latest_round')">Son Tur</th>
+            <th style="cursor:pointer" onclick="sortCompany('latest_round_usd')">Tur Tutarı</th>
+            <th style="cursor:pointer" onclick="sortCompany('latest_round_date')">Son Tur Tarihi</th>
+            <th>Radar / Portföy</th>
+            <th>İşlem</th>
+          </tr></thead>
+          <tbody id="atlasCompanyBody"></tbody>
+        </table>
+      </div>
+      <div style="text-align:center; margin-top:12px;"><button id="cMoreBtn" class="btn btn-sm" onclick="C_SHOWN+=50; drawCompanyTable();">Daha fazla göster</button></div>
+    </div>`;
+  drawCmp();
+  drawCompanyTable();
+}
+function sortCompany(k) {
+  C_DIR = C_SORT === k ? -C_DIR : -1;
+  C_SORT = k;
+  drawCompanyTable();
+}
+function toggleCmp(name, checked) {
+  if (checked) {
+    if (SEL_CMP.size >= 4) { showToast("En fazla 4 şirket seçebilirsiniz.", true); drawCompanyTable(); return; }
+    SEL_CMP.add(name);
+  } else {
+    SEL_CMP.delete(name);
+  }
+  drawCmp();
+}
+function drawCmp() {
+  const cs = (D.companies || []).filter((c) => SEL_CMP.has(c.name));
+  document.getElementById("atlasCmpBox").innerHTML = cs.map((c) => `
+    <div class="atlas-cmp-card">
+      <strong>${link(c.website, c.name)}</strong>
+      <div style="margin-top:4px; font-size:12.5px;">${themeDot(c.theme)}</div>
+      <dl>
+        <dt>Ülke</dt><dd>${esc(c.country || "—")}</dd>
+        <dt>Aşama</dt><dd>${esc(c.stage || c.latest_round || "—")}</dd>
+        <dt>Son Tur</dt><dd>${usd(c.latest_round_usd)} ${c.latest_round_date ? "· " + dtFmt(c.latest_round_date) : ""}</dd>
+        <dt>Toplam Fon</dt><dd>${usd(c.total_funding_usd)}</dd>
+      </dl>
+      ${c.website ? `<div style="margin-top:10px;"><a class="btn btn-xs btn-primary" href="/?url=${encodeURIComponent(c.website)}&ad=${encodeURIComponent(c.name)}">Stüdyoda Analiz Et</a></div>` : ""}
+    </div>`).join("") || '<div class="muted" style="font-size:12.5px;">Henüz karşılaştırma için şirket seçilmedi.</div>';
+}
+function drawCompanyTable() {
+  let rows = (D.companies || []).filter((c) => (!C_TH || c.theme === C_TH) && (!C_Q || `${c.name} ${c.latest_round || ""} ${c.website || ""}`.toLowerCase().includes(C_Q)));
+  rows = [...rows].sort((a, b) => {
+    const A = a[C_SORT], B = b[C_SORT];
+    if (A == null && B == null) return 0;
+    if (A == null) return 1;
+    if (B == null) return -1;
+    return (A > B ? 1 : A < B ? -1 : 0) * C_DIR;
+  });
+  const rDoms = D.radar_domains || {}, rNames = D.radar_names || {}, pfNames = D.portfoy_names || {};
+  document.getElementById("atlasCompanyBody").innerHTML = rows.slice(0, C_SHOWN).map((c) => {
+    const dom = cleanDom(c.website || "");
+    const nrm = normName(c.name);
+    const inRadar = rDoms[dom] || (rNames[nrm] ? { slug: rNames[nrm], ad: c.name } : null);
+    const inPortfoy = pfNames[nrm];
+    const badges = [];
+    if (inRadar) badges.push(`<a class="badge b-green" href="/?load=${encodeURIComponent(inRadar.slug)}">Radarda${inRadar.skor ? " (" + inRadar.skor + ")" : ""}</a>`);
+    if (inPortfoy) badges.push(`<span class="badge b-amber">Portföy: ${esc(inPortfoy)}</span>`);
+    return `<tr>
+      <td><input type="checkbox" ${SEL_CMP.has(c.name) ? "checked" : ""} onchange="toggleCmp('${esc(c.name)}', this.checked)" /></td>
+      <td><strong>${link(c.website, c.name)}</strong>${dom ? `<div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(dom)}</div>` : ""}</td>
+      <td>${themeDot(c.theme)}</td>
+      <td>${esc(c.latest_round || "—")}</td>
+      <td class="mono-num">${usd(c.latest_round_usd || c.total_funding_usd)}</td>
+      <td class="mono-num">${dtFmt(c.latest_round_date)}</td>
+      <td><div class="flex-gap">${badges.join("") || '<span class="muted">Yeni</span>'}</div></td>
+      <td style="white-space:nowrap;">
+        ${c.website ? `<a class="btn btn-xs btn-primary" href="/?url=${encodeURIComponent(c.website)}&ad=${encodeURIComponent(c.name)}">Stüdyoda Tara</a> <button class="btn btn-xs" onclick="addAtlasToPool('${esc(c.name)}','${esc(c.website)}')">Havuza Ekle</button>` : '<span class="muted" style="font-size:11px;">Web yok</span>'}
+      </td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="8" class="muted">Eşleşen şirket bulunamadı.</td></tr>';
+  document.getElementById("cCountSpan").textContent = `${rows.length} şirket`;
+  document.getElementById("cMoreBtn").style.display = rows.length > C_SHOWN ? "inline-flex" : "none";
+}
+async function addAtlasToPool(ad, web) {
+  try {
+    await window.apiPost("/api/kesif/toplu", { urls: `${ad} | ${web}` });
+    showToast(`${ad} Aday Havuzuna gönderildi ve canlı ön puanlamaya alındı.`);
+  } catch (e) { showToast(e.message, true); }
+}
+
+/* ---------- TAB 4: FONLAMA TURLARI ---------- */
+let F_Q = "", F_TH = "", F_SORT = "date", F_DIR = -1, F_SHOWN = 50;
+function renderFonlama() {
+  const totalUsd = (D.rounds || []).reduce((s, r) => s + (+r.amount_usd || 0), 0);
+  const withAmt = (D.rounds || []).filter((r) => r.amount_usd).length;
+  document.getElementById("secFonlama").innerHTML = `
+    <div class="metric-strip" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
+      <div class="metric-cell"><span class="lbl">Toplam Fonlama Turu</span><div class="val">${(D.rounds || []).length}</div><div class="sub">${esc((D.profile || {}).label || "")}</div></div>
+      <div class="metric-cell"><span class="lbl">Tutarı Açıklanan Tur</span><div class="val">${withAmt}</div><div class="sub">Doğrulanmış tutar</div></div>
+      <div class="metric-cell"><span class="lbl">Toplam Takip Edilen Hacim</span><div class="val">${usd(totalUsd)}</div><div class="sub">Kümülatif</div></div>
+    </div>
+    <div class="card">
+      <div class="flex-gap" style="margin-bottom:12px;">
+        <input id="fSearchInp" class="inp" style="flex:1 1 260px;" placeholder="Şirket, tur veya yatırımcı ara..." value="${esc(F_Q)}" oninput="F_Q=this.value.trim().toLowerCase(); F_SHOWN=50; drawFundingTable();" />
+        <select id="fThemeSel" class="inp" style="max-width:240px;" onchange="F_TH=this.value; F_SHOWN=50; drawFundingTable();">
+          <option value="">Tüm Temalar</option>
+          ${(D.themes || []).map((t) => `<option value="${esc(t.id)}" ${F_TH === t.id ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
+        </select>
+        <span id="fCountSpan" class="muted mono-num" style="font-size:12.5px;"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th style="cursor:pointer" onclick="sortFunding('date')">Tarih</th>
+            <th style="cursor:pointer" onclick="sortFunding('company')">Şirket</th>
+            <th style="cursor:pointer" onclick="sortFunding('theme')">Tema</th>
+            <th style="cursor:pointer" onclick="sortFunding('round')">Tur</th>
+            <th style="cursor:pointer" onclick="sortFunding('amount_usd')">Tutar ($)</th>
+            <th>Lider Yatırımcı</th>
+            <th>Tüm Yatırımcılar</th>
+          </tr></thead>
+          <tbody id="atlasFundingBody"></tbody>
+        </table>
+      </div>
+      <div style="text-align:center; margin-top:12px;"><button id="fMoreBtn" class="btn btn-sm" onclick="F_SHOWN+=50; drawFundingTable();">Daha fazla göster</button></div>
+    </div>`;
+  drawFundingTable();
+}
+function sortFunding(k) { F_DIR = F_SORT === k ? -F_DIR : -1; F_SORT = k; drawFundingTable(); }
+function drawFundingTable() {
+  let rows = (D.rounds || []).filter((r) => (!F_TH || r.theme === F_TH) && (!F_Q || `${r.company || ""} ${r.round || ""} ${r.leads || ""} ${r.investors || ""}`.toLowerCase().includes(F_Q)));
+  rows = [...rows].sort((a, b) => {
+    const A = a[F_SORT], B = b[F_SORT];
+    if (A == null && B == null) return 0;
+    if (A == null) return 1;
+    if (B == null) return -1;
+    return (A > B ? 1 : A < B ? -1 : 0) * F_DIR;
+  });
+  document.getElementById("atlasFundingBody").innerHTML = rows.slice(0, F_SHOWN).map((r) => `
+    <tr>
+      <td class="mono-num">${dtFmt(r.date)}</td>
+      <td><strong>${link(r.url, r.company)}</strong></td>
+      <td>${themeDot(r.theme)}</td>
+      <td>${esc(r.round || "—")}</td>
+      <td class="mono-num" style="font-weight:600;">${usd(r.amount_usd)}</td>
+      <td>${esc(r.leads || "—")}</td>
+      <td class="muted" style="max-width:340px; font-size:12px;">${esc(r.investors || "—")}</td>
+    </tr>`).join("") || '<tr><td colspan="7" class="muted">Eşleşen fonlama turu yok.</td></tr>';
+  document.getElementById("fCountSpan").textContent = `${rows.length} tur`;
+  document.getElementById("fMoreBtn").style.display = rows.length > F_SHOWN ? "inline-flex" : "none";
+}
+
+/* ---------- TAB 5: MALİYET & KARBON ---------- */
+function renderMaliyet() {
+  const dl = document.getElementById("bmGroupList");
+  if (dl) dl.innerHTML = (D.benchmarks || []).map((g) => `<option value="${esc(g.group)}">`).join("");
+
+  document.getElementById("secMaliyet").innerHTML = `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div style="font-size:13px; color:var(--muted);">Aralıklar farklı kaynaklardan derlenmiş tarihli anlık görüntülerdir. Çubuk maliyet/emisyon aralığını, <span style="color:var(--red); font-weight:700;">kırmızı dikey çizgi</span> ise yasal eşiği gösterir.</div>
+      <button class="btn btn-primary btn-sm" onclick="openBmModal()">+ Kıyaslama Ekle / Güncelle</button>
+    </div>
+    ${(D.benchmarks || []).map((g) => {
+      const max = g.scale_max || Math.max(...(g.items || []).map((i) => i.high), 1) * 1.1;
+      const pct = (v) => Math.min(100, (100 * v) / max);
+      return `<div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">${esc(g.group)}</h2>
+            <p class="muted" style="font-size:12px; margin:2px 0 0;">Birim: <strong class="mono-num">${esc(g.unit)}</strong>${g.threshold ? ` · <span style="color:var(--red); font-weight:600;">Eşik: ${esc(g.threshold.label)} (${num(g.threshold.value)})</span>` : ""}</p>
+          </div>
+        </div>
+        ${(g.items || []).map((i) => `
+          <div class="atlas-bm-row">
+            <div>
+              <div class="atlas-bm-nm">${esc(i.name)}</div>
+              <div class="atlas-bm-src">${esc(i.source)} · ${esc(i.as_of)}<span class="atlas-conf-pill">${esc(CONF[i.confidence] || i.confidence)}</span>${i.note ? `<br>${esc(i.note)}` : ""}</div>
+            </div>
+            <div class="atlas-track" role="img" aria-label="${esc(i.name)}: ${num(i.low)}–${num(i.high)} ${esc(g.unit)}">
+              <span class="atlas-track-r" style="left:${pct(i.low)}%; width:${Math.max(0.8, pct(i.high) - pct(i.low))}%;"></span>
+              ${g.threshold ? `<span class="atlas-track-th" style="left:${pct(g.threshold.value)}%;" title="${esc(g.threshold.label)}: ${num(g.threshold.value)}"></span>` : ""}
+            </div>
+            <div class="atlas-bm-val">${num(i.low)} – ${num(i.high)}</div>
+          </div>`).join("")}
+      </div>`;
+    }).join("")}`;
+}
+function openBmModal() { document.getElementById("bmModal").classList.add("open"); }
+async function saveBenchmarkModal() {
+  try {
+    await window.apiPost("/api/atlas/benchmark/save", {
+      group: document.getElementById("bmGroup").value,
+      unit: document.getElementById("bmUnit").value,
+      item: {
+        name: document.getElementById("bmName").value,
+        low: parseFloat(document.getElementById("bmLow").value),
+        high: parseFloat(document.getElementById("bmHigh").value),
+        as_of: document.getElementById("bmAsOf").value,
+        source: document.getElementById("bmSource").value,
+        confidence: document.getElementById("bmConf").value,
+        note: document.getElementById("bmNote").value,
+      }
+    });
+    closeModal("bmModal");
+    showToast("Maliyet/Karbon göstergesi kaydedildi.");
+    await loadAtlas();
+  } catch (e) { showToast(e.message, true); }
+}
+
+/* ---------- TAB 6: MEVZUAT TAKİBİ ---------- */
+let REG_RG = "";
+function renderMevzuat() {
+  const regions = [...new Set((D.regulations || []).map((r) => r.region).filter(Boolean))];
+  const filtered = (D.regulations || []).filter((r) => !REG_RG || r.region === REG_RG);
+  document.getElementById("secMevzuat").innerHTML = `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div class="flex-gap">
+        <button class="atlas-chip ${!REG_RG ? 'on' : ''}" onclick="REG_RG=''; renderMevzuat();">Tümü</button>
+        ${regions.map((rg) => `<button class="atlas-chip ${REG_RG === rg ? 'on' : ''}" onclick="REG_RG='${esc(rg)}'; renderMevzuat();">${esc(rg)}</button>`).join("")}
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openRegModal()">+ Mevzuat Ekle / Güncelle</button>
+    </div>
+    <div class="atlas-reg-grid">
+      ${filtered.map((r) => `
+        <div class="atlas-reg-card">
+          <div class="flex-gap" style="justify-content:space-between;">
+            <div class="flex-gap">
+              <span class="atlas-st ${esc(r.status)}">${esc(STL[r.status] || r.status)}</span>
+              <span class="badge b-gray">${esc(r.region)}</span>
+            </div>
+            <button class="btn btn-xs" onclick='openRegModal(${JSON.stringify(r).replace(/\x27/g, "&#39;")})'>Düzenle</button>
+          </div>
+          <h3>${link(r.url, r.name)}</h3>
+          <div class="atlas-reg-thr">${esc(r.threshold)}</div>
+          <div style="color:var(--text-secondary); font-size:13.5px;">${esc(r.summary)}</div>
+          ${(r.milestones || []).length ? `<ul>${r.milestones.map((m) => `<li><strong class="mono-num">${dtFmt(m.date)}</strong> — ${esc(m.text)}</li>`).join("")}</ul>` : ""}
+          <div class="muted" style="font-size:11.5px; margin-top:10px;">Son kontrol: ${esc(r.last_checked || "-")}${r.verify ? " · Resmî metinden teyit edilmeli" : ""}</div>
+        </div>`).join("")}
+    </div>`;
+}
+function openRegModal(r = null) {
+  document.getElementById("regId").value = r ? (r.id || "") : "";
+  document.getElementById("regName").value = r ? (r.name || "") : "";
+  document.getElementById("regRegion").value = r ? (r.region || "AB") : "AB";
+  document.getElementById("regStatus").value = r ? (r.status || "phasing_in") : "phasing_in";
+  document.getElementById("regThreshold").value = r ? (r.threshold || "") : "";
+  document.getElementById("regSummary").value = r ? (r.summary || "") : "";
+  document.getElementById("regUrl").value = r ? (r.url || "") : "";
+  const firstMs = r && (r.milestones || []).length ? `${r.milestones[0].date} | ${r.milestones[0].text}` : "";
+  document.getElementById("regMilestone").value = firstMs;
+  document.getElementById("regModal").classList.add("open");
+}
+async function saveRegModal() {
+  try {
+    const msRaw = document.getElementById("regMilestone").value.trim();
+    const milestones = [];
+    if (msRaw && msRaw.includes("|")) {
+      const [dPart, ...rest] = msRaw.split("|");
+      milestones.push({ date: dPart.trim(), text: rest.join("|").trim() });
+    }
+    await window.apiPost("/api/atlas/regulation/save", {
+      id: document.getElementById("regId").value,
+      name: document.getElementById("regName").value,
+      region: document.getElementById("regRegion").value,
+      status: document.getElementById("regStatus").value,
+      threshold: document.getElementById("regThreshold").value,
+      summary: document.getElementById("regSummary").value,
+      url: document.getElementById("regUrl").value,
+      milestones
+    });
+    closeModal("regModal");
+    showToast("Mevzuat kaydı kaydedildi.");
+    await loadAtlas();
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function refreshLive() {
+  const btn = document.getElementById("refreshBtn");
+  btn.disabled = true;
+  btn.innerHTML = `${window.icon("refresh", 14)} <span>38 Canlı Kaynak Taranıyor...</span>`;
+  try {
+    const res = await window.apiPost("/api/atlas/refresh", {});
+    const infoEl = document.getElementById("atlasRefreshInfo");
+    if (infoEl) {
+      const ch = res.by_channel || {};
+      infoEl.style.display = "block";
+      infoEl.innerHTML = `<strong>Son Canlı Tarama:</strong> <span class="mono-num">+${res.added_news}</span> ilgili haber eklendi, <span class="mono-num">${res.filtered_out || 0}</span> konu dışı elendi, <span class="mono-num">${res.feeds_ok}/${res.feeds_total}</span> kaynak başarılı (RSS: <span class="mono-num">${ch.rss || 0}</span> · Google News: <span class="mono-num">${ch.gnews || 0}</span> · OpenAlex: <span class="mono-num">${ch.openalex || 0}</span>).`;
+    }
+    showToast(`Canlı tarama tamamlandı: +${res.added_news} ilgili haber (${res.filtered_out || 0} konu dışı elendi).`);
+    await loadAtlas();
+  } catch (e) {
+    showToast("Canlı yenileme hatası: " + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `${window.icon("refresh", 14)} <span>Canlı Kaynakları Güncelle</span>`;
+  }
+}
+
+async function changeProfile() {
+  await loadAtlas();
+}
+
+async function loadAtlas() {
+  const prof = document.getElementById("profileSelect").value || "team";
+  D = await window.apiGet(`/api/atlas?profile=${encodeURIComponent(prof)}`);
+  TH = {}; THC = {};
+  (D.themes || []).forEach((t, i) => { TH[t.id] = t; THC[t.id] = `var(--t${i % 6})`; });
+
+  document.getElementById("atlasSubtitle").textContent = D.subtitle || "Endüstriyel dekarbonizasyon istihbaratı";
+  document.getElementById("atlasMetaPills").innerHTML = `
+    <span class="badge b-teal">Güncelleme: ${esc(D.generated_at)}</span>
+    <span class="badge b-blue mono-num">${(D.news || []).length} haber · ${(D.publishers || []).length} yayın</span>
+    <span class="badge ${D.profile.licensed ? 'b-amber' : 'b-green'}">${esc(D.profile.label)}</span>
+  `;
+  const ban = document.getElementById("licenseBanner");
+  if (D.profile.licensed) {
+    ban.className = "qgate-box qgate-warn";
+    ban.innerHTML = `<strong>Ekip İçi Profil:</strong> Bu görünüm kamuya açık kaynaklara ek olarak lisanslı veri sağlayıcı verisi içerir (${(D.companies || []).length} şirket / ${(D.rounds || []).length} tur); kuruluş dışına gönderilmemelidir.`;
+  } else {
+    ban.className = "qgate-box qgate-ok";
+    ban.innerHTML = `<strong>Dış Paylaşım Profili:</strong> Yalnızca kamuya açık kaynaklardan derlenen şirket (${(D.companies || []).length}) ve fonlama turları (${(D.rounds || []).length}) görüntülenmektedir; kuruluş dışı paylaşıma uygundur.`;
+  }
+
+  document.getElementById("aCntHaber").textContent = (D.news || []).length;
+  document.getElementById("aCntSirket").textContent = (D.companies || []).length;
+  document.getElementById("aCntFon").textContent = (D.rounds || []).length;
+  document.getElementById("aCntBench").textContent = (D.benchmarks || []).length;
+  document.getElementById("aCntReg").textContent = (D.regulations || []).length;
+
+  renderOzet();
+  renderHaberler();
+  renderSirketler();
+  renderFonlama();
+  renderMaliyet();
+  renderMevzuat();
+  switchAtlasTab(ACTIVE_TAB);
+}
+
+loadAtlas();
+</script>
+</body>
+</html>

@@ -53,6 +53,13 @@ const SVG_PATHS = {
   monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>',
   bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  bot: '<rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
 };
 
 window.icon = function (name, size = 15, extraClass = "") {
@@ -149,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cmdBtn.title = "Hızlı Arama ve Komut Paleti (Ctrl+K)";
     cmdBtn.setAttribute("aria-label", "Hızlı Arama ve Komut Paleti");
     cmdBtn.onclick = () => window.openCommandPalette();
-    cmdBtn.innerHTML = `${window.icon("search", 14)} <span class="hide-sm">Hızlı Geçiş</span> <kbd class="kbd">Ctrl K</kbd>`;
+    cmdBtn.innerHTML = `${window.icon("search", 14)} <span class="hide-sm">Hızlı Geçiş</span> <kbd class="kbd">Ctrl&nbsp;K</kbd>`;
     nav.appendChild(cmdBtn);
 
     const tBtn = document.createElement("button");
@@ -174,7 +181,7 @@ window.openCommandPalette = async function () {
         <div class="cmd-search-row">
           ${window.icon("search", 18)}
           <input id="cmdSearchInp" class="cmd-inp" type="text" placeholder="Startup adı, ülke, odak alanı veya sayfa ara..." autocomplete="off" />
-          <kbd class="kbd" onclick="window.closeCommandPalette()" style="cursor:pointer;">ESC</kbd>
+          <kbd class="kbd kbd-btn" onclick="window.closeCommandPalette()">ESC</kbd>
         </div>
         <div id="cmdResultsList" class="cmd-results"></div>
       </div>
@@ -192,11 +199,16 @@ window.openCommandPalette = async function () {
 
   if (!window._cmdRadarCache) {
     try {
-      const st = await window.apiGet("/api/state");
+      const [st, at] = await Promise.all([
+        window.apiGet("/api/state"),
+        window.apiGet("/api/atlas?profile=team").catch(() => null),
+      ]);
       window._cmdRadarCache = st.radar || {};
       window._cmdAlanCache = st.alanlar || {};
+      window._cmdAtlasCompanies = (at && at.companies) || [];
     } catch (_) {
       window._cmdRadarCache = {};
+      window._cmdAtlasCompanies = [];
     }
   }
   window.renderCommandResults();
@@ -216,8 +228,9 @@ window.renderCommandResults = function () {
 
   const navItems = [
     { title: "Startup Araştır & Değerlendir Stüdyosu", sub: "Yeni URL tarama, OSINT ve puanlama ekranı", href: "/", icon: "search" },
+    { title: "Keşif & Aday Havuzu", sub: "Bağlam odaklı arama, periyodik tarama ve RSS akışları", href: "/kesif.html", icon: "compass" },
     { title: "Değerlendirilenler & Kıyaslama Matrisi", sub: "Tablo/Kart görünümü, radar grafiği ve CVC analizi", href: "/radar.html", icon: "target" },
-    { title: "Keşif & Aday Havuzu", sub: "Toplu URL ön tarama, RSS haberleri ve ajan kuyruğu", href: "/kesif.html", icon: "compass" },
+    { title: "Atlas Dekarbonizasyon & Pazar İstihbaratı", sub: "696 haber, 165 şirket, 196 fon turu, maliyet & mevzuat", href: "/atlas.html", icon: "globe" },
     { title: "Geçmiş Portföy & Takip Merkezi", sub: "60 şirketlik kurumsal hafıza, NDA/PoC ve aksiyonlar", href: "/takip.html", icon: "folder" },
     { title: "Güncel Radar CSV İndir", sub: "Türkçe Excel uyumlu tüm değerlendirmeler", href: "/api/download/csv", icon: "download" },
   ].filter((n) => !q || `${n.title} ${n.sub}`.toLowerCase().includes(q));
@@ -225,7 +238,11 @@ window.renderCommandResults = function () {
   const startups = Object.entries(radarMap)
     .filter(([slug, k]) => !q || `${k.ad} ${k.ulke} ${k.alan} ${k.alt_alan} ${k.ozet}`.toLowerCase().includes(q))
     .sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0))
-    .slice(0, 10);
+    .slice(0, 8);
+
+  const atlasCos = (window._cmdAtlasCompanies || [])
+    .filter((c) => q && `${c.name || ""} ${c.theme || ""} ${c.latest_round || ""}`.toLowerCase().includes(q))
+    .slice(0, 6);
 
   let html = "";
   if (startups.length) {
@@ -236,7 +253,7 @@ window.renderCommandResults = function () {
         return `
           <div class="cmd-item">
             <div class="cmd-item-main" onclick="window.location.href='/?load=${encodeURIComponent(slug)}'">
-              <div class="cmd-item-title">${window.esc(k.ad)} <span class="muted" style="font-weight:400;">• ${window.esc(k.ulke)} • ${window.esc(alanMap[k.alan] || k.alan)}</span></div>
+              <div class="cmd-item-title">${window.esc(k.ad)} <span class="muted">· ${window.esc(k.ulke)} · ${window.esc(alanMap[k.alan] || k.alan)}</span></div>
               <div class="cmd-item-sub">${window.esc((k.ozet || "").slice(0, 95))}...</div>
             </div>
             <div class="flex-gap">
@@ -251,12 +268,33 @@ window.renderCommandResults = function () {
       .join("");
   }
 
+  if (atlasCos.length) {
+    html += `<div class="cmd-group-title">Atlas Dekarbonizasyon Şirketleri (${atlasCos.length})</div>`;
+    html += atlasCos
+      .map((c) => {
+        const scoutHref = c.website ? `/?url=${encodeURIComponent(c.website)}&ad=${encodeURIComponent(c.name)}` : `/atlas.html`;
+        return `
+          <div class="cmd-item">
+            <div class="cmd-item-main" onclick="window.location.href='${scoutHref}'">
+              <div class="cmd-item-title">${window.esc(c.name)} <span class="muted">· ${window.esc(c.theme || "atlas")}</span></div>
+              <div class="cmd-item-sub">${window.esc(c.latest_round || "Atlas Şirket Kaydı")} ${c.latest_round_date ? "· " + window.esc(c.latest_round_date) : ""}</div>
+            </div>
+            <div class="flex-gap">
+              ${c.website ? `<a href="${scoutHref}" class="btn btn-sm btn-primary">Stüdyoda Tara</a>` : ""}
+              <a href="/atlas.html" class="btn btn-sm">Atlas</a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   if (navItems.length) {
     html += `<div class="cmd-group-title">Sayfalar & Hızlı İşlemler</div>`;
     html += navItems
       .map(
         (n) => `
-        <a href="${n.href}" class="cmd-item" style="text-decoration:none; color:inherit;">
+        <a href="${n.href}" class="cmd-item">
           <div class="flex-gap">
             ${window.icon(n.icon, 16)}
             <div>
@@ -271,7 +309,7 @@ window.renderCommandResults = function () {
       .join("");
   }
 
-  listEl.innerHTML = html || `<div class="muted" style="padding:18px; text-align:center;">Eşleşen sonuç bulunamadı.</div>`;
+  listEl.innerHTML = html || `<div class="muted text-center mt-sm mb-sm">Eşleşen sonuç bulunamadı.</div>`;
 };
 
 document.addEventListener("keydown", (e) => {
