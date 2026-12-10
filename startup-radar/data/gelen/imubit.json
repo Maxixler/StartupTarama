@@ -1,0 +1,191 @@
+{
+  "ad": "Imubit",
+  "web": "https://imubit.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2016,
+  "calisan": "100-150",
+  "tip": "scale-up",
+  "alan": "endustriyel-ai",
+  "alt_alan": "Rafineriye Özel Kapalı Çevrim Sinir Ağı (CLNN) Gerçek Zamanlı Proses Optimizasyonu",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Houston merkezli Imubit, doğrudan petrol rafinerileri (FCC, Ham Petrol Distilasyon, Hidrokraker, Alkilasyon) için geliştirdiği Kapalı Çevrim Sinir Ağı (Closed-Loop Neural Network - CLNN) teknolojisiyle DCS/APC sistemlerine gerçek zamanlı optimal set değerleri yazarak ürün verimini ve enerji verimliliğini artırır.",
+  "tupras_use_case": [
+    "FCC, CDU/VDU ve Hidrokraker ünitelerinde doğrusal klasik APC modellerinin yetersiz kaldığı ham petrol geçişlerinde kapalı çevrim kârlılık ve enerji optimizasyonu",
+    "Fırın yanma verimi ve fraksiyonlama kolonu refluks/buhar tüketiminin gerçek zamanlı düşürülmesi"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kontrol odası / DMZ sunucu yazılımı; mevcut DCS ve APC katmanı üzerinde çalışır",
+    "ip_sicaklik": "Veri merkezi / Kontrol odası sunucusu",
+    "haberlesme": "OPC DA / OPC UA / Modbus (DCS & Historian DMZ köprüsü)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Rafineri OT/DMZ içi on-prem çıkarım (inference) düğümü + operatör emniyet zarfı kilidi",
+    "entegrasyonlar": "Honeywell Experion, Yokogawa CENTUM, Emerson DeltaV, Aspen DMC3, AVEVA PI System"
+  },
+  "referanslar": [
+    {
+      "musteri": "Kuzey Amerika & Avrupa Bağımsız Rafinerileri (60+ Kapalı Çevrim Ünite)",
+      "tur": "satış",
+      "sektor": "rafineri",
+      "kaynak_turu": "müşteri",
+      "url": "https://imubit.com/resources/"
+    },
+    {
+      "musteri": "Insight Partners $50M Rafineri AI Büyüme Yatırımı",
+      "tur": "partner",
+      "sektor": "rafineri-yazılım",
+      "kaynak_turu": "bağımsız",
+      "url": "https://imubit.com/company/"
+    }
+  ],
+  "fon": {
+    "toplam": "$80M+",
+    "son_tur": "Series B+ ($50M, Insight Partners)",
+    "yatirimcilar": [
+      "Insight Partners",
+      "Zeev Ventures",
+      "Spider Capital"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Doğrudan ABD/Avrupa rafineri proses mühendisliği ekibi",
+  "fiyat_bilgisi": "Ünite bazlı yıllık değer paylaşımı / lisans; PoC aşaması genellikle geçmiş PI Historian verisi üzerinde çevrimdışı 'Değer Kanıtlama (Value Assessment)' olarak başlar",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "%100 rafineri ve petrokimya proses optimizasyonuna odaklanmış dikey uzmanlık; ünite başına yıllık milyonlarca dolar marj etkisi potansiyeli.",
+    "referans_kanit": "Dünya genelinde 60'tan fazla rafineri/petrokimya ünitesinde gerçek kapalı çevrimde (DCS'e yazarak) çalışıyor.",
+    "saha_uygunlugu": "Yeni enstrüman gerektirmez; mevcut DCS, APC ve PI Historian altyapısını kullanır.",
+    "veri_guvenligi": "Çalışma zamanı (runtime) modeli tamamen rafineri DMZ/OT sunucusunda on-prem koşar; model eğitimi sırasında dış buluta anonim veri çıkarılmaması şart koşulmalıdır.",
+    "olgunluk": "TRL 9; ağır rafineri ünitelerinde kanıtlanmış.",
+    "sirket_sagligi": "80M$+ fonlama ve güçlü rafineri APC/kontrol mühendisliği kadrosu.",
+    "ticari_uygulanabilirlik": "Tam kapalı çevrim ticari lisanslar 100K+ USD seviyesindedir; 15-30K EUR PoC bütçesiyle ancak tek ünite geçmiş PI verisi üzerinden gölge mod (shadow-mode) fizibilitesi yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Model eğitimi aşamasında geçmiş proses tarihçesi (PI Historian) verisinin yurt dışı buluta çıkarılmaması, eğitimin de on-prem/izole ortamda yapılması zorunlu tutulmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Tam kapsamlı ticari abonelik maliyeti yüksektir; ilk adım 20-30K EUR tavanlı 'Gölge Mod / Çevrimdışı Ünite Değer Analizi' olarak sınırlandırılmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Model eğitimi (training) dahil tüm veri işleme süreci %100 tesis içi on-prem GPU sunucularda yürütülebiliyor mu?",
+    "Mevcut Aspen DMC / Honeywell APC katmanını devre dışı bırakmadan üst katman hedef optimizasyonu olarak nasıl entegre oluyorsunuz?",
+    "Tek bir distilasyon veya FCC ünitesi için 4 haftalık gölge mod PoC bütçesi 25K EUR altında kurgulanabilir mi?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://imubit.com/",
+      "baslik": "Imubit – Closed Loop Neural Network Platform for Refineries",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://imubit.com/resources/",
+      "baslik": "Imubit Refinery FCC, Hydrocracker & Crude Unit Case Studies",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.hydrocarbonprocessing.com/",
+      "baslik": "Hydrocarbon Processing – Closed-Loop AI in Refining Operations",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Endüstriyel AI & Kapalı Çevrim Proses Optimizasyonu kıyaslama lideri.",
+  "skor": 93.0,
+  "oneri": "Öncelikli",
+  "portfoyde": true,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 69.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "Geç Büyüme / Series B+ ($80M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Imubit, PoC teknik puanında 93.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Mimari & veri güvenliği (4/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Geminus (NDA imzalı – PoC yok) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Mimari & veri güvenliği (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Veri Analitiği & Dijital Dönüşüm",
+      "İlgili Rafineri Proses / Bakım Birimi",
+      "BT / Bilgi Güvenliği (SRM)"
+    ],
+    "benzer_portfoy": [
+      "UptimeAI (IT mimari – NDA/PoC teyidi)",
+      "Archimetis (PoC dış imzalı – KoçDiligence belge, mimari)",
+      "Geminus (NDA imzalı – PoC yok)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Veri Analitiği & Dijital Dönüşüm ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 69.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

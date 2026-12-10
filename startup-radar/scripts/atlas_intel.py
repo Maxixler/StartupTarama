@@ -26,21 +26,23 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from katalog_verisi import (
+    ATLAS_BENCHMARKS_INOVASYON,
+    ATLAS_MEVZUAT_INOVASYON,
+    ATLAS_TEMALAR_11,
+    ENDUSTRIYEL_KATALOG_GENIS,
+)
+
 KOK = Path(__file__).resolve().parent.parent
 DATA = KOK / "data"
 ATLAS_DATA_JSON = DATA / "atlas_data.json"
+RADAR_JSON = DATA / "radar.json"
 ATLS_DIR = KOK.parent / "atls"
 
 LOCK = threading.RLock()
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
-THEMES = [
-    {"id": "hydrogen", "name": "Hidrojen Ekonomisi", "label": "Hidrojen"},
-    {"id": "ccus", "name": "Karbon Yakalama ve Kullanımı", "label": "CCUS"},
-    {"id": "low_carbon_fuels", "name": "Düşük Karbonlu Yakıtlar (SAF / e-yakıt)", "label": "SAF / e-yakıt"},
-    {"id": "industrial_efficiency", "name": "Endüstriyel Verimlilik ve Ayrıştırma", "label": "Verimlilik & Ayrıştırma"},
-    {"id": "storage_heat", "name": "Enerji Depolama ve Endüstriyel Isı", "label": "Depolama & Isı"},
-]
+THEMES = list(ATLAS_TEMALAR_11)
 
 SIGNAL_TYPES = {
     "funding": "Fonlama",
@@ -57,6 +59,15 @@ SIGNAL_TYPES = {
 }
 
 ATLAS_RSS_FEEDS = [
+    # Açık İnovasyon & Saha Dijital Uzman Yayınlar
+    {"ad": "The Robot Report", "url": "https://www.therobotreport.com/feed/", "specialist": True, "default_theme": "robotics_drones"},
+    {"ad": "Industrial Cyber", "url": "https://industrialcyber.co/feed/", "specialist": True, "default_theme": "ot_cyber"},
+    {"ad": "Inspectioneering", "url": "https://inspectioneering.com/feed", "specialist": True, "default_theme": "ndt_integrity"},
+    {"ad": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "specialist": False, "default_theme": None},
+    {"ad": "Automation World", "url": "https://www.automationworld.com/rss.xml", "specialist": False, "default_theme": None},
+    {"ad": "IoT Now", "url": "https://www.iot-now.com/feed/", "specialist": False, "default_theme": None},
+    {"ad": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/", "specialist": False, "default_theme": None},
+    # Dekarbonizasyon & Enerji Uzman Yayınlar
     {"ad": "Fuel Cells Works", "url": "https://fuelcellsworks.com/feed/", "specialist": True, "default_theme": "hydrogen"},
     {"ad": "Hydrogen Central", "url": "https://hydrogen-central.com/feed/", "specialist": True, "default_theme": "hydrogen"},
     {"ad": "Hydrogen Europe", "url": "https://hydrogeneurope.eu/feed/", "specialist": True, "default_theme": "hydrogen"},
@@ -79,31 +90,88 @@ ATLAS_RSS_FEEDS = [
 ]
 
 ATLAS_GNEWS_QUERIES = [
+    # Açık İnovasyon & Saha Dijital Sorgular (kurum içi özel terim içermez)
+    {"label": "Google News Industrial Robotics", "query": '("inspection robot" OR "confined space drone" OR "ATEX robot" OR ANYbotics OR Flyability OR "Gecko Robotics") (industrial OR refinery OR funding OR pilot) when:30d', "default_theme": "robotics_drones"},
+    {"label": "Google News NDT & Corrosion", "query": '("ultrasonic thickness" OR "non-destructive testing" OR "corrosion monitoring" OR "heat exchanger inspection") (sensor OR pipeline OR startup OR robotic) when:30d', "default_theme": "ndt_integrity"},
+    {"label": "Google News IIoT, Edge & LOTO", "query": '("industrial IoT" OR LoRaWAN OR WirelessHART OR "digital LOTO" OR "steam trap" OR "acoustic camera") (ATEX OR sensor OR industrial OR startup) when:30d', "default_theme": "iiot_edge_loto"},
+    {"label": "Google News OT Cybersecurity", "query": '("OT cybersecurity" OR "ICS security" OR "IEC 62443" OR Claroty OR Dragos OR "Nozomi Networks" OR TXOne) (industrial OR funding OR energy OR NIS2) when:30d', "default_theme": "ot_cyber"},
+    {"label": "Google News Industrial & Knowledge AI", "query": '("predictive maintenance" OR "electrical signature analysis" OR "industrial AI" OR "maintenance copilot") (startup OR funding OR manufacturing OR process) when:30d', "default_theme": "industrial_ai_rag"},
+    {"label": "Google News Vision AI & 3D Twin", "query": '("optical gas imaging" OR "workplace safety AI" OR "3D digital twin" OR "P&ID" OR "laser scanning") (industrial OR plant OR startup OR funding) when:30d', "default_theme": "vision_digital_twin"},
+    # Dekarbonizasyon & Enerji Sorguları
     {"label": "Google News H2 Funding", "query": '("green hydrogen" OR electrolyzer OR electrolyser) (funding OR raises OR Series OR grant) when:30d', "default_theme": "hydrogen"},
     {"label": "Google News H2 Projects", "query": '("green hydrogen" OR "clean hydrogen" OR ammonia) (plant OR facility OR pilot OR offtake) when:30d', "default_theme": "hydrogen"},
     {"label": "Google News CCUS Funding", "query": '("carbon capture" OR CCUS OR "direct air capture") (funding OR raises OR startup OR grant) when:30d', "default_theme": "ccus"},
     {"label": "Google News CCUS Projects", "query": '("carbon capture" OR CCUS OR "CO2 storage") (plant OR project OR deal OR offtake) when:30d', "default_theme": "ccus"},
     {"label": "Google News SAF & e-Fuel", "query": '("sustainable aviation fuel" OR SAF OR e-fuel OR "e-methanol") (plant OR funding OR offtake OR refinery) when:30d', "default_theme": "low_carbon_fuels"},
     {"label": "Google News Thermal Storage", "query": '("thermal energy storage" OR "heat battery" OR "industrial heat pump" OR LDES) (funding OR pilot OR deal OR startup) when:30d', "default_theme": "storage_heat"},
-    {"label": "Google News Industrial Decarb", "query": '("industrial decarbonization" OR "membrane separation" OR "green steel" OR "low-carbon cement") (startup OR funding OR plant) when:30d', "default_theme": "industrial_efficiency"},
-    {"label": "Google News Regulations", "query": '(CBAM OR RFNBO OR "ReFuelEU" OR CORSIA OR "45V" OR "emissions trading") (hydrogen OR carbon OR aviation OR refinery) when:30d', "default_theme": None},
+    {"label": "Google News Industrial Decarb", "query": '("industrial decarbonization" OR "membrane separation" OR "zero liquid discharge" OR "industrial wastewater") (startup OR funding OR plant) when:30d', "default_theme": "industrial_efficiency"},
+    {"label": "Google News Regulations", "query": '(CBAM OR RFNBO OR "ReFuelEU" OR CORSIA OR NIS2 OR "EU AI Act") (hydrogen OR carbon OR industrial OR cybersecurity) when:30d', "default_theme": None},
     {"label": "Hydrogen Insight", "query": "site:hydrogeninsight.com when:30d", "default_theme": "hydrogen"},
     {"label": "Carbon Herald", "query": "site:carbonherald.com when:30d", "default_theme": "ccus"},
     {"label": "gasworld Industry", "query": "site:gasworld.com hydrogen OR carbon OR industrial when:30d", "default_theme": "hydrogen"},
     {"label": "Renewables Now", "query": "site:renewablesnow.com hydrogen OR storage OR biofuel when:30d", "default_theme": None},
-    {"label": "EU-Startups / Funding", "query": "site:eu-startups.com OR site:techfundingnews.com climate OR hydrogen OR carbon OR energy when:30d", "default_theme": None},
-    {"label": "ESG Dive / Crunchbase", "query": "site:esgdive.com OR site:crunchbase.com decarbonization OR hydrogen OR CCUS OR SAF when:30d", "default_theme": None},
+    {"label": "EU-Startups / Funding", "query": "site:eu-startups.com OR site:techfundingnews.com industrial OR robotics OR hydrogen OR carbon OR cybersecurity when:30d", "default_theme": None},
+    {"label": "ESG Dive / Crunchbase", "query": "site:esgdive.com OR site:crunchbase.com decarbonization OR hydrogen OR CCUS OR SAF OR industrial AI when:30d", "default_theme": None},
 ]
 
 ATLAS_OPENALEX_QUERIES = [
+    {"query": "autonomous inspection robot confined space drone industrial", "default_theme": "robotics_drones"},
+    {"query": "ultrasonic thickness corrosion monitoring non-destructive testing pipeline", "default_theme": "ndt_integrity"},
+    {"query": "industrial wireless sensor energy harvesting hazardous area IoT", "default_theme": "iiot_edge_loto"},
+    {"query": "industrial control system OT cybersecurity anomaly detection IEC 62443", "default_theme": "ot_cyber"},
+    {"query": "industrial predictive maintenance rotating machinery physics informed neural network", "default_theme": "industrial_ai_rag"},
+    {"query": "optical gas imaging industrial computer vision point cloud P&ID", "default_theme": "vision_digital_twin"},
     {"query": "green hydrogen electrolyzer", "default_theme": "hydrogen"},
     {"query": "carbon capture utilization storage industrial", "default_theme": "ccus"},
     {"query": "sustainable aviation fuel e-fuel refinery", "default_theme": "low_carbon_fuels"},
-    {"query": "industrial waste heat membrane separation decarbonization", "default_theme": "industrial_efficiency"},
+    {"query": "industrial waste heat membrane separation wastewater zero liquid discharge", "default_theme": "industrial_efficiency"},
     {"query": "thermal energy storage industrial heat battery", "default_theme": "storage_heat"},
 ]
 
 _THEME_KEYWORDS = {
+    "robotics_drones": [
+        r"\binspection robot\b", r"\bquadruped\b", r"\banymal\b", r"\banybotics\b",
+        r"\bconfined space drone\b", r"\bflyability\b", r"\belios\b", r"\bvoliro\b",
+        r"\bautonomous drone\b", r"\bdrone-in-a-box\b", r"\bmagnetic crawler\b",
+        r"\bclimbing robot\b", r"\batex robot\b", r"\bexrobotics\b", r"\btaurob\b",
+        r"\buav inspection\b", r"\brobotic inspection\b", r"\bsquare robot\b", r"\baerones\b",
+    ],
+    "ndt_integrity": [
+        r"\bultrasonic thickness\b", r"\bnon-destructive\b", r"\bndt\b", r"\bpaut\b",
+        r"\bphased array\b", r"\bemat\b", r"\bguided wave\b", r"\bcorrosion under insulation\b",
+        r"\bcui\b", r"\bcorrosion monitoring\b", r"\bwall thickness\b", r"\bheat exchanger tube\b",
+        r"\bfurnace tube\b", r"\bsmart pig\b", r"\bpigging\b", r"\brisk-based inspection\b",
+        r"\bapi 58[01]\b", r"\bapi 653\b", r"\basset integrity\b", r"\bgecko robotics\b", r"\binductosense\b",
+    ],
+    "iiot_edge_loto": [
+        r"\bindustrial iot\b", r"\biiot\b", r"\bwirelesshart\b", r"\blorawan\b", r"\bisa100\b",
+        r"\bvalve position\b", r"\bsteam trap\b", r"\benergy harvesting\b", r"\bbatteryless\b",
+        r"\bacoustic camera\b", r"\bacoustic imaging\b", r"\bdistran\b", r"\blockout\b", r"\btagout\b",
+        r"\bloto\b", r"\bsmart padlock\b", r"\bedge gateway\b", r"\bprivate 5g\b", r"\brtls\b",
+        r"\batex sensor\b", r"\biecex\b", r"\btdlas\b",
+    ],
+    "ot_cyber": [
+        r"\bot security\b", r"\bot cybersecurity\b", r"\bics security\b", r"\bscada security\b",
+        r"\bindustrial cybersecurity\b", r"\biec 62443\b", r"\bnis2\b", r"\bdata diode\b",
+        r"\bclaroty\b", r"\bnozomi\b", r"\bdragos\b", r"\btxone\b", r"\bradiflow\b",
+        r"\bplc security\b", r"\bdcs security\b", r"\bcritical infrastructure cyber\b",
+        r"\bcyber-physical\b", r"\bzero trust ot\b",
+    ],
+    "industrial_ai_rag": [
+        r"\bpredictive maintenance\b", r"\bmachine health\b", r"\belectrical signature\b",
+        r"\brotating equipment\b", r"\bvibration analytics\b", r"\bclosed-loop neural\b",
+        r"\bprocess optimization\b", r"\btime-series analytics\b", r"\bosisoft\b", r"\baveva pi\b",
+        r"\bindustrial dataops\b", r"\bmaintenance copilot\b", r"\bfrontline worker\b",
+        r"\bindustrial llm\b", r"\bprompt injection\b", r"\baugury\b", r"\bsamotics\b",
+        r"\bimubit\b", r"\bseeq\b", r"\bcognite\b",
+    ],
+    "vision_digital_twin": [
+        r"\boptical gas imaging\b", r"\bogi\b", r"\bworkplace safety ai\b", r"\bppe detection\b",
+        r"\bcomputer vision safety\b", r"\bintenseye\b", r"\bprotex ai\b", r"\bvoxel\b",
+        r"\b3d digital twin\b", r"\blaser scan\b", r"\bpoint cloud\b", r"\bp&id\b",
+        r"\bdexpi\b", r"\bas-built\b", r"\bslam lidar\b", r"\bnavvis\b", r"\bcintoo\b",
+        r"\bfugitive methane\b", r"\bldar\b",
+    ],
     "hydrogen": [
         r"\bhydrogen\b", r"\bh2\b", r"\belectroly[sz]er\b", r"\belectrolysis\b",
         r"\bpem\b", r"\baem\b", r"\bsoec\b", r"\bfuel cell\b", r"\bammonia\b", r"\brfnbo\b",
@@ -131,12 +199,13 @@ _THEME_KEYWORDS = {
         r"\bgrid battery\b", r"\bcompressed co2\b", r"\bbess\b", r"\bgrid-scale\b",
         r"\bmwh\b", r"\bgwh\b", r"\bflow battery\b", r"\biron-air\b", r"\bcompressed air\b",
         r"\bcaes\b", r"\bsteam turbine\b", r"\bdistrict heating\b", r"\belectrified heat\b",
-        r"\bsodium-ion\b", r"\bvanadium\b",
+        r"\bsodium-ion\b", r"\bvanadium\b", r"\bsolar pv inspection\b", r"\braptor maps\b",
     ],
     "industrial_efficiency": [
         r"\bmembrane\b", r"\bseparation\b", r"\bdesalination\b", r"\bwaste heat\b",
+        r"\bzero liquid discharge\b", r"\bzld\b", r"\bindustrial wastewater\b", r"\bwater reuse\b",
         r"\bindustrial efficiency\b", r"\blow-carbon cement\b", r"\bgreen steel\b",
-        r"\bgeothermal\b", r"\bprocess optimization\b", r"\bdecarboni[sz]ation\b", r"\bcbam\b",
+        r"\bgeothermal\b", r"\bdecarboni[sz]ation\b", r"\bcbam\b",
         r"\brefinery\b", r"\bpetrochemical\b", r"\bcement\b", r"\bsteel\b", r"\balumin(?:um|ium)\b",
         r"\bfertilizer\b", r"\bchemicals\b", r"\belectrification\b", r"\bheat recovery\b",
         r"\bindustrial decarbon\b", r"\bprocess heat\b", r"\bnet zero\b",
@@ -800,13 +869,360 @@ def lookup_company_in_atlas(name: str = "", url: str = "") -> dict | None:
     }
 
 
+_TLD_COUNTRY_MAP = {
+    ".co.uk": "Birleşik Krallık",
+    ".uk": "Birleşik Krallık",
+    ".de": "Almanya",
+    ".fr": "Fransa",
+    ".nl": "Hollanda",
+    ".ch": "İsviçre",
+    ".no": "Norveç",
+    ".se": "İsveç",
+    ".dk": "Danimarka",
+    ".fi": "Finlandiya",
+    ".es": "İspanya",
+    ".it": "İtalya",
+    ".be": "Belçika",
+    ".at": "Avusturya",
+    ".ie": "İrlanda",
+    ".ca": "Kanada",
+    ".au": "Avustralya",
+    ".in": "Hindistan",
+    ".sg": "Singapur",
+    ".jp": "Japonya",
+    ".il": "İsrail",
+    ".tr": "Türkiye",
+    ".eu": "Avrupa Birliği",
+}
+
+_VERIFIED_PUBLIC_INOVASYON_ROUNDS = [
+    {"date": "2025-06-12", "company": "Gecko Robotics", "theme": "ndt_integrity", "round": "Series D", "amount_usd": 125_000_000, "leads": "Cox Enterprises", "investors": "USIT, Founders Fund, XN", "url": "https://www.geckorobotics.com"},
+    {"date": "2025-02-13", "company": "Augury", "theme": "industrial_ai_rag", "round": "Series F", "amount_usd": 75_000_000, "leads": "Lightrock", "investors": "Insight Partners, SE Ventures, Eclipse", "url": "https://www.augury.com"},
+    {"date": "2025-02-05", "company": "Protex AI", "theme": "vision_digital_twin", "round": "Series B", "amount_usd": 36_000_000, "leads": "Hedychium", "investors": "Notion Capital, Firstminute Capital", "url": "https://www.protex.ai"},
+    {"date": "2025-01-28", "company": "Raptor Maps", "theme": "storage_heat", "round": "Series C", "amount_usd": 35_000_000, "leads": "MKB", "investors": "Energize Capital, Congruent Ventures", "url": "https://raptormaps.com"},
+    {"date": "2025-01-21", "company": "H2SITE", "theme": "hydrogen", "round": "Series B", "amount_usd": 39_000_000, "leads": "Hy24, Suma Capital", "investors": "Breakthrough Energy Ventures, Equinor Ventures, ENGIE New Ventures", "url": "https://h2site.eu"},
+    {"date": "2024-12-10", "company": "ANYbotics", "theme": "robotics_drones", "round": "Series B+", "amount_usd": 60_000_000, "leads": "Qualcomm Ventures, Supernova", "investors": "Bessemer Venture Partners, Aramco Ventures, Walden Catalyst", "url": "https://www.anybotics.com"},
+    {"date": "2024-11-19", "company": "Voliro", "theme": "robotics_drones", "round": "Series A+", "amount_usd": 23_000_000, "leads": "Cherry Ventures", "investors": "NoSuchVentures, Alpana Ventures", "url": "https://voliro.com"},
+    {"date": "2024-10-28", "company": "Paebbl", "theme": "ccus", "round": "Series A", "amount_usd": 25_000_000, "leads": "Capnamic", "investors": "Amazon Climate Pledge Fund, Pale Blue Dot", "url": "https://paebbl.com"},
+    {"date": "2024-10-15", "company": "Samp", "theme": "vision_digital_twin", "round": "Series A", "amount_usd": 6_500_000, "leads": "Promus Ventures", "investors": "Kvanted, Innovacom", "url": "https://get-samp.com"},
+    {"date": "2024-10-08", "company": "Cintoo", "theme": "vision_digital_twin", "round": "Series B", "amount_usd": 40_000_000, "leads": "Partech", "investors": "Amavi Capital, Accenture Ventures", "url": "https://cintoo.com"},
+    {"date": "2024-09-17", "company": "ZwitterCo", "theme": "industrial_efficiency", "round": "Series B", "amount_usd": 58_400_000, "leads": "Evok Innovations", "investors": "DCVC, BHP Ventures, Blue Horizon", "url": "https://www.zwitterco.com"},
+    {"date": "2024-08-20", "company": "Rondo Energy", "theme": "storage_heat", "round": "Series B+", "amount_usd": 75_000_000, "leads": "Breakthrough Energy", "investors": "Aramco Ventures, Microsoft Climate Innovation Fund, SCG", "url": "https://rondo.com"},
+    {"date": "2024-08-14", "company": "Seeq", "theme": "industrial_ai_rag", "round": "Series D", "amount_usd": 50_000_000, "leads": "Sixth Street Growth", "investors": "Saudi Aramco Energy Ventures, Chevron Technology Ventures, Insight Partners", "url": "https://www.seeq.com"},
+    {"date": "2024-07-24", "company": "Lakera", "theme": "industrial_ai_rag", "round": "Series A", "amount_usd": 20_000_000, "leads": "Atomico", "investors": "Citi Ventures, Redalpine", "url": "https://www.lakera.ai"},
+    {"date": "2024-07-16", "company": "Nanoprecise Sci Corp", "theme": "iiot_edge_loto", "round": "Series C", "amount_usd": 28_000_000, "leads": "Yaletown Partners", "investors": "Honeywell Ventures, Export Development Canada", "url": "https://nanoprecise.io"},
+    {"date": "2024-07-02", "company": "Samotics", "theme": "industrial_ai_rag", "round": "Series A+", "amount_usd": 21_500_000, "leads": "83North", "investors": "ABB Technology Ventures", "url": "https://samotics.com"},
+    {"date": "2024-06-11", "company": "Kraftblock", "theme": "storage_heat", "round": "Series B", "amount_usd": 21_500_000, "leads": "TechEnergy Ventures", "investors": "Shell Ventures, Finindus", "url": "https://kraftblock.com"},
+    {"date": "2024-06-04", "company": "Celona", "theme": "iiot_edge_loto", "round": "Series C+", "amount_usd": 35_000_000, "leads": "NTTVC", "investors": "Qualcomm Ventures, Lightspeed, Norwest", "url": "https://celona.io"},
+    {"date": "2024-05-30", "company": "MakinaRocks", "theme": "industrial_ai_rag", "round": "Series B+", "amount_usd": 15_000_000, "leads": "SK, Aramco Ventures", "investors": "Hyundai Motor Group, Applied Ventures, GS", "url": "https://www.makinarocks.ai"},
+    {"date": "2024-05-14", "company": "Barbara", "theme": "iiot_edge_loto", "round": "Series A", "amount_usd": 5_000_000, "leads": "Caixa Capital Risc", "investors": "Iberdrola Perseo", "url": "https://www.barbara.tech"},
+    {"date": "2024-05-08", "company": "Hysata", "theme": "hydrogen", "round": "Series B", "amount_usd": 111_000_000, "leads": "bp Ventures, Templewater", "investors": "POSCO, Vestas Ventures, IP Group", "url": "https://hysata.com"},
+    {"date": "2024-04-08", "company": "Knowron", "theme": "industrial_ai_rag", "round": "Seed", "amount_usd": 5_500_000, "leads": "Redalpine", "investors": "Prototype Capital", "url": "https://www.knowron.com"},
+    {"date": "2024-03-19", "company": "Aloxy", "theme": "iiot_edge_loto", "round": "Series A+", "amount_usd": 7_400_000, "leads": "Emerson Ventures", "investors": "QBIC, imec.istart, Port of Antwerp-Bruges", "url": "https://www.aloxy.io"},
+    {"date": "2024-03-12", "company": "VEERUM", "theme": "vision_digital_twin", "round": "Series B", "amount_usd": 16_000_000, "leads": "BDC Capital", "investors": "Evok Innovations, Emerson Ventures", "url": "https://www.veerum.com"},
+    {"date": "2024-03-07", "company": "Claroty", "theme": "ot_cyber", "round": "Strategic Growth", "amount_usd": 100_000_000, "leads": "Delta-v Capital", "investors": "Standard Investments, Bessemer, Rockwell, Siemens, Schneider Electric", "url": "https://claroty.com"},
+    {"date": "2024-03-06", "company": "Nozomi Networks", "theme": "ot_cyber", "round": "Series E", "amount_usd": 100_000_000, "leads": "Mitsubishi Electric, Schneider Electric", "investors": "Honeywell Ventures, Energize Capital", "url": "https://www.nozominetworks.com"},
+    {"date": "2024-02-28", "company": "Intenseye", "theme": "vision_digital_twin", "round": "Series B", "amount_usd": 64_000_000, "leads": "Lightspeed Venture Partners", "investors": "Insight Partners, Point Nine, Air Street Capital", "url": "https://www.intenseye.com"},
+    {"date": "2023-11-15", "company": "Flyability", "theme": "robotics_drones", "round": "Series C+", "amount_usd": 16_000_000, "leads": "ETF Partners", "investors": "Dow Ventures, Swisscom Ventures", "url": "https://www.flyability.com"},
+    {"date": "2023-10-25", "company": "Kuva Systems", "theme": "vision_digital_twin", "round": "Series B", "amount_usd": 16_500_000, "leads": "Climate Investment (OGCI)", "investors": "Clean Energy Ventures", "url": "https://www.kuvasystems.com"},
+    {"date": "2023-10-12", "company": "Inductosense", "theme": "ndt_integrity", "round": "Series A+", "amount_usd": 5_400_000, "leads": "Emerald Technology Ventures", "investors": "BP Ventures, Parkwalk Advisors", "url": "https://www.inductosense.com"},
+    {"date": "2023-09-26", "company": "Dragos", "theme": "ot_cyber", "round": "Series D+", "amount_usd": 74_000_000, "leads": "WestCap", "investors": "Koch Disruptive Technologies, Aramco Ventures, BlackRock", "url": "https://www.dragos.com"},
+    {"date": "2023-08-22", "company": "Square Robot", "theme": "robotics_drones", "round": "Series B", "amount_usd": 15_000_000, "leads": "Chevron Technology Ventures", "investors": "Elliott Management", "url": "https://www.squarerobot.com"},
+    {"date": "2023-07-25", "company": "Imubit", "theme": "industrial_ai_rag", "round": "Series B+", "amount_usd": 50_000_000, "leads": "Insight Partners", "investors": "Zeev Ventures, Spider Capital", "url": "https://imubit.com"},
+    {"date": "2023-05-02", "company": "TXOne Networks", "theme": "ot_cyber", "round": "Series B", "amount_usd": 70_000_000, "leads": "TGVest Capital", "investors": "Trend Micro, CDIB Capital", "url": "https://www.txone.com"},
+]
+
+
+def _infer_country_from_domain(website: str) -> str | None:
+    dom = _norm_domain(website)
+    if not dom:
+        return None
+    for suffix, country in _TLD_COUNTRY_MAP.items():
+        if dom.endswith(suffix):
+            return country
+    return None
+
+
+def enrich_atlas_database() -> dict:
+    """
+    `data/atlas_data.json` veritabanını deterministik olarak derinleştirir:
+    1) 11 Birleşik Tema (6 Açık İnovasyon & Saha Dijital + 5 Dekarbonizasyon & Enerji) taksonomisini uygular.
+    2) Doğrulanmış kamuya açık Açık İnovasyon yatırım turlarını (`_VERIFIED_PUBLIC_INOVASYON_ROUNDS`) ekler.
+    3) Mevcut tüm şirketlerin eksik `total_funding_usd`, `stage`, `investors`, `country`, `theme`, `pillar`,
+       `description` alanlarını kendi turları, TLD'leri ve haber kayıtlarından türeterek doldurur (`licensed` sınırını korur).
+    4) `ENDUSTRIYEL_KATALOG_GENIS` (127 şirket) ve `data/radar.json` içindeki tüm şirket profillerini
+       ATEX, TRL, mimari, ülke, kuruluş yılı, yatırımcı ve teknik açıklamalarıyla birleştirir.
+    5) Açık İnovasyon maliyet/TCO kıyaslamalarını (`benchmarks`) ve mevzuat/standart kayıtlarını (`regulations`) ekler.
+    """
+    with LOCK:
+        data = load_atlas_data()
+        theme_map = {t["id"]: t for t in ATLAS_TEMALAR_11}
+        data["title"] = "Atlas Açık İnovasyon & Dekarbonizasyon İstihbaratı"
+        data["subtitle"] = (
+            "Saha dijital teknolojileri (Robotik/İHA, NDT/UT, IIoT/LOTO, OT Siber, Endüstriyel & Bilgi AI, Görüntü & 3B İkiz) "
+            "ve endüstriyel dekarbonizasyon (Hidrojen, CCUS, SAF, Verimlilik/Su, Termal Depolama)"
+        )
+        data["themes"] = list(ATLAS_TEMALAR_11)
+
+        # 1. Kamuya açık doğrulanmış Açık İnovasyon turlarını birleştir
+        rounds = list(data.get("rounds") or [])
+        round_keys = {
+            (r.get("date") or "", _norm_name(r.get("company", "")), (r.get("round") or "").lower())
+            for r in rounds
+        }
+        added_rounds = 0
+        for vr in _VERIFIED_PUBLIC_INOVASYON_ROUNDS:
+            rk = (vr["date"], _norm_name(vr["company"]), vr["round"].lower())
+            if rk not in round_keys:
+                rec_r = dict(vr)
+                rec_r["public"] = True
+                rec_r["licensed"] = False
+                rounds.append(rec_r)
+                round_keys.add(rk)
+                added_rounds += 1
+        rounds.sort(key=lambda x: x.get("date") or "", reverse=True)
+        data["rounds"] = rounds
+
+        # Turları şirket bazında grupla
+        rounds_by_co: dict[str, list[dict]] = {}
+        for r in rounds:
+            cn = _norm_name(r.get("company", ""))
+            if cn:
+                rounds_by_co.setdefault(cn, []).append(r)
+
+        # Haberleri şirket bazında grupla (açıklama zenginleştirmesi için)
+        news_list = list(data.get("news") or [])
+        news_by_co: dict[str, list[dict]] = {}
+        for n in news_list:
+            cn = _norm_name(n.get("company") or "")
+            if cn:
+                news_by_co.setdefault(cn, []).append(n)
+
+        # Katalog ve Radar indekslerini hazırla
+        kat_by_dom = {_norm_domain(k["web"]): k for k in ENDUSTRIYEL_KATALOG_GENIS if k.get("web")}
+        kat_by_name = {_norm_name(k["ad"]): k for k in ENDUSTRIYEL_KATALOG_GENIS if k.get("ad")}
+
+        radar_records: list[dict] = []
+        if RADAR_JSON.exists():
+            try:
+                rdb = json.loads(RADAR_JSON.read_text(encoding="utf-8"))
+                radar_records = list((rdb.get("kayitlar") or {}).values())
+            except Exception:
+                radar_records = []
+        radar_by_dom = {_norm_domain(r.get("web") or ""): r for r in radar_records if r.get("web")}
+        radar_by_name = {_norm_name(r.get("ad") or ""): r for r in radar_records if r.get("ad")}
+
+        companies = list(data.get("companies") or [])
+        seen_names: dict[str, dict] = {}
+        seen_doms: dict[str, dict] = {}
+
+        # 2. Mevcut şirketleri zenginleştir (public/licensed bayraklarını ASLA gevşetmeden)
+        for c in companies:
+            cn = _norm_name(c.get("name", ""))
+            cd = _norm_domain(c.get("website") or "")
+            kat = kat_by_dom.get(cd) or kat_by_name.get(cn)
+            rad = radar_by_dom.get(cd) or radar_by_name.get(cn)
+            co_rounds = sorted(rounds_by_co.get(cn, []), key=lambda x: x.get("date") or "", reverse=True)
+
+            # Tema ve makro sütun (pillar) tamamlama
+            if kat and kat.get("atlas_tema"):
+                c["theme"] = kat["atlas_tema"]
+            elif not c.get("theme"):
+                hint_txt = " ".join([
+                    c.get("name") or "",
+                    c.get("website") or "",
+                    " ".join((n.get("title") or "") for n in news_by_co.get(cn, [])[:3]),
+                ])
+                c["theme"] = classify_theme(hint_txt, "industrial_efficiency")
+            c["pillar"] = (theme_map.get(c["theme"]) or {}).get("pillar", "dekarbonizasyon")
+
+            # Fonlama, son tur ve yatırımcı tamamlama
+            sum_rounds = sum(float(r.get("amount_usd") or 0) for r in co_rounds if r.get("amount_usd"))
+            if co_rounds:
+                latest_r = co_rounds[0]
+                if not c.get("latest_round"):
+                    c["latest_round"] = latest_r.get("round")
+                if not c.get("latest_round_date"):
+                    c["latest_round_date"] = latest_r.get("date")
+                if not c.get("latest_round_usd") and latest_r.get("amount_usd"):
+                    c["latest_round_usd"] = latest_r.get("amount_usd")
+                c["round_count"] = len(co_rounds)
+
+                inv_parts: list[str] = []
+                for rr in co_rounds:
+                    for fld in (rr.get("leads") or "", rr.get("investors") or ""):
+                        for p in str(fld).split(","):
+                            ps = p.strip()
+                            if ps and ps not in inv_parts:
+                                inv_parts.append(ps)
+                if inv_parts and not c.get("investors"):
+                    c["investors"] = ", ".join(inv_parts[:6])
+
+            if sum_rounds > 0 and (not c.get("total_funding_usd") or float(c.get("total_funding_usd") or 0) < sum_rounds):
+                c["total_funding_usd"] = round(sum_rounds)
+            elif kat and kat.get("fon_usd") and not c.get("total_funding_usd"):
+                c["total_funding_usd"] = kat["fon_usd"]
+            elif not c.get("total_funding_usd") and c.get("latest_round_usd"):
+                c["total_funding_usd"] = c["latest_round_usd"]
+
+            # Katalog / Radar meta verileriyle tamamlama
+            if kat:
+                c["country"] = c.get("country") or kat.get("ulke")
+                c["founded"] = c.get("founded") or kat.get("kurulus")
+                c["stage"] = c.get("stage") or kat.get("asama")
+                c["description"] = kat.get("neden_uygun") or c.get("description")
+                c["atex"] = kat.get("atex")
+                c["trl"] = kat.get("trl")
+                c["deployment"] = kat.get("mimari")
+                c["alan"] = kat.get("alan")
+                c["alt_alan"] = kat.get("alt_alan")
+                if kat.get("yatirimcilar") and not c.get("investors"):
+                    c["investors"] = kat["yatirimcilar"]
+            if rad:
+                c["country"] = c.get("country") or rad.get("ulke")
+                if rad.get("kurulus_yili") and not c.get("founded"):
+                    try:
+                        c["founded"] = int(str(rad["kurulus_yili"])[:4])
+                    except Exception:
+                        pass
+                c["description"] = c.get("description") or rad.get("ozet")
+                c["atex"] = c.get("atex") or (rad.get("saha") or {}).get("atex_iecex")
+                c["trl"] = c.get("trl") or rad.get("trl")
+                c["deployment"] = c.get("deployment") or (rad.get("mimari") or {}).get("deployment")
+                c["alan"] = c.get("alan") or rad.get("alan")
+
+            if not c.get("country"):
+                c["country"] = _infer_country_from_domain(c.get("website") or "") or "Küresel"
+            if not c.get("stage"):
+                c["stage"] = c.get("latest_round") or "Erken / Büyüme"
+            if not c.get("alan"):
+                th_alans = (theme_map.get(c["theme"]) or {}).get("alanlar") or ["enerji-dekarb"]
+                c["alan"] = th_alans[0]
+            if not c.get("description"):
+                th_name = (theme_map.get(c["theme"]) or {}).get("name", "Endüstriyel Teknoloji")
+                co_news = news_by_co.get(cn, [])
+                if co_news and co_news[0].get("title"):
+                    c["description"] = f"{th_name} odağında teknoloji girişimi. Son sinyal: {co_news[0]['title'][:150]}"
+                elif c.get("investors"):
+                    c["description"] = f"{th_name} alanında faaliyet gösteren girişim ({c.get('stage')}; yatırımcılar: {c['investors'][:110]})."
+                else:
+                    c["description"] = f"{th_name} alanında endüstriyel teknoloji ve karbonsuzlaşma çözümleri geliştiren girişim."
+
+            if cn:
+                seen_names[cn] = c
+            if cd:
+                seen_doms[cd] = c
+
+        # 3. Katalogdaki (127 girişim) yeni Açık İnovasyon & Dekarbonizasyon şirketlerini kamuya açık olarak ekle
+        added_companies = 0
+        for kat in ENDUSTRIYEL_KATALOG_GENIS:
+            cn = _norm_name(kat["ad"])
+            cd = _norm_domain(kat["web"])
+            if cn in seen_names or (cd and cd in seen_doms):
+                continue
+            co_rounds = sorted(rounds_by_co.get(cn, []), key=lambda x: x.get("date") or "", reverse=True)
+            latest_r = co_rounds[0] if co_rounds else {}
+            th_id = kat.get("atlas_tema") or "industrial_ai_rag"
+            new_co = {
+                "name": kat["ad"],
+                "website": kat["web"],
+                "theme": th_id,
+                "pillar": (theme_map.get(th_id) or {}).get("pillar", "inovasyon"),
+                "alan": kat["alan"],
+                "alt_alan": kat.get("alt_alan", ""),
+                "country": kat.get("ulke") or "Küresel",
+                "founded": kat.get("kurulus"),
+                "stage": kat.get("asama") or latest_r.get("round") or "Scale-up",
+                "total_funding_usd": kat.get("fon_usd") or latest_r.get("amount_usd"),
+                "latest_round": latest_r.get("round") or kat.get("asama"),
+                "latest_round_usd": latest_r.get("amount_usd"),
+                "latest_round_date": latest_r.get("date") or kat.get("son_tur_tarih"),
+                "investors": kat.get("yatirimcilar") or "",
+                "atex": kat.get("atex", ""),
+                "trl": kat.get("trl", ""),
+                "deployment": kat.get("mimari", ""),
+                "description": kat.get("neden_uygun", ""),
+                "round_count": len(co_rounds),
+                "public": True,
+                "licensed": False,
+            }
+            companies.append(new_co)
+            seen_names[cn] = new_co
+            if cd:
+                seen_doms[cd] = new_co
+            added_companies += 1
+
+        companies.sort(key=lambda x: (x.get("latest_round_date") or "", x.get("total_funding_usd") or 0), reverse=True)
+        data["companies"] = companies
+
+        # 4. Mevcut haberlerde şirket eşleşmesi boş olanları genişletilmiş 280+ şirket listesiyle tekrar eşleştir
+        relinked_news = 0
+        for n in news_list:
+            if not n.get("company"):
+                m_co = _match_company(n.get("title") or "", companies)
+                if m_co:
+                    n["company"] = m_co
+                    relinked_news += 1
+            # Açık inovasyon sinyali taşıyan "diger"/None temalı haberleri sınıflandır
+            if not n.get("theme") or n.get("theme") not in theme_map:
+                new_th = classify_theme(n.get("title") or "", None)
+                if new_th:
+                    n["theme"] = new_th
+        data["news"] = news_list
+
+        # 5. Maliyet/TCO Kıyaslamalarını (`benchmarks`) zenginleştir
+        bms = list(data.get("benchmarks") or [])
+        for g in bms:
+            g.setdefault("pillar", "dekarbonizasyon")
+        existing_bm_groups = {g.get("group", "").lower() for g in bms}
+        added_bms = 0
+        for nb in ATLAS_BENCHMARKS_INOVASYON:
+            if nb["group"].lower() not in existing_bm_groups:
+                bms.append(json.loads(json.dumps(nb)))
+                existing_bm_groups.add(nb["group"].lower())
+                added_bms += 1
+        data["benchmarks"] = bms
+
+        # 6. Mevzuat & Standart Kayıtlarını (`regulations`) zenginleştir
+        regs = list(data.get("regulations") or [])
+        for r in regs:
+            r.setdefault("pillar", "dekarbonizasyon")
+        existing_reg_ids = {r.get("id", "").lower() for r in regs}
+        added_regs = 0
+        for nr in ATLAS_MEVZUAT_INOVASYON:
+            if nr["id"].lower() not in existing_reg_ids:
+                regs.append(json.loads(json.dumps(nr)))
+                existing_reg_ids.add(nr["id"].lower())
+                added_regs += 1
+        data["regulations"] = regs
+
+        data["generated_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+        _atomik_yaz(ATLAS_DATA_JSON, data)
+
+    return {
+        "ok": True,
+        "themes": len(data["themes"]),
+        "total_companies": len(companies),
+        "added_companies": added_companies,
+        "public_companies": sum(1 for c in companies if c.get("public") and not c.get("licensed")),
+        "total_rounds": len(rounds),
+        "added_rounds": added_rounds,
+        "public_rounds": sum(1 for r in rounds if r.get("public") and not r.get("licensed")),
+        "relinked_news": relinked_news,
+        "benchmarks": len(bms),
+        "added_benchmarks": added_bms,
+        "regulations": len(regs),
+        "added_regulations": added_regs,
+    }
+
+
 _STANDALONE_CSS = """:root{--bg:#f6f6f3;--card:#fff;--ink:#141413;--ink2:#52514e;--muted:#898781;--line:#e4e3dd;--accent:#1f5fb8;--accent-soft:#e6eefb;
---t0:#2a78d6;--t1:#eb6834;--t2:#1baf7a;--t3:#eda100;--t4:#e87ba4;--t5:#6250d6;--tx:#a3a29b;
+--t0:#2a78d6;--t1:#eb6834;--t2:#1baf7a;--t3:#d69000;--t4:#d64b84;--t5:#6250d6;--t6:#0e94a0;--t7:#7a9e1a;--t8:#b85d19;--t9:#4b6cb7;--t10:#9c42b8;--tx:#a3a29b;
 --good:#0c7a0c;--warn:#a86a00;--bad:#b3261e;--hero1:#0f2d5c;--hero2:#1f5fb8}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121211;--card:#1c1c1a;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e87;--line:#2e2d2a;--accent:#6ea6f2;--accent-soft:#1b2a44;
---t0:#3987e5;--t1:#d95926;--t2:#199e70;--t3:#c98500;--t4:#d55181;--t5:#9085e9;--tx:#6f6e68;--good:#3fbf3f;--warn:#e2a336;--bad:#f0706a;--hero1:#0b1f40;--hero2:#17468a}}
+--t0:#4793eb;--t1:#e56b38;--t2:#24b885;--t3:#dfa020;--t4:#df5f90;--t5:#978cf0;--t6:#2bb8c4;--t7:#9bc431;--t8:#d97b34;--t9:#6e8fe0;--t10:#c26be0;--tx:#6f6e68;--good:#3fbf3f;--warn:#e2a336;--bad:#f0706a;--hero1:#0b1f40;--hero2:#17468a}}
 :root[data-theme=dark]{--bg:#121211;--card:#1c1c1a;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e87;--line:#2e2d2a;--accent:#6ea6f2;--accent-soft:#1b2a44;
---t0:#3987e5;--t1:#d95926;--t2:#199e70;--t3:#c98500;--t4:#d55181;--t5:#9085e9;--tx:#6f6e68;--good:#3fbf3f;--warn:#e2a336;--bad:#f0706a;--hero1:#0b1f40;--hero2:#17468a}
+--t0:#4793eb;--t1:#e56b38;--t2:#24b885;--t3:#dfa020;--t4:#df5f90;--t5:#978cf0;--t6:#2bb8c4;--t7:#9bc431;--t8:#d97b34;--t9:#6e8fe0;--t10:#c26be0;--tx:#6f6e68;--good:#3fbf3f;--warn:#e2a336;--bad:#f0706a;--hero1:#0b1f40;--hero2:#17468a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -869,7 +1285,7 @@ _STANDALONE_JS = r""""use strict";
 const D=JSON.parse(document.getElementById("data").textContent);
 const $=(s,e=document)=>e.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TH={},THC={};D.themes.forEach((t,i)=>{TH[t.id]=t;THC[t.id]=`var(--t${i%6})`});
+const TH={},THC={};D.themes.forEach((t,i)=>{TH[t.id]=t;THC[t.id]=`var(--t${i%11})`});
 const tl=id=>TH[id]?TH[id].label:"Diğer",tc=id=>TH[id]?THC[id]:"var(--tx)";
 const TYPES={funding:"Fonlama",facility_opening:"Tesis",customer_announcement:"Müşteri / anlaşma",publication:"Yayın",regulatory_signal:"Mevzuat",
  partnership:"Ortaklık",weak_signal:"Erken sinyal",pilot:"Pilot",government_grant:"Hibe",commercial_deployment:"Ticari kurulum",patent:"Patent"};
@@ -1065,8 +1481,9 @@ def export_standalone_html(profile: str = "team") -> str:
 
 
 def main():
-    p = argparse.ArgumentParser(description="Atlas Dekarbonizasyon İstihbarat Aracı")
+    p = argparse.ArgumentParser(description="Atlas Açık İnovasyon & Dekarbonizasyon İstihbarat Aracı")
     p.add_argument("--import-atls", action="store_true", help="atls/*.html dosyalarından data/atlas_data.json oluştur")
+    p.add_argument("--enrich", action="store_true", help="Açık İnovasyon odak alanları, 127 deep-tech şirket, fonlama, TCO ve mevzuat ile veritabanını derinleştir")
     p.add_argument("--refresh", action="store_true", help="Canlı RSS/GNews/OpenAlex kaynaklarını tara")
     p.add_argument("--export", choices=["team", "public"], help="Bağımsız HTML çıktı üret")
     args = p.parse_args()
@@ -1076,6 +1493,9 @@ def main():
         pub_c = sum(1 for c in d["companies"] if c.get("public"))
         pub_r = sum(1 for r in d["rounds"] if r.get("public"))
         print(f"Atlas aktarımı tamamlandı: {len(d['news'])} haber, {len(d['companies'])} şirket (public={pub_c}), {len(d['rounds'])} tur (public={pub_r}), {len(d['benchmarks'])} maliyet grubu, {len(d['regulations'])} mevzuat.")
+    if args.enrich:
+        er = enrich_atlas_database()
+        print("Atlas veritabanı derinleştirme özeti:", er)
     if args.refresh:
         res = refresh_atlas_live()
         print("Canlı tarama:", res)

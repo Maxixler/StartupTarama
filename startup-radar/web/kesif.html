@@ -75,18 +75,25 @@
       </div>
 
       <div class="mb-sm">
-        <span class="lbl">Hızlı Saha İhtiyacı Şablonları (Tek Tıkla Doldur):</span>
-        <div class="flex-gap mt-2xs">
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ut')">UT Ölçüm Probu (Yüksek Sıcaklık / Kablosuz NDT)</button>
+        <span class="lbl">Hızlı Saha İhtiyacı Şablonları (10 Açık İnovasyon Alanı + Dekarbonizasyon):</span>
+        <div class="flex-gap mt-2xs" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ut')">UT Ölçüm Probu & Yüksek Sıcaklık NDT</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('tank')">ATEX Robot, Dolu Tank & Kapalı Alan Drone</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('esanjor')">Eşanjör Tüp Demeti & Fırın Borusu NDT</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('kacak')">ATEX Akustik Kamera & OGI Gaz Kaçağı</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('vana')">Kablosuz Vana Konum & Pilsiz Kondenstop</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('loto')">Dijital LOTO (Akıllı Kilit) & IEC 62443 Edge</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ot')">OT / SCADA Pasif Siber Güvenlik & Veri Diyodu</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ai')">MCC Pano ESA Bakım & Kapalı Çevrim AI</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('rag')">Bakım Kılavuzu RAG Copilot & On-Prem LLM</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('isg')">Mevcut CCTV İSG / KKD & Erken Yangın AI</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('pid')">3B LiDAR Dijital İkiz & Akıllı P&ID</button>
           <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ges')">GES Termal Drone & PV Panel Hotspot</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('kacak')">ATEX Akustik & OGI Gaz/Buhar Kaçağı</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('tank')">Tank & Kapalı Alan Muayene Robotu / Drone</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('esanjor')">Eşanjör & Fırın Borusu Tıkanıklık/Korozyon</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ot')">OT / SCADA Pasif Siber Güvenlik</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('hidrojen')">Hidrojen / Elektrolizör</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ccus')">CCUS / Karbon Yakalama</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('su')">Atıksu Geri Kazanım (ZLD / Membran)</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('hidrojen')">Hidrojen / Elektrolizör & Off-Gas H2</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('ccus')">Modüler Baca Gazı CCUS</button>
           <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('saf')">SAF / e-Yakıt</button>
-          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('depolama')">Termal Enerji Depolama</button>
+          <button type="button" class="btn btn-xs" onclick="ornekBaglamSec('depolama')">1500°C Isı Bataryası & Buhar Isı Pompası</button>
         </div>
       </div>
 
@@ -343,43 +350,71 @@ let HAVUZ = [], KUYRUK = [], KAYNAK = {}, PERIYODIK = {}, KATEGORILER = [], SON_
 
 const ORNEK_BAGLAMLAR = {
   ut: {
-    baglam: "Rafineride yüksek sıcaklık boru hatlarında ve basınçlı kaplarda izolasyon sökmeden (CUI) korozyon ve et kalınlığı takibi için kablosuz veya yüksek sıcaklık UT (ultrasonik kalınlık) ölçüm probu araştırmam gerekiyor.",
+    baglam: "Rafineride yüksek sıcaklık boru hatlarında ve basınçlı kaplarda izolasyon sökmeden (CUI) korozyon ve et kalınlığı takibi için pilsiz kablosuz RFID veya yüksek sıcaklık UT (ultrasonik kalınlık) ölçüm probu araştırmam gerekiyor.",
     kategori: "ut_ndt_korozyon"
   },
-  ges: {
-    baglam: "GES (Güneş Enerji Santrali) sahalarında termal drone uçuşları ile fotovoltaik (PV) panellerde hotspot, diyot arızası ve mikro-çatlak tespiti yapan yapay zekâ yazılımları araştırıyorum.",
-    kategori: "ges_solar_yenilenebilir"
-  },
-  kacak: {
-    baglam: "ATEX Zone 1/2 rafineri sahasında hidrojen, metan, VOC ve buhar kaçaklarını uzaktan görselleştiren akustik kamera veya Optik Gaz Görüntüleme (OGI / TDLAS) sensör girişimleri.",
-    kategori: "gaz_kacak_akustik_ogi"
-  },
   tank: {
-    baglam: "Depolama tankları, bacalar ve kapalı alanlarda iskele kurmadan (scaffold-free) duvar kalınlığı (UT) ve görsel muayene yapabilen manyetik tırmanıcı robot veya kafesli/temaslı drone.",
+    baglam: "ATEX Zone 1 saha devriye robotu, depolama tankını boşaltmadan ürün içinde yüzen dalgıç PAUT robotu veya kapalı alanlarda iskele kurmadan UT kalınlık ölçen kafesli/temaslı drone.",
     kategori: "atex_robot_drone_kapali_alan"
   },
   esanjor: {
-    baglam: "Rafineri duruşlarında (turnaround) eşanjör tüp demetlerinde ve fırın borularında iç korozyon, delinme ve tıkanıklık (fouling) tespiti yapan hızlı akustik/ndt muayene teknolojileri.",
+    baglam: "Rafineri duruşlarında (turnaround) eşanjör tüp demetlerinde saniyeler içinde APR akustik tıkanıklık/delinme testi ve fırın serpantin borularında ultrasonik akıllı pig muayenesi.",
     kategori: "esanjor_firin_boru_ici"
   },
+  kacak: {
+    baglam: "ATEX Zone 1/2 rafineri sahasında hidrojen, metan, VOC ve buhar kaçaklarını uzaktan görselleştiren akustik kamera veya AB Metan Tüzüğü uyumlu sabit Optik Gaz Görüntüleme (OGI / TDLAS) sensörleri.",
+    kategori: "gaz_kacak_akustik_ogi"
+  },
+  vana: {
+    baglam: "ATEX Zone 0/1 sahada manuel el vanalarının açık/kapalı konumunu LoRaWAN ile izleyen kablosuz sensörler, pilsiz enerji hasatlı kondenstop izleme ve UWB personel emniyet sistemleri.",
+    kategori: "iiot_kablosuz_vana_titresim"
+  },
+  loto: {
+    baglam: "İş izni (LOTO) süreçleri için pil gerektirmeyen NFC enerji hasatlı endüstriyel akıllı asma kilitler, yüksek gerilim yakınlık bilekliği ve IEC 62443 siber güvenli OT edge AI ağ geçidi.",
+    kategori: "gomulu_edge_loto_ex"
+  },
   ot: {
-    baglam: "Endüstriyel OT / ICS / SCADA ve PLC ağlarında döngüyü bozmadan %100 pasif varlık envanteri, anomali tespiti ve güvenli uzaktan erişim sağlayan siber güvenlik çözümleri.",
+    baglam: "Endüstriyel OT / ICS / SCADA ve PLC ağlarında döngüyü bozmadan %100 pasif varlık envanteri, donanımsal veri diyodu ve üretici/müteahhit Zero-Trust uzaktan erişim sağlayan siber güvenlik çözümleri.",
     kategori: "ot_siber_guvenlik"
   },
+  ai: {
+    baglam: "ATEX sahaya sensör çekmeden güvenli MCC elektrik panosu içinden motor akım imzasıyla (ESA) pompa kavitasyon/rulman arızası yakalayan veya rafineri ünitelerinde kapalı çevrim sinir ağı (CLNN) optimizasyonu yapan AI.",
+    kategori: "kestirimci_bakim_ai_ikiz"
+  },
+  rag: {
+    baglam: "Dış buluta veri çıkarmadan (%100 on-prem) binlerce sayfalık OEM ekipman bakım kılavuzu ve geçmiş SAP PM iş emirlerinden kaynak gösterimli yanıt üreten saha teknisyeni RAG asistanı ve LLM prompt-injection güvenlik katmanı.",
+    kategori: "kurumsal_bakim_bilgi_ai"
+  },
+  isg: {
+    baglam: "Yeni kamera yatırımı gerektirmeden mevcut rafineri CCTV akışları üzerinde on-prem çalışan KKD/baret, asılı yük altı geçiş, kapalı alan giriş sayımı, ramak kala ve erken duman/flare görüntü işleme.",
+    kategori: "isg_goruntu_video_ai"
+  },
+  pid: {
+    baglam: "Kahverengi saha (brownfield) proses ünitelerinde 3B LiDAR lazer tarama nokta bulutunu eski PDF/kağıt P&ID şemalarıyla otomatik eşleştiren ve DEXPI uyumlu akıllı CAD diyagramına dönüştüren AI.",
+    kategori: "dijital_ikiz_3d_pid"
+  },
+  ges: {
+    baglam: "GES (Güneş Enerji Santrali) sahalarında termal drone uçuşları ile fotovoltaik (PV) panellerde IEC 62446-3 uyumlu hotspot, diyot arızası ve dizi kaybı tespiti yapan yapay zekâ yazılımları.",
+    kategori: "ges_solar_yenilenebilir"
+  },
+  su: {
+    baglam: "Rafineri yağlı proses atıksuları ve soğutma kulesi blöf sularının geri kazanımı için hidrokarbonla tıkanmayan (anti-fouling) membranlar ve düşük enerjili Sıfır Sıvı Deşarj (ZLD) teknolojileri.",
+    kategori: "su_aritma_emisyon_enerji"
+  },
   hidrojen: {
-    baglam: "Yeşil hidrojen üretimi için yüksek verimli PEM, AEM ve SOEC elektrolizör teknolojileri, RFNBO uyumu ve amonyak/H2 taşıma girişimleri.",
+    baglam: "Yüksek verimli PEM, AEM ve atık buhar kullanan SOEC yeşil hidrojen elektrolizörleri ile rafineri yakıt gazından (off-gas) hidrojen geri kazanan paladyum membran reaktörleri.",
     kategori: "hidrojen_elektroliz"
   },
   ccus: {
-    baglam: "Rafineri baca gazı ve seyreltik akışlardan karbon yakalama (CCUS / membran / kimyasal absorpsiyon), mineralizasyon ve CBAM uyumlu CO2 kullanımı.",
+    baglam: "Rafineri SMR ve FCC baca gazlarından düşük buhar/elektrik enerjisiyle kompakt karbon yakalama (modüler RPB amin, katı MOF sorbent, elektro-swing) ve CO2 mineralizasyon/e-SAF dönüşümü.",
     kategori: "ccus_karbon_yakalama"
   },
   saf: {
-    baglam: "Sürdürülebilir havacılık yakıtı (SAF), HEFA, AtJ, e-SAF ve power-to-liquids e-metanol üretim teknolojileri.",
+    baglam: "Sürdürülebilir havacılık yakıtı (SAF), HEFA, AtJ, tek adımlı CO2-jet katalizörü ve modüler Fischer-Tropsch Power-to-Liquids üretim teknolojileri.",
     kategori: "saf_dusuk_karbon_yakit"
   },
   depolama: {
-    baglam: "Endüstriyel yüksek sıcaklık proses ısısı ve buhar üretimi için termal enerji depolama (ısı bataryası) ve uzun süreli enerji depolama (LDES).",
+    baglam: "Endüstriyel yüksek sıcaklık proses buharı üretimi için 1300-1500°C refrakter/karbon ısı bataryası (termal enerji depolama) ve 160-200°C atık ısı yükseltici endüstriyel buhar ısı pompası.",
     kategori: "enerji_depolama_isi"
   }
 };
@@ -489,10 +524,10 @@ function renderBaglamSonuc(r) {
     document.getElementById("baglamAdayBox").innerHTML = `<div class="tbl-wrap"><table>
       <thead>
         <tr>
-          <th>Startup</th>
+          <th>Startup & Alt Alan</th>
           <th>Uyum</th>
-          <th>Saha / ATEX</th>
-          <th>TRL</th>
+          <th>Aşama, Fon & CVC</th>
+          <th>Saha / ATEX & Mimari</th>
           <th>Neden Bu İhtiyaca Uygun?</th>
           <th>Durum</th>
           <th>İşlem</th>
@@ -501,15 +536,27 @@ function renderBaglamSonuc(r) {
       <tbody>
         ${adaylar.map((a) => {
           const badgeCls = a.radarda ? "b-green" : a.portfoyde ? "b-amber" : a.havuzda ? "b-teal" : "b-purple";
+          const atexStr = a.atex || "";
+          const atexCls = atexStr.includes("Zone 0") || atexStr.includes("Zone 1") ? "b-green" : atexStr.includes("Zone 2") ? "b-teal" : "b-gray";
           return `<tr>
-            <td>
+            <td style="max-width:220px;">
               <strong>${esc(a.ad)}</strong>
-              <div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain)} • ${esc(a.ulke)}</div>
+              <div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain)} • ${esc(a.ulke)}${a.kurulus ? " • " + esc(a.kurulus) : ""}</div>
+              ${a.alt_alan ? `<div style="font-size:11.5px; color:var(--text); margin-top:2px;">${esc(a.alt_alan)}</div>` : ""}
             </td>
             <td><span class="score-pill">${a.uyum_puani}%</span></td>
-            <td><span class="badge ${a.atex.includes('Zone 1') ? 'b-green' : a.atex.includes('Zone 2') ? 'b-teal' : 'b-gray'}">${esc(a.atex)}</span></td>
-            <td class="mono-num"><span class="badge b-blue">${esc(a.trl)}</span></td>
-            <td style="max-width:410px; font-size:12.5px; color:var(--text-secondary);">${esc(a.neden_uygun)}</td>
+            <td style="max-width:190px; font-size:12px;">
+              <div><strong>${esc(a.asama || "—")}</strong>${a.fonlama ? ` <span class="mono-num muted">(${esc(a.fonlama)})</span>` : ""}</div>
+              ${a.yatirimcilar ? `<div class="muted" style="font-size:11px; margin-top:2px;">${esc(a.yatirimcilar.slice(0, 85))}</div>` : ""}
+            </td>
+            <td style="max-width:190px;">
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <span class="badge ${atexCls}">${esc(atexStr)}</span>
+                <span class="badge b-blue mono-num">${esc(a.trl)}</span>
+              </div>
+              ${a.mimari ? `<div class="muted" style="font-size:11px; margin-top:3px;">${esc(a.mimari)}</div>` : ""}
+            </td>
+            <td style="max-width:390px; font-size:12.5px; color:var(--text-secondary);">${esc(a.neden_uygun)}</td>
             <td>
               <span class="badge ${badgeCls}">${esc(a.durum_etiketi)}</span>
               ${a.mevcut_skor != null ? `<div class="muted mono-num" style="font-size:11px; margin-top:3px;">Skor: ${a.mevcut_skor}/100</div>` : ""}

@@ -1,0 +1,189 @@
+{
+  "ad": "iLOQ",
+  "web": "https://www.iloq.com",
+  "ulke": "Finlandiya",
+  "kurulus_yili": 2003,
+  "calisan": "300+",
+  "tip": "scale-up",
+  "alan": "gomulu-edge",
+  "alt_alan": "Pilsiz NFC/Kinetik Enerji Hasatlı Endüstriyel Akıllı Asma Kilit & Saha Erişim/LOTO Denetimi",
+  "karar_durumu": "İnceleniyor",
+  "ozet": "Finlandiya merkezli iLOQ, hiçbir pil veya kablo içermeyen; enerjisini teknisyenin telefonunun NFC alanından veya anahtarın itme hareketinden (kinetik hasat) alan ağır hizmet IP68 endüstriyel akıllı asma kilitleriyle kritik enerji tesislerinde yetkili saha kilitleme ve denetim izi sağlar.",
+  "tupras_use_case": [
+    "Trafo merkezleri, GES sahaları, uzak vana istasyonları ve tehlikeli ekipman dolaplarında pil değişimi gerektirmeyen dijital kilit ve kim-ne-zaman açtı denetim izi",
+    "İş izni (Enablon) süreçleriyle entegre zaman kısıtlı müteahhit kilit yetkilendirmesi"
+  ],
+  "saha": {
+    "atex_iecex": "Teyit edilmedi",
+    "sertifika_detay": "Pilsiz yapıdadır ancak Zone 1 proses sahasında NFC akıllı telefon kullanımı yalnızca Ex-proof telefonlarla mümkündür; ATEX sertifika kapsamı teyit edilmelidir",
+    "ip_sicaklik": "IP68 ağır dış ortam, -40°C ile +80°C (pil olmadığı için donma/akma yapmaz)",
+    "haberlesme": "ISO 14443 NFC (akıllı telefon/anahtar üzerinden anlık yetki ve log aktarımı)"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "ISO 27001 Avrupa bulutu + REST API entegrasyonu (on-prem sunucu opsiyonu sorgulanacak)",
+    "entegrasyonlar": "REST API, iş izni / erişim kontrol yazılımları, Active Directory SSO"
+  },
+  "referanslar": [
+    {
+      "musteri": "Avrupa Elektrik/Gaz İletim Şebekeleri & Kritik Altyapılar",
+      "tur": "satış",
+      "sektor": "enerji-altyapı",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.iloq.com/en/industries/critical-infrastructure/"
+    },
+    {
+      "musteri": "iLOQ Kurumsal Ölçek & Yıllık Raporlama",
+      "tur": "satış",
+      "sektor": "endüstriyel-güvenlik",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.iloq.com/en/company/"
+    }
+  ],
+  "fon": {
+    "toplam": "Kurumsal Özel Sermaye (Nordic Capital)",
+    "son_tur": "Buyout / Scale-up",
+    "yatirimcilar": [
+      "Nordic Capital"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Avrupa/Orta Doğu distribütör ağı mevcut",
+  "fiyat_bilgisi": "20–30 adet H50S ağır hizmet akıllı asma kilit + yazılım PoC seti 10–15K EUR bütçeyle kolayca test edilebilir",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 4,
+    "veri_guvenligi": 4,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Binlerce saha kilidinde pil değiştirme kâbusunu ortadan kaldıran enerji hasatlı akıllı kilit mimarisi GES ve yardımcı tesisler için ideal.",
+    "referans_kanit": "Avrupa'daki elektrik şalt, su ve gaz dağıtım tesislerinde yüz binlerce kilit sahada çalışıyor.",
+    "saha_uygunlugu": "Pilsiz IP68 paslanmaz çelik gövde aşırı sıcak/soğukta kusursuz; ancak Zone 1 içinde Ex-telefon zorunluluğu nedeniyle önce trafo/GES/Zone-dışı sahalarda denenmeli.",
+    "veri_guvenligi": "AES-256 donanım şifreleme ve ISO 27001; bulut yönetim servisi yerine on-prem gereksinimi değerlendirilmeli.",
+    "olgunluk": "TRL 9; son derece olgun endüstriyel donanım.",
+    "sirket_sagligi": "Yüz milyonlarca Euro cirolu kârlı küresel ölçek şirketi (tedarikçi kulvarı; CVC yatırımı için uygun değil).",
+    "ticari_uygulanabilirlik": "Batarya içermediği için Lityum-İyon tehlikeli madde gümrük engeline takılmaz; 10K EUR altında bile hızlı saha PoC yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "ATEX Zone 1 hidrokarbon ünitelerinde standart cep telefonuyla NFC okutulamaz; Ex-sertifikalı saha telefonlarıyla uyumu ve kilidin kendi ATEX sınıfı teyit edilmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Çoklu personel grup LOTO (çoklu kilit çoklayıcı kelepçe) iş akışına mekanik uyumu İSG ekibiyle doğrulanmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "iLOQ S50 endüstriyel asma kilitlerin resmi ATEX/IECEx sertifikası var mı ve i.safe MOBILE Ex-telefonların NFC anteniyle sorunsuz açılıyor mu?",
+    "Enablon iş izni yazılımıyla REST API üzerinden otomatik kilit yetkisi tanımlama/iptal etme entegrasyon örneğiniz mevcut mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.iloq.com/en/industries/critical-infrastructure/",
+      "baslik": "iLOQ Battery-Free Smart Locking for Critical Infrastructure & Utilities",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.iloq.com/en/products/iloq-s50/",
+      "baslik": "iLOQ S50 NFC Energy-Harvesting Padlock Technical Datasheet",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://rdap.org/domain/iloq.com",
+      "baslik": "iloq.com Kurumsal Sicil",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Dijital LOTO / Akıllı Kilit ihtiyacında pil ve batarya-gümrük sorununu sıfırlayan donanım adayı.",
+  "skor": 86.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (15K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "RaaS / Inspection-as-a-Service (Anahtar teslim hizmet faturası – CAPEX ve gümrük satın alma yükünü azaltır)",
+      "runway_durum": "🟡 Orta (PoC öncesi son nakit pisti/runway sorulmalı)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 64.0,
+      "karar": "⏸️ Yatırıma Uygun Değil",
+      "aksiyon": "Yalnızca operasyonel PoC bazında değerlendirilmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "Yatırım turu/değerleme bilgisi ilk görüşmede netleştirilmeli",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "iLOQ, PoC teknik puanında 86.0/100 (Öncelikli) seviyesinde. OT/proses verisinin dış buluta çıkarılmaması kuralı nedeniyle on-prem veya tek yönlü veri akışı zorunlu tutulmalıdır. En güçlü boyutlar: Teknoloji olgunluğu (5/5), Şirket sağlığı & vaat (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Mimari & veri güvenliği (4/5), Saha uygunluğu (ATEX vb.) (4/5). Aynı teknoloji alanında geçmiş havuzumuzda RotIoT (Demo sözleşmesi iç imza), Tapa İzleme PoC (İster dokümanı / PoC sözleşmesi) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟡 KOŞULLU GO (Eksikleri Teyit Et)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Teknoloji olgunluğu (5/5)",
+      "Şirket sağlığı & vaat (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Mimari & veri güvenliği (4/5)",
+      "Saha uygunluğu (ATEX vb.) (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "İş İzni (Enablon) & İSG / Operasyon",
+      "Bakım / Enstrümantasyon",
+      "BT Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "RotIoT (Demo sözleşmesi iç imza)",
+      "Tapa İzleme PoC (İster dokümanı / PoC sözleşmesi)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "İş İzni (Enablon) & İSG / Operasyon ile birlikte 30 dakikalık teknik oturum açın; Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 64.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.",
+      "OT verisinin buluta çıktığı mimari SRM/BT'den geçmez; on-prem şartı aranmalıdır.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

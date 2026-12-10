@@ -1,0 +1,187 @@
+{
+  "ad": "ips Intelligent Process Solutions",
+  "web": "https://ips-ai.com",
+  "ulke": "Almanya",
+  "kurulus_yili": 2018,
+  "calisan": "25-50",
+  "tip": "startup",
+  "alan": "dijital-ikiz-3d",
+  "alt_alan": "Taranmış Kağıt/PDF P&ID Çizimlerini DEXPI Uyumlu Akıllı CAD Şemasına Çeviren AI",
+  "karar_durumu": "İnceleniyor",
+  "ozet": "Almanya merkezli ve Pepperl+Fuchs yatırımı olan ips-ai, rafineri ve kimya tesislerindeki statik PDF veya taranmış kağıt P&ID şemalarındaki enstrüman, vana, boru hattı ve topoloji bağlantılarını yapay zekâyla tanıyarak DEXPI ve AutoCAD/AVEVA uyumlu akıllı mühendislik verisine dönüştürür.",
+  "tupras_use_case": [
+    "Arşivdeki binlerce statik/PDF P&ID çiziminin manuel yeniden çizim maliyeti olmadan akıllı CAD/DEXPI formatına sayısallaştırılması",
+    "P&ID üzerindeki vana, enstrüman ve hat listelerinin (line/equipment list) SAP PM varlık envanteriyle otomatik çapraz kontrolü"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Mühendislik ofisi yazılımı; saha donanımı içermez",
+    "ip_sicaklik": "Yazılım",
+    "haberlesme": "HTTPS / On-Prem Sunucu"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "On-prem kurumsal sunucu veya Almanya ISO 27001 özel bulut",
+    "entegrasyonlar": "DEXPI, Autodesk AutoCAD Plant 3D, AVEVA Diagrams, Hexagon SmartPID, SAP PM CSV/XML"
+  },
+  "referanslar": [
+    {
+      "musteri": "Pepperl+Fuchs (Stratejik Yatırımcı & Endüstriyel Ortak)",
+      "tur": "partner",
+      "sektor": "endüstriyel-otomasyon",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.pepperl-fuchs.com/"
+    },
+    {
+      "musteri": "Avrupa Kimya & Proses Endüstrisi DEXPI Üyeleri",
+      "tur": "pilot",
+      "sektor": "petrokimya",
+      "kaynak_turu": "müşteri",
+      "url": "https://ips-ai.com/"
+    }
+  ],
+  "fon": {
+    "toplam": "€8M (Tahmini)",
+    "son_tur": "Kurumsal Büyüme Yatırımı (Pepperl+Fuchs)",
+    "yatirimcilar": [
+      "Pepperl+Fuchs"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Pepperl+Fuchs Türkiye organizasyonu üzerinden yerel iletişim avantajı",
+  "fiyat_bilgisi": "Sayfa/pafta başı sayısallaştırma modeli; 100-200 P&ID paftalık PoC 10–20K EUR bütçesine çok uygun",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 4,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Eski P&ID arşivlerinin sayısallaştırılması ve ekipman listesi çıkarımı ihtiyacını doğrudan çözer.",
+    "referans_kanit": "Ex-proof otomasyon devi Pepperl+Fuchs'un stratejik yatırımı ve Avrupa kimya sektörü DEXPI referansları güçlü.",
+    "saha_uygunlugu": "Tamamen yazılım tabanlı; saha duruşu veya ATEX izni gerektirmez.",
+    "veri_guvenligi": "On-prem kurulum seçeneği sayesinde hassas rafineri P&ID çizimleri dışarı çıkmadan işlenebilir.",
+    "olgunluk": "TRL 9; DEXPI standardını yerel destekleyen olgun mühendislik aracı.",
+    "sirket_sagligi": "Pepperl+Fuchs stratejik sahipliği uzun vadeli kurumsal süreklilik sağlar.",
+    "ticari_uygulanabilirlik": "Pafta bazlı esnek fiyatlama ile düşük bütçeli ve net KPI'lı (% sembol/hat tanıma doğruluğu) PoC yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Farklı dönemlerde farklı mühendislik firmalarınca (EPC) çizilmiş standart dışı sembol kütüphanelerinde başlangıç eğitim (fine-tuning) süresi gerekebilir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Çıktı formatının mevcut kullanılan CAD sürümüyle birebir katman uyumu test edilmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Farklı EPC dönemlerine ait 50 adet örnek PDF P&ID üzerinde %100 on-prem çalışan bir doğruluk testi (PoC) ne kadar sürede tamamlanır?",
+    "Standart dışı şirket içi P&ID sembollerini modele tanıtmak kaç örnek pafta gerektiriyor?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://ips-ai.com/",
+      "baslik": "ips Intelligent Process Solutions – AI-powered P&ID Digitization",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://dexpi.org/",
+      "baslik": "DEXPI Initiative – Data Exchange in the Process Industry Standards",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.pepperl-fuchs.com/",
+      "baslik": "Pepperl+Fuchs Industrial Automation Portfolio & Partnerships",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Akıllı P&ID sayısallaştırma PoC adayı.",
+  "skor": 92.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 79.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "İdeal CVC Aşaması (€8M (Tahmini) – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "ips Intelligent Process Solutions, PoC teknik puanında 92.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Saha uygunluğu (ATEX vb.) (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (4/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Render-a (Toplantı yapıldı), SAMP.AI (Onboarding/NDA – PoC metni) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Saha uygunluğu (ATEX vb.) (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Şirket sağlığı & vaat (4/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Mühendislik & Varlık Yönetimi",
+      "Bakım Planlama",
+      "BT / BIM"
+    ],
+    "benzer_portfoy": [
+      "Render-a (Toplantı yapıldı)",
+      "SAMP.AI (Onboarding/NDA – PoC metni)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Mühendislik & Varlık Yönetimi ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 79.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

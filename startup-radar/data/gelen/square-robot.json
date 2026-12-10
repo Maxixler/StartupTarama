@@ -1,0 +1,194 @@
+{
+  "ad": "Square Robot",
+  "web": "https://www.squarerobot.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2016,
+  "calisan": "50-100",
+  "tip": "scale-up",
+  "alan": "robotik-drone",
+  "alt_alan": "Dolu Petrokimya/Yakıt Depolama Tankı İçi Otonom Dalgıç PAUT NDT Robotu (Zone 0)",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Chevron Technology Ventures destekli Square Robot; dizel, jet yakıtı, benzin ve nafta depolama tanklarını boşaltmadan, gazdan arındırmadan ve içine insan sokmadan doğrudan sıvı ürün içinde yüzerek API 653 uyumlu 256 kanallı Phased Array UT (PAUT) tank tabanı korozyon muayenesi yapan Zone 0 sertifikalı dalgıç robotlar geliştirir.",
+  "tupras_use_case": [
+    "Rafineri ve terminallerdeki büyük atmosferik yakıt depolama tanklarının servis dışı bırakılmadan (in-service) taban plakası korozyon ve kalan ömür (API 653) muayenesi",
+    "Tank boşaltma, çamur temizliği, yıkama, VOC emisyonu ve kapalı alana insan girişi (İSG) maliyet ve riskinin ortadan kaldırılması"
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "Class I Div 1 / ATEX Zone 0 eşdeğeri (yanıcı hidrokarbon sıvısı içinde çalışmaya sertifikalı batık robot mimarisi)",
+    "ip_sicaklik": "IP68 dalgıç, dizel / jet A1 / benzin / nafta uyumlu",
+    "haberlesme": "Tank tavanı menholünden fiber/tethered kontrol hattı (dış bulut gerektirmez)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Saha muayene aracı içi lokal NDT iş istasyonu ve API 653 sertifikalı teslim raporu",
+    "entegrasyonlar": "API 653 tank bütünlük yazılımları, Cenosco IMS / RBI, SAP PM"
+  },
+  "referanslar": [
+    {
+      "musteri": "Chevron, ExxonMobil, Phillips 66 & Shell (500+ Dolu Tank Muayenesi)",
+      "tur": "satış",
+      "sektor": "rafineri",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.squarerobot.com/"
+    },
+    {
+      "musteri": "Vertech / Avrupa & Küresel Tank Muayene Servis Ortaklıkları",
+      "tur": "partner",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.squarerobot.com/news/"
+    }
+  ],
+  "fon": {
+    "toplam": "$28M+",
+    "son_tur": "Series B (Chevron Technology Ventures)",
+    "yatirimcilar": [
+      "Chevron Technology Ventures",
+      "Elliott Management"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Avrupa mobilizasyon üssü üzerinden servis hizmeti (Türkiye geçici ekipman mobilizasyonu gerekir)",
+  "fiyat_bilgisi": "Servis/tank başı fiyatlanır; tek tank boşaltma+temizlik maliyeti (150–400K EUR) yanında yüksek net tasarruf sağlar ancak tekil PoC bedeli 30K EUR tavanını aşabilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Depolama tankı duruşlarını ve kapalı alana insan girişini sıfırlayan en yüksek ROI'li rafineri robotik uygulamalarından biri.",
+    "referans_kanit": "Chevron, Phillips 66 ve küresel rafinerilerde yüzlerce dolu yakıt tankı muayenesi tamamlanmış.",
+    "saha_uygunlugu": "Doğrudan hidrokarbon ürün içine (Zone 0) girebilen sertifikalı mühendislik tasarımı.",
+    "veri_guvenligi": "Ağa bağlanmayan izole saha NDT servisi; siber risk sıfıra yakın.",
+    "olgunluk": "TRL 9; API 653 sertifikalı NDT uzmanlarıyla ticari operasyonda.",
+    "sirket_sagligi": "Chevron Ventures stratejik yatırımcı ve müşteri.",
+    "ticari_uygulanabilirlik": "Avrupa'dan robot+ekip mobilizasyonu nedeniyle tek tank yerine aynı kampanyada 2-3 tanklık bakım bütçesiyle birleştirilmesi daha ekonomiktir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Yurt dışından özel dalgıç robot ve sertifikalı operatör mobilizasyonu nedeniyle tek tank için 30K EUR PoC sınırını aşar; Bakım/Muayene yatırım bütçesiyle ortak kurgulanmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Ağır ham petrol ve dip çamuru (sludge) çok kalın olan tanklarda ultrasonik sinyal penetrasyon sınırı nedeniyle öncelikle dizel/jet/nafta gibi temiz ürün tanklarında uygulanır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Avrupa operasyon merkezinizden Türkiye'ye 2 veya 3 adet jet yakıtı / dizel tankı için toplu kampanya mobilizasyon birim maliyeti nedir?",
+    "Yüzer tavanlı (floating roof) nafta ve benzin tanklarında çalışan Vertech/ATEX Zone 0 sertifika belgelerinizi paylaşabilir misiniz?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.squarerobot.com/",
+      "baslik": "Square Robot – Autonomous In-Service Storage Tank Inspection",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.squarerobot.com/technology/",
+      "baslik": "256-Channel Phased Array UT Submersible Robot Specifications",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://inspectioneering.com/company/square-robot",
+      "baslik": "Inspectioneering – Square Robot API 653 In-Service Tank NDT Profile",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Tank çiftliği bakım ve İSG dönüşümü için yüksek etkili robotik aday.",
+  "skor": 94.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Chevron Technology Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Chevron, ExxonMobil, Phillips 66 & Shell (500+ Dolu Tank Muayenesi) (satış)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 97.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "İdeal CVC Aşaması ($28M+ – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Chevron Technology Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Yokogawa, SLB, Honeywell, ABB, Hexagon, Baker Hughes",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Square Robot, PoC teknik puanında 94.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Flyability (Beklemede), Alerion (Teknik görüş bekleniyor), Kewazo (Teknik görüşme – ATEX yok) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Şirket sağlığı & vaat (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Bakım & Muayene (NDT) Mühendisliği",
+      "Proses Emniyeti / İSG (ATEX)",
+      "Rafineri İşletme",
+      "BT / OT Ağ Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "Flyability (Beklemede)",
+      "Alerion (Teknik görüş bekleniyor)",
+      "Kewazo (Teknik görüşme – ATEX yok)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Bakım & Muayene (NDT) Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 97.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:26"
+}

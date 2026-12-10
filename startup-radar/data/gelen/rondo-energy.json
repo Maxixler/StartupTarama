@@ -1,0 +1,203 @@
+{
+  "ad": "Rondo Energy",
+  "web": "https://rondo.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2020,
+  "calisan": "100-150",
+  "tip": "scale-up",
+  "alan": "enerji-dekarb",
+  "alt_alan": "1500°C Refrakter Tuğla Termal Enerji Depolama (Isı Bataryası) & Karbonsuz Rafineri Buharı",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Breakthrough Energy ve Aramco Ventures destekli Rondo Energy; yenilenebilir elektriğin (GES/RES) ucuz olduğu saatlerde standart endüstriyel refrakter tuğla yığınlarını 1500°C'ye ısıtarak %98'e yakın verimle depolayan ve rafineri/kimya tesislerine 7/24 kesintisiz yüksek basınçlı kızgın buhar üreten Rondo Heat Battery sistemini geliştirir.",
+  "tupras_use_case": [
+    "Rafineri yardımcı işletmelerinde doğal gaz yakıtlı buhar kazanlarının GES/RES elektriği ve düşük saatlik şebeke tarifesiyle karbonsuzlaştırılması (Kapsam 1 azaltımı)",
+    "Stratejik Dönüşüm Planı ve Tüpraş Ventures CVC enerji depolama / endüstriyel ısı yatırımı değerlendirmesi"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kazan dairesi / yardımcı işletmeler (utilities) bölgesine kurulur; toksik kimyasal veya lityum pil içermez (yalnızca demir-krom ısıtıcı ve tuğla)",
+    "ip_sicaklik": "Dış ortam endüstriyel ünite, 1500°C iç çekirdek / 100+ bar kızgın buhar çıkışı",
+    "haberlesme": "DCS Modbus / OPC UA / Enerji Yönetim Sistemi (EMS)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Tesis içi standart PLC/DCS kazan kontrol entegrasyonu",
+    "entegrasyonlar": "Mevcut buhar kolektörü, su şartlandırma ve fabrika DCS/EMS altyapısı"
+  },
+  "referanslar": [
+    {
+      "musteri": "Calgren Renewable Fuels (Ticari İşletmede Isı Bataryası)",
+      "tur": "satış",
+      "sektor": "biyoyakıt-enerji",
+      "kaynak_turu": "müşteri",
+      "url": "https://rondo.com/projects"
+    },
+    {
+      "musteri": "Covestro, Diageo & Avrupa Komisyonu EIB €75M+ Endüstriyel Buhar Projeleri",
+      "tur": "satış",
+      "sektor": "kimya",
+      "kaynak_turu": "bağımsız",
+      "url": "https://rondo.com/press"
+    },
+    {
+      "musteri": "Saudi Aramco & Aramco Ventures Stratejik Ortaklık",
+      "tur": "partner",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://rondo.com/"
+    }
+  ],
+  "fon": {
+    "toplam": "$155M+",
+    "son_tur": "Series B+ (2024, Breakthrough Energy, Aramco Ventures, Microsoft, SCG)",
+    "yatirimcilar": [
+      "Breakthrough Energy Ventures",
+      "Aramco Ventures",
+      "Microsoft Climate Innovation Fund",
+      "Rio Tinto",
+      "SCG"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Avrupa mühendislik (EPC) ortaklığı üzerinden kurulum; refrakter malzeme tedariki yerelleştirilebilir",
+  "fiyat_bilgisi": "CAPEX enerji yatırımı veya Heat-as-a-Service (PPA+Buhar); ilk aşama Türkiye elektrik/doğalgaz fiyatlarıyla tekno-ekonomik fizibilite çalışmasıdır",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafinerilerin en büyük Kapsam 1 emisyon kalemi olan proses buharı ve ısı üretimini lityum/yangın riski olmadan elektrifiye eder.",
+    "referans_kanit": "Calgren'de ticari devrede; Covestro kimya tesisinde ve Aramco ortaklığında küresel ölçekleniyor.",
+    "saha_uygunlugu": "Nadir toprak elementi veya patlayıcı pil hücresi içermez; çelik sanayi refrakter tuğlası kullandığı için 40+ yıl ömürlü ve güvenlidir.",
+    "veri_guvenligi": "Standart PLC/DCS kontrolü; BT siber güvenlik engeli yok.",
+    "olgunluk": "TRL 9; ticari buhar üreten referans tesis aktif.",
+    "sirket_sagligi": "Breakthrough Energy, Aramco ve Microsoft destekli kategori lideri.",
+    "ticari_uygulanabilirlik": "10–30K EUR Açık İnovasyon PoC bütçesi fiziksel ünite kurmaya yetmez; ancak sahaya özel saatlik elektrik/buhar tekno-ekonomik mühendislik çalışması (FEED öncesi) ve CVC takibi için uygundur."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Ekonomik geri dönüş doğrudan Türkiye sanayi doğalgaz tarifesi ile gündüz dip saat GES/spot elektrik fiyatı arasındaki makasa ve TR-ETS/CBAM karbon fiyatına bağlıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Fiziksel CAPEX yatırımı olduğu için Açık İnovasyon 30K EUR PoC bütçesiyle değil, Enerji Yönetimi / Stratejik Dönüşüm CAPEX veya Heat-as-a-Service modeliyle ilerlemelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Türkiye EPİAŞ saatlik PTF elektrik fiyatları ve mevcut sanayi doğalgaz maliyetiyle 100 MWh'lik bir Rondo ünitesinin seviyelendirilmiş buhar maliyeti (EUR/ton buhar) nedir?",
+    "Avrupa'da sunduğunuz Heat-as-a-Service (sıfır CAPEX, buhar alım garantili) modelini Türkiye'deki sanayi tesisleri için de uyguluyor musunuz?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://rondo.com/",
+      "baslik": "Rondo Energy – Industrial Heat Battery Technology",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://rondo.com/projects",
+      "baslik": "Rondo Commercial Steam Installations (Calgren, Covestro)",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.canarymedia.com/articles/clean-industry/rondos-heat-batteries-are-getting-a-big-boost-in-europe",
+      "baslik": "Canary Media – Rondo Heat Batteries Scale Across European Chemical Plants",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Atlas Dekarbonizasyon & Enerji dönüşümü amiral gemisi adaylarından.",
+  "skor": 96.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Aramco Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Saudi Aramco & Aramco Ventures Stratejik Ortaklık (partner)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+      "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 87.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "Geç Büyüme / Series B+ ($155M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **Via Separations, Aqualung CCUS, Verdagy ve Electrified Thermal** ile enerji dönüşümü sinerjisi."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Rondo Energy, PoC teknik puanında 96.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (5/5). Aynı teknoloji alanında geçmiş havuzumuzda Enurgen (PoC başarılı – go/no-go, Entek pilotu), AtmosZero (Fizibilite verileri), Voltfox (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Şirket sağlığı & vaat (5/5)"
+    ],
+    "ilgili_ekipler": [
+      "Enerji Yönetimi & Proses Mühendisliği",
+      "Sürdürülebilirlik & Karbonsuzlaşma Ekibi",
+      "Tüpraş Ventures"
+    ],
+    "benzer_portfoy": [
+      "Enurgen (PoC başarılı – go/no-go, Entek pilotu)",
+      "AtmosZero (Fizibilite verileri)",
+      "Voltfox (Yeni firma)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Enerji Yönetimi & Proses Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 87.0/100 (👀 Stratejik İzleme / Follow-on Adayı). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:26"
+}

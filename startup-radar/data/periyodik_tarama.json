@@ -6,7 +6,61 @@
     {
       "kod": "ut_ndt_korozyon",
       "ad": "UT Ölçüm Probu & Korozyon Sensörleri",
-      "baglam": "Yüksek sıcaklık boru hatları ve tanklarda ultrasonik et kalınlığı (UT) ölçüm probu ve korozyon izleme",
+      "baglam": "Yüksek sıcaklık boru hatları ve tanklarda ultrasonik et kalınlığı (UT) ölçüm probu ve CUI korozyon izleme",
+      "aktif": true
+    },
+    {
+      "kod": "atex_robot_drone_kapali_alan",
+      "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+      "baglam": "ATEX Zone 1 otonom saha robotu, dolu tank içi dalgıç PAUT ve kapalı alan tank/baca muayene drone'u",
+      "aktif": true
+    },
+    {
+      "kod": "gaz_kacak_akustik_ogi",
+      "ad": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+      "baglam": "ATEX sahada akustik kamera ve optik gaz görüntüleme ile metan, hidrojen, VOC ve buhar kaçağı tespiti",
+      "aktif": true
+    },
+    {
+      "kod": "iiot_kablosuz_vana_titresim",
+      "ad": "Kablosuz Vana Konum, Kondenstop & Enerji Hasatlı IIoT",
+      "baglam": "ATEX LoRaWAN kablosuz manuel vana konum sensörü, pilsiz kondenstop ve titreşim izleme",
+      "aktif": true
+    },
+    {
+      "kod": "gomulu_edge_loto_ex",
+      "ad": "Dijital LOTO (Akıllı Kilit), ATEX Edge & Özel 5G",
+      "baglam": "Endüstriyel dijital LOTO akıllı asma kilit, iş izni saha donanımı ve IEC 62443 OT edge gateway",
+      "aktif": true
+    },
+    {
+      "kod": "ot_siber_guvenlik",
+      "ad": "OT / ICS Pasif Siber Güvenlik & Veri Diyodu",
+      "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri, veri diyodu ve Zero-Trust uzaktan erişim",
+      "aktif": true
+    },
+    {
+      "kod": "kestirimci_bakim_ai_ikiz",
+      "ad": "Endüstriyel AI, MCC ESA Kestirimci Bakım & Kapalı Çevrim APC",
+      "baglam": "MCC pano içi elektriksel imza (ESA) kestirimci bakım ve rafineri kapalı çevrim sinir ağı proses optimizasyonu",
+      "aktif": true
+    },
+    {
+      "kod": "kurumsal_bakim_bilgi_ai",
+      "ad": "Bakım Dokümanı RAG, Saha Copilot & On-Prem LLM Güvenliği",
+      "baglam": "Mühendislik bakım kılavuzu ve SAP PM iş emri RAG saha teknisyen asistanı ve on-prem LLM güvenlik katmanı",
+      "aktif": true
+    },
+    {
+      "kod": "isg_goruntu_video_ai",
+      "ad": "İSG / KKD Kamera Analitiği & Erken Yangın/Flare Görüntü AI",
+      "baglam": "Mevcut CCTV kameralar üzerinde on-prem KKD, tehlikeli bölge, ramak kala ve erken duman/flare görüntü işleme",
+      "aktif": true
+    },
+    {
+      "kod": "dijital_ikiz_3d_pid",
+      "ad": "3B Lazer Tarama (LiDAR) & Akıllı P&ID Sayısallaştırma",
+      "baglam": "Kahverengi saha 3B LiDAR nokta bulutu dijital ikizi ve taranmış PDF P&ID şemalarını DEXPI'ye çeviren AI",
       "aktif": true
     },
     {
@@ -16,33 +70,15 @@
       "aktif": true
     },
     {
-      "kod": "gaz_kacak_akustik_ogi",
-      "ad": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
-      "baglam": "ATEX sahada akustik kamera ve optik gaz görüntüleme ile metan, hidrojen ve buhar kaçağı tespiti",
-      "aktif": true
-    },
-    {
-      "kod": "atex_robot_drone_kapali_alan",
-      "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
-      "baglam": "ATEX Zone 1 otonom saha robotu ve kapalı alan tank/baca muayene drone'u",
-      "aktif": true
-    },
-    {
-      "kod": "ot_siber_guvenlik",
-      "ad": "OT / SCADA Siber Güvenlik",
-      "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri ve anomali tespiti",
-      "aktif": false
-    },
-    {
       "kod": "hidrojen_elektroliz",
       "ad": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
-      "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak taşıma girişimleri",
+      "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak/off-gas H2 membran geri kazanımı",
       "aktif": true
     },
     {
       "kod": "ccus_karbon_yakalama",
-      "ad": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
-      "baglam": "Endüstriyel baca gazı karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
+      "ad": "CCUS & Karbon Yakalama (Baca Gazı / MOF)",
+      "baglam": "Endüstriyel baca gazı modüler karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
       "aktif": true
     },
     {
@@ -53,14 +89,121 @@
     },
     {
       "kod": "enerji_depolama_isi",
-      "ad": "Termal Enerji Depolama & Endüstriyel Isı",
-      "baglam": "Endüstriyel yüksek sıcaklık termal enerji depolama, ısı bataryası ve LDES çözümleri",
+      "ad": "Termal Enerji Depolama, Isı Pompası & Su/ZLD",
+      "baglam": "Endüstriyel yüksek sıcaklık ısı bataryası, buhar ısı pompası ve atıksu geri kazanım ZLD çözümleri",
       "aktif": true
     }
   ],
-  "son_calisma": "2026-12-03T18:11:17",
-  "sonraki_calisma": "2026-12-04T18:11:17",
+  "son_calisma": "2026-12-10T21:24:57",
+  "sonraki_calisma": "2026-12-11T21:24:57",
   "gecmis_calismalar": [
+    {
+      "tarih": "2026-12-10T21:24:57",
+      "taranan_profil_sayisi": 8,
+      "bulunan_aday_sayisi": 174,
+      "havuza_eklenen_yeni": [
+        "ionixadvancedtechnologies.co.uk",
+        "tribosonics.com",
+        "dolphitech.com",
+        "guided-ultrasonics.com",
+        "sonomatic.com",
+        "invertrobotics.com",
+        "flyability.com",
+        "distran.ch",
+        "raptormaps.com",
+        "abovesurveying.com",
+        "sitemark.com",
+        "zeitview.com",
+        "nozominetworks.com",
+        "sensiasolutions.com",
+        "qlmtech.com",
+        "talcyon.com",
+        "greenzoenergyindia.com",
+        "h2site.eu",
+        "stargatehydrogen.com",
+        "hvrenergy.com",
+        "fusion-fuel.eu",
+        "huadehydrogen.com",
+        "dynelectro.dk",
+        "hygenco.in",
+        "caravel.bio",
+        "unisieve.com",
+        "m2x.energy",
+        "cotierra.com",
+        "reduciner.com",
+        "vaulteddeep.com",
+        "jeevantech.io",
+        "curaclimate.com",
+        "methaplanet.com",
+        "greenjoules.in",
+        "cvegroup.com",
+        "biofuelcircle.com",
+        "novillarng.com",
+        "gpsrenewables.com",
+        "amphiform.com",
+        "spiralhydrogen.com",
+        "epyr.co",
+        "certainenergy.co.uk",
+        "hydrostor.ca",
+        "antora.com",
+        "sne.tech",
+        "xlbatteries.com",
+        "nocenergy.com",
+        "mgathermal.com"
+      ],
+      "canli_haber_ipucu": 109,
+      "atlas_yeni_haber": 239,
+      "detaylar": [
+        {
+          "profil": "UT Ölçüm Probu & Korozyon Sensörleri",
+          "aday_sayisi": 13,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "GES (Güneş) & Rüzgar Otonom Muayene",
+          "aday_sayisi": 11,
+          "yeni_havuz": 5,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+          "aday_sayisi": 12,
+          "yeni_havuz": 3,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+          "aday_sayisi": 19,
+          "yeni_havuz": 0,
+          "canli_ipucu": 11
+        },
+        {
+          "profil": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
+          "aday_sayisi": 35,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+          "aday_sayisi": 22,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Termal Enerji Depolama & Endüstriyel Isı",
+          "aday_sayisi": 27,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        }
+      ]
+    },
     {
       "tarih": "2026-12-03T18:11:17",
       "taranan_profil_sayisi": 8,

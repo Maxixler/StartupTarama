@@ -1,0 +1,198 @@
+{
+  "ad": "Dragos",
+  "web": "https://www.dragos.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2016,
+  "calisan": "500+",
+  "tip": "scale-up",
+  "alan": "ot-siber",
+  "alt_alan": "Rafineri & Enerji ICS/OT Tehdit İstihbaratı, Pasif Ağ Görünürlüğü & Olay Müdahale",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Aramco Ventures ve Koch yatırımlı Dragos; petrol rafinerileri, petrokimya ve elektrik şebekelerindeki DCS/SIS/PLC protokollerini %100 pasif ağ sensörleriyle izleyen, TRISIS/Pipedream gibi endüstriyel saldırı gruplarına özgü davranışsal tehdit tespitini tamamen air-gapped on-prem sunucuda çalıştıran lider ICS siber güvenlik platformudur.",
+  "tupras_use_case": [
+    "Rafineri DCS ve Emniyet Enstrümanlı Sistem (SIS - Triconex vb.) ağlarında pasif derin protokol analizi ve hedefli OT saldırı tespiti",
+    "Claroty ve Nozomi ile birlikte kurumsal OT görünürlük / SOC playbook mimari kıyaslaması"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Kontrol odası / OT sunucu odası SPAN portuna bağlanan pasif ağ donanımı",
+    "ip_sicaklik": "19-inç sunucu kabini / Endüstriyel DIN-ray sensör",
+    "haberlesme": "Pasif SPAN / Optik Network TAP (üretim ağına sıfır paket enjeksiyonu)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "%100 Air-Gapped / On-Prem Dragos SiteStore ve Merkez Sunucu",
+    "entegrasyonlar": "Splunk, IBM QRadar, Microsoft Sentinel (veri diyodu üzerinden syslog/CEF), ServiceNow, firewall'lar"
+  },
+  "referanslar": [
+    {
+      "musteri": "Saudi Aramco (Stratejik Yatırımcı & Rafineri Dağıtımı)",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.dragos.com/industries/oil-and-gas/"
+    },
+    {
+      "musteri": "Küresel Rafineri, Boru Hattı & Elektrik İletim Operatörleri",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.dragos.com/"
+    }
+  ],
+  "fon": {
+    "toplam": "$440M+",
+    "son_tur": "Series D Uzatma ($74M, Eylül 2023)",
+    "yatirimcilar": [
+      "Aramco Ventures",
+      "Koch Disruptive Technologies",
+      "BlackRock",
+      "Rockwell Automation",
+      "WestCap"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Küresel EMEA ekibi ve bölgesel MSSP/SOC ortakları",
+  "fiyat_bilgisi": "Kurumsal lisans yüksek bütçelidir; tek ünite PCAP/SPAN aynalama üzerinden 3-4 haftalık teknik PoV değerlendirmesi talep edilmelidir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafineri güvenlik enstrüman sistemlerine (SIS) yönelik TRISIS saldırısını analiz eden ekip tarafından kurulduğu için rafineri OT protokol derinliği en üst düzeydedir.",
+    "referans_kanit": "Saudi Aramco ve küresel petrol/gaz devlerinde standart referans.",
+    "saha_uygunlugu": "%100 pasif SPAN/TAP dinleme; DCS döngüsüne hiçbir risk oluşturmaz.",
+    "veri_guvenligi": "Tam air-gapped on-prem tasarım ve çevrimdışı tehdit istihbarat paketi (Knowledge Pack) yükleme desteği.",
+    "olgunluk": "TRL 9; küresel ICS siber güvenlik standardı.",
+    "sirket_sagligi": "440M$+ yatırım, Unicorn değerleme (CVC yatırımı için geç evre, stratejik tedarikçi kulvarı).",
+    "ticari_uygulanabilirlik": "Yıllık kurumsal lisans maliyeti yüksektir; Claroty ile TCO ve yerel Türkiye destek kapasitesi sıkı kıyaslanmalıdır."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Yıllık abonelik ve tehdit istihbarat (WorldView) lisans maliyeti rakiplerine göre üst segmenttedir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Türkiye içi yerleşik mühendis ve Türkçe SOC entegrasyon desteği Claroty/Nozomi ile karşılaştırılmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Kayıtlı örnek rafineri OT ağ trafiği (PCAP) veya tek bir SPAN portu üzerinden bedelsiz/düşük bütçeli (<25K EUR) karşılaştırmalı PoV sunuyor musunuz?",
+    "Türkiye'de sertifikalı yerel kurulum ve 7/24 olay müdahale ortağınız bulunuyor mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.dragos.com/industries/oil-and-gas/",
+      "baslik": "Dragos OT Cybersecurity for Oil & Gas and Refining",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.dragos.com/platform/",
+      "baslik": "Dragos Platform – On-Premise Passive ICS Asset Visibility & Threat Detection",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.securityweek.com/dragos-raises-74-million-in-series-d-extension/",
+      "baslik": "Dragos raises $74M Series D extension backed by Aramco Ventures",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Claroty ile yan yana OT siber güvenlik mimari kıyaslaması için eklendi.",
+  "skor": 96.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Aramco Ventures"
+      ],
+      "tier_b": [
+        "Rockwell Automation"
+      ],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Saudi Aramco (Stratejik Yatırımcı & Rafineri Dağıtımı) (satış)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "⚠️ Sınırda (25K - 50K+ EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Tam lisans/satın alma yerine 2-4 haftalık ücretli Saha Demosu (POV) veya yerel entegratör üzerinden kısıtlı kapsam pazarlığı",
+      "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 77.0,
+      "karar": "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)",
+      "aksiyon": "Tüpraş Ventures yatırım hunisine sokulmamalı; doğrudan Açık İnovasyon / OT / Bakım ekipleriyle PoC/Tedarikçi olarak ilerlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 1,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "CVC Yatırımı İçin Çok Geç ($440M+ – Unicorn / Geç Scale-up; Tüpraş Ventures için yatırım hedefi değil, PoC/Tedarikçi hedefidir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures, Rockwell Automation).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Schneider Electric, Cisco, Palo Alto Networks, Honeywell, Fortinet",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Dragos, PoC teknik puanında 96.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (5/5). Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Şirket sağlığı & vaat (5/5)"
+    ],
+    "ilgili_ekipler": [
+      "OT Siber Güvenlik & KoçSistem SOC",
+      "Rafineri Otomasyon (DCS/SCADA)",
+      "BT Altyapı & SRM"
+    ],
+    "benzer_portfoy": [
+      "Enspi Technologies (İlk tarama)",
+      "Ironloop (NDA tamam – pilot kapsam)",
+      "Claroty (Araştırılacak)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "OT Siber Güvenlik & KoçSistem SOC ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi Üretim OT trafiğine müdahale etmeden yalnızca pasif SPAN/PCAP/mirror kopyası üzerinden PoC doğrulaması kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Sadece Tedarikçi / Venture Client Kulvarı: Şirket aşama/değerleme olarak Tüpraş Ventures yatırımı için geç evrede ($440M+). Yalnızca RaaS/yıllık abonelik PoC tedarikçisi olarak ilerlenmelidir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:26"
+}

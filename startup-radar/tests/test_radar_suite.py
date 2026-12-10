@@ -281,6 +281,62 @@ class RadarSecurityAndCoreTests(unittest.TestCase):
         self.assertIn("Distran", lines[1] + lines[2])
         self.assertIn("Claroty", lines[1] + lines[2])
 
+    def test_expanded_open_innovation_catalog_and_all_10_radar_areas(self):
+        # Katalog 120+ girişim ve 10 resmi Açık İnovasyon alanının tamamını kapsamalı
+        self.assertGreaterEqual(len(kesif.ENDUSTRIYEL_STARTUP_KATALOGU), 120)
+        self.assertGreaterEqual(len(kesif.BAGLAM_KURAL_SETI), 18)
+        katalog_alanlar = {k["alan"] for k in kesif.ENDUSTRIYEL_STARTUP_KATALOGU}
+        self.assertEqual(katalog_alanlar, set(radar.ALANLAR))
+
+        # Radar.json içinde de 10/10 resmi Açık İnovasyon alanı temsil edilmeli
+        radar_kayitlar = radar.db_yukle().get("kayitlar", {})
+        self.assertGreaterEqual(len(radar_kayitlar), 25)
+        radar_alanlar = {v["alan"] for v in radar_kayitlar.values()}
+        self.assertEqual(radar_alanlar, set(radar.ALANLAR))
+
+        # Yeni Açık İnovasyon bağlam kümeleri (P&ID/3B İkiz, Dijital LOTO, Bakım RAG, MCC ESA) doğru eşleşmeli
+        for metin, beklenen_kat, beklenen_sirket in [
+            ("Tüpraş rafinerisinde 3B lazer tarama nokta bulutu ve eski P&ID şemalarını sayısallaştırma", "dijital_ikiz_3d_pid", "Samp"),
+            ("İş izni süreçlerinde pilsiz akıllı kilit ve dijital LOTO saha donanımı", "gomulu_edge_loto_ex", "iLOQ"),
+            ("Bakım teknisyeni için OEM el kitabı RAG yardımcı pilotu ve on-prem LLM prompt injection güvenliği", "kurumsal_bakim_bilgi_ai", "Knowron"),
+            ("MCC elektrik panosu içinden motor akım imzası ESA ile pompa kavitasyon kestirimci bakımı", "kestirimci_bakim_ai_ikiz", "Samotics"),
+        ]:
+            an = kesif.baglamdan_sorgu_uret(metin)
+            self.assertEqual(an["kategori_kodu"], beklenen_kat)
+            for q in an["dis_sorgular"]:
+                self.assertNotIn("tüpraş", q.lower())
+            eslesen = kesif._katalogdan_eslestir(an, metin, radar)
+            self.assertIn(beklenen_sirket, [x["ad"] for x in eslesen])
+            ilk = next(x for x in eslesen if x["ad"] == beklenen_sirket)
+            self.assertTrue(ilk.get("asama"))
+            self.assertTrue(ilk.get("mimari"))
+            self.assertTrue(ilk.get("alt_alan"))
+
+    def test_enriched_atlas_11_themes_open_innovation_and_metadata_completeness(self):
+        # Açık İnovasyon tema sınıflandırıcı kontrolü
+        self.assertEqual(atlas_intel.classify_theme("ANYbotics ANYmal X ATEX inspection robot deployment"), "robotics_drones")
+        self.assertEqual(atlas_intel.classify_theme("Ultrasonic thickness corrosion under insulation PAUT probe"), "ndt_integrity")
+        self.assertEqual(atlas_intel.classify_theme("Industrial IoT WirelessHART valve position sensor and digital LOTO"), "iiot_edge_loto")
+        self.assertEqual(atlas_intel.classify_theme("OT cybersecurity passive ICS network monitoring IEC 62443 NIS2"), "ot_cyber")
+        self.assertEqual(atlas_intel.classify_theme("Predictive maintenance electrical signature analysis and maintenance copilot"), "industrial_ai_rag")
+        self.assertEqual(atlas_intel.classify_theme("Optical gas imaging workplace safety PPE computer vision 3D point cloud P&ID"), "vision_digital_twin")
+
+        # Zenginleştirilmiş atlas_data.json bütünlük ve sızıntısızlık kontrolü
+        team_v = atlas_intel.get_atlas_view("team")
+        pub_v = atlas_intel.get_atlas_view("public")
+        self.assertEqual(len(team_v["themes"]), 11)
+        pillars = {t.get("pillar") for t in team_v["themes"]}
+        self.assertEqual(pillars, {"inovasyon", "dekarbonizasyon"})
+        self.assertGreaterEqual(len(team_v["companies"]), 280)
+        self.assertGreaterEqual(len(pub_v["companies"]), 140)
+        self.assertGreaterEqual(len(team_v["benchmarks"]), 9)
+        self.assertGreaterEqual(len(team_v["regulations"]), 14)
+
+        # Tüm şirketlerde ülke, aşama, açıklama, tema ve pillar dolu olmalı; public görünümde licensed sızmamalı
+        self.assertTrue(all(c.get("country") and c.get("stage") and c.get("description") and c.get("theme") and c.get("pillar") for c in team_v["companies"]))
+        self.assertTrue(all(c.get("public") is not False and not c.get("licensed") for c in pub_v["companies"]))
+        self.assertTrue(all(not r.get("licensed") for r in pub_v["rounds"]))
+
 
 if __name__ == "__main__":
     unittest.main()

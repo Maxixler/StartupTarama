@@ -1,0 +1,191 @@
+{
+  "ad": "ZwitterCo",
+  "web": "https://www.zwitterco.com",
+  "ulke": "ABD",
+  "kurulus_yili": 2018,
+  "calisan": "80-120",
+  "tip": "scale-up",
+  "alan": "enerji-dekarb",
+  "alt_alan": "Yağlı & Hidrokarbonlu Endüstriyel Atıksularda Tıkanmayan Zwitteriyonik Membran",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Tufts Üniversitesi spin-off'u ZwitterCo (Evok Innovations & DCVC yatırımlı), organik yağ ve hidrokarbon içeren zorlu endüstriyel atıksularda kalıcı organik tıkanmaya (irreversible fouling) uğramayan patentli zwitteriyonik süperfiltrasyon/RO membran elemanları üreterek rafineri atıksu geri kazanım maliyetini düşürür.",
+  "tupras_use_case": [
+    "Rafineri yağlı proses atıksuları, desalter yıkama suyu ve biyolojik arıtma çıkış suyunun ters ozmoz (RO) öncesi tıkanmasız filtrasyonu ve soğutma/kazan suyu olarak geri kazanımı",
+    "Mevcut standart spiral-sarım membran yuvalarına borulama değiştirmeden kartuş bazlı hızlı saha PoC denemesi"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Atıksu arıtma tesisi pasif membran elemanı (elektrik/elektronik içermez)",
+    "ip_sicaklik": "Standart endüstriyel spiral-sarım membran yuvası (8040 / 4040 boyutları)",
+    "haberlesme": "Pasif filtrasyon elemanı (mevcut arıtma PLC basınç/debi sensörleriyle izlenir)"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Veri/yazılım gerektirmez; fiziksel membran modülü",
+    "entegrasyonlar": "Standart 8-inç ve 4-inç RO/UF membran basınç kaplarına birebir mekanik uyum"
+  },
+  "referanslar": [
+    {
+      "musteri": "Kuzey Amerika Petrol/Üretim Suyu (Produced Water) & Endüstriyel Arıtma Tesisleri",
+      "tur": "satış",
+      "sektor": "oil-gas-su",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.zwitterco.com/case-studies/"
+    },
+    {
+      "musteri": "Evok Innovations (Kuzey Amerika Petrol/Gaz Dekarbonizasyon Fonu) $58.4M Series B",
+      "tur": "partner",
+      "sektor": "cleantech",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.zwitterco.com/news/"
+    }
+  ],
+  "fon": {
+    "toplam": "$150M+",
+    "son_tur": "Series B ($58.4M, Eylül 2024)",
+    "yatirimcilar": [
+      "Evok Innovations",
+      "DCVC",
+      "BHP Ventures",
+      "SiteGround"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Küresel su arıtma OEM distribütörleri üzerinden kartuş tedariki",
+  "fiyat_bilgisi": "Pilot kızak (skid) veya mevcut yuvaya takılacak birkaç adet 4040/8040 membran kartuşu ile 12–25K EUR bütçesinde doğrudan saha PoC yapılabilir!",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Su kıtlığı ve rafineri atıksu geri kazanım hedeflerinde membranların hidrokarbonla tıkanması en büyük işletme (OPEX) engelidir; tam bu noktayı çözer.",
+    "referans_kanit": "Yüksek yağ/KOİ yüklü endüstriyel atıksularda ticari saha vaka çalışmaları ve Evok/BHP stratejik yatırımı mevcut.",
+    "saha_uygunlugu": "Elektronik, ATEX veya BT entegrasyonu gerektirmez; standart membran kılıfına tak-çalıştır uyumludur.",
+    "veri_guvenligi": "Sıfır BT/OT siber güvenlik yüzeyi (saf malzeme bilimi).",
+    "olgunluk": "TRL 9; seri üretimde endüstriyel membran elemanları.",
+    "sirket_sagligi": "Eylül 2024'te $58.4M yeni yatırım aldı; finansal pisti çok güçlü.",
+    "ticari_uygulanabilirlik": "Birkaç membran elemanıyla mevcut arıtma yan akışında (slipstream) 10-25K EUR PoC bütçesi içinde çok net KPI (akı düşüşü, kimyasal yıkama sıklığı) ile denenebilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Rafineri atıksuyundaki aromatik hidrokarbon, fenol ve sülfür konsantrasyonlarının polimer kimyasıyla uzun dönem (6+ ay) uyumluluğu su analiz raporu paylaşılarak doğrulanmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "ABD'den membran elemanı sevkiyat süresi ve sarf malzeme birim fiyatı klasik UF/RO membranlarla TCO bazında kıyaslanmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Rafineri API/DAF çıkışı yağlı atıksu karakteristiğimiz (KOİ, serbest yağ/gres ppm, pH, sıcaklık) için önerdiğiniz tek elemanlı yan-akış (slipstream) test protokolü ve PoC maliyeti nedir?",
+    "Standart PVDF/PES membranlara kıyasla kimyasal yıkama (CIP) sıklığında ve membran ömründe garanti ettiğiniz iyileşme oranı nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.zwitterco.com/",
+      "baslik": "ZwitterCo – Fouling-Immune Zwitterionic Membranes for Industrial Water Reuse",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.zwitterco.com/case-studies/",
+      "baslik": "ZwitterCo Industrial Oily Wastewater & Reuse Case Studies",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://techcrunch.com/2024/09/17/zwitterco-raises-58-4m-to-clean-up-industrial-wastewater/",
+      "baslik": "ZwitterCo raises $58.4M Series B led by Evok Innovations",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Endüstriyel su geri kazanımı alanında BT/ATEX engeline takılmadan hızlı PoC yapılabilecek malzeme bilimi girişimi.",
+  "skor": 96.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Çok Güçlü (Scale-Up / Unicorn – İflas riski çok düşük, ancak fiyatlama katı olabilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 69.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "Geç Büyüme / Series B+ ($150M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **Via Separations, Aqualung CCUS, Verdagy ve Electrified Thermal** ile enerji dönüşümü sinerjisi."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "ZwitterCo, PoC teknik puanında 96.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Saha uygunluğu (ATEX vb.) (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Referans & kanıt (4/5), Ticari uygulanabilirlik (5/5). Aynı teknoloji alanında geçmiş havuzumuzda Enurgen (PoC başarılı – go/no-go, Entek pilotu), AtmosZero (Fizibilite verileri), Voltfox (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Saha uygunluğu (ATEX vb.) (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Referans & kanıt (4/5)",
+      "Ticari uygulanabilirlik (5/5)"
+    ],
+    "ilgili_ekipler": [
+      "Enerji Yönetimi & Proses Mühendisliği",
+      "Sürdürülebilirlik & Karbonsuzlaşma Ekibi",
+      "Tüpraş Ventures"
+    ],
+    "benzer_portfoy": [
+      "Enurgen (PoC başarılı – go/no-go, Entek pilotu)",
+      "AtmosZero (Fizibilite verileri)",
+      "Voltfox (Yeni firma)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Enerji Yönetimi & Proses Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 69.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:26"
+}

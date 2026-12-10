@@ -1,0 +1,190 @@
+{
+  "ad": "Lakera",
+  "web": "https://www.lakera.ai",
+  "ulke": "İsviçre",
+  "kurulus_yili": 2021,
+  "calisan": "40-70",
+  "tip": "startup",
+  "alan": "bilgi-ai",
+  "alt_alan": "On-Prem Kurumsal LLM / RAG Güvenlik Duvarı (Prompt Injection & Veri Sızıntısı Önleme)",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Zürih merkezli Lakera (Lakera Guard), kurum içinde geliştirilen üretken yapay zekâ, RAG doküman asistanları ve otonom AI ajanlarının önüne kendi sunucunuzda Docker konteyneri olarak yerleşerek prompt injection, dolaylı doküman zehirlenmesi ve hassas veri sızıntısını (DLP) <50 ms gecikmeyle engeller.",
+  "tupras_use_case": [
+    "Kurum içi geliştirilen mühendislik/bakım RAG uygulamalarının ve AI ajanlarının prompt injection ve yetkisiz veri sızıntısına karşı korunması",
+    "BT/SRM yapay zekâ güvenlik yönetişimi için standart on-prem LLM güvenlik katmanı oluşturulması"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "BT/Veri merkezi konteyner güvenlik yazılımı",
+    "ip_sicaklik": "Veri merkezi",
+    "haberlesme": "Lokal REST / gRPC API"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "%100 On-Prem / Self-Hosted Docker konteyneri (internet bağlantısı olmadan çalışır)",
+    "entegrasyonlar": "OpenAI/Azure/vLLM/Ollama/LangChain/LlamaIndex API ağ geçitleri, SIEM log akışı"
+  },
+  "referanslar": [
+    {
+      "musteri": "Citi & Fortune 500 Finans/Sanayi Kuruluşları",
+      "tur": "satış",
+      "sektor": "kurumsal-siber",
+      "kaynak_turu": "bağımsız",
+      "url": "https://techcrunch.com/2024/07/24/lakera-raises-20m-to-protect-enterprises-from-llm-vulnerabilities/"
+    },
+    {
+      "musteri": "checkpoint / Küresel AI Güvenlik Ekosistemi",
+      "tur": "partner",
+      "sektor": "siber-güvenlik",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.lakera.ai/"
+    }
+  ],
+  "fon": {
+    "toplam": "$30M",
+    "son_tur": "Series A ($20M, Temmuz 2024)",
+    "yatirimcilar": [
+      "Atomico",
+      "Citi Ventures",
+      "Redalpine"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Doğrudan Zürih kurumsal ekibi",
+  "fiyat_bilgisi": "On-prem konteyner PoC lisansı 10–25K EUR bütçe aralığına tam uyumlu",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 5,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Odak alanlarımızdaki 'Kurumsal LLM ve AI agent güvenliği (prompt injection, veri sızıntısı)' başlığının dünyadaki en olgun uzman çözümü.",
+    "referans_kanit": "Citi Ventures yatırımı ve küresel kurumsal AI güvenlik canlı dağıtımları mevcut.",
+    "saha_uygunlugu": "Tek bir Docker konteyneriyle dakikalar içinde mevcut iç AI servislerinin önüne kurulur.",
+    "veri_guvenligi": "Tamamen air-gapped / self-hosted çalışabilmesi nedeniyle dışarıya tek bayt prompt çıkmaz.",
+    "olgunluk": "TRL 9; Gandalf AI güvenlik veri setiyle sürekli güncellenen endüstri lideri motor.",
+    "sirket_sagligi": "Atomico ve Citi Ventures liderliğinde $30M fonlama, güçlü İsviçre mühendislik ekibi.",
+    "ticari_uygulanabilirlik": "Sıfır donanım maliyeti; iç yazılım ve BT güvenlik ekibiyle 2 haftada PoC tamamlanabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Türkçe prompt injection ve Türkçe teknik PII/gizli veri kalıplarında yakalama oranı PoC'de kırmızı takım (red-team) senaryolarıyla ölçülmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Doğrudan saha/OT üretimine değil, kurumsal üretken AI altyapısının güvenliğine yöneliktir; BT Siber Güvenlik ekibiyle ortak yürütülmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Self-hosted konteyner modunda tehdit imza güncellemeleri çevrimdışı paket olarak hangi sıklıkla veriliyor?",
+    "Türkçe dilindeki dolaylı prompt injection saldırılarında yanlış pozitif (false-positive) oranınız nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.lakera.ai/lakera-guard",
+      "baslik": "Lakera Guard – Real-Time GenAI & RAG Security Platform",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://techcrunch.com/2024/07/24/lakera-raises-20m-to-protect-enterprises-from-llm-vulnerabilities/",
+      "baslik": "Lakera raises $20M Series A led by Atomico and Citi Ventures",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.lakera.ai/",
+      "baslik": "Lakera Swiss AI Security Documentation",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "bilgi-ai altındaki LLM/Agent güvenlik katmanı ihtiyacı için birincil aday.",
+  "skor": 92.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 74.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "İdeal CVC Aşaması ($30M – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Lakera, PoC teknik puanında 92.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Mimari & veri güvenliği (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Referans & kanıt (4/5), Use case uyumu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Lyzr (Beklemede), contextere (Beklemede), Co-One (KPI ve site-to-site VPN bekleniyor) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Saha uygunluğu (ATEX vb.) (5/5)",
+      "Mimari & veri güvenliği (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Referans & kanıt (4/5)",
+      "Use case uyumu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Kurumsal Bilgi & Mühendislik Dokümantasyonu",
+      "Veri Analitiği",
+      "BT / SRM"
+    ],
+    "benzer_portfoy": [
+      "Lyzr (Beklemede)",
+      "contextere (Beklemede)",
+      "Co-One (KPI ve site-to-site VPN bekleniyor)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Kurumsal Bilgi & Mühendislik Dokümantasyonu ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 74.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

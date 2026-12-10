@@ -1,0 +1,199 @@
+{
+  "ad": "Samp",
+  "web": "https://get-samp.com",
+  "ulke": "Fransa",
+  "kurulus_yili": 2019,
+  "calisan": "25-50",
+  "tip": "startup",
+  "alan": "dijital-ikiz-3d",
+  "alt_alan": "3B LiDAR Lazer Tarama ile Eski P&ID Şemalarını Otomatik Eşleştiren AI (Shared Reality)",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Paris merkezli Samp, birkaç gün içinde tamamlanan 3B lazer/360° saha taramalarını patentli yapay zekâsıyla işleyerek boru, vana ve ekipmanları mevcut eski P&ID çizimleri ve CMMS etiketleriyle otomatik eşleştiren 'Shared Reality' görsel tesis ikizini geliştirir.",
+  "tupras_use_case": [
+    "Kahverengi saha (brownfield) rafineri ünitelerinde sahadaki gerçek durum (as-built) ile eski P&ID revizyonları arasındaki farkların duruş öncesi otomatik tespiti",
+    "Mühendislik, revizyon (revamp) ve iş izni/LOTO hazırlığında sahaya gitmeden 3B tarama üzerinden P&ID hat takibi",
+    "SAP PM ekipman etiketlerinin 3B görsel konumlarıyla bağlamsallaştırılması"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Yazılım platformu; saha taraması gaz ölçümü/iş izni altında standart yersel LiDAR/SLAM tarayıcılarla yapılır",
+    "ip_sicaklik": "Yazılım / Tarayıcı bağımsız",
+    "haberlesme": "HTTPS / REST API (Tarama verisi çevrimdışı yüklenebilir)"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "AB izole tek kiracılı bulut (ISO 27001) veya kurumsal VPC dağıtımı",
+    "entegrasyonlar": "SAP PM, IBM Maximo, AVEVA, AutoCAD, standart E57/LAS nokta bulutu ve PDF/DEXPI P&ID"
+  },
+  "referanslar": [
+    {
+      "musteri": "Teréga (Doğalgaz İletim & Depolama)",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://get-samp.com/customers/"
+    },
+    {
+      "musteri": "Suez & Veolia Endüstriyel Tesisler",
+      "tur": "satış",
+      "sektor": "endüstriyel-su-enerji",
+      "kaynak_turu": "bağımsız",
+      "url": "https://eu-startups.com/2024/10/paris-based-samp-secures-e6-million-to-accelerate-modernisation-of-sensitive-industrial-sites/"
+    },
+    {
+      "musteri": "TRAPIL (Petrol Boru Hattı & Terminal)",
+      "tur": "satış",
+      "sektor": "oil-gas",
+      "kaynak_turu": "müşteri",
+      "url": "https://get-samp.com/"
+    }
+  ],
+  "fon": {
+    "toplam": "€10M+",
+    "son_tur": "Series A (€6M, Ekim 2024)",
+    "yatirimcilar": [
+      "Promus Ventures",
+      "Kvanted",
+      "Innovacom"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Doğrudan Avrupa ekibi (yerel 3B lazer tarama servis bürolarının E57 çıktısını doğrudan kabul eder)",
+  "fiyat_bilgisi": "Tek bir proses ünitesi PoC tarama+P&ID eşleştirme projesi 15–28K EUR bandında kurgulanmaya uygun",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 4,
+    "olgunluk": 4,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafinerilerdeki en kronik mühendislik sorunlarından biri olan 'güncel olmayan P&ID ve as-built uyumsuzluğu'nu doğrudan hedef alır.",
+    "referans_kanit": "TRAPIL petrol terminalleri, Teréga gaz tesisleri ve Suez'de ticari kullanımı doğrulanmıştır.",
+    "saha_uygunlugu": "Sahaya kalıcı donanım bırakmaz; mevcut veya kiralık LiDAR tarayıcı çıktılarıyla birkaç günde model üretir.",
+    "veri_guvenligi": "ISO 27001 sertifikalı Avrupa altyapısı; rafineri 3B tesis geometrisi hassas olduğundan on-prem/özel VPC şartı sözleşmede netleştirilmelidir.",
+    "olgunluk": "TRL 9; büyük endüstriyel tesislerde canlı üretimde.",
+    "sirket_sagligi": "Ekim 2024'te Promus Ventures ve endüstriyel fon Kvanted liderliğinde yeni tur kapattı; odaklanmış derin teknoloji ekibi.",
+    "ticari_uygulanabilirlik": "Donanım gümrüğü gerektirmez; tek ünitelik nokta bulutu + 30-50 P&ID yaprağı ile 15-25K EUR PoC bütçesine tam oturur."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Rafineri 3B nokta bulutu ve P&ID şemaları kritik tesis güvenlik verisidir; dış çok-kiracılı SaaS yerine izole VPC veya on-prem kurulum BT/SRM tarafından şart koşulmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Çok eski, düşük çözünürlüklü el çizimi P&ID taramalarında otomatik etiket yakalama doğruluğu PoC'de ölçülmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Tesis 3B lazer tarama verileri ve P&ID PDF'leri kurum dışına çıkmadan on-prem veya müşteri kontrolündeki özel VPC'de işlenebiliyor mu?",
+    "Seçilecek örnek bir proses ünitesinde (yaklaşık 40 P&ID paftası) 4-6 haftalık PoC toplam bedeli 15-25K EUR aralığında sunulabilir mi?",
+    "AVEVA ve SAP PM ile çift yönlü etiket senkronizasyonu nasıl çalışıyor?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://get-samp.com/",
+      "baslik": "Samp Shared Reality – 3D Digital Twin & P&ID Platform",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://eu-startups.com/2024/10/paris-based-samp-secures-e6-million-to-accelerate-modernisation-of-sensitive-industrial-sites/",
+      "baslik": "Samp secures €6M to modernise sensitive industrial sites",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://get-samp.com/customers/",
+      "baslik": "Samp Industrial Customer Deployments (TRAPIL, Teréga, Veolia)",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Açık İnovasyon '3B Lazer Tarama & Dijital İkiz (dijital-ikiz-3d)' odak alanı öncelikli PoC adayı.",
+  "skor": 89.0,
+  "oneri": "Öncelikli",
+  "portfoyde": true,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 79.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "İdeal CVC Aşaması (€10M+ – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Samp, PoC teknik puanında 89.0/100 (Öncelikli) seviyesinde. OT/proses verisinin dış buluta çıkarılmaması kuralı nedeniyle on-prem veya tek yönlü veri akışı zorunlu tutulmalıdır. En güçlü boyutlar: Use case uyumu (5/5), Saha uygunluğu (ATEX vb.) (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (4/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Render-a (Toplantı yapıldı), SAMP.AI (Onboarding/NDA – PoC metni) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟡 KOŞULLU GO (Eksikleri Teyit Et)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Saha uygunluğu (ATEX vb.) (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Şirket sağlığı & vaat (4/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Mühendislik & Varlık Yönetimi",
+      "Bakım Planlama",
+      "BT / BIM"
+    ],
+    "benzer_portfoy": [
+      "Render-a (Toplantı yapıldı)",
+      "SAMP.AI (Onboarding/NDA – PoC metni)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Mühendislik & Varlık Yönetimi ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 79.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "OT verisinin buluta çıktığı mimari SRM/BT'den geçmez; on-prem şartı aranmalıdır.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

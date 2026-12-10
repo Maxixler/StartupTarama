@@ -1,0 +1,196 @@
+{
+  "ad": "H2SITE",
+  "web": "https://h2site.eu",
+  "ulke": "İspanya",
+  "kurulus_yili": 2020,
+  "calisan": "50-90",
+  "tip": "startup",
+  "alan": "enerji-dekarb",
+  "alt_alan": "Paladyum Alaşımlı Membran Reaktörlerle Rafineri Off-Gas H₂ Geri Kazanımı & Amonyak Parçalama",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Tecnalia & Eindhoven Üniversitesi spin-off'u olan ve Equinor Ventures, Breakthrough Energy, Hy24 ile ENGIE yatırımı alan H2SITE; paladyum-gümüş alaşımlı seçici membran reaktörleriyle hem rafineri yakıt gazı (off-gas/purge) akışlarındaki seyreltik hidrojeni yüksek saflıkta geri kazanır hem de yeşil amonyak/metanolü düşük sıcaklıkta H₂'ye parçalar.",
+  "tupras_use_case": [
+    "Rafineri fuel-gas şebekesine yakılan düşük konsantrasyonlu (%10–50 H₂) purge/off-gas akışlarından hidrojenin PSA'ya göre daha kompakt membranla geri kazanılıp hidro-işleme ünitelerine döndürülmesi",
+    "Tüpraş Ventures CVC temiz hidrojen & membran ayırma eş-yatırım takibi (Equinor/Hy24/Breakthrough sendikasyonu)"
+  ],
+  "saha": {
+    "atex_iecex": "Var",
+    "sertifika_detay": "ATEX & PED (Basınçlı Ekipmanlar Direktifi) sertifikalı konteynerize hidrojen membran skidi",
+    "ip_sicaklik": "Dış saha konteyner proses ünitesi (300°C–450°C membran çalışma sıcaklığı)",
+    "haberlesme": "PLC / DCS Profinet, Modbus TCP, OPC UA"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "Tesis içi standart proses PLC kontrolü",
+    "entegrasyonlar": "Rafineri hidrojen / fuel-gas hatları ve DCS güvenlik kilitlemeleri (ESD)"
+  },
+  "referanslar": [
+    {
+      "musteri": "ENGIE & Avrupa Hidrojen Dağıtım/Endüstriyel Pilotları",
+      "tur": "pilot",
+      "sektor": "enerji-gaz",
+      "kaynak_turu": "müşteri",
+      "url": "https://h2site.eu/projects/"
+    },
+    {
+      "musteri": "Hy24, Breakthrough Energy & Equinor Ventures €36M Series B (Ocak 2025)",
+      "tur": "partner",
+      "sektor": "hidrojen-cvc",
+      "kaynak_turu": "bağımsız",
+      "url": "https://h2site.eu/news/"
+    }
+  ],
+  "fon": {
+    "toplam": "€50M+",
+    "son_tur": "Series B (€36M, Ocak 2025)",
+    "yatirimcilar": [
+      "Hy24",
+      "Breakthrough Energy Ventures",
+      "Equinor Ventures",
+      "ENGIE New Ventures",
+      "Suma Capital"
+    ]
+  },
+  "trl": "8",
+  "tr_partner": "İspanya Bilbao üretim tesisinden Avrupa/Akdeniz sevkiyatı",
+  "fiyat_bilgisi": "Endüstriyel membran skidi CAPEX gerektirir; ilk aşama rafineri off-gas kompozisyonu (H₂S/CO toleransı) üzerinden laboratuvar/mühendislik doğrulama çalışmasıdır",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 4,
+    "veri_guvenligi": 5,
+    "olgunluk": 4,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 3
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Rafineride zaten üretilmiş ama yakıt gazına karışan hidrojeni geri kazanmak, sıfırdan elektrolizör kurmaktan çok daha düşük maliyetli bir hidrojen kaynağıdır.",
+    "referans_kanit": "Equinor, ENGIE, Hy24 ve Breakthrough Energy tarafından teknik due-diligence'tan geçip Ocak 2025'te €36M yatırım aldı.",
+    "saha_uygunlugu": "ATEX/PED uyumlu skid tasarımı mevcut; ancak paladyum membranların rafineri gazındaki H₂S (kükürt) zehirlenmesine karşı ön arıtma hassasiyeti kritiktir.",
+    "veri_guvenligi": "Standart PLC/DCS kontrolü; harici bulut bağımlılığı yok.",
+    "olgunluk": "TRL 8; İspanya'da dünyada tek ölçekli paladyum membran üretim fabrikası devrede.",
+    "sirket_sagligi": "Ocak 2025 Series B ile güçlü bilanço ve birinci sınıf enerji CVC sendikasyonu.",
+    "ticari_uygulanabilirlik": "Fiziksel proses skidi 30K EUR PoC bütçesini aşar; gaz numunesi/kompozisyon simülasyonu + Tüpraş Ventures CVC incelemesi olarak çift kulvarda değerlendirilmelidir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Paladyum alaşımlı membranlar ppm düzeyindeki H₂S, klor ve doymamış olefinlere karşı hassastır; rafineri yakıt gazı akışında ön desülfürizasyon (guard bed) maliyeti hesaba katılmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Saha proses skidi PoC tavanını aşacağından ilk adım mühendislik fizibilitesi olarak kurgulanmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Rafineri purge/off-gas akışlarında paladyum membranlarınızın tolere edebildiği maksimum H₂S, CO ve C2+ hidrokarbon ppm limitleri nelerdir?",
+    "Klasik PSA ve polimer membranlara (Air Liquide/Prism vb.) kıyasla %25–40 H₂ içeren akışlarda geri kazanım verimi ve CAPEX farkınız nedir?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://h2site.eu/",
+      "baslik": "H2SITE – Palladium Membrane Reactors for Hydrogen Separation & Ammonia Cracking",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://h2site.eu/projects/",
+      "baslik": "H2SITE Industrial Hydrogen Recovery & Cracking Projects",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.hydrogeninsight.com/",
+      "baslik": "H2SITE raises €36m Series B backed by Hy24, Breakthrough Energy and Equinor",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Hem Rafineri Hidrojen Geri Kazanımı hem de Tüpraş Ventures CVC sendikasyon kalitesi açısından çok yüksek puanlı aday.",
+  "skor": 87.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Equinor Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Hy24, Breakthrough Energy & Equinor Ventures €36M Series B (Ocak 2025) (partner)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 87.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 3,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "Geç Büyüme / Series B+ (€50M+ – Değerleme yükselmiş; yalnızca stratejik ortak yatırımcı olarak küçük pay veya ticari ortaklık düşünülebilir)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Equinor Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures portföyündeki **Via Separations, Aqualung CCUS, Verdagy ve Electrified Thermal** ile enerji dönüşümü sinerjisi."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "H2SITE, PoC teknik puanında 87.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Mimari & veri güvenliği (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Enurgen (PoC başarılı – go/no-go, Entek pilotu), AtmosZero (Fizibilite verileri), Voltfox (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Mimari & veri güvenliği (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (3/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Enerji Yönetimi & Proses Mühendisliği",
+      "Sürdürülebilirlik & Karbonsuzlaşma Ekibi",
+      "Tüpraş Ventures"
+    ],
+    "benzer_portfoy": [
+      "Enurgen (PoC başarılı – go/no-go, Entek pilotu)",
+      "AtmosZero (Fizibilite verileri)",
+      "Voltfox (Yeni firma)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Enerji Yönetimi & Proses Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 87.0/100 (👀 Stratejik İzleme / Follow-on Adayı). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:26"
+}

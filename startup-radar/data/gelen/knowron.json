@@ -1,0 +1,190 @@
+{
+  "ad": "Knowron",
+  "web": "https://www.knowron.com",
+  "ulke": "Almanya",
+  "kurulus_yili": 2021,
+  "calisan": "15-30",
+  "tip": "startup",
+  "alan": "bilgi-ai",
+  "alt_alan": "Saha Bakım Teknisyeni Sesli/Metin RAG Yardımcı Pilotu & Dijital SOP Rehberi",
+  "karar_durumu": "İnceleniyor",
+  "ozet": "Münih merkezli Knowron, endüstriyel bakım teknisyenlerinin sahada tablet veya telefon üzerinden doğal dille soru sorup binlerce sayfalık OEM kılavuzu, elektrik şeması ve geçmiş CMMS arıza kayıtlarından sayfa referanslı yanıt ve adım adım arıza giderme listesi almasını sağlayan AI yardımcı pilotudur.",
+  "tupras_use_case": [
+    "Bakım teknisyenlerinin türbin, pompa ve enstrüman arızalarında yüzlerce PDF kılavuz karıştırmak yerine kaynak sayfa gösterimli anlık çözüm alması",
+    "Yeni işe başlayan saha teknisyenlerinin kurumsal bakım hafızasına hızlı adaptasyonu"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Yazılım uygulaması; Zone 1/2 sahada kullanılacaksa kurumun mevcut ATEX sertifikalı tablet/telefonlarında çalışır",
+    "ip_sicaklik": "Yazılım (iOS/Android/Web — çevrimdışı önbellek destekli)",
+    "haberlesme": "HTTPS / Kurumsal Wi-Fi veya Özel 5G"
+  },
+  "mimari": {
+    "deployment": "hibrit",
+    "veri_lokasyonu": "AB (Almanya) tek kiracılı izole sunucu veya on-prem/özel LLM bağlantısı",
+    "entegrasyonlar": "SAP PM, SharePoint, PDF/Word/CAD doküman havuzları, REST API"
+  },
+  "referanslar": [
+    {
+      "musteri": "Avrupa Enerji, Makine & Saha Servis Ekipleri",
+      "tur": "satış",
+      "sektor": "endüstriyel-bakım",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.knowron.com/"
+    },
+    {
+      "musteri": "Redalpine Liderliğinde €5M+ Tohum Yatırımı (Nisan 2024)",
+      "tur": "partner",
+      "sektor": "venture",
+      "kaynak_turu": "bağımsız",
+      "url": "https://tech.eu/2024/04/09/knowron-raises-5m-to-empower-industrial-workers-with-ai-powered-personal-assistant/"
+    }
+  ],
+  "fon": {
+    "toplam": "€5.5M",
+    "son_tur": "Seed (€5M, Nisan 2024)",
+    "yatirimcilar": [
+      "Redalpine",
+      "Prototype Capital"
+    ]
+  },
+  "trl": "8",
+  "tr_partner": "Doğrudan Münih ekibi",
+  "fiyat_bilgisi": "20–30 bakım teknisyenlik 6 haftalık PoC paketi 10–18K EUR bütçe aralığına çok uygun",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 3,
+    "saha_uygunlugu": 4,
+    "veri_guvenligi": 4,
+    "olgunluk": 4,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Bakım dokümanlarından kaynaklı RAG ve teknisyen karar destek ihtiyacına doğrudan odaklanıyor.",
+    "referans_kanit": "Avrupa makine/saha servis referansları mevcut ancak doğrudan büyük petrol rafinerisi referansı ilk görüşmede teyit edilmeli.",
+    "saha_uygunlugu": "Ağ bağlantısının zayıf olduğu üniteler için mobil çevrimdışı doküman erişimi sunması saha açısından değerli.",
+    "veri_guvenligi": "Alman GDPR/veri gizliliği standartlarında; tamamen dış API'siz lokal LLM modu teyit edilmelidir.",
+    "olgunluk": "TRL 8; sahada aktif kullanılan mobil ve web uygulaması.",
+    "sirket_sagligi": "2024'te taze tohum yatırım aldı; çevik ve PoC'ye hızlı yanıt verebilecek aşamada.",
+    "ticari_uygulanabilirlik": "10–20K EUR bütçeyle 4 haftada seçili bir ekipman grubu (ör. santrifüj pompalar) üzerinde hızlı PoC yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Arka planda üçüncü taraf ABD bulut LLM API'si (OpenAI vb.) kullanılıp kullanılmadığı kontrol edilmeli; yalnızca lokal/izole model kabul edilmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Karmaşık P&ID ve elektrik tek-hat şemalarındaki görsel tabloları okuma (multimodal RAG) kabiliyeti doğrulanmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Hiçbir dış LLM sağlayıcısına veri göndermeden tamamen kendi on-prem/VPC açık ağırlıklı modelimizle çalışabiliyor mu?",
+    "Türkçe sesli/yazılı teknisyen sorularını İngilizce teknik PDF kılavuzlarıyla eşleştirebiliyor mu?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.knowron.com/",
+      "baslik": "Knowron – AI Assistant for Industrial Maintenance & Field Service",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://tech.eu/2024/04/09/knowron-raises-5m-to-empower-industrial-workers-with-ai-powered-personal-assistant/",
+      "baslik": "Knowron raises €5M led by Redalpine",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://rdap.org/domain/knowron.com",
+      "baslik": "knowron.com Kurumsal Domain Kaydı",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "orta",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Hızlı ve düşük bütçeli Saha Bakım RAG PoC adayı.",
+  "skor": 82.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 79.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "İdeal CVC Aşaması (€5.5M – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Knowron, PoC teknik puanında 82.0/100 (Öncelikli) seviyesinde. OT/proses verisinin dış buluta çıkarılmaması kuralı nedeniyle on-prem veya tek yönlü veri akışı zorunlu tutulmalıdır. En güçlü boyutlar: Use case uyumu (5/5), Ticari uygulanabilirlik (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Referans & kanıt (3/5), Şirket sağlığı & vaat (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Lyzr (Beklemede), contextere (Beklemede), Co-One (KPI ve site-to-site VPN bekleniyor) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟡 KOŞULLU GO (Eksikleri Teyit Et)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Ticari uygulanabilirlik (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Referans & kanıt (3/5)",
+      "Şirket sağlığı & vaat (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Kurumsal Bilgi & Mühendislik Dokümantasyonu",
+      "Veri Analitiği",
+      "BT / SRM"
+    ],
+    "benzer_portfoy": [
+      "Lyzr (Beklemede)",
+      "contextere (Beklemede)",
+      "Co-One (KPI ve site-to-site VPN bekleniyor)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Kurumsal Bilgi & Mühendislik Dokümantasyonu ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 79.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "OT verisinin buluta çıktığı mimari SRM/BT'den geçmez; on-prem şartı aranmalıdır.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

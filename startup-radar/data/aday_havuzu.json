@@ -5,18 +5,18 @@
       "ad": "Ionix Advanced Technologies",
       "url": "https://ionixadvancedtechnologies.co.uk",
       "domain": "ionixadvancedtechnologies.co.uk",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:16",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:32",
-      "bitis": "2026-12-03T18:20:51",
+      "baslangic": "2026-12-10T21:24:16",
+      "bitis": "2026-12-10T21:24:36",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "Ultrasonic sensors and systems solutions based on HotSense™ platform for in-service, high temperature monitoring and inspection. Find out more on the Ionix website.",
-      "on_skor": 76.0,
+      "on_skor": 72.0,
       "on_cvc": 67.0,
-      "osint_skor": 75,
-      "sinyal_sayisi": 8,
+      "osint_skor": 0,
+      "sinyal_sayisi": 5,
       "atex": "Var",
       "ic_eslesme": [
         "Ionix"
@@ -25,7 +25,7 @@
         "Enspi Technologies (İlk tarama)",
         "Ironloop (NDA tamam – pilot kapsam)"
       ],
-      "uzman_ozet": "Ionix Advanced Technologies, PoC teknik puanında 76.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Use case uyumu (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (3/5). Dikkat: Bu firma kurumsal hafızada zaten görünüyor (Ionix – Beklemede); mevcut kayıtla birleştirilmelidir. Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+      "uzman_ozet": "Ionix Advanced Technologies, mevcut kanıtlarla 72.0/100 (Kısa liste) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Use case uyumu (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (2/5), Ticari uygulanabilirlik (3/5). Dikkat: Bu firma kurumsal hafızada zaten görünüyor (Ionix – Beklemede); mevcut kayıtla birleştirilmelidir. Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
       "uyari": "",
       "scout": {
         "ad": "Ionix Advanced Technologies",
@@ -41,21 +41,9 @@
             "status": 200,
             "ok": true,
             "error": ""
-          },
-          {
-            "url": "https://ionixadvancedtechnologies.co.uk/what-we-do-ionix-advanced-technologies/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://ionixadvancedtechnologies.co.uk/products/products-services-trnd-ecosystem/",
-            "status": 200,
-            "ok": true,
-            "error": ""
           }
         ],
-        "toplam_sinyal": 8,
+        "toplam_sinyal": 5,
         "sinyaller": {
           "sertifika_saha": [
             {
@@ -63,16 +51,7 @@
               "baglam": "Download ISO certificate Download IECEx QAR & QAN"
             }
           ],
-          "mimari_ot": [
-            {
-              "anahtar": "WirelessHART",
-              "baglam": "WirelessHART"
-            },
-            {
-              "anahtar": "WirelessHART",
-              "baglam": "Flexible data collection from WirelessHART gateway"
-            }
-          ],
+          "mimari_ot": [],
           "guvenlik": [],
           "rafineri_musteri": [
             {
@@ -86,10 +65,6 @@
             {
               "anahtar": "Refinery",
               "baglam": "Oil Refinery"
-            },
-            {
-              "anahtar": "oil & gas",
-              "baglam": "For use in applications across refining , oil & gas , energy , nuclear , aerospace and process sectors."
             }
           ],
           "yatirim_ip": [
@@ -102,75 +77,34 @@
         "osint": {
           "ad": "Ionix Advanced Technologies",
           "domain": "ionixadvancedtechnologies.co.uk",
-          "ulke": "-",
-          "tarih": "2026-12-03",
-          "dns": {
-            "hostname": "ionixadvancedtechnologies.co.uk",
-            "aliases": [],
-            "ips": [
-              "188.114.96.0",
-              "188.114.97.0"
+          "tarih": "2026-12-10",
+          "degerlendirme": {
+            "skor": 0,
+            "seviye": "Hata",
+            "bulgular": [],
+            "riskler": [
+              ""
             ]
+          },
+          "dns": {
+            "ips": []
           },
           "ssl": {
-            "valid": true,
-            "issuer_org": "Google Trust Services",
-            "issuer_cn": "WE1",
-            "subject_cn": "ionixadvancedtechnologies.co.uk",
-            "not_before": "Oct  8 16:50:45 2026 GMT",
-            "not_after": "Jan  6 17:49:21 2027 GMT",
-            "sans": [
-              "*.ionixadvancedtechnologies.co.uk",
-              "ionixadvancedtechnologies.co.uk"
-            ]
+            "valid": false
           },
-          "rdap": {
-            "found": true,
-            "registration_date": "2011-08-10",
-            "expiration_date": "2029-08-10",
-            "last_changed": "2026-08-10",
-            "registrar": "123-Reg Limited t/a 123-reg",
-            "status": [
-              "client transfer prohibited",
-              "client update prohibited",
-              "client renew prohibited",
-              "client delete prohibited"
-            ]
-          },
-          "subdomains": [
-            "*.ionixadvancedtechnologies.co.uk",
-            "ionixadvancedtechnologies.co.uk"
-          ],
+          "rdap": {},
           "tech": {
-            "reachable": true,
-            "final_url": "https://ionixadvancedtechnologies.co.uk/",
-            "server": "cloudflare",
-            "hsts": false,
-            "csp": false,
-            "xfo": false,
-            "cloud_signals": [
-              "Cloudflare CDN/WAF"
-            ]
+            "cloud_signals": []
           },
-          "degerlendirme": {
-            "skor": 75,
-            "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
-            "bulgular": [
-              "Geçerli kurumsal TLS/SSL sertifikası (Google Trust Services).",
-              "Domain köklü (2011-08-10 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
-            ],
-            "riskler": [
-              "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
-            ]
-          }
+          "subdomains": []
         },
         "tahmini_puanlar": {
           "use_case_uyumu": 4,
           "referans_kanit": 4,
           "saha_uygunlugu": 5,
           "veri_guvenligi": 3,
-          "olgunluk": 4,
-          "sirket_sagligi": 3,
+          "olgunluk": 3,
+          "sirket_sagligi": 2,
           "ticari_uygulanabilirlik": 3
         },
         "doubt_sorular": [
@@ -276,14 +210,6 @@
           {
             "url": "https://ionixadvancedtechnologies.co.uk/wp-content/uploads/2026/08/ExVeritas-18PQAN0053-issue-4.pdf",
             "baslik": "ExVeritas-18PQAN0053-issue-4.pdf"
-          },
-          {
-            "url": "https://ionixadvancedtechnologies.co.uk/wp-content/uploads/2019/10/HotSense-Case-Study-In-Service-Monitoring-Website.pdf",
-            "baslik": "HotSense-Case-Study-In-Service-Monitoring-Website.pdf"
-          },
-          {
-            "url": "https://ionixadvancedtechnologies.co.uk/wp-content/uploads/2023/07/Ionix-HPZ-Ceramics-Guide-May-04.pdf",
-            "baslik": "Ionix-HPZ-Ceramics-Guide-May-04.pdf"
           }
         ],
         "dis_arastirma_linkleri": [
@@ -318,7 +244,7 @@
           "ad": "Ionix Advanced Technologies",
           "web": "https://ionixadvancedtechnologies.co.uk",
           "alan": "ot-siber",
-          "karar_durumu": "Kısa Liste",
+          "karar_durumu": "Aday",
           "ulke": "Birleşik Krallık",
           "alt_alan": "ICS / SCADA Ağ Görünürlüğü & Varlık Envanteri",
           "trl": "TRL 6-7 (Doğrulanacak)",
@@ -333,7 +259,7 @@
           "atex_iecex": "Var",
           "sertifika_detay": "IECEx",
           "ip_sicaklik": "Yazılım / Veri Merkezi",
-          "haberlesme": "WirelessHART, LTE",
+          "haberlesme": "Pasif SPAN / TAP ağ aynalama",
           "deployment": "Bulut (SaaS) ağırlıklı — on-prem opsiyonu ilk görüşmede şart koşulmalı",
           "veri_lokasyonu": "Tedarikçi bulutu (Tüpraş OT verisi için on-prem uyarlama gerekir)",
           "entegrasyonlar": "SIEM, SAP Asset Management, Firewall/Switch",
@@ -355,17 +281,17 @@
             "referans_kanit": 4,
             "saha_uygunlugu": 5,
             "veri_guvenligi": 3,
-            "olgunluk": 4,
-            "sirket_sagligi": 3,
+            "olgunluk": 3,
+            "sirket_sagligi": 2,
             "ticari_uygulanabilirlik": 3
           },
           "puan_gerekceleri": {
-            "use_case_uyumu": "Otomatik taramada OT / ICS Siber Güvenlik alanında 4 referans ve 2 OT mimari sinyali yakalandı.",
-            "referans_kanit": "Web/metin taramasında 4 rafineri veya büyük sanayi referans sinyali görüldü.",
+            "use_case_uyumu": "Otomatik taramada OT / ICS Siber Güvenlik alanında 3 referans ve 0 OT mimari sinyali yakalandı.",
+            "referans_kanit": "Web/metin taramasında 3 rafineri veya büyük sanayi referans sinyali görüldü.",
             "saha_uygunlugu": "ATEX/IECEx durumu: Var (IECEx).",
             "veri_guvenligi": "Mimari: Bulut (SaaS) ağırlıklı — on-prem opsiyonu ilk görüşmede şart koşulmalı.",
             "olgunluk": "TRL tahmini: TRL 6-7 (Doğrulanacak).",
-            "sirket_sagligi": "Flowsint KoçDiligence OSINT ön-skoru: 75/100.",
+            "sirket_sagligi": "Flowsint KoçDiligence OSINT ön-skoru: 0/100.",
             "ticari_uygulanabilirlik": "10–30K EUR PoC bütçe uyumu & RaaS/lisans teklifi ilk görüşmede istenecek"
           },
           "cvc_puanlar": {
@@ -380,47 +306,35 @@
               "url": "https://ionixadvancedtechnologies.co.uk",
               "baslik": "NDT Testing Systems & Consultancy Services - Ionix",
               "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://ionixadvancedtechnologies.co.uk/what-we-do-ionix-advanced-technologies/",
-              "baslik": "What We Do – Ionix Advanced Technologies",
-              "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://ionixadvancedtechnologies.co.uk/products/products-services-trnd-ecosystem/",
-              "baslik": "Products and Services – Ionix Advanced Technologies",
-              "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/ionixadvancedtechnologies.co.uk",
               "baslik": "ionixadvancedtechnologies.co.uk RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=ionixadvancedtechnologies.co.uk",
               "baslik": "ionixadvancedtechnologies.co.uk SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
-          "guven": "Yüksek",
+          "guven": "Orta",
           "notlar": ""
         },
         "uzman_yorumu": {
-          "ozet_gorus": "Ionix Advanced Technologies, PoC teknik puanında 76.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Use case uyumu (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (3/5), Şirket sağlığı & vaat (3/5). Dikkat: Bu firma kurumsal hafızada zaten görünüyor (Ionix – Beklemede); mevcut kayıtla birleştirilmelidir. Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
-          "karar_etiketi": "🟢 GO (PoC Başlat)",
+          "ozet_gorus": "Ionix Advanced Technologies, mevcut kanıtlarla 72.0/100 (Kısa liste) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Use case uyumu (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (2/5), Ticari uygulanabilirlik (3/5). Dikkat: Bu firma kurumsal hafızada zaten görünüyor (Ionix – Beklemede); mevcut kayıtla birleştirilmelidir. Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+          "karar_etiketi": "🟡 KOŞULLU GO (Eksikleri Teyit Et)",
           "kanit_guveni": "Orta (5/8 alan kanıtlı)",
           "guclu_kriterler": [
             "Saha uygunluğu (ATEX vb.) (5/5)",
             "Use case uyumu (4/5)"
           ],
           "zayif_kriterler": [
-            "Ticari uygulanabilirlik (3/5)",
-            "Şirket sağlığı & vaat (3/5)"
+            "Şirket sağlığı & vaat (2/5)",
+            "Ticari uygulanabilirlik (3/5)"
           ],
           "ilgili_ekipler": [
             "OT Siber Güvenlik & KoçSistem SOC",
@@ -443,7 +357,7 @@
             },
             {
               "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
-              "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+              "detay": "KoçDiligence ön-skoru (0/100) düşük veya belirsizse ortaklık/kurumsal belgeler erkenden talep edilmeli; olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
             }
           ],
           "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 67.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
@@ -458,17 +372,17 @@
       "ad": "Tribosonics",
       "url": "https://www.tribosonics.com",
       "domain": "tribosonics.com",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:16",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:37",
-      "bitis": "2026-12-03T18:20:49",
+      "baslangic": "2026-12-10T21:24:16",
+      "bitis": "2026-12-10T21:24:19",
       "alan": "endustriyel-ai",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Tribosonics, Endüstriyel AI & Kestirimci Bakım alanında endüstriyel çözüm sunan (Belirsiz (İlk görüşmede teyit)) teknoloji adayıdır.",
-      "on_skor": 51.0,
+      "on_skor": 53.0,
       "on_cvc": 59.0,
-      "osint_skor": 0,
+      "osint_skor": 75,
       "sinyal_sayisi": 0,
       "atex": "Gerekmez",
       "ic_eslesme": [],
@@ -476,7 +390,7 @@
         "UptimeAI (IT mimari – NDA/PoC teyidi)",
         "Archimetis (PoC dış imzalı – KoçDiligence belge, mimari)"
       ],
-      "uzman_ozet": "Tribosonics, mevcut kanıtlarla 51.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (2/5), Saha uygunluğu (ATEX vb.) (2/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Imubit (NDA imza) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+      "uzman_ozet": "Tribosonics, mevcut kanıtlarla 53.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Referans & kanıt (2/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Imubit (NDA imza) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
       "uyari": "Ana sayfa çekilemedi (Remote end closed connection without response). Flowsint OSINT çalıştırıldı; varsa ek metni yapıştırabilirsiniz.",
       "scout": {
         "ad": "Tribosonics",
@@ -505,26 +419,66 @@
         "osint": {
           "ad": "Tribosonics",
           "domain": "tribosonics.com",
-          "tarih": "2026-12-03",
-          "degerlendirme": {
-            "skor": 0,
-            "seviye": "Hata",
-            "bulgular": [],
-            "riskler": [
-              ""
+          "ulke": "-",
+          "tarih": "2026-12-10",
+          "dns": {
+            "hostname": "tribosonics.com",
+            "aliases": [],
+            "ips": [
+              "35.214.49.87"
             ]
           },
-          "dns": {
-            "ips": []
-          },
           "ssl": {
-            "valid": false
+            "valid": true,
+            "issuer_org": "Let's Encrypt",
+            "issuer_cn": "YR2",
+            "subject_cn": "tribosonics.com",
+            "not_before": "Nov 30 22:42:04 2026 GMT",
+            "not_after": "Feb 28 22:42:03 2027 GMT",
+            "sans": [
+              "tribosonics.com",
+              "www.tribosonics.com"
+            ]
           },
-          "rdap": {},
+          "rdap": {
+            "found": true,
+            "registration_date": "2005-05-31",
+            "expiration_date": "2027-05-31",
+            "last_changed": "2026-06-01",
+            "registrar": "GoDaddy.com, LLC",
+            "status": [
+              "client delete prohibited",
+              "client renew prohibited",
+              "client transfer prohibited",
+              "client update prohibited"
+            ]
+          },
+          "subdomains": [
+            "tribosonics.com",
+            "www.tribosonics.com"
+          ],
           "tech": {
-            "cloud_signals": []
+            "reachable": true,
+            "final_url": "https://www.tribosonics.com",
+            "server": "nginx",
+            "hsts": false,
+            "csp": false,
+            "xfo": false,
+            "cloud_signals": [
+              "Standart / Özel Barındırma"
+            ]
           },
-          "subdomains": []
+          "degerlendirme": {
+            "skor": 75,
+            "seviye": "Düşük Risk (KoçDiligence & BT Port Uyumlu)",
+            "bulgular": [
+              "Geçerli kurumsal TLS/SSL sertifikası (Let's Encrypt).",
+              "Domain köklü (2005-05-31 tarihinden beri kayıtlı) – KoçDiligence tabela şirketi riski düşük."
+            ],
+            "riskler": [
+              "HSTS başlığı eksik (orta seviye web güvenlik bulgusu)."
+            ]
+          }
         },
         "tahmini_puanlar": {
           "use_case_uyumu": 3,
@@ -532,7 +486,7 @@
           "saha_uygunlugu": 2,
           "veri_guvenligi": 3,
           "olgunluk": 3,
-          "sirket_sagligi": 2,
+          "sirket_sagligi": 3,
           "ticari_uygulanabilirlik": 3
         },
         "doubt_sorular": [
@@ -678,7 +632,7 @@
             "saha_uygunlugu": 2,
             "veri_guvenligi": 3,
             "olgunluk": 3,
-            "sirket_sagligi": 2,
+            "sirket_sagligi": 3,
             "ticari_uygulanabilirlik": 3
           },
           "puan_gerekceleri": {
@@ -687,7 +641,7 @@
             "saha_uygunlugu": "ATEX/IECEx durumu: Gerekmez (Yazılım platformu (saha Ex-proof sensör/donanım içermez; mevcut ağ üzerinde çalışır)).",
             "veri_guvenligi": "Mimari: On-prem / hibrit kurulum kapasitesi teyit edilecek.",
             "olgunluk": "TRL tahmini: TRL 6-7 (Doğrulanacak).",
-            "sirket_sagligi": "Flowsint KoçDiligence OSINT ön-skoru: 0/100.",
+            "sirket_sagligi": "Flowsint KoçDiligence OSINT ön-skoru: 75/100.",
             "ticari_uygulanabilirlik": "10–30K EUR PoC bütçe uyumu & RaaS/lisans teklifi ilk görüşmede istenecek"
           },
           "cvc_puanlar": {
@@ -702,26 +656,26 @@
               "url": "https://www.tribosonics.com",
               "baslik": "Tribosonics Resmi Web Sitesi",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/tribosonics.com",
               "baslik": "tribosonics.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=tribosonics.com",
               "baslik": "tribosonics.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
           "notlar": ""
         },
         "uzman_yorumu": {
-          "ozet_gorus": "Tribosonics, mevcut kanıtlarla 51.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (2/5), Saha uygunluğu (ATEX vb.) (2/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Imubit (NDA imza) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+          "ozet_gorus": "Tribosonics, mevcut kanıtlarla 53.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Referans & kanıt (2/5). Aynı teknoloji alanında geçmiş havuzumuzda UptimeAI (IT mimari – NDA/PoC teyidi), Archimetis (PoC dış imzalı – KoçDiligence belge, mimari), Imubit (NDA imza) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
           "karar_etiketi": "🔴 NO-GO / İZLE",
           "kanit_guveni": "Düşük (0/8 alan kanıtlı – teyit şart)",
           "guclu_kriterler": [
@@ -729,8 +683,8 @@
             "Mimari & veri güvenliği (3/5)"
           ],
           "zayif_kriterler": [
-            "Şirket sağlığı & vaat (2/5)",
-            "Saha uygunluğu (ATEX vb.) (2/5)"
+            "Saha uygunluğu (ATEX vb.) (2/5)",
+            "Referans & kanıt (2/5)"
           ],
           "ilgili_ekipler": [
             "Veri Analitiği & Dijital Dönüşüm",
@@ -753,7 +707,7 @@
             },
             {
               "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
-              "detay": "KoçDiligence ön-skoru (0/100) düşük veya belirsizse ortaklık/kurumsal belgeler erkenden talep edilmeli; olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+              "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
             }
           ],
           "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 59.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
@@ -768,11 +722,11 @@
       "ad": "Dolphitech",
       "url": "https://www.dolphitech.com",
       "domain": "dolphitech.com",
-      "eklenme": "2026-12-03T18:20:22",
+      "eklenme": "2026-12-10T21:24:16",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:22",
-      "bitis": "2026-12-03T18:20:32",
+      "baslangic": "2026-12-10T21:24:16",
+      "bitis": "2026-12-10T21:24:18",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Explore Testing methods like NDT ultrasonic testing for a comprehensive NDT inspection. Enhance quality assurance with NDT solutions.",
@@ -846,7 +800,7 @@
           "ad": "Dolphitech",
           "domain": "dolphitech.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "dolphitech.com",
             "aliases": [],
@@ -1078,49 +1032,49 @@
               "url": "https://www.dolphitech.com",
               "baslik": "NDT Ultrasonic Testing Equipment | Dolphitech",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dolphitech.com/technology/",
               "baslik": "Ultrasonic Testing Equipment for NDT - Matrix Array Technology - Dolphitech",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dolphitech.com/products/",
               "baslik": "NDT Equipment | Non-Destructive Testing Equipment",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dolphitech.com/products/maut-ultrasonics/",
               "baslik": "MAUT Core Units - Dolphitech",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dolphitech.com/products/matrix-array-transducers/",
               "baslik": "MAUT Transducers (TRMs) - Dolphitech",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dolphitech.com/products/accessories/",
               "baslik": "Accessories - Dolphitech",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/dolphitech.com",
               "baslik": "dolphitech.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=dolphitech.com",
               "baslik": "dolphitech.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -1174,11 +1128,11 @@
       "ad": "Guided Ultrasonics (GUL)",
       "url": "https://www.guided-ultrasonics.com",
       "domain": "guided-ultrasonics.com",
-      "eklenme": "2026-12-03T18:20:22",
+      "eklenme": "2026-12-10T21:24:16",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:27",
-      "bitis": "2026-12-03T18:20:37",
+      "baslangic": "2026-12-10T21:24:18",
+      "bitis": "2026-12-10T21:24:32",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "Guided Ultrasonics Ltd (GUL) is the world leading developer of Guided Wave technology. Trusted for safe, efficient pipeline asset integrity.",
@@ -1278,7 +1232,7 @@
           "ad": "Guided Ultrasonics (GUL)",
           "domain": "guided-ultrasonics.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "guided-ultrasonics.com",
             "aliases": [],
@@ -1676,49 +1630,49 @@
               "url": "https://www.guided-ultrasonics.com",
               "baslik": "Guided Wave Pipeline Inspection & Monitoring | GUL",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.guided-ultrasonics.com/products/",
               "baslik": "Guided Ultrasonics Products - Guided Ultrasonics Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.guided-ultrasonics.com/technology/",
               "baslik": "Guided Wave Testing | Technology |GUL",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.guided-ultrasonics.com/inspection/case-studies/",
               "baslik": "Inspection Case Studies | GUL",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.guided-ultrasonics.com/monitoring/monitoring-technology/",
               "baslik": "Data Analytics | Monitoring Technology - Guided Ultrasonics Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.guided-ultrasonics.com/monitoring/case-studies-monitoring/",
               "baslik": "Monitoring Case Studies | GUL",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/guided-ultrasonics.com",
               "baslik": "guided-ultrasonics.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=guided-ultrasonics.com",
               "baslik": "guided-ultrasonics.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -1772,11 +1726,11 @@
       "ad": "Sonomatic",
       "url": "https://sonomatic.com",
       "domain": "sonomatic.com",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:17",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:31",
-      "bitis": "2026-12-03T18:20:44",
+      "baslangic": "2026-12-10T21:24:19",
+      "bitis": "2026-12-10T21:24:37",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Sonomatic provides world-class inspections from design & development to the application of NDT inspections combined with cutting-edge integrity engineering.",
@@ -1855,7 +1809,7 @@
           "ad": "Sonomatic",
           "domain": "sonomatic.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "sonomatic.com",
             "aliases": [],
@@ -2120,49 +2074,49 @@
               "url": "https://sonomatic.com",
               "baslik": "NDT Inspection & Integrity Inspection Specialists | Sonomatic",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://sonomatic.com/about/",
               "baslik": "About Us | NDT & Integrity Inspection Experts | Sonomatic",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://sonomatic.com/careers/",
               "baslik": "Careers with Sonomatic | Find an Inspection Job with Us Today!",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://sonomatic.com/inspection-technique/",
               "baslik": "Inspection Technique | Our NDT Inspection Technique Range",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://sonomatic.com/about",
               "baslik": "About Us | NDT & Integrity Inspection Experts | Sonomatic",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://sonomatic.com/technology",
               "baslik": "Integrity Services - Maximise Production & Life of Assets",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/sonomatic.com",
               "baslik": "sonomatic.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=sonomatic.com",
               "baslik": "sonomatic.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -2216,11 +2170,11 @@
       "ad": "Invert Robotics",
       "url": "https://www.invertrobotics.com",
       "domain": "invertrobotics.com",
-      "eklenme": "2026-12-03T18:10:48",
+      "eklenme": "2026-12-10T21:24:17",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:41",
-      "bitis": "2026-12-03T18:11:50",
+      "baslangic": "2026-12-10T21:24:32",
+      "bitis": "2026-12-10T21:24:41",
       "alan": "ot-siber",
       "ulke": "Almanya",
       "ozet": "From inspection to insight. We build the Physical AI layer for industrial asset integrity. Get repeatable, decision-ready data and asset life analytics - without confined space entry",
@@ -2293,15 +2247,15 @@
           "ad": "Invert Robotics",
           "domain": "invertrobotics.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "invertrobotics.com",
             "aliases": [],
             "ips": [
-              "198.185.159.144",
               "198.185.159.145",
-              "198.49.23.144",
-              "198.49.23.145"
+              "198.185.159.144",
+              "198.49.23.145",
+              "198.49.23.144"
             ]
           },
           "ssl": {
@@ -2528,31 +2482,31 @@
               "url": "https://www.invertrobotics.com",
               "baslik": "Invert Robotics",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.invertrobotics.com/technology",
               "baslik": "Our Technology | Patented Climbing Robots & NDT Sensors — Invert Robotics",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.invertrobotics.com/about",
               "baslik": "About | Discover Innovation – Act Now — Invert Robotics",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/invertrobotics.com",
               "baslik": "invertrobotics.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=invertrobotics.com",
               "baslik": "invertrobotics.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -2606,11 +2560,11 @@
       "ad": "Flyability",
       "url": "https://www.flyability.com",
       "domain": "flyability.com",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:17",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:49",
-      "bitis": "2026-12-03T18:20:59",
+      "baslangic": "2026-12-10T21:24:36",
+      "bitis": "2026-12-10T21:24:45",
       "alan": "robotik-drone",
       "ulke": "İsviçre",
       "ozet": "Revolutionize your confined space inspections with Flyability’s collision-tolerant drones. Improve safety, reduce downtime, and lower costs by up to 90%. Contact us today!",
@@ -2687,7 +2641,7 @@
           "ad": "Flyability",
           "domain": "flyability.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "flyability.com",
             "aliases": [],
@@ -2930,31 +2884,31 @@
               "url": "https://www.flyability.com",
               "baslik": "Flyability Confined Space Inspection Drones | Safe, Fast, and Cost-Effective",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.flyability.com/career",
               "baslik": "Career at Flyability",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.flyability.com/product",
               "baslik": "Elios 3 - Insights beyond human reach",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/flyability.com",
               "baslik": "flyability.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=flyability.com",
               "baslik": "flyability.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -3009,11 +2963,11 @@
       "ad": "Distran",
       "url": "https://distran.swiss",
       "domain": "distran.ch",
-      "eklenme": "2026-12-03T18:20:00",
+      "eklenme": "2026-12-10T21:24:17",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:18",
-      "bitis": "2026-12-03T18:20:31",
+      "baslangic": "2026-12-10T21:24:37",
+      "bitis": "2026-12-10T21:24:49",
       "alan": "iiot-sensor",
       "ulke": "İsviçre",
       "ozet": "ETH Zürich spin-off'u Distran, 124 ultrasonik mikrofon dizisine sahip ATEX/IECEx sertifikalı Ultra Pro X akustik kamerasıyla rafinerilerde hidrojen, metan, basınçlı hava, azot ve buhar kaçaklarını 50-100 metre mesafeden gerçek zamanlı ses haritası olarak görüntüler ve kaçak debisini (L/h veya g/h) h",
@@ -3102,7 +3056,7 @@
           "ad": "Distran",
           "domain": "distran.ch",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "distran.ch",
             "aliases": [],
@@ -3113,10 +3067,10 @@
           "ssl": {
             "valid": true,
             "issuer_org": "Let's Encrypt",
-            "issuer_cn": "YR1",
+            "issuer_cn": "YR2",
             "subject_cn": "distran.ch",
-            "not_before": "Oct 11 06:50:47 2026 GMT",
-            "not_after": "Jan  9 06:50:46 2027 GMT",
+            "not_before": "Dec 10 07:57:06 2026 GMT",
+            "not_after": "Mar 10 07:57:05 2027 GMT",
             "sans": [
               "distran.ch"
             ]
@@ -3406,11 +3360,11 @@
       "ad": "Raptor Maps",
       "url": "https://raptormaps.com",
       "domain": "raptormaps.com",
-      "eklenme": "2026-12-03T18:10:52",
+      "eklenme": "2026-12-10T21:24:20",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:49",
-      "bitis": "2026-12-03T18:11:52",
+      "baslangic": "2026-12-10T21:24:41",
+      "bitis": "2026-12-10T21:24:51",
       "alan": "ot-siber",
       "ulke": "ABD",
       "ozet": "Raptor Maps automates in-field O&M tasks, optimizing resources and boosting solar asset uptime through analytics, issue prioritization, and robotics.",
@@ -3483,7 +3437,7 @@
           "ad": "Raptor Maps",
           "domain": "raptormaps.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "raptormaps.com",
             "aliases": [],
@@ -3522,7 +3476,7 @@
           "tech": {
             "reachable": true,
             "final_url": "https://raptormaps.com/",
-            "server": "Framer/44d49c4",
+            "server": "Framer/4ef7f18",
             "hsts": true,
             "csp": false,
             "xfo": false,
@@ -3719,43 +3673,43 @@
               "url": "https://raptormaps.com",
               "baslik": "We lower risks, costs, and losses for solar | Raptor Maps",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://raptormaps.com/products/solar-management-platform",
               "baslik": "Solar Asset Management Software to Improve Project Returns | Raptor Maps",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://raptormaps.com/products/raptor-solar-sentry",
               "baslik": "Automate the dull, dirty, and dangerous to focus on wrench time and keep teams safe",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://raptormaps.com/security",
               "baslik": "Security",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://raptormaps.com/about",
               "baslik": "About Us | Raptor Maps",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/raptormaps.com",
               "baslik": "raptormaps.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=raptormaps.com",
               "baslik": "raptormaps.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -3809,11 +3763,11 @@
       "ad": "Above Surveying",
       "url": "https://www.abovesurveying.com",
       "domain": "abovesurveying.com",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:21",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:44",
-      "bitis": "2026-12-03T18:20:54",
+      "baslangic": "2026-12-10T21:24:45",
+      "bitis": "2026-12-10T21:24:55",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Discover our comprehensive solar asset management platform that boosts efficiency, reduces costs, and provides actionable insights through advanced data analytics.",
@@ -3863,15 +3817,15 @@
           "ad": "Above Surveying",
           "domain": "abovesurveying.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "abovesurveying.com",
             "aliases": [],
             "ips": [
-              "198.49.23.145",
-              "198.49.23.144",
+              "198.185.159.145",
               "198.185.159.144",
-              "198.185.159.145"
+              "198.49.23.145",
+              "198.49.23.144"
             ]
           },
           "ssl": {
@@ -4096,25 +4050,25 @@
               "url": "https://www.abovesurveying.com",
               "baslik": "above | Optimize Solar Operations Today",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.abovesurveying.com/about",
               "baslik": "About | Discover Solar Solutions Today — above",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/abovesurveying.com",
               "baslik": "abovesurveying.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=abovesurveying.com",
               "baslik": "abovesurveying.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -4168,11 +4122,11 @@
       "ad": "Sitemark",
       "url": "https://www.sitemark.com",
       "domain": "sitemark.com",
-      "eklenme": "2026-12-03T18:20:00",
+      "eklenme": "2026-12-10T21:24:21",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:13",
-      "bitis": "2026-12-03T18:20:27",
+      "baslangic": "2026-12-10T21:24:49",
+      "bitis": "2026-12-10T21:25:00",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "One platform to build and operate renewable energy from construction through operations. Drone-powered inspections, AI analytics, and digital twins trusted by 1,100+ companies.",
@@ -4246,7 +4200,7 @@
           "ad": "Sitemark",
           "domain": "sitemark.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "sitemark.com",
             "aliases": [],
@@ -4476,49 +4430,49 @@
               "url": "https://www.sitemark.com",
               "baslik": "AI & Robotics for Solar & Renewables - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.sitemark.com/solutions/solar-construction",
               "baslik": "Solar Construction Software - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.sitemark.com/solutions/solar-progress-tracking",
               "baslik": "Progress Tracking Software for Solar - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.sitemark.com/solutions/solar-quality-control",
               "baslik": "Quality Control Software for Solar - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.sitemark.com/solutions/solar-commissioning",
               "baslik": "Commissioning Software for Solar - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.sitemark.com/solutions/solar-operations-and-maintenance",
               "baslik": "Solar Operations & Maintenance Software - Sitemark",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/sitemark.com",
               "baslik": "sitemark.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=sitemark.com",
               "baslik": "sitemark.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -4572,11 +4526,11 @@
       "ad": "Daylight Diagnostics (Heliolytics)",
       "url": "https://www.zeitview.com",
       "domain": "zeitview.com",
-      "eklenme": "2026-12-03T18:10:52",
+      "eklenme": "2026-12-10T21:24:21",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:52",
-      "bitis": "2026-12-03T18:12:03",
+      "baslangic": "2026-12-10T21:24:51",
+      "bitis": "2026-12-10T21:25:01",
       "alan": "ot-siber",
       "ulke": "ABD",
       "ozet": "Zeitview delivers drone-based inspections and AI-powered asset intelligence for solar, wind, utilities, oil & gas, and properties.",
@@ -4647,7 +4601,7 @@
           "ad": "Daylight Diagnostics (Heliolytics)",
           "domain": "zeitview.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "zeitview.com",
             "aliases": [],
@@ -4880,25 +4834,25 @@
               "url": "https://www.zeitview.com",
               "baslik": "Zeitview | AI-Powered Asset Intelligence & Drone Inspections",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.zeitview.com/about",
               "baslik": "About Zeitview | AI-Driven Infrastructure Intelligence",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/zeitview.com",
               "baslik": "zeitview.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=zeitview.com",
               "baslik": "zeitview.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -4952,13 +4906,13 @@
       "ad": "Nozomi Networks",
       "url": "https://www.nozominetworks.com",
       "domain": "nozominetworks.com",
-      "eklenme": "2026-12-03T18:20:23",
+      "eklenme": "2026-12-10T21:24:21",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:20:51",
-      "bitis": "2026-12-03T18:20:54",
+      "baslangic": "2026-12-10T21:24:55",
+      "bitis": "2026-12-10T21:25:04",
       "alan": "ot-siber",
-      "ulke": "ABD",
+      "ulke": "İsviçre",
       "ozet": "Nozomi Networks keeps operational technology cyber resilient with OT network and endpoint visibility, threat detection, and AI-powered analysis.",
       "on_skor": 78.0,
       "on_cvc": 92.0,
@@ -5090,7 +5044,7 @@
           "ad": "Nozomi Networks",
           "domain": "nozominetworks.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "nozominetworks.com",
             "aliases": [],
@@ -5173,9 +5127,9 @@
           "ulke": {
             "tur": "site",
             "etiket": "🔗 Siteden",
-            "kanit": "Sayfa/metin içeriğinden ülke yakalandı: ABD",
+            "kanit": "Sayfa/metin içeriğinden ülke yakalandı: İsviçre",
             "kaynak_url": "https://www.nozominetworks.com",
-            "alinti": "Sayfa/metin içeriğinden ülke yakalandı: ABD"
+            "alinti": "Sayfa/metin içeriğinden ülke yakalandı: İsviçre"
           },
           "atex_iecex": {
             "tur": "tahmin",
@@ -5270,7 +5224,7 @@
           "web": "https://www.nozominetworks.com",
           "alan": "ot-siber",
           "karar_durumu": "Kısa Liste",
-          "ulke": "ABD",
+          "ulke": "İsviçre",
           "alt_alan": "ICS / SCADA Ağ Görünürlüğü & Varlık Envanteri",
           "trl": "TRL 7-8",
           "kurulus_yili": "",
@@ -5333,49 +5287,49 @@
               "url": "https://www.nozominetworks.com",
               "baslik": "The Leader in OT Cybersecurity Technology | Nozomi Networks",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nozominetworks.com/spark-2026-nozomi-networks-customer-conference",
               "baslik": "Spark 2026: Nozomi Networks Customer Conference",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nozominetworks.com/company/careers",
               "baslik": "Careers | Nozomi Networks",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nozominetworks.com/platform",
               "baslik": "OT Security Platform | Nozomi Networks",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nozominetworks.com/platform/vantage",
               "baslik": "Cloud-Powered OT & IoT Security | Vantage",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nozominetworks.com/platform/central-management-console",
               "baslik": "Nozomi CMC | On Prem Security Management",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/nozominetworks.com",
               "baslik": "nozominetworks.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=nozominetworks.com",
               "baslik": "nozominetworks.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -5429,11 +5383,11 @@
       "ad": "Sensia Solutions",
       "url": "https://www.sensia-solutions.com",
       "domain": "sensiasolutions.com",
-      "eklenme": "2026-12-03T18:10:55",
+      "eklenme": "2026-12-10T21:24:24",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:57",
-      "bitis": "2026-12-03T18:11:59",
+      "baslangic": "2026-12-10T21:25:00",
+      "bitis": "2026-12-10T21:25:09",
       "alan": "goruntu-ai",
       "ulke": "İspanya",
       "ozet": "Madrid Carlos III Üniversitesi (UC3M) kızılötesi laboratuvarı spin-off'u olan Sensia Solutions, RedLook gömülü AI platformu ve ATEX Zone 1/2 sertifikalı sabit/el tipi kızılötesi kameralarıyla (Mileva / Caroline / Agni) rafinerilerde metan/VOC gaz kaçaklarını otomatik tespit eder, kaçak debisini (g/s",
@@ -5479,7 +5433,7 @@
           "ad": "Sensia Solutions",
           "domain": "sensiasolutions.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "sensiasolutions.com",
             "aliases": [],
@@ -5780,11 +5734,11 @@
       "ad": "QLM Technology",
       "url": "https://qlmtec.com",
       "domain": "qlmtech.com",
-      "eklenme": "2026-12-03T18:10:55",
+      "eklenme": "2026-12-10T21:24:25",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:59",
-      "bitis": "2026-12-03T18:12:00",
+      "baslangic": "2026-12-10T21:25:01",
+      "bitis": "2026-12-10T21:25:03",
       "alan": "goruntu-ai",
       "ulke": "Birleşik Krallık",
       "ozet": "İngiltere Bristol merkezli QLM Technology, tek foton algılamalı kuantum gaz LiDAR (TDLS) kamerasıyla rafineri ve gaz tesislerinde metan ve sera gazı kaçaklarını 100–200 metre mesafeden 3 boyutlu olarak görüntüler ve hassas kaçak miktarını (kg/h) ölçer.",
@@ -5830,7 +5784,7 @@
           "ad": "QLM Technology",
           "domain": "qlmtech.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "qlmtech.com",
             "aliases": [],
@@ -6128,11 +6082,11 @@
       "ad": "Talcyon",
       "url": "https://www.talcyon.com",
       "domain": "talcyon.com",
-      "eklenme": "2026-12-03T18:10:55",
+      "eklenme": "2026-12-10T21:24:25",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:00",
-      "bitis": "2026-12-03T18:12:05",
+      "baslangic": "2026-12-10T21:25:03",
+      "bitis": "2026-12-10T21:25:16",
       "alan": "ndt-muayene",
       "ulke": "Birleşik Krallık",
       "ozet": "Mapping & ReportingSoftware SolutionCreate maps and generate instant final reports with ease.Go to Talcyon Software SiteExplorehere NDT Tube InspectionEquipment UsingPatented APRISOnly 10-seconds per tube!Go to Talcyon APRIS siteExplorehere Acoustic Pulse Reflectometry Inspection SystemPatented tech",
@@ -6185,7 +6139,7 @@
           "ad": "Talcyon",
           "domain": "talcyon.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "talcyon.com",
             "aliases": [],
@@ -6424,19 +6378,19 @@
               "url": "https://www.talcyon.com",
               "baslik": "NDT Solutions, APRIS and TMR – Talcyon - Talcyon – NDT Inspection Technology Company Singa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/talcyon.com",
               "baslik": "talcyon.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=talcyon.com",
               "baslik": "talcyon.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -6491,11 +6445,11 @@
       "ad": "Greenzo Energy",
       "url": "https://greenzoenergyindia.com/",
       "domain": "greenzoenergyindia.com",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:33",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:03",
-      "bitis": "2026-12-03T18:12:10",
+      "baslangic": "2026-12-10T21:25:05",
+      "bitis": "2026-12-10T21:25:12",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "About Us About Greenzo Energy India Limited Greenzo Energy is a globally recognized leader in the design, development, and manufacturing",
@@ -6569,7 +6523,7 @@
           "ad": "Greenzo Energy",
           "domain": "greenzoenergyindia.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "greenzoenergyindia.com",
             "aliases": [],
@@ -6880,49 +6834,49 @@
               "url": "https://greenzoenergyindia.com/",
               "baslik": "Home | Greenzo Energy India Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://greenzoenergyindia.com/careers-2/",
               "baslik": "Careers - greenzoenergy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://greenzoenergyindia.com/about-us/",
               "baslik": "About us - greenzoenergy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://greenzoenergyindia.com/about-us/#ov",
               "baslik": "About us - greenzoenergy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://greenzoenergyindia.com/about-us/#mva",
               "baslik": "About us - greenzoenergy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://greenzoenergyindia.com/about-us/#oj",
               "baslik": "About us - greenzoenergy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/greenzoenergyindia.com",
               "baslik": "greenzoenergyindia.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=greenzoenergyindia.com",
               "baslik": "greenzoenergyindia.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -6976,11 +6930,11 @@
       "ad": "H2SITE",
       "url": "https://h2site.eu/",
       "domain": "h2site.eu",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:33",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:03",
-      "bitis": "2026-12-03T18:12:18",
+      "baslangic": "2026-12-10T21:25:09",
+      "bitis": "2026-12-10T21:25:24",
       "alan": "enerji-dekarb",
       "ulke": "Hollanda",
       "ozet": "At H2SITE, we enable the sustainable transport of hydrogen by converting it to high purity prior to use.",
@@ -7024,7 +6978,7 @@
           "ad": "H2SITE",
           "domain": "h2site.eu",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "h2site.eu",
             "aliases": [],
@@ -7333,19 +7287,19 @@
               "url": "https://h2site.eu/",
               "baslik": "Enabling Hydrogen Transportation for a Sustainable Future | H2SITE Industrial Company",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/h2site.eu",
               "baslik": "h2site.eu RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=h2site.eu",
               "baslik": "h2site.eu SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -7399,18 +7353,18 @@
       "ad": "Stargate Hydrogen",
       "url": "https://stargatehydrogen.com/",
       "domain": "stargatehydrogen.com",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:33",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:05",
-      "bitis": "2026-12-03T18:12:09",
+      "baslangic": "2026-12-10T21:25:12",
+      "bitis": "2026-12-10T21:25:28",
       "alan": "ot-siber",
       "ulke": "İsviçre",
       "ozet": "Stargate Hydrogen is a European deep-tech company focused on advancing the production of green hydrogen with novel Stacks and turn-key Alkaline Electrolysers.",
       "on_skor": 65.0,
       "on_cvc": 92.0,
       "osint_skor": 75,
-      "sinyal_sayisi": 4,
+      "sinyal_sayisi": 3,
       "atex": "Gerekmez",
       "ic_eslesme": [],
       "benzer_portfoy": [
@@ -7435,37 +7389,37 @@
             "error": ""
           },
           {
-            "url": "https://stargatehydrogen.com/hydrogen-for-steel-production/",
+            "url": "https://stargatehydrogen.com/industries/hydrogen-for-steel-production/",
             "status": 200,
             "ok": true,
             "error": ""
           },
           {
-            "url": "https://stargatehydrogen.com/hydrogen-for-e-fuels-production/",
+            "url": "https://stargatehydrogen.com/industries/hydrogen-for-e-fuels-production/",
             "status": 200,
             "ok": true,
             "error": ""
           },
           {
-            "url": "https://stargatehydrogen.com/hydrogen-for-ammonia-production/",
+            "url": "https://stargatehydrogen.com/industries/hydrogen-for-ammonia-production/",
             "status": 200,
             "ok": true,
             "error": ""
           },
           {
-            "url": "https://stargatehydrogen.com/about-us/about-stargate-hydrogen/",
+            "url": "https://stargatehydrogen.com/about-stargate-hydrogen/",
             "status": 200,
             "ok": true,
             "error": ""
           },
           {
-            "url": "https://stargatehydrogen.com/about-us/stargate-hydrogen-management-team/",
+            "url": "https://stargatehydrogen.com/news/fortum-inaugurates-hydrogen-production/",
             "status": 200,
             "ok": true,
             "error": ""
           }
         ],
-        "toplam_sinyal": 4,
+        "toplam_sinyal": 3,
         "sinyaller": {
           "sertifika_saha": [],
           "mimari_ot": [],
@@ -7484,10 +7438,6 @@
             {
               "anahtar": "Series A",
               "baglam": "Stargate Hydrogen raises 11 million Euro Series A for scaling up precious metal free electrolysers"
-            },
-            {
-              "anahtar": "patent",
-              "baglam": "Inventor of 20 patent applications ​"
             }
           ]
         },
@@ -7495,7 +7445,7 @@
           "ad": "Stargate Hydrogen",
           "domain": "stargatehydrogen.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "stargatehydrogen.com",
             "aliases": [],
@@ -7705,7 +7655,7 @@
           "ulke": "İsviçre",
           "alt_alan": "ICS / SCADA Ağ Görünürlüğü & Varlık Envanteri",
           "trl": "TRL 7-8",
-          "kurulus_yili": "2021",
+          "kurulus_yili": "",
           "calisan": "",
           "ozet": "Stargate Hydrogen is a European deep-tech company focused on advancing the production of green hydrogen with novel Stacks and turn-key Alkaline Electrolysers.",
           "tupras_use_case": [
@@ -7719,7 +7669,7 @@
           "haberlesme": "Pasif SPAN / TAP ağ aynalama",
           "deployment": "On-prem / hibrit kurulum kapasitesi teyit edilecek",
           "veri_lokasyonu": "Tüpraş veri merkezi içi tercih edilir",
-          "entegrasyonlar": "PHD",
+          "entegrasyonlar": "SIEM, SAP Asset Management, Firewall/Switch",
           "fon_toplam": "42 million Eur",
           "son_tur": "Series A",
           "yatirimcilar": [
@@ -7764,49 +7714,49 @@
               "url": "https://stargatehydrogen.com/",
               "baslik": "Stargate Hydrogen Electrolysers for Hydrogen Production",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
-              "url": "https://stargatehydrogen.com/hydrogen-for-steel-production/",
+              "url": "https://stargatehydrogen.com/industries/hydrogen-for-steel-production/",
               "baslik": "Hydrogen for Steel Production - Stargate Hydrogen",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
-              "url": "https://stargatehydrogen.com/hydrogen-for-e-fuels-production/",
+              "url": "https://stargatehydrogen.com/industries/hydrogen-for-e-fuels-production/",
               "baslik": "Hydrogen for e-Fuels Production - Stargate Hydrogen",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
-              "url": "https://stargatehydrogen.com/hydrogen-for-ammonia-production/",
+              "url": "https://stargatehydrogen.com/industries/hydrogen-for-ammonia-production/",
               "baslik": "Hydrogen for Ammonia Production - Stargate Hydrogen",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
-              "url": "https://stargatehydrogen.com/about-us/about-stargate-hydrogen/",
+              "url": "https://stargatehydrogen.com/about-stargate-hydrogen/",
               "baslik": "Stargate Hydrogen - Electrolysers for hydrogen production made in Europe",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
-              "url": "https://stargatehydrogen.com/about-us/stargate-hydrogen-management-team/",
-              "baslik": "Stargate Hydrogen Management Team",
+              "url": "https://stargatehydrogen.com/news/fortum-inaugurates-hydrogen-production/",
+              "baslik": "Fortum inaugurates hydrogen production test facility in Finland with Stargate Hydrogen's t",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/stargatehydrogen.com",
               "baslik": "stargatehydrogen.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=stargatehydrogen.com",
               "baslik": "stargatehydrogen.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -7860,11 +7810,11 @@
       "ad": "HVR energy",
       "url": "https://hvrenergy.com/",
       "domain": "hvrenergy.com",
-      "eklenme": "2026-12-03T18:09:43",
+      "eklenme": "2026-12-10T21:24:34",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:10:27",
-      "bitis": "2026-12-03T18:11:04",
+      "baslangic": "2026-12-10T21:25:16",
+      "bitis": "2026-12-10T21:25:52",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "HVR energy, Enerji Hasadı & Dekarbonizasyon alanında endüstriyel çözüm sunan (Belirsiz (İlk görüşmede teyit)) teknoloji adayıdır.",
@@ -7907,7 +7857,7 @@
         "osint": {
           "ad": "HVR energy",
           "domain": "hvrenergy.com",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "degerlendirme": {
             "skor": 0,
             "seviye": "Hata",
@@ -8174,19 +8124,19 @@
               "url": "https://hvrenergy.com/",
               "baslik": "HVR energy Resmi Web Sitesi",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/hvrenergy.com",
               "baslik": "hvrenergy.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=hvrenergy.com",
               "baslik": "hvrenergy.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -8240,11 +8190,11 @@
       "ad": "Fusion Fuel",
       "url": "https://www.fusion-fuel.eu/",
       "domain": "fusion-fuel.eu",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:34",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:09",
-      "bitis": "2026-12-03T18:12:16",
+      "baslangic": "2026-12-10T21:25:24",
+      "bitis": "2026-12-10T21:25:27",
       "alan": "ot-siber",
       "ulke": "İsviçre",
       "ozet": "Fusion Fuel. . Fusion Fuel Home About Us Our Businesses Investors Data Room Investing in Fusion Fuel Filings and Presentations Governance Investor FAQs Press Release Email Alerts \n \n Contact Us \n \n ENDLESS ENERGY, UNLIMITED FUTURE \n Delivering the energy the world relies on today",
@@ -8318,7 +8268,7 @@
           "ad": "Fusion Fuel",
           "domain": "fusion-fuel.eu",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "fusion-fuel.eu",
             "aliases": [],
@@ -8583,49 +8533,49 @@
               "url": "https://www.fusion-fuel.eu/",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.fusion-fuel.eu/about-us",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.fusion-fuel.eu/investors-data-room/press-release",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.fusion-fuel.eu/about",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.fusion-fuel.eu/technology",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.fusion-fuel.eu/product",
               "baslik": "Fusion Fuel",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/fusion-fuel.eu",
               "baslik": "fusion-fuel.eu RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=fusion-fuel.eu",
               "baslik": "fusion-fuel.eu SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -8679,11 +8629,11 @@
       "ad": "Huadehydrogen",
       "url": "https://www.huadehydrogen.com/",
       "domain": "huadehydrogen.com",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:34",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:10",
-      "bitis": "2026-12-03T18:12:27",
+      "baslangic": "2026-12-10T21:25:28",
+      "bitis": "2026-12-10T21:25:41",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "江苏铧德氢能源科技有限公司成立于 2018 年 7 月，位于中国江苏省苏州市。是一家专业从事氢电储能系统、燃料电池热电联产系统和燃料电池固定式电站研发、生产、销售并提供整体解决方案的高新技术企业。",
@@ -8745,7 +8695,7 @@
           "ad": "Huadehydrogen",
           "domain": "huadehydrogen.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "huadehydrogen.com",
             "aliases": [],
@@ -9018,37 +8968,37 @@
               "url": "https://www.huadehydrogen.com/",
               "baslik": "江苏铧德氢能源科技有限公司",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.huadehydrogen.com/product",
               "baslik": "产品中心 - 江苏铧德氢能源科技有限公司",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.huadehydrogen.com/case",
               "baslik": "成功案例 - 江苏铧德氢能源科技有限公司",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.huadehydrogen.com/about",
               "baslik": "关于我们 - 江苏铧德氢能源科技有限公司",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/huadehydrogen.com",
               "baslik": "huadehydrogen.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=huadehydrogen.com",
               "baslik": "huadehydrogen.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -9102,11 +9052,11 @@
       "ad": "Dynelectro",
       "url": "https://dynelectro.dk/",
       "domain": "dynelectro.dk",
-      "eklenme": "2026-12-03T18:11:02",
+      "eklenme": "2026-12-10T21:24:35",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:16",
-      "bitis": "2026-12-03T18:12:20",
+      "baslangic": "2026-12-10T21:25:28",
+      "bitis": "2026-12-10T21:25:31",
       "alan": "ot-siber",
       "ulke": "Danimarka",
       "ozet": ". . \n Menu Products Technology News About Contact us \n \n Products Technology News About Contact us \n \n \n \n \n \n \n \n \n \n \n \n \n Dynamic Electrolyser Units - MW-Scale Reversible SOEC electrolyser OEM \n Electrolysis, Redefined Power-to-X made viable \n Commercial MW-scale SOEC electrol",
@@ -9185,7 +9135,7 @@
             },
             {
               "anahtar": "Shell",
-              "baglam": "01 Shell GameChanger – 0.04 MW DEU Developing and validating a 40 kW Dynamic Electrolyser Unit."
+              "baglam": "06 Shell GameChanger – 0.04 MW DEU Developing and validating a 40 kW Dynamic Electrolyser Unit."
             },
             {
               "anahtar": "BASF",
@@ -9203,15 +9153,15 @@
             },
             {
               "anahtar": "patented",
-              "baglam": "09 Dynelectro Core Technology – AC:DC Developing Dynelectro's patented AC:DC operation technology."
+              "baglam": "01 Dynelectro Core Technology – AC:DC Developing Dynelectro's patented AC:DC operation technology."
             },
             {
-              "anahtar": "patents",
-              "baglam": "Søren co-owns multiple patents within Power-to-X green energy production and is the visionary behind Dynelectro."
+              "anahtar": "patented",
+              "baglam": "02 Dynelectro Core Functionality – Dynamic & Reversible Operation Enabling flexible load-following hydrogen production and bidirectional power generation through patented AC:DC stack control - rSOC (SOEC/SOFC)"
             },
             {
-              "anahtar": "patent",
-              "baglam": "He excels in research-to-commercialisation pathways, R&D leadership, patent development, team building and scaling breakthrough technologies within SOEC (solid oxide electrolysis cells)."
+              "anahtar": "Patented",
+              "baglam": "projects Unlocking High-Efficiency e-Fuels with Patented AC:DC Solid Oxide Electrolysis"
             }
           ]
         },
@@ -9219,7 +9169,7 @@
           "ad": "Dynelectro",
           "domain": "dynelectro.dk",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "dynelectro.dk",
             "aliases": [],
@@ -9230,10 +9180,10 @@
           "ssl": {
             "valid": true,
             "issuer_org": "Let's Encrypt",
-            "issuer_cn": "YE2",
+            "issuer_cn": "YE1",
             "subject_cn": "dynelectro.dk",
-            "not_before": "Oct  8 16:24:04 2026 GMT",
-            "not_after": "Jan  6 16:24:03 2027 GMT",
+            "not_before": "Dec  7 22:04:04 2026 GMT",
+            "not_after": "Mar  7 22:04:03 2027 GMT",
             "sans": [
               "dynelectro.com",
               "dynelectro.dk",
@@ -9416,7 +9366,7 @@
             {
               "date": "2026-11-25",
               "type": "weak_signal",
-              "theme": null,
+              "theme": "hydrogen",
               "title": "Dynelectro’s solid oxide unit in Iceland reaches 86% efficiency with no stack degradation",
               "company": "Dynelectro",
               "publisher": "Hydrogen Europe",
@@ -9505,49 +9455,49 @@
               "url": "https://dynelectro.dk/",
               "baslik": "Dynelectro Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dynelectro.dk/products",
               "baslik": "Dynelectro Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dynelectro.dk/technology",
               "baslik": "Dynelectro Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dynelectro.dk/about",
               "baslik": "The Team Behind Industrial SOEC - Dynelectro",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dynelectro.dk/products/20mw-soec-electrolyser",
               "baslik": "Dynelectro Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://dynelectro.dk/products/5mw-soec-electrolyser",
               "baslik": "Dynelectro Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/dynelectro.dk",
               "baslik": "dynelectro.dk RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=dynelectro.dk",
               "baslik": "dynelectro.dk SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -9601,11 +9551,11 @@
       "ad": "Hygenco",
       "url": "https://hygenco.in/",
       "domain": "hygenco.in",
-      "eklenme": "2026-12-03T18:11:03",
+      "eklenme": "2026-12-10T21:24:35",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:18",
-      "bitis": "2026-12-03T18:12:22",
+      "baslangic": "2026-12-10T21:25:31",
+      "bitis": "2026-12-10T21:25:35",
       "alan": "enerji-dekarb",
       "ulke": "Birleşik Krallık",
       "ozet": "Deploying Green Hydrogen and Green Ammonia powered industry solutions",
@@ -9689,7 +9639,7 @@
           "ad": "Hygenco",
           "domain": "hygenco.in",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "hygenco.in",
             "aliases": [],
@@ -9961,49 +9911,49 @@
               "url": "https://hygenco.in/",
               "baslik": "Homepage - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hygenco.in/about-us.html",
               "baslik": "About Us - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hygenco.in/press-releases.html",
               "baslik": "Press List - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hygenco.in/about",
               "baslik": "Page Not Found - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hygenco.in/technology",
               "baslik": "Page Not Found - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hygenco.in/product",
               "baslik": "Page Not Found - Hygenco Green Energies Private Limited",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/hygenco.in",
               "baslik": "hygenco.in RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=hygenco.in",
               "baslik": "hygenco.in SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -10057,11 +10007,11 @@
       "ad": "Caravel Bio",
       "url": "https://www.caravel.bio/",
       "domain": "caravel.bio",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:39",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:20",
-      "bitis": "2026-12-03T18:12:23",
+      "baslangic": "2026-12-10T21:25:35",
+      "bitis": "2026-12-10T21:25:37",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Caravel Bio combines protein engineering, synthetic biology, and high-throughput experiments to generate protein fitness data and engineer new proteins.",
@@ -10111,7 +10061,7 @@
           "ad": "Caravel Bio",
           "domain": "caravel.bio",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "caravel.bio",
             "aliases": [],
@@ -10124,10 +10074,11 @@
             "issuer_org": "Google Trust Services",
             "issuer_cn": "WR3",
             "subject_cn": "caravel.bio",
-            "not_before": "Nov 17 20:57:57 2026 GMT",
-            "not_after": "Feb 15 16:42:02 2027 GMT",
+            "not_before": "Dec  5 19:21:11 2026 GMT",
+            "not_after": "Mar  5 20:20:32 2027 GMT",
             "sans": [
-              "caravel.bio"
+              "caravel.bio",
+              "www.caravel.bio"
             ]
           },
           "rdap": {
@@ -10142,7 +10093,8 @@
             ]
           },
           "subdomains": [
-            "caravel.bio"
+            "caravel.bio",
+            "www.caravel.bio"
           ],
           "tech": {
             "reachable": true,
@@ -10383,25 +10335,25 @@
               "url": "https://www.caravel.bio/",
               "baslik": "Caravel Bio | Protein Engineering & Experimental Data",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.caravel.bio/about-us",
               "baslik": "About Us | Caravel Bio",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/caravel.bio",
               "baslik": "caravel.bio RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=caravel.bio",
               "baslik": "caravel.bio SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -10455,11 +10407,11 @@
       "ad": "UniSieve",
       "url": "https://www.unisieve.com/",
       "domain": "unisieve.com",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:22",
-      "bitis": "2026-12-03T18:12:25",
+      "baslangic": "2026-12-10T21:25:37",
+      "bitis": "2026-12-10T21:25:40",
       "alan": "ot-siber",
       "ulke": "İsviçre",
       "ozet": "UniSieve delivers precision gas separation systems using molecular-sieving membrane technology to recover more product, unlock capacity and reduce emissions.",
@@ -10555,22 +10507,22 @@
           "ad": "UniSieve",
           "domain": "unisieve.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "unisieve.com",
             "aliases": [],
             "ips": [
-              "31.43.160.6",
-              "31.43.161.6"
+              "31.43.161.6",
+              "31.43.160.6"
             ]
           },
           "ssl": {
             "valid": true,
             "issuer_org": "Let's Encrypt",
-            "issuer_cn": "YE2",
+            "issuer_cn": "YE1",
             "subject_cn": "unisieve.com",
-            "not_before": "Oct  7 13:24:34 2026 GMT",
-            "not_after": "Jan  5 13:24:33 2027 GMT",
+            "not_before": "Dec  6 02:21:17 2026 GMT",
+            "not_after": "Mar  6 02:21:16 2027 GMT",
             "sans": [
               "unisieve.com"
             ]
@@ -10591,7 +10543,7 @@
           "tech": {
             "reachable": true,
             "final_url": "https://unisieve.com/",
-            "server": "Framer/44d49c4",
+            "server": "Framer/4ef7f18",
             "hsts": true,
             "csp": false,
             "xfo": false,
@@ -10829,49 +10781,49 @@
               "url": "https://www.unisieve.com/",
               "baslik": "Precision Gas Separation Systems | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.unisieve.com/technology",
               "baslik": "Membrane Gas Separation Technology | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.unisieve.com/about",
               "baslik": "Rethinking Separation from Switzerland | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.unisieve.com/solutions/hydrocarbon-separation",
               "baslik": "Hydrocarbon Separation & Recovery | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.unisieve.com/solutions/carbon-capture",
               "baslik": "Carbon Capture Solutions for Industrial Flue Gas | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.unisieve.com/solutions/specialty-gases-emission-control",
               "baslik": "Specialty Gases & Emission Control | UniSieve",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/unisieve.com",
               "baslik": "unisieve.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=unisieve.com",
               "baslik": "unisieve.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -10925,11 +10877,11 @@
       "ad": "M2X Energy",
       "url": "https://m2x.energy/",
       "domain": "m2x.energy",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:23",
-      "bitis": "2026-12-03T18:12:27",
+      "baslangic": "2026-12-10T21:25:40",
+      "bitis": "2026-12-10T21:25:51",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "M2X Energy develops, builds, owns and operates projects that turn wasted methane from landfills and biogas sites into low-carbon methanol, renewable natural gas and power.",
@@ -10973,7 +10925,7 @@
           "ad": "M2X Energy",
           "domain": "m2x.energy",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "m2x.energy",
             "aliases": [],
@@ -11257,19 +11209,19 @@
               "url": "https://m2x.energy/",
               "baslik": "M2X Energy | Turning wasted methane into low-carbon fuel and power",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/m2x.energy",
               "baslik": "m2x.energy RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=m2x.energy",
               "baslik": "m2x.energy SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -11323,11 +11275,11 @@
       "ad": "Cotierra",
       "url": "https://www.cotierra.com/",
       "domain": "cotierra.com",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:25",
-      "bitis": "2026-12-03T18:12:28",
+      "baslangic": "2026-12-10T21:25:41",
+      "bitis": "2026-12-10T21:25:43",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Biochar made from agricultural residues in the tropics can become a gamechanger for farmers and climate change mitigation",
@@ -11377,7 +11329,7 @@
           "ad": "Cotierra",
           "domain": "cotierra.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "cotierra.com",
             "aliases": [],
@@ -11390,8 +11342,8 @@
             "issuer_org": "Google Trust Services",
             "issuer_cn": "WE1",
             "subject_cn": "cotierra.com",
-            "not_before": "Oct  9 02:07:06 2026 GMT",
-            "not_after": "Jan  7 03:07:03 2027 GMT",
+            "not_before": "Dec  7 02:51:07 2026 GMT",
+            "not_after": "Mar  7 03:50:54 2027 GMT",
             "sans": [
               "cotierra.com"
             ]
@@ -11660,25 +11612,25 @@
               "url": "https://www.cotierra.com/",
               "baslik": "Cotierra",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.cotierra.com/about",
               "baslik": "About",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/cotierra.com",
               "baslik": "cotierra.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=cotierra.com",
               "baslik": "cotierra.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -11732,11 +11684,11 @@
       "ad": "Reduciner",
       "url": "https://www.reduciner.com/",
       "domain": "reduciner.com",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:27",
-      "bitis": "2026-12-03T18:12:28",
+      "baslangic": "2026-12-10T21:25:43",
+      "bitis": "2026-12-10T21:25:46",
       "alan": "ot-siber",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "A climate-tech startup developing breakthrough technology that turns industrial CO₂ emissions into valuable products.",
@@ -11803,7 +11755,7 @@
           "ad": "Reduciner",
           "domain": "reduciner.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "reduciner.com",
             "aliases": [],
@@ -11839,7 +11791,7 @@
           "tech": {
             "reachable": true,
             "final_url": "https://www.reduciner.com",
-            "server": "Framer/44d49c4",
+            "server": "Framer/4ef7f18",
             "hsts": true,
             "csp": false,
             "xfo": false,
@@ -12102,25 +12054,25 @@
               "url": "https://www.reduciner.com/",
               "baslik": "Efficient solution for CO2 utilization - Reduciner",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.reduciner.com/technology",
               "baslik": "How we utilize CO2 efficiently - Reduciner",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/reduciner.com",
               "baslik": "reduciner.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=reduciner.com",
               "baslik": "reduciner.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -12174,11 +12126,11 @@
       "ad": "Vaulted Deep",
       "url": "https://vaulteddeep.com/",
       "domain": "vaulteddeep.com",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:27",
-      "bitis": "2026-12-03T18:12:30",
+      "baslangic": "2026-12-10T21:25:46",
+      "bitis": "2026-12-10T21:25:49",
       "alan": "ot-siber",
       "ulke": "İsviçre",
       "ozet": "Vaulted builds and operates permanent disposal infrastructure for organic waste, putting it deep underground. Reliable, resilient capacity that protects local water, air, and land.",
@@ -12278,7 +12230,7 @@
           "ad": "Vaulted Deep",
           "domain": "vaulteddeep.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "vaulteddeep.com",
             "aliases": [],
@@ -12547,49 +12499,49 @@
               "url": "https://vaulteddeep.com/",
               "baslik": "Vaulted Deep | Homepage",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://vaulteddeep.com/our-technology/",
               "baslik": "Our Technology - Vaulted Deep",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://vaulteddeep.com/about-us/",
               "baslik": "About Us - Vaulted Deep",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://vaulteddeep.com/careers/",
               "baslik": "Careers - Vaulted Deep",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://vaulteddeep.com/about",
               "baslik": "About Us - Vaulted Deep",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://vaulteddeep.com/technology",
               "baslik": "Vaulted Deep | Homepage",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/vaulteddeep.com",
               "baslik": "vaulteddeep.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=vaulteddeep.com",
               "baslik": "vaulteddeep.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -12643,11 +12595,11 @@
       "ad": "Jeevan Technology",
       "url": "https://jeevantech.io/",
       "domain": "jeevantech.io",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:40",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:28",
-      "bitis": "2026-12-03T18:12:37",
+      "baslangic": "2026-12-10T21:25:49",
+      "bitis": "2026-12-10T21:25:52",
       "alan": "enerji-dekarb",
       "ulke": "ABD",
       "ozet": "Jeevan Climate Solutions mitigates climate change through an innovative carbon capture process that is 300% – 500% more efficient than current technology.",
@@ -12702,15 +12654,15 @@
           "ad": "Jeevan Technology",
           "domain": "jeevantech.io",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "jeevantech.io",
             "aliases": [],
             "ips": [
-              "198.185.159.145",
               "198.185.159.144",
+              "198.49.23.144",
               "198.49.23.145",
-              "198.49.23.144"
+              "198.185.159.145"
             ]
           },
           "ssl": {
@@ -12968,25 +12920,25 @@
               "url": "https://jeevantech.io/",
               "baslik": "Jeevan Climate Solutions",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://jeevantech.io/technology",
               "baslik": "Technology — Jeevan Climate Solutions",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/jeevantech.io",
               "baslik": "jeevantech.io RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=jeevantech.io",
               "baslik": "jeevantech.io SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -13040,11 +12992,11 @@
       "ad": "CURA",
       "url": "https://curaclimate.com/",
       "domain": "curaclimate.com",
-      "eklenme": "2026-12-03T18:11:06",
+      "eklenme": "2026-12-10T21:24:41",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:29",
-      "bitis": "2026-12-03T18:12:31",
+      "baslangic": "2026-12-10T21:25:51",
+      "bitis": "2026-12-10T21:25:54",
       "alan": "enerji-dekarb",
       "ulke": "Fransa",
       "ozet": "CURA removes cement's process emissions upstream with electrochemical technology. Deep decarbonization without replacing feedstocks, plants, or standards.",
@@ -13131,7 +13083,7 @@
           "ad": "CURA",
           "domain": "curaclimate.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "curaclimate.com",
             "aliases": [],
@@ -13424,49 +13376,49 @@
               "url": "https://curaclimate.com/",
               "baslik": "Decarbonized Cement Technology | CURA Climate",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://curaclimate.com/technology",
               "baslik": "Technology",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://curaclimate.com/about",
               "baslik": "About",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://curaclimate.com/press",
               "baslik": "Press",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://curaclimate.com/careers",
               "baslik": "Careers",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://curaclimate.com/press/cura-and-molins-sign-mou-to-demonstrate-low-carbon-cement-technology",
               "baslik": "CURA and Molins Sign MOU to Demonstrate Low-Carbon Cement Technology",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/curaclimate.com",
               "baslik": "curaclimate.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=curaclimate.com",
               "baslik": "curaclimate.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -13520,11 +13472,11 @@
       "ad": "Methaplanet",
       "url": "https://www.methaplanet.com/",
       "domain": "methaplanet.com",
-      "eklenme": "2026-12-03T18:11:10",
+      "eklenme": "2026-12-10T21:24:45",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:30",
-      "bitis": "2026-12-03T18:12:32",
+      "baslangic": "2026-12-10T21:25:52",
+      "bitis": "2026-12-10T21:25:55",
       "alan": "ot-siber",
       "ulke": "Hollanda",
       "ozet": "Learn how MethaPlanet orchestrates biogas systems for scalable CO₂ reduction, utilizing innovative technology and local sourcing for a greener future.",
@@ -13585,14 +13537,14 @@
           "ad": "Methaplanet",
           "domain": "methaplanet.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "methaplanet.com",
             "aliases": [],
             "ips": [
               "198.49.23.144",
-              "198.185.159.144",
               "198.49.23.145",
+              "198.185.159.144",
               "198.185.159.145"
             ]
           },
@@ -13859,31 +13811,31 @@
               "url": "https://www.methaplanet.com/",
               "baslik": "MethaPlanet | Discover Sustainable Energy Solutions",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.methaplanet.com/about",
               "baslik": "About | Discover Sustainable Energy Solutions — MethaPlanet",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.methaplanet.com/careers",
               "baslik": "Careers | Join Sustainable Careers Today — MethaPlanet",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/methaplanet.com",
               "baslik": "methaplanet.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=methaplanet.com",
               "baslik": "methaplanet.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -13937,11 +13889,11 @@
       "ad": "GreenJoules",
       "url": "http://greenjoules.in/",
       "domain": "greenjoules.in",
-      "eklenme": "2026-12-03T18:11:10",
+      "eklenme": "2026-12-10T21:24:45",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:31",
-      "bitis": "2026-12-03T18:12:38",
+      "baslangic": "2026-12-10T21:25:52",
+      "bitis": "2026-12-10T21:26:01",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "Greenjoules turns crop residue into Renewable Diesel and Bionaphtha through its own thermochemical process. Drop-in fuels, ISCC Biocircular certified three years running, under 25g CO2 per equivalent km.",
@@ -14051,7 +14003,7 @@
           "ad": "GreenJoules",
           "domain": "greenjoules.in",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "greenjoules.in",
             "aliases": [],
@@ -14299,7 +14251,7 @@
           "haberlesme": "Pasif SPAN / TAP ağ aynalama",
           "deployment": "Bulut (SaaS) ağırlıklı — on-prem opsiyonu ilk görüşmede şart koşulmalı",
           "veri_lokasyonu": "Tedarikçi bulutu (Tüpraş OT verisi için on-prem uyarlama gerekir)",
-          "entegrasyonlar": "SIEM, SAP Asset Management, Firewall/Switch",
+          "entegrasyonlar": "PHD",
           "fon_toplam": "$14.2M",
           "son_tur": "Series B",
           "yatirimcilar": [
@@ -14354,43 +14306,43 @@
               "url": "http://greenjoules.in/",
               "baslik": "Greenjoules — Renewable Diesel and Bionaphtha from Agri-Waste | Chakan, Pune",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "http://greenjoules.in/technology/",
               "baslik": "Technology and Products — Renewable Diesel and Bionaphtha | Greenjoules",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "http://greenjoules.in/careers/",
               "baslik": "Careers — Join Greenjoules | Clean Energy Jobs, Pune",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "http://greenjoules.in/about",
               "baslik": "Greenjoules — Renewable Diesel and Bionaphtha from Agri-Waste | Chakan, Pune",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "http://greenjoules.in/technology",
               "baslik": "Technology and Products — Renewable Diesel and Bionaphtha | Greenjoules",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/greenjoules.in",
               "baslik": "greenjoules.in RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=greenjoules.in",
               "baslik": "greenjoules.in SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -14444,11 +14396,11 @@
       "ad": "CVE",
       "url": "https://www.cvegroup.com/",
       "domain": "cvegroup.com",
-      "eklenme": "2026-12-03T18:11:10",
+      "eklenme": "2026-12-10T21:24:46",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:12:32",
-      "bitis": "2026-12-03T18:12:34",
+      "baslangic": "2026-12-10T21:25:54",
+      "bitis": "2026-12-10T21:26:03",
       "alan": "ot-siber",
       "ulke": "Fransa",
       "ozet": "CVE est un producteur indépendant d’énergies renouvelables, multi-pays et actif sur le marché du solaire, biogaz et de l’hydrogène vert, labellisé B Corp. ​",
@@ -14516,7 +14468,7 @@
           "ad": "CVE",
           "domain": "cvegroup.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "cvegroup.com",
             "aliases": [],
@@ -14527,10 +14479,10 @@
           "ssl": {
             "valid": true,
             "issuer_org": "Let's Encrypt",
-            "issuer_cn": "YE2",
+            "issuer_cn": "YE1",
             "subject_cn": "www.cvegroup.com",
-            "not_before": "Oct  9 08:53:44 2026 GMT",
-            "not_after": "Jan  7 08:53:43 2027 GMT",
+            "not_before": "Dec  8 22:25:11 2026 GMT",
+            "not_after": "Mar  8 22:25:10 2027 GMT",
             "sans": [
               "cveaoste.cvegroup.com",
               "cvedebreuilh.cvegroup.com",
@@ -14800,43 +14752,43 @@
               "url": "https://www.cvegroup.com/",
               "baslik": "Producteur d'énergies renouvelables indépendant I CVE​",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.cvegroup.com/nos-offres/offre/production-de-biomethane/",
               "baslik": "Production de biométhane I CVE",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.cvegroup.com/nos-offres/offre/production-de-co2-biogenique/",
               "baslik": "Production de CO₂ biogénique I CVE",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.cvegroup.com/about",
               "baslik": "A leading independent producer of renewable energies I CVE​",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.cvegroup.com/product",
               "baslik": "Production de biométhane I CVE",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/cvegroup.com",
               "baslik": "cvegroup.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=cvegroup.com",
               "baslik": "cvegroup.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -14890,11 +14842,11 @@
       "ad": "BiofuelCircle",
       "url": "https://www.biofuelcircle.com/",
       "domain": "biofuelcircle.com",
-      "eklenme": "2026-12-03T18:09:53",
+      "eklenme": "2026-12-10T21:24:46",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:02",
-      "bitis": "2026-12-03T18:11:14",
+      "baslangic": "2026-12-10T21:25:55",
+      "bitis": "2026-12-10T21:26:04",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "From farm to fuel to soil, BiofuelCircle connects biomass supply and bioenergy demand through Biomass Banks, Envira biofuels and a digital marketplace.",
@@ -14956,7 +14908,7 @@
           "ad": "BiofuelCircle",
           "domain": "biofuelcircle.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "biofuelcircle.com",
             "aliases": [],
@@ -15250,37 +15202,37 @@
               "url": "https://www.biofuelcircle.com/",
               "baslik": "BiofuelCircle | Biomass & Biofuel Supply Chain in India",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.biofuelcircle.com/case-studies/",
               "baslik": "Case Studies: Biomass Supply in Practice | BiofuelCircle",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.biofuelcircle.com/about-us/",
               "baslik": "About Us: Reliable Bio-Carbon Supply | BiofuelCircle",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.biofuelcircle.com/careers/",
               "baslik": "Careers: Jobs in the Bioenergy Sector | BiofuelCircle",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/biofuelcircle.com",
               "baslik": "biofuelcircle.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=biofuelcircle.com",
               "baslik": "biofuelcircle.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -15334,11 +15286,11 @@
       "ad": "Novilla RNG",
       "url": "https://www.novillarng.com/",
       "domain": "novillarng.com",
-      "eklenme": "2026-12-03T18:09:53",
+      "eklenme": "2026-12-10T21:24:46",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:04",
-      "bitis": "2026-12-03T18:11:14",
+      "baslangic": "2026-12-10T21:26:01",
+      "bitis": "2026-12-10T21:26:05",
       "alan": "ot-siber",
       "ulke": "Almanya",
       "ozet": "Novilla RNG is a nationwide developer, builder, owner, and operator of Dairy RNG projects with dairy RNG projects in seven states.",
@@ -15400,7 +15352,7 @@
           "ad": "Novilla RNG",
           "domain": "novillarng.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "novillarng.com",
             "aliases": [],
@@ -15684,37 +15636,37 @@
               "url": "https://www.novillarng.com/",
               "baslik": "Home | Novilla RNG",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.novillarng.com/about-us",
               "baslik": "About Us | Novilla RNG",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.novillarng.com/products-services",
               "baslik": "Products & Services | Novilla RNG",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.novillarng.com/careers",
               "baslik": "Careers | Novilla RNG",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/novillarng.com",
               "baslik": "novillarng.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=novillarng.com",
               "baslik": "novillarng.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -15768,111 +15720,55 @@
       "ad": "GPS Renewables",
       "url": "https://gpsrenewables.com/",
       "domain": "gpsrenewables.com",
-      "eklenme": "2026-12-03T18:09:54",
+      "eklenme": "2026-12-10T21:24:46",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:04",
-      "bitis": "2026-12-03T18:11:16",
-      "alan": "ot-siber",
-      "ulke": "İsviçre",
-      "ozet": "GPS Renewables Private Limited. . GPS Renewables Private Limited Skip to content \n \n \n Our Business Technology Delivery \n Project Execution \n Biofuel Asset Ownership \n Specialized Products \n Global Delivery \n \n Projects \n Optimaxx \n About Us Our Story \n Our Team \n Joint Ventures",
-      "on_skor": 65.0,
-      "on_cvc": 88.0,
+      "baslangic": "2026-12-10T21:26:03",
+      "bitis": "2026-12-10T21:26:10",
+      "alan": "enerji-dekarb",
+      "ulke": "Belirsiz (İlk görüşmede teyit)",
+      "ozet": "GPS Renewables, Enerji Hasadı & Dekarbonizasyon alanında endüstriyel çözüm sunan (Belirsiz (İlk görüşmede teyit)) teknoloji adayıdır.",
+      "on_skor": 53.0,
+      "on_cvc": 59.0,
       "osint_skor": 75,
-      "sinyal_sayisi": 6,
+      "sinyal_sayisi": 0,
       "atex": "Gerekmez",
       "ic_eslesme": [],
       "benzer_portfoy": [
-        "Enspi Technologies (İlk tarama)",
-        "Ironloop (NDA tamam – pilot kapsam)"
+        "Enurgen (PoC başarılı – go/no-go, Entek pilotu)",
+        "AtmosZero (Fizibilite verileri)"
       ],
-      "uzman_ozet": "GPS Renewables, mevcut kanıtlarla 65.0/100 (Kısa liste) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (4/5), Referans & kanıt (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Ticari uygulanabilirlik (3/5). Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
-      "uyari": "",
+      "uzman_ozet": "GPS Renewables, mevcut kanıtlarla 53.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Referans & kanıt (2/5). Aynı teknoloji alanında geçmiş havuzumuzda Enurgen (PoC başarılı – go/no-go, Entek pilotu), AtmosZero (Fizibilite verileri), Voltfox (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+      "uyari": "Ana sayfa çekilemedi (<urlopen error [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı>). Flowsint OSINT çalıştırıldı; varsa ek metni yapıştırabilirsiniz.",
       "scout": {
         "ad": "GPS Renewables",
         "url": "https://gpsrenewables.com/",
         "domain": "gpsrenewables.com",
-        "baslik": "GPS Renewables Private Limited",
-        "aciklama": "GPS Renewables Private Limited. . GPS Renewables Private Limited Skip to content \n \n \n Our Business Technology Delivery \n Project Execution \n Biofuel Asset Ownership \n Specialized Products \n Global Delivery \n \n Projects \n Optimaxx \n About Us Our Story \n Our Team \n Joint Ventures",
-        "tahmini_alan": "ot-siber",
+        "baslik": "GPS Renewables",
+        "aciklama": "GPS Renewables, Enerji Hasadı & Dekarbonizasyon alanında endüstriyel çözüm sunan (Belirsiz (İlk görüşmede teyit)) teknoloji adayıdır.",
+        "tahmini_alan": "enerji-dekarb",
         "atex_tahmin": "Gerekmez",
         "cekilen_sayfalar": [
           {
             "url": "https://gpsrenewables.com/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://gpsrenewables.com/a-technology-delivery-company/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://gpsrenewables.com/a-specialized-products-company/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://gpsrenewables.com/careers/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://gpsrenewables.com/about-us/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
-            "url": "https://gpsrenewables.com/about",
-            "status": 200,
-            "ok": true,
-            "error": ""
+            "status": 0,
+            "ok": false,
+            "error": "<urlopen error [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı>"
           }
         ],
-        "toplam_sinyal": 6,
+        "toplam_sinyal": 0,
         "sinyaller": {
           "sertifika_saha": [],
           "mimari_ot": [],
           "guvenlik": [],
-          "rafineri_musteri": [
-            {
-              "anahtar": "Downstream",
-              "baglam": "Downstream Processing Our expertise extends all the way from the upstream, to the downstream of a typical biofuel plant including output management such as gas upgradation, storage as well as distribution,"
-            },
-            {
-              "anahtar": "downstream",
-              "baglam": "Byproduct Valorisation We also innovate in identifying and developing unique downstream solutions for all the different types of byproducts output from a biofuel system covering slurry and compost apart from gas."
-            },
-            {
-              "anahtar": "Shell",
-              "baglam": "With over 3 decades of process engineering experience at Shell, GE Plastics, EIL and a BE from BITS Pilani; Gomatam Ravi is the Executive Vice President of Design, Engineering and R&D at GPSR."
-            },
-            {
-              "anahtar": "Shell",
-              "baglam": "Before GPSR, Gomatam was the head of the Shell Technology Centre overlooking its IH2 Technology."
-            },
-            {
-              "anahtar": "oil & gas",
-              "baglam": "With over 2 and a half decades of experience with industry leaders in oil & gas including Petrofac and Petronas, Mohamedi is the Senior Vice President of Project Execution at GPSR."
-            }
-          ],
-          "yatirim_ip": [
-            {
-              "anahtar": "patents",
-              "baglam": "Led by a dedicated team of accomplished scientists, GPSR has established strategic partnerships with some of the most renowned agricultural and biological research institutions of India, while we parallelly hold 4 patents in the modular bio"
-            }
-          ]
+          "rafineri_musteri": [],
+          "yatirim_ip": []
         },
         "osint": {
           "ad": "GPS Renewables",
           "domain": "gpsrenewables.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "gpsrenewables.com",
             "aliases": [],
@@ -15937,8 +15833,8 @@
           }
         },
         "tahmini_puanlar": {
-          "use_case_uyumu": 4,
-          "referans_kanit": 4,
+          "use_case_uyumu": 3,
+          "referans_kanit": 2,
           "saha_uygunlugu": 2,
           "veri_guvenligi": 3,
           "olgunluk": 3,
@@ -15946,27 +15842,28 @@
           "ticari_uygulanabilirlik": 3
         },
         "doubt_sorular": [
-          "Sistem üretim OT trafiğine %100 pasif (SPAN/TAP) olarak bağlanıp 0 paket enjeksiyonu garantisi veriyor mu?",
+          "ATEX / IECEx Zone 1 veya Zone 2 sertifika numarası ve batarya/aksesuar sertifikasyonu resmi olarak paylaşılabiliyor mu?",
           "Çözüm Tüpraş veri merkezi içinde %100 on-prem / air-gapped çalışabiliyor mu? Dış buluta telemetry gönderiyor mu?",
-          "10.000 - 30.000 EUR PoC bütçesi (donanım/lojistik/kurulum dahil) ile dar kapsamlı bir pilot yapılabiliyor mu?"
+          "10.000 - 30.000 EUR PoC bütçesi (donanım/lojistik/kurulum dahil) ile dar kapsamlı bir pilot yapılabiliyor mu?",
+          "Küresel veya bölgesel bir rafineri / petrokimya tesisinde doğrulanmış referans verisi istenecek."
         ],
         "ic_eslesmeler": [],
         "ilgili_aksiyonlar": [],
-        "engellenen_uyari": "",
+        "engellenen_uyari": "Ana sayfa çekilemedi (<urlopen error [WinError 10054] Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı>). Flowsint OSINT çalıştırıldı; varsa ek metni yapıştırabilirsiniz.",
         "alan_kanitlari": {
           "alan": {
             "tur": "site",
             "etiket": "🔗 Siteden",
-            "kanit": "OT/ICS siber güvenlik anahtar kelimeleri",
+            "kanit": "Atlas Dekarbonizasyon Radarı",
             "kaynak_url": "https://gpsrenewables.com/",
-            "alinti": "OT/ICS siber güvenlik anahtar kelimeleri"
+            "alinti": "Atlas Dekarbonizasyon Radarı"
           },
           "ulke": {
-            "tur": "site",
-            "etiket": "🔗 Siteden",
-            "kanit": "Sayfa/metin içeriğinden ülke yakalandı: İsviçre",
-            "kaynak_url": "https://gpsrenewables.com/",
-            "alinti": "Sayfa/metin içeriğinden ülke yakalandı: İsviçre"
+            "tur": "tahmin",
+            "etiket": "🧮 Tahmin",
+            "kanit": "Domain uzantısında ve metinde ülke bilgisi bulunamadı",
+            "kaynak_url": "",
+            "alinti": "Domain uzantısında ve metinde ülke bilgisi bulunamadı"
           },
           "atex_iecex": {
             "tur": "tahmin",
@@ -15992,9 +15889,9 @@
           "fon_toplam": {
             "tur": "hafiza",
             "etiket": "📁 Hafıza",
-            "kanit": "Atlas Fonlama Radarı: $66.6M (growth)",
+            "kanit": "Atlas Fonlama Radarı: $66.6M (Aşama teyit bekliyor)",
             "kaynak_url": "radar.json / portfoy.csv",
-            "alinti": "Atlas Fonlama Radarı: $66.6M (growth)"
+            "alinti": "Atlas Fonlama Radarı: $66.6M (Aşama teyit bekliyor)"
           },
           "fiyat_bilgisi": {
             "tur": "tahmin",
@@ -16012,7 +15909,10 @@
           }
         },
         "eksik_bilgiler": [
-          "Tüpraş içi %100 on-prem / air-gapped (dış bulutsuz) kurulum desteği teyit edilmedi."
+          "Resmi ATEX / IECEx sertifika numarası ve Zone sınıfı teyit edilmedi.",
+          "Tüpraş içi %100 on-prem / air-gapped (dış bulutsuz) kurulum desteği teyit edilmedi.",
+          "Rafineri veya petrokimya sektöründe doğrulanmış referans müşteri bulunamadı.",
+          "10.000 – 30.000 EUR PoC bütçe aralığına uygun lisans/pilot fiyatı teyit edilmedi."
         ],
         "pdf_belgeler": [],
         "dis_arastirma_linkleri": [
@@ -16109,28 +16009,28 @@
         "prefill": {
           "ad": "GPS Renewables",
           "web": "https://gpsrenewables.com/",
-          "alan": "ot-siber",
+          "alan": "enerji-dekarb",
           "karar_durumu": "Aday",
-          "ulke": "İsviçre",
-          "alt_alan": "ICS / SCADA Ağ Görünürlüğü & Varlık Envanteri",
+          "ulke": "Belirsiz (İlk görüşmede teyit)",
+          "alt_alan": "Endüstriyel Teknoloji",
           "trl": "TRL 6-7 (Doğrulanacak)",
           "kurulus_yili": "",
           "calisan": "",
-          "ozet": "GPS Renewables Private Limited. . GPS Renewables Private Limited Skip to content \n \n \n Our Business Technology Delivery \n Project Execution \n Biofuel Asset Ownership \n Specialized Products \n Global Delivery \n \n Projects \n Optimaxx \n About Us Our Story \n Our Team \n Joint Ventures",
+          "ozet": "GPS Renewables, Enerji Hasadı & Dekarbonizasyon alanında endüstriyel çözüm sunan (Belirsiz (İlk görüşmede teyit)) teknoloji adayıdır.",
           "tupras_use_case": [
-            "4 rafinerinin ICS/SCADA ağlarında pasif varlık envanteri, Purdue/MITRE haritalama ve zafiyet görünürlüğü",
-            "Üretim süreçlerini kesmeden (%100 pasif SPAN/TAP) OT içi şüpheli yanal hareket tespiti",
-            "Mevcut KoçSistem SOC / SIEM yapısına tek yönlü (air-gapped/on-prem uyumlu) uyarı akışı"
+            "Rafineri proses ısısı, buhar üretimi veya hidrojen/karbon yakalama süreçlerinde enerji verimliliği ve emisyon azaltımı",
+            "Gerçek zamanlı yakıt/buhar optimizasyonu veya Kapsam 1-2 karbon yoğunluğu raporlaması",
+            "Tüpraş 2050 Net Sıfır / Stratejik Dönüşüm yol haritası pilot doğrulaması"
           ],
           "atex_iecex": "Gerekmez",
           "sertifika_detay": "Yazılım platformu (saha Ex-proof sensör/donanım içermez; mevcut ağ üzerinde çalışır)",
           "ip_sicaklik": "Yazılım / Veri Merkezi",
-          "haberlesme": "Pasif SPAN / TAP ağ aynalama",
+          "haberlesme": "Endüstriyel Ethernet / Kablosuz (teyit edilecek)",
           "deployment": "On-prem / hibrit kurulum kapasitesi teyit edilecek",
           "veri_lokasyonu": "Tüpraş veri merkezi içi tercih edilir",
-          "entegrasyonlar": "SIEM, SAP Asset Management, Firewall/Switch",
+          "entegrasyonlar": "SAP PM, OSIsoft PI / PHD, REST API",
           "fon_toplam": "$66.6M",
-          "son_tur": "growth",
+          "son_tur": "Aşama teyit bekliyor",
           "yatirimcilar": [
             "PixelSky Capital",
             "Ajay Aggarwal",
@@ -16141,13 +16041,14 @@
           "fiyat_bilgisi": "10–30K EUR PoC bütçe uyumu & RaaS/lisans teklifi ilk görüşmede istenecek",
           "kirmizi_bayraklar": [],
           "acik_sorular": [
-            "Sistem üretim OT trafiğine %100 pasif (SPAN/TAP) olarak bağlanıp 0 paket enjeksiyonu garantisi veriyor mu?",
+            "ATEX / IECEx Zone 1 veya Zone 2 sertifika numarası ve batarya/aksesuar sertifikasyonu resmi olarak paylaşılabiliyor mu?",
             "Çözüm Tüpraş veri merkezi içinde %100 on-prem / air-gapped çalışabiliyor mu? Dış buluta telemetry gönderiyor mu?",
-            "10.000 - 30.000 EUR PoC bütçesi (donanım/lojistik/kurulum dahil) ile dar kapsamlı bir pilot yapılabiliyor mu?"
+            "10.000 - 30.000 EUR PoC bütçesi (donanım/lojistik/kurulum dahil) ile dar kapsamlı bir pilot yapılabiliyor mu?",
+            "Küresel veya bölgesel bir rafineri / petrokimya tesisinde doğrulanmış referans verisi istenecek."
           ],
           "puanlar": {
-            "use_case_uyumu": 4,
-            "referans_kanit": 4,
+            "use_case_uyumu": 3,
+            "referans_kanit": 2,
             "saha_uygunlugu": 2,
             "veri_guvenligi": 3,
             "olgunluk": 3,
@@ -16155,8 +16056,8 @@
             "ticari_uygulanabilirlik": 3
           },
           "puan_gerekceleri": {
-            "use_case_uyumu": "Otomatik taramada OT / ICS Siber Güvenlik alanında 5 referans ve 0 OT mimari sinyali yakalandı.",
-            "referans_kanit": "Web/metin taramasında 5 rafineri veya büyük sanayi referans sinyali görüldü.",
+            "use_case_uyumu": "Otomatik taramada Enerji Hasadı & Dekarbonizasyon alanında 0 referans ve 0 OT mimari sinyali yakalandı.",
+            "referans_kanit": "Web/metin taramasında 0 rafineri veya büyük sanayi referans sinyali görüldü.",
             "saha_uygunlugu": "ATEX/IECEx durumu: Gerekmez (Yazılım platformu (saha Ex-proof sensör/donanım içermez; mevcut ağ üzerinde çalışır)).",
             "veri_guvenligi": "Mimari: On-prem / hibrit kurulum kapasitesi teyit edilecek.",
             "olgunluk": "TRL tahmini: TRL 6-7 (Doğrulanacak).",
@@ -16164,102 +16065,72 @@
             "ticari_uygulanabilirlik": "10–30K EUR PoC bütçe uyumu & RaaS/lisans teklifi ilk görüşmede istenecek"
           },
           "cvc_puanlar": {
-            "asama_degerleme_uyumu": 5,
-            "stratejik_sinerji": 4,
-            "sendikasyon_kalitesi": 4,
+            "asama_degerleme_uyumu": 3,
+            "stratejik_sinerji": 3,
+            "sendikasyon_kalitesi": 2,
             "teknolojik_hendek_moat": 4,
-            "cikis_exit_potansiyeli": 5
+            "cikis_exit_potansiyeli": 3
           },
           "kaynaklar": [
             {
               "url": "https://gpsrenewables.com/",
-              "baslik": "GPS Renewables Private Limited",
+              "baslik": "GPS Renewables Resmi Web Sitesi",
               "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://gpsrenewables.com/a-technology-delivery-company/",
-              "baslik": "Technology Delivery – GPS Renewables Private Limited",
-              "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://gpsrenewables.com/a-specialized-products-company/",
-              "baslik": "Specialized Products – GPS Renewables Private Limited",
-              "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://gpsrenewables.com/careers/",
-              "baslik": "Careers – GPS Renewables Private Limited",
-              "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://gpsrenewables.com/about-us/",
-              "baslik": "About Us – GPS Renewables Private Limited",
-              "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://gpsrenewables.com/about",
-              "baslik": "About Us – GPS Renewables Private Limited",
-              "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/gpsrenewables.com",
               "baslik": "gpsrenewables.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=gpsrenewables.com",
               "baslik": "gpsrenewables.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
-          "guven": "Yüksek",
+          "guven": "Orta",
           "notlar": ""
         },
         "uzman_yorumu": {
-          "ozet_gorus": "GPS Renewables, mevcut kanıtlarla 65.0/100 (Kısa liste) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (4/5), Referans & kanıt (4/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Ticari uygulanabilirlik (3/5). Aynı teknoloji alanında geçmiş havuzumuzda Enspi Technologies (İlk tarama), Ironloop (NDA tamam – pilot kapsam), Claroty (Araştırılacak) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
-          "karar_etiketi": "🟡 KOŞULLU GO (Eksikleri Teyit Et)",
-          "kanit_guveni": "Orta (4/8 alan kanıtlı)",
+          "ozet_gorus": "GPS Renewables, mevcut kanıtlarla 53.0/100 (İzle) seviyesinde; ilerlemeden önce kritik açıkların kapanması gerekir. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (3/5), Mimari & veri güvenliği (3/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Saha uygunluğu (ATEX vb.) (2/5), Referans & kanıt (2/5). Aynı teknoloji alanında geçmiş havuzumuzda Enurgen (PoC başarılı – go/no-go, Entek pilotu), AtmosZero (Fizibilite verileri), Voltfox (Yeni firma) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+          "karar_etiketi": "🔴 NO-GO / İZLE",
+          "kanit_guveni": "Düşük (3/8 alan kanıtlı – teyit şart)",
           "guclu_kriterler": [
-            "Use case uyumu (4/5)",
-            "Referans & kanıt (4/5)"
+            "Use case uyumu (3/5)",
+            "Mimari & veri güvenliği (3/5)"
           ],
           "zayif_kriterler": [
             "Saha uygunluğu (ATEX vb.) (2/5)",
-            "Ticari uygulanabilirlik (3/5)"
+            "Referans & kanıt (2/5)"
           ],
           "ilgili_ekipler": [
-            "OT Siber Güvenlik & KoçSistem SOC",
-            "Rafineri Otomasyon (DCS/SCADA)",
-            "BT Altyapı & SRM"
+            "Enerji Yönetimi & Proses Mühendisliği",
+            "Sürdürülebilirlik & Karbonsuzlaşma Ekibi",
+            "Tüpraş Ventures"
           ],
           "benzer_portfoy": [
-            "Enspi Technologies (İlk tarama)",
-            "Ironloop (NDA tamam – pilot kapsam)",
-            "Claroty (Araştırılacak)"
+            "Enurgen (PoC başarılı – go/no-go, Entek pilotu)",
+            "AtmosZero (Fizibilite verileri)",
+            "Voltfox (Yeni firma)"
           ],
           "ilerleme_adimlari": [
             {
               "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
-              "detay": "OT Siber Güvenlik & KoçSistem SOC ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+              "detay": "Enerji Yönetimi & Proses Mühendisliği ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
             },
             {
               "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
-              "detay": "Geniş yaygınlaştırma öncesi Üretim OT trafiğine müdahale etmeden yalnızca pasif SPAN/PCAP/mirror kopyası üzerinden PoC doğrulaması kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+              "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
             },
             {
               "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
               "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
             }
           ],
-          "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 88.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+          "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 59.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
           "kritik_esikler": [
             "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
           ]
@@ -16271,11 +16142,11 @@
       "ad": "Amphiform",
       "url": "https://amphiform.com/",
       "domain": "amphiform.com",
-      "eklenme": "2026-12-03T18:09:54",
+      "eklenme": "2026-12-10T21:24:47",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:14",
-      "bitis": "2026-12-03T18:11:17",
+      "baslangic": "2026-12-10T21:26:04",
+      "bitis": "2026-12-10T21:26:06",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "Amphiform builds materials atom by atom. Fuel cells with far more power and far less weight, for AI data centres and defence.",
@@ -16319,7 +16190,7 @@
           "ad": "Amphiform",
           "domain": "amphiform.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "amphiform.com",
             "aliases": [],
@@ -16602,19 +16473,19 @@
               "url": "https://amphiform.com/",
               "baslik": "Amphiform | Materials where every atom works",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/amphiform.com",
               "baslik": "amphiform.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=amphiform.com",
               "baslik": "amphiform.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -16668,11 +16539,11 @@
       "ad": "Spiral Hydrogen",
       "url": "https://www.spiralhydrogen.com/",
       "domain": "spiralhydrogen.com",
-      "eklenme": "2026-12-03T18:09:54",
+      "eklenme": "2026-12-10T21:24:47",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:14",
-      "bitis": "2026-12-03T18:11:18",
+      "baslangic": "2026-12-10T21:26:05",
+      "bitis": "2026-12-10T21:26:15",
       "alan": "ot-siber",
       "ulke": "Hollanda",
       "ozet": "All-in-one, bubble-free centrifugal electrolyzer with an embedded axial flux generator that sets a new standard in efficiency and simplicity.",
@@ -16730,6 +16601,10 @@
           "rafineri_musteri": [],
           "yatirim_ip": [
             {
+              "anahtar": "pre-seed",
+              "baglam": "We've raised a €2.7M pre-seed round to build our pilot and grow the team"
+            },
+            {
               "anahtar": "patent",
               "baglam": "Our patent-pending design combines efficiency, simplicity, and scalability."
             },
@@ -16744,10 +16619,6 @@
             {
               "anahtar": "patents",
               "baglam": "Filed two more patents to protect our bipolar plateless design and in-situ catalyst redeposition."
-            },
-            {
-              "anahtar": "patent",
-              "baglam": "First patent filed"
             }
           ]
         },
@@ -16755,7 +16626,7 @@
           "ad": "Spiral Hydrogen",
           "domain": "spiralhydrogen.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "spiralhydrogen.com",
             "aliases": [],
@@ -16791,7 +16662,7 @@
           "tech": {
             "reachable": true,
             "final_url": "https://www.spiralhydrogen.com",
-            "server": "Framer/44d49c4",
+            "server": "Framer/4ef7f18",
             "hsts": true,
             "csp": false,
             "xfo": false,
@@ -16868,9 +16739,9 @@
           "fon_toplam": {
             "tur": "hafiza",
             "etiket": "📁 Hafıza",
-            "kanit": "Atlas Fonlama Radarı: €215B (seed)",
+            "kanit": "Atlas Fonlama Radarı: €2.7M (pre-seed)",
             "kaynak_url": "radar.json / portfoy.csv",
-            "alinti": "Atlas Fonlama Radarı: €215B (seed)"
+            "alinti": "Atlas Fonlama Radarı: €2.7M (pre-seed)"
           },
           "fiyat_bilgisi": {
             "tur": "tahmin",
@@ -17014,8 +16885,8 @@
           "deployment": "On-prem / hibrit kurulum kapasitesi teyit edilecek",
           "veri_lokasyonu": "Tüpraş veri merkezi içi tercih edilir",
           "entegrasyonlar": "SIEM, SAP Asset Management, Firewall/Switch",
-          "fon_toplam": "€215B",
-          "son_tur": "seed",
+          "fon_toplam": "€2.7M",
+          "son_tur": "pre-seed",
           "yatirimcilar": [
             "Byfounders",
             "Norrsken Evolve",
@@ -17060,37 +16931,37 @@
               "url": "https://www.spiralhydrogen.com/",
               "baslik": "Spiral Hydrogen - New paradigm in hydrogen production",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.spiralhydrogen.com/technology",
               "baslik": "Spiral Hydrogen - New paradigm in hydrogen production",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.spiralhydrogen.com/about",
               "baslik": "Spiral Hydrogen - New paradigm in hydrogen production",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.spiralhydrogen.com/careers",
               "baslik": "Spiral Hydrogen - New paradigm in hydrogen production",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/spiralhydrogen.com",
               "baslik": "spiralhydrogen.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=spiralhydrogen.com",
               "baslik": "spiralhydrogen.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -17144,11 +17015,11 @@
       "ad": "Epyr",
       "url": "https://www.epyr.co/",
       "domain": "epyr.co",
-      "eklenme": "2026-12-03T18:09:58",
+      "eklenme": "2026-12-10T21:24:52",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:16",
-      "bitis": "2026-12-03T18:11:19",
+      "baslangic": "2026-12-10T21:26:06",
+      "bitis": "2026-12-10T21:26:08",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "Home | Epyr. . Home | Epyr",
@@ -17192,14 +17063,14 @@
           "ad": "Epyr",
           "domain": "epyr.co",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "epyr.co",
             "aliases": [],
             "ips": [
-              "185.230.63.186",
               "185.230.63.171",
-              "185.230.63.107"
+              "185.230.63.107",
+              "185.230.63.186"
             ]
           },
           "ssl": {
@@ -17472,19 +17343,19 @@
               "url": "https://www.epyr.co/",
               "baslik": "Home | Epyr",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/epyr.co",
               "baslik": "epyr.co RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=epyr.co",
               "baslik": "epyr.co SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -17538,11 +17409,11 @@
       "ad": "Certain Energy",
       "url": "https://certainenergy.co.uk/",
       "domain": "certainenergy.co.uk",
-      "eklenme": "2026-12-03T18:09:58",
+      "eklenme": "2026-12-10T21:24:52",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:17",
-      "bitis": "2026-12-03T18:11:21",
+      "baslangic": "2026-12-10T21:26:08",
+      "bitis": "2026-12-10T21:26:13",
       "alan": "enerji-dekarb",
       "ulke": "Birleşik Krallık",
       "ozet": "We are developing the world’s lowest cost flow battery. Our mission is to enable the transition to 100% renewable energy by developing the cheapest form of long duration energy storage.",
@@ -17595,7 +17466,7 @@
           "ad": "Certain Energy",
           "domain": "certainenergy.co.uk",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "certainenergy.co.uk",
             "aliases": [],
@@ -17622,9 +17493,9 @@
             "registrar": "GoDaddy.com, LLC.",
             "status": [
               "client transfer prohibited",
-              "client update prohibited",
+              "client delete prohibited",
               "client renew prohibited",
-              "client delete prohibited"
+              "client update prohibited"
             ]
           },
           "subdomains": [
@@ -17882,19 +17753,19 @@
               "url": "https://certainenergy.co.uk/",
               "baslik": "Certain Energy | Bringing certain energy for an uncertain world.",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/certainenergy.co.uk",
               "baslik": "certainenergy.co.uk RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=certainenergy.co.uk",
               "baslik": "certainenergy.co.uk SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -17948,18 +17819,18 @@
       "ad": "Hydrostor",
       "url": "https://hydrostor.ca/",
       "domain": "hydrostor.ca",
-      "eklenme": "2026-12-03T18:09:58",
+      "eklenme": "2026-12-10T21:24:52",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:18",
-      "bitis": "2026-12-03T18:11:23",
+      "baslangic": "2026-12-10T21:26:10",
+      "bitis": "2026-12-10T21:26:15",
       "alan": "enerji-dekarb",
       "ulke": "Kanada",
       "ozet": "Hydrostor’s long duration energy storage technology is accelerating the integration of renewable power for a cleaner, more resilient energy future.",
       "on_skor": 53.0,
       "on_cvc": 87.0,
       "osint_skor": 75,
-      "sinyal_sayisi": 3,
+      "sinyal_sayisi": 2,
       "atex": "Teyit edilmedi",
       "ic_eslesme": [],
       "benzer_portfoy": [
@@ -17996,19 +17867,13 @@
             "error": ""
           },
           {
-            "url": "https://hydrostor.ca/hydrostor-secures-230-million-to-progress-advanced-compressed-air-energy-storage-projects/",
-            "status": 200,
-            "ok": true,
-            "error": ""
-          },
-          {
             "url": "https://hydrostor.ca/technology",
             "status": 200,
             "ok": true,
             "error": ""
           }
         ],
-        "toplam_sinyal": 3,
+        "toplam_sinyal": 2,
         "sinyaller": {
           "sertifika_saha": [],
           "mimari_ot": [],
@@ -18017,15 +17882,11 @@
           "yatirim_ip": [
             {
               "anahtar": "patented",
-              "baglam": "Using a simple combination of air, water, and underground hard rock caverns, our patented A-CAES technology allows grid operators and large energy users to draw on stored energy when the grid needs it."
+              "baglam": "Using a simple combination of air, water, and purpose-built caverns manufactured from solid rock, our patented A-CAES technology allows grid operators and large energy users to draw on stored energy when the grid needs it."
             },
             {
               "anahtar": "PATENTS",
               "baglam": "10+ PATENTS In Our Pipeline FILED across ALL MAJOR MARKETS"
-            },
-            {
-              "anahtar": "patented",
-              "baglam": "Hydrostor is a leading developer and operator of long duration energy storage systems, leveraging a proven, patented technology solution for delivering long duration energy storage to power grids around the world, using compressed air and w"
             }
           ]
         },
@@ -18033,7 +17894,7 @@
           "ad": "Hydrostor",
           "domain": "hydrostor.ca",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "hydrostor.ca",
             "aliases": [],
@@ -18149,9 +18010,9 @@
           "fon_toplam": {
             "tur": "hafiza",
             "etiket": "📁 Hafıza",
-            "kanit": "Atlas Fonlama Radarı: $230 M (growth)",
+            "kanit": "Atlas Fonlama Radarı: $500M (growth)",
             "kaynak_url": "radar.json / portfoy.csv",
-            "alinti": "Atlas Fonlama Radarı: $230 M (growth)"
+            "alinti": "Atlas Fonlama Radarı: $500M (growth)"
           },
           "fiyat_bilgisi": {
             "tur": "tahmin",
@@ -18253,7 +18114,7 @@
           "ulke": "Kanada",
           "alt_alan": "Dekarbonizasyon & Proses Enerji Optimizasyonu",
           "trl": "TRL 7-8",
-          "kurulus_yili": "2010",
+          "kurulus_yili": "",
           "calisan": "",
           "ozet": "Hydrostor’s long duration energy storage technology is accelerating the integration of renewable power for a cleaner, more resilient energy future.",
           "tupras_use_case": [
@@ -18268,7 +18129,7 @@
           "deployment": "On-prem / hibrit kurulum kapasitesi teyit edilecek",
           "veri_lokasyonu": "Tüpraş veri merkezi içi tercih edilir",
           "entegrasyonlar": "SAP PM, OSIsoft PI / PHD, REST API",
-          "fon_toplam": "$230 M",
+          "fon_toplam": "$500M",
           "son_tur": "growth",
           "yatirimcilar": [
             "Baker Hughes",
@@ -18317,46 +18178,40 @@
               "url": "https://hydrostor.ca/",
               "baslik": "Home - Hydrostor",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hydrostor.ca/technology/",
               "baslik": "Technology - Hydrostor",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hydrostor.ca/careers/",
               "baslik": "Careers - Hydrostor",
               "tier": 1,
-              "tarih": "2026-12-03"
-            },
-            {
-              "url": "https://hydrostor.ca/hydrostor-secures-230-million-to-progress-advanced-compressed-air-energy-storage-projects/",
-              "baslik": "Hydrostor Secures $230 Million to Progress Advanced Compressed Air Energy Storage Projects",
-              "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://hydrostor.ca/technology",
               "baslik": "Technology - Hydrostor",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/hydrostor.ca",
               "baslik": "hydrostor.ca RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=hydrostor.ca",
               "baslik": "hydrostor.ca SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
-          "guven": "Yüksek",
+          "guven": "Orta",
           "notlar": ""
         },
         "uzman_yorumu": {
@@ -18407,11 +18262,11 @@
       "ad": "Antora",
       "url": "https://www.antora.com/",
       "domain": "antora.com",
-      "eklenme": "2026-12-03T18:09:59",
+      "eklenme": "2026-12-10T21:24:52",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:19",
-      "bitis": "2026-12-03T18:11:24",
+      "baslangic": "2026-12-10T21:26:13",
+      "bitis": "2026-12-10T21:26:17",
       "alan": "ot-siber",
       "ulke": "ABD",
       "ozet": "Antora’s thermal batteries store low-cost electricity as heat and deliver it 24/7 as firm power or heat for industry, data centers, and the grid.",
@@ -18473,13 +18328,13 @@
           "ad": "Antora",
           "domain": "antora.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "antora.com",
             "aliases": [],
             "ips": [
-              "104.26.7.236",
               "104.26.6.236",
+              "104.26.7.236",
               "172.67.71.30"
             ]
           },
@@ -18672,15 +18527,6 @@
           ],
           "recent_news": [
             {
-              "date": "2026-07-30",
-              "type": "funding",
-              "theme": "storage_heat",
-              "title": "Antora Energy raises $550 million to build carbon-block heat batteries for the AI power crunch - Startup Fortune",
-              "company": "Antora",
-              "publisher": "Startup Fortune",
-              "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZlV6SnI2WHhuYVdacUhGcWdqR0oxQmQ5WkJyUGZYVXA3T1QyZ3ZoV0swMk5fRDVjZ2RDUHJueXQ5SUN1SnB3a1lKNmdkWVpvYzc4Sk54aFVRMTJWWXMyNnhFV0g4VVlwa3dDRXdxXzdZazJ3bWcyX19BbmZJakVXRnBJZTdNck43NExyQTVoaGMyZ1d0blpQSTA1QzRDbTgzeW03SlhMQUpEV2R5N0h4NWx2TF9IX2tqVHNTbnFn?oc=5"
-            },
-            {
               "date": "2026-05-20",
               "type": "funding",
               "title": "US startup Antora deploys 5GWh thermal energy storage system at biofuels facility in South Dakota",
@@ -18776,37 +18622,37 @@
               "url": "https://www.antora.com/",
               "baslik": "Antora | Clean, Firm Energy for Industry, Data Centers & the Grid",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.antora.com/technology",
               "baslik": "Technology",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.antora.com/careers",
               "baslik": "Careers",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.antora.com/solutions",
               "baslik": "Fast Firm Power | Antora",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/antora.com",
               "baslik": "antora.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=antora.com",
               "baslik": "antora.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -18860,14 +18706,14 @@
       "ad": "Xingchen New Energy",
       "url": "https://sne.tech/",
       "domain": "sne.tech",
-      "eklenme": "2026-12-03T18:09:59",
+      "eklenme": "2026-12-10T21:24:53",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:21",
-      "bitis": "2026-12-03T18:11:31",
+      "baslangic": "2026-12-10T21:26:15",
+      "bitis": "2026-12-10T21:26:29",
       "alan": "enerji-dekarb",
       "ulke": "Hollanda",
-      "ozet": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�iw\u0013Ƕ0�9�\u0015::+���b��z��}�!'$@ �=Or�KK�۶@�\u0014I�1�d-3\u0018��&�0O �d��0\u0019\u0019�ޟr�nI��\u0017�]U�Vwk�e[6\"����5��s�z�������Q_�?���>-н��v��\u0015� � �\u0016hk� ŷ�y�˽; < ����UO8\u0010���=���\u0004ÁDb���1\"\u0018״�?\u0016��\u0005)�j��w0�!_�x �\b%Cш?\u0012�ǣCޭ�����{ %Cɰ�ոv7��\u0013�'ٓo?jg��a�� x\"�~m���6 < \u0014�w'��h$�E�[���ܷ�\u001a/3^ ���yx[�s",
+      "ozet": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�kw\u0013G�\u0000�9�\u0015\u001a͚3� ,wU�M�\\cH�g�3'9�Ғ�,�%E�mLN�2\u0010c�4$\u0010 \u0018 !��\u0001��22�kݟ2�nI��\u0017V����e[6&�������ڵ��w��K[�����ȶ���@����WO�w\u0004.�/Z��m\u001b\u0014߱���g�vz�w髞H \u001a��=���\u0004#�dr���q2�д�? ��\u0005)�i\u0003�w0�!_�D � �±�?\u001aH$b��m�����;�©��͸>������ܩ7ﷳ{�p@K\u0005 < �����{T\u001b\u0019�%z�Ps,�Ң��^}�A��o�\u0017�\u001b�O��� < ���>��|\u00000",
       "on_skor": 53.0,
       "on_cvc": 59.0,
       "osint_skor": 70,
@@ -18885,7 +18731,7 @@
         "url": "https://sne.tech/",
         "domain": "sne.tech",
         "baslik": "Xingchen New Energy",
-        "aciklama": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�iw\u0013Ƕ0�9�\u0015::+���b��z��}�!'$@ �=Or�KK�۶@�\u0014I�1�d-3\u0018��&�0O �d��0\u0019\u0019�ޟr�nI��\u0017�]U�Vwk�e[6\"����5��s�z�������Q_�?���>-н��v��\u0015� � �\u0016hk� ŷ�y�˽; < ����UO8\u0010���=���\u0004ÁDb���1\"\u0018״�?\u0016��\u0005)�j��w0�!_�x �\b%Cш?\u0012�ǣCޭ�����{ %Cɰ�ոv7��\u0013�'ٓo?jg��a�� x\"�~m���6 < \u0014�w'��h$�E�[���ܷ�\u001a/3^ ���yx[�s",
+        "aciklama": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�kw\u0013G�\u0000�9�\u0015\u001a͚3� ,wU�M�\\cH�g�3'9�Ғ�,�%E�mLN�2\u0010c�4$\u0010 \u0018 !��\u0001��22�kݟ2�nI��\u0017V����e[6&�������ڵ��w��K[�����ȶ���@����WO�w\u0004.�/Z��m\u001b\u0014߱���g�vz�w髞H \u001a��=���\u0004#�dr���q2�д�? ��\u0005)�i\u0003�w0�!_�D � �±�?\u001aH$b��m�����;�©��͸>������ܩ7ﷳ{�p@K\u0005 < �����{T\u001b\u0019�%z�Ps,�Ң��^}�A��o�\u0017�\u001b�O��� < ���>��|\u00000",
         "tahmini_alan": "enerji-dekarb",
         "atex_tahmin": "Gerekmez",
         "cekilen_sayfalar": [
@@ -18908,7 +18754,7 @@
           "ad": "Xingchen New Energy",
           "domain": "sne.tech",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "fap-94886fdf.faipod.com",
             "aliases": [
@@ -19026,9 +18872,9 @@
           "fon_toplam": {
             "tur": "hafiza",
             "etiket": "📁 Hafıza",
-            "kanit": "Atlas Fonlama Radarı: $0 (Aşama teyit bekliyor)",
+            "kanit": "Atlas Fonlama Radarı: $7 (Aşama teyit bekliyor)",
             "kaynak_url": "radar.json / portfoy.csv",
-            "alinti": "Atlas Fonlama Radarı: $0 (Aşama teyit bekliyor)"
+            "alinti": "Atlas Fonlama Radarı: $7 (Aşama teyit bekliyor)"
           },
           "fiyat_bilgisi": {
             "tur": "tahmin",
@@ -19146,7 +18992,7 @@
           "trl": "TRL 7-8",
           "kurulus_yili": "",
           "calisan": "",
-          "ozet": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�iw\u0013Ƕ0�9�\u0015::+���b��z��}�!'$@ �=Or�KK�۶@�\u0014I�1�d-3\u0018��&�0O �d��0\u0019\u0019�ޟr�nI��\u0017�]U�Vwk�e[6\"����5��s�z�������Q_�?���>-н��v��\u0015� � �\u0016hk� ŷ�y�˽; < ����UO8\u0010���=���\u0004ÁDb���1\"\u0018״�?\u0016��\u0005)�j��w0�!_�x �\b%Cш?\u0012�ǣCޭ�����{ %Cɰ�ոv7��\u0013�'ٓo?jg��a�� x\"�~m���6 < \u0014�w'��h$�E�[���ܷ�\u001a/3^ ���yx[�s",
+          "ozet": ". . �\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000�kw\u0013G�\u0000�9�\u0015\u001a͚3� ,wU�M�\\cH�g�3'9�Ғ�,�%E�mLN�2\u0010c�4$\u0010 \u0018 !��\u0001��22�kݟ2�nI��\u0017V����e[6&�������ڵ��w��K[�����ȶ���@����WO�w\u0004.�/Z��m\u001b\u0014߱���g�vz�w髞H \u001a��=���\u0004#�dr���q2�д�? ��\u0005)�i\u0003�w0�!_�D � �±�?\u001aH$b��m�����;�©��͸>������ܩ7ﷳ{�p@K\u0005 < �����{T\u001b\u0019�%z�Ps,�Ң��^}�A��o�\u0017�\u001b�O��� < ���>��|\u00000",
           "tupras_use_case": [
             "Rafineri proses ısısı, buhar üretimi veya hidrojen/karbon yakalama süreçlerinde enerji verimliliği ve emisyon azaltımı",
             "Gerçek zamanlı yakıt/buhar optimizasyonu veya Kapsam 1-2 karbon yoğunluğu raporlaması",
@@ -19155,11 +19001,11 @@
           "atex_iecex": "Gerekmez",
           "sertifika_detay": "Yazılım platformu (saha Ex-proof sensör/donanım içermez; mevcut ağ üzerinde çalışır)",
           "ip_sicaklik": "Yazılım / Veri Merkezi",
-          "haberlesme": "Endüstriyel Ethernet / Kablosuz (teyit edilecek)",
+          "haberlesme": "5G",
           "deployment": "On-prem / hibrit kurulum kapasitesi teyit edilecek",
           "veri_lokasyonu": "Tüpraş veri merkezi içi tercih edilir",
           "entegrasyonlar": "SAP PM, OSIsoft PI / PHD, REST API",
-          "fon_toplam": "$0",
+          "fon_toplam": "$7",
           "son_tur": "Aşama teyit bekliyor",
           "yatirimcilar": [
             "CITIC Jiantou Securities",
@@ -19210,19 +19056,19 @@
               "url": "https://sne.tech/",
               "baslik": "Xingchen New Energy Resmi Sayfa",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/sne.tech",
               "baslik": "sne.tech RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=sne.tech",
               "baslik": "sne.tech SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -19276,11 +19122,11 @@
       "ad": "XL Batteries",
       "url": "https://www.xlbatteries.com/",
       "domain": "xlbatteries.com",
-      "eklenme": "2026-12-03T18:09:59",
+      "eklenme": "2026-12-10T21:24:53",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:23",
-      "bitis": "2026-12-03T18:11:25",
+      "baslangic": "2026-12-10T21:26:15",
+      "bitis": "2026-12-10T21:26:18",
       "alan": "ot-siber",
       "ulke": "ABD",
       "ozet": "XL Batteries. . XL Batteries 0 \n \n \n Skip to Content \n \n \n \n \n Home \n About \n Team \n Technology \n White Papers \n News \n Careers \n \n \n \n \n \n \n Open Menu Close Menu \n \n \n \n \n \n \n \n \n Home \n About \n Team \n Technology \n White Papers \n News \n Careers \n \n \n \n \n \n \n Open Menu Close Menu",
@@ -19361,15 +19207,15 @@
           "ad": "XL Batteries",
           "domain": "xlbatteries.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "xlbatteries.com",
             "aliases": [],
             "ips": [
-              "198.49.23.145",
+              "198.49.23.144",
               "198.185.159.145",
-              "198.185.159.144",
-              "198.49.23.144"
+              "198.49.23.145",
+              "198.185.159.144"
             ]
           },
           "ssl": {
@@ -19645,43 +19491,43 @@
               "url": "https://www.xlbatteries.com/",
               "baslik": "XL Batteries",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.xlbatteries.com/about",
               "baslik": "About — XL Batteries",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.xlbatteries.com/technology",
               "baslik": "Technology — XL Batteries",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.xlbatteries.com/whitepapers",
               "baslik": "White Papers — XL Batteries",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.xlbatteries.com/careers",
               "baslik": "Careers — XL Batteries",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/xlbatteries.com",
               "baslik": "xlbatteries.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=xlbatteries.com",
               "baslik": "xlbatteries.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",
@@ -19735,11 +19581,11 @@
       "ad": "Noc Energy",
       "url": "https://www.nocenergy.com/",
       "domain": "nocenergy.com",
-      "eklenme": "2026-12-03T18:09:59",
+      "eklenme": "2026-12-10T21:24:53",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:24",
-      "bitis": "2026-12-03T18:11:28",
+      "baslangic": "2026-12-10T21:26:17",
+      "bitis": "2026-12-10T21:26:21",
       "alan": "enerji-dekarb",
       "ulke": "Belirsiz (İlk görüşmede teyit)",
       "ozet": "It is time to revolutionize industrial heat. The NOC Cell leverages proven technologies to convert power into thermal energy—efficiently, flexibly, and at scale.",
@@ -19789,7 +19635,7 @@
           "ad": "Noc Energy",
           "domain": "nocenergy.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "nocenergy.com",
             "aliases": [],
@@ -19802,8 +19648,8 @@
             "issuer_org": "Google Trust Services",
             "issuer_cn": "WE1",
             "subject_cn": "nocenergy.com",
-            "not_before": "Oct  8 20:37:08 2026 GMT",
-            "not_after": "Jan  6 21:36:00 2027 GMT",
+            "not_before": "Dec  7 00:28:42 2026 GMT",
+            "not_after": "Mar  7 01:28:30 2027 GMT",
             "sans": [
               "nocenergy.com"
             ]
@@ -20071,25 +19917,25 @@
               "url": "https://www.nocenergy.com/",
               "baslik": "Reducing industrial energy costs while cutting emissions.",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.nocenergy.com/about-us",
               "baslik": "About Us",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/nocenergy.com",
               "baslik": "nocenergy.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=nocenergy.com",
               "baslik": "nocenergy.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Orta",
@@ -20143,11 +19989,11 @@
       "ad": "MGA Thermal",
       "url": "https://www.mgathermal.com/",
       "domain": "mgathermal.com",
-      "eklenme": "2026-12-03T18:09:59",
+      "eklenme": "2026-12-10T21:24:53",
       "hata": "",
       "kaynak": "toplu",
-      "baslangic": "2026-12-03T18:11:25",
-      "bitis": "2026-12-03T18:11:39",
+      "baslangic": "2026-12-10T21:26:18",
+      "bitis": "2026-12-10T21:26:24",
       "alan": "ot-siber",
       "ulke": "Birleşik Krallık",
       "ozet": "MGA Thermal delivers low-cost thermal energy storage for industry, enabling reliable renewable heat, lower emissions and fossil-fuel-free process heating.",
@@ -20251,7 +20097,7 @@
           "ad": "MGA Thermal",
           "domain": "mgathermal.com",
           "ulke": "-",
-          "tarih": "2026-12-03",
+          "tarih": "2026-12-10",
           "dns": {
             "hostname": "mgathermal.com",
             "aliases": [],
@@ -20541,49 +20387,49 @@
               "url": "https://www.mgathermal.com/",
               "baslik": "MGA Thermal | Industrial Thermal Energy Storage",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.mgathermal.com/technology",
               "baslik": "Thermal Energy Storage Technology | MGA Thermal",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.mgathermal.com/company/about-us",
               "baslik": "About MGA Thermal | Industrial Clean Energy",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.mgathermal.com/company/careers",
               "baslik": "Careers at MGA Thermal | Clean Energy Jobs",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://mgathermal.com/newsroom-posts/before-you-invest-in-industrial-heat-electrification-start-with-certainty",
               "baslik": "Before You Invest in Industrial Heat Electrification, Start with Certainty",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://www.mgathermal.com/newsroom-posts/mga-thermal-wins-impact-award-australian-climate-tech-awards",
               "baslik": "MGA Thermal wins Impact Award: Australian Climate Tech Awards",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://rdap.org/domain/mgathermal.com",
               "baslik": "mgathermal.com RDAP Domain Sicil Kaydı",
               "tier": 1,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             },
             {
               "url": "https://crt.sh/?q=mgathermal.com",
               "baslik": "mgathermal.com SSL/TLS Sertifika Şeffaflığı (crt.sh)",
               "tier": 2,
-              "tarih": "2026-12-03"
+              "tarih": "2026-12-10"
             }
           ],
           "guven": "Yüksek",

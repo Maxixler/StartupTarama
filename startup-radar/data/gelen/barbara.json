@@ -1,0 +1,190 @@
+{
+  "ad": "Barbara",
+  "web": "https://www.barbara.tech",
+  "ulke": "İspanya",
+  "kurulus_yili": 2017,
+  "calisan": "30-50",
+  "tip": "startup",
+  "alan": "gomulu-edge",
+  "alt_alan": "IEC 62443 Siber Güvenli Endüstriyel Edge AI İşletim Sistemi & OT Ağ Geçidi Orkestrasyonu",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Madrid merkezli ve enerji devi Iberdrola (Perseo) yatırımı olan Barbara; rafineri, şalt sahası, GES ve su arıtma tesislerindeki saha uç cihazlarında (edge gateway) gerçek zamanlı yapay zekâ ve veri toplama konteynerlerini IEC 62443-4-2 siber güvenlik standardında merkezi olarak yöneten Edge OS platformudur.",
+  "tupras_use_case": [
+    "Farklı rafineri ve GES sahalarına dağıtılan endüstriyel edge kutularının ve üzerindeki AI modellerinin tek merkezden siber güvenli (IEC 62443) yönetimi",
+    "Eski PLC/Modbus/OPC UA saha protokollerinden veri toplayıp ağ kesintisinde veri kaybetmeden (store-and-forward) lokal çıkarım çalıştırma"
+  ],
+  "saha": {
+    "atex_iecex": "Teyit edilmedi",
+    "sertifika_detay": "Donanım-bağımsız Edge OS yazılımı; Advantech, Siemens, Moxa gibi ATEX Zone 2 sertifikalı endüstriyel IPC/gateway donanımları üzerinde çalışır",
+    "ip_sicaklik": "Seçilen endüstriyel DIN-ray IPC donanımına bağlı (-40°C ile +70°C)",
+    "haberlesme": "OPC UA, Modbus, MQTT, IEC 61850, 4G/5G, Ethernet"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "%100 On-Prem yönetim konsolu (Barbara Panel On-Prem) + saha edge düğümleri",
+    "entegrasyonlar": "OSIsoft PI, SAP, Docker/OCI konteynerler, Moxa/Advantech/Siemens IPC, MQTT/Kafka"
+  },
+  "referanslar": [
+    {
+      "musteri": "Iberdrola (Şalt Sahaları & Yenilenebilir Enerji Tesisleri)",
+      "tur": "satış",
+      "sektor": "enerji",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.barbara.tech/case-studies"
+    },
+    {
+      "musteri": "Moeve / Cepsa (İspanya Petrol Rafinerisi & Kimya Pilotları)",
+      "tur": "pilot",
+      "sektor": "rafineri",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.barbara.tech/"
+    }
+  ],
+  "fon": {
+    "toplam": "€6M+",
+    "son_tur": "Series A (Mayıs 2024, Iberdrola Perseo & Caixa Capital)",
+    "yatirimcilar": [
+      "Iberdrola Perseo",
+      "Caixa Capital Risc",
+      "GoHub Ventures"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Doğrudan İspanya ekibi (standart Moxa/Advantech donanımları Türkiye'den temin edilebilir — gümrük engeli yok)",
+  "fiyat_bilgisi": "3–5 edge düğümlük on-prem PoC yazılım paketi 10–18K EUR aralığında",
+  "puanlar": {
+    "use_case_uyumu": 4,
+    "referans_kanit": 4,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 4,
+    "sirket_sagligi": 4,
+    "ticari_uygulanabilirlik": 5
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "Sahada çoğalan görüntü işleme ve IIoT edge kutularının yama/model yönetimini standartlaştıran stratejik altyapı katmanı.",
+    "referans_kanit": "Iberdrola ve İspanyol rafineri/enerji sektöründe saha kurulumları doğrulanmış.",
+    "saha_uygunlugu": "Türkiye'de halihazırda satılan standart ATEX Zone 2 endüstriyel PC'lere kurulabildiği için özel donanım ithalatı gerektirmez.",
+    "veri_guvenligi": "IEC 62443-4-2 siber güvenlik mimarisi ve %100 on-prem yönetim sunucusu ile OT güvenlik kurallarına tam uyumlu.",
+    "olgunluk": "TRL 9; kritik elektrik şebekelerinde üretimde.",
+    "sirket_sagligi": "Iberdrola CVC desteği ve 2024 Series A yatırımıyla sağlıklı büyüme.",
+    "ticari_uygulanabilirlik": "Gümrük riski olmadan mevcut yerel IPC donanımı üstünde düşük maliyetli PoC yapılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Tek başına bir son kullanıcı iş problemi çözmez; üzerinde koşacak bir kestirimci bakım veya görüntü AI senaryosuyla birlikte PoC kurgulanmalıdır.",
+      "kritik": false
+    },
+    {
+      "bayrak": "GPU hızlandırmalı (NVIDIA Jetson) uç cihazlardaki konteyner performans yükü doğrulanmalıdır.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "Tamamen internete kapalı (air-gapped) OT DMZ ortamında Barbara yönetim sunucusu dış lisans sunucusuna ihtiyaç duymadan çalışıyor mu?",
+    "Mevcut Moxa ve Advantech ATEX Zone 2 IPC modelleriyle resmi donanım uyumluluk listeniz var mı?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.barbara.tech/",
+      "baslik": "Barbara – Cybersecure Edge AI Orchestration for Critical Infrastructure",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.barbara.tech/case-studies",
+      "baslik": "Barbara Industrial & Energy Utility Deployments (Iberdrola)",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://eu-startups.com/2024/05/madrid-based-barbara-secures-funding-to-bring-edge-ai-to-critical-industries/",
+      "baslik": "Barbara secures Series A funding backed by Iberdrola",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Gömülü Sistemler & Edge Donanım (gomulu-edge) alanında gümrük engelsiz güçlü yazılım/orkestrasyon adayı.",
+  "skor": 88.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": []
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Yüksek (Geçici İthalat / GTİP / UN3480 Lityum Batarya)",
+      "ek_sure": "+4 ile 6 hafta (Gümrük & Saha İSG/ATEX Onayı)",
+      "yerel_avantaj": "Var",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 74.0,
+      "karar": "👀 Stratejik İzleme / Follow-on Adayı",
+      "aksiyon": "Önce Tüpraş sahasında PoC performansı görülmeli; saha başarısı kanıtlanırsa Tüpraş Ventures veya Emerald LP kanalıyla yatırım turu izlenmeli.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 4,
+        "sendikasyon_kalitesi": 2,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 3
+      },
+      "stage_not": "İdeal CVC Aşaması (€6M+ – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Kurumsal CVC sendikasyonu henüz zayıf.",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "Barbara, PoC teknik puanında 88.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Saha uygunluğu (ATEX vb.) (5/5), Mimari & veri güvenliği (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Şirket sağlığı & vaat (4/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda RotIoT (Demo sözleşmesi iç imza), Tapa İzleme PoC (İster dokümanı / PoC sözleşmesi) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Saha uygunluğu (ATEX vb.) (5/5)",
+      "Mimari & veri güvenliği (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Şirket sağlığı & vaat (4/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "İş İzni (Enablon) & İSG / Operasyon",
+      "Bakım / Enstrümantasyon",
+      "BT Güvenliği"
+    ],
+    "benzer_portfoy": [
+      "RotIoT (Demo sözleşmesi iç imza)",
+      "Tapa İzleme PoC (İster dokümanı / PoC sözleşmesi)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "İş İzni (Enablon) & İSG / Operasyon ile birlikte 30 dakikalık teknik oturum açın; Resmi ATEX/IECEx sertifika numarası ve en az 1 canlı rafineri referans mühendisi teyidini ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Önce PoC, Sonra İzleme (CVC 74.0/100): Doğrudan yatırım konuşmadan önce 10–30K EUR PoC ile rafinerideki operasyonel değeri kanıtlatın; başarı halinde Ventures ekibine devredin.",
+    "kritik_esikler": [
+      "Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.",
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

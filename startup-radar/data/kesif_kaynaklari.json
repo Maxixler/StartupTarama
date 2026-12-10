@@ -5,12 +5,32 @@
       "url": "https://www.therobotreport.com/feed/"
     },
     {
-      "ad": "TechCrunch Startups",
-      "url": "https://techcrunch.com/category/startups/feed/"
+      "ad": "Industrial Cyber",
+      "url": "https://industrialcyber.co/feed/"
     },
     {
       "ad": "SecurityWeek",
       "url": "https://www.securityweek.com/feed/"
+    },
+    {
+      "ad": "Inspectioneering (NDT & Integrity)",
+      "url": "https://inspectioneering.com/feed"
+    },
+    {
+      "ad": "Automation World",
+      "url": "https://www.automationworld.com/rss.xml"
+    },
+    {
+      "ad": "TechCrunch Startups",
+      "url": "https://techcrunch.com/category/startups/feed/"
+    },
+    {
+      "ad": "VentureBeat AI",
+      "url": "https://venturebeat.com/category/ai/feed/"
+    },
+    {
+      "ad": "IoT Now",
+      "url": "https://www.iot-now.com/feed/"
     },
     {
       "ad": "Canary Media",
@@ -65,7 +85,7 @@
       "url": "https://www.offshore-energy.biz/feed/"
     },
     {
-      "ad": "Sifted Climate Tech",
+      "ad": "Sifted Europe Tech",
       "url": "https://sifted.eu/feed"
     },
     {
@@ -94,25 +114,49 @@
     "petrochemical",
     "oil and gas",
     "atex",
+    "iecex",
     "hazardous",
     "inspection robot",
     "inspection drone",
+    "confined space",
     "ot security",
     "industrial cybersecurity",
     "ics security",
+    "iec 62443",
+    "nis2",
+    "data diode",
     "predictive maintenance",
+    "electrical signature",
     "industrial iot",
     "wireless sensor",
+    "lorawan",
+    "wirelesshart",
+    "valve position",
+    "steam trap",
+    "loto",
+    "smart padlock",
     "ndt",
     "corrosion",
+    "ultrasonic thickness",
+    "heat exchanger",
+    "furnace tube",
     "leak detection",
+    "optical gas imaging",
     "digital twin",
+    "laser scan",
+    "point cloud",
+    "p&id",
     "edge ai",
     "industrial ai",
+    "frontline worker",
+    "maintenance copilot",
+    "computer vision",
+    "workplace safety",
     "autonomous robot",
-    "ultrasonic thickness",
     "solar inspection",
     "photovoltaic",
+    "wastewater",
+    "zero liquid discharge",
     "hydrogen",
     "electrolyzer",
     "ccus",
@@ -120,6 +164,7 @@
     "saf",
     "e-fuel",
     "thermal storage",
+    "heat pump",
     "cbam",
     "rfnbo",
     "membrane",

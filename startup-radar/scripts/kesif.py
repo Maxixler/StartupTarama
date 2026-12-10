@@ -38,6 +38,8 @@ try:
 except Exception:  # pragma: no cover
     atlas_intel = None  # type: ignore
 
+from katalog_verisi import BAGLAM_KURAL_SETI_GENIS, ENDUSTRIYEL_KATALOG_GENIS
+
 KOK = Path(__file__).resolve().parent.parent
 DATA = KOK / "data"
 HAVUZ_JSON = DATA / "aday_havuzu.json"
@@ -85,14 +87,19 @@ IC_GIZLI_TERIMLER = [
 VARSAYILAN_KAYNAKLAR = {
     "akislar": [
         {"ad": "The Robot Report", "url": "https://www.therobotreport.com/feed/"},
-        {"ad": "TechCrunch Startups", "url": "https://techcrunch.com/category/startups/feed/"},
+        {"ad": "Industrial Cyber", "url": "https://industrialcyber.co/feed/"},
         {"ad": "SecurityWeek", "url": "https://www.securityweek.com/feed/"},
+        {"ad": "Inspectioneering (NDT & Integrity)", "url": "https://inspectioneering.com/feed"},
+        {"ad": "Automation World", "url": "https://www.automationworld.com/rss.xml"},
+        {"ad": "TechCrunch Startups", "url": "https://techcrunch.com/category/startups/feed/"},
+        {"ad": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/"},
+        {"ad": "IoT Now", "url": "https://www.iot-now.com/feed/"},
         {"ad": "Canary Media", "url": "https://www.canarymedia.com/rss.rss"},
         {"ad": "CleanTechnica", "url": "https://cleantechnica.com/feed/"},
         {"ad": "Power Magazine", "url": "https://www.powermag.com/feed/"},
         {"ad": "Bioenergy International", "url": "https://bioenergyinternational.com/feed/"},
         {"ad": "TechCrunch Climate", "url": "https://techcrunch.com/category/climate/feed/"},
-        {"ad": "Energy Storage News", "url": "https://www.energy-storage.news/feed/"},
+        {"ad": "Energy Storage News", "url": "https://www.energy-storage.news/feed/" },
         {"ad": "pv magazine", "url": "https://www.pv-magazine.com/feed/"},
         {"ad": "Utility Dive", "url": "https://www.utilitydive.com/feeds/news/"},
         {"ad": "ESG Today", "url": "https://www.esgtoday.com/feed/"},
@@ -100,7 +107,7 @@ VARSAYILAN_KAYNAKLAR = {
         {"ad": "Chemical Engineering Online", "url": "https://www.chemengonline.com/feed/"},
         {"ad": "Hydrogen Central", "url": "https://hydrogen-central.com/feed/"},
         {"ad": "Offshore Energy", "url": "https://www.offshore-energy.biz/feed/"},
-        {"ad": "Sifted Climate Tech", "url": "https://sifted.eu/feed"},
+        {"ad": "Sifted Europe Tech", "url": "https://sifted.eu/feed"},
         {"ad": "Latitude Media", "url": "https://www.latitudemedia.com/feed/"},
         {"ad": "Carbon Brief", "url": "https://www.carbonbrief.org/feed/"},
         {"ad": "Hydrogen Europe", "url": "https://hydrogeneurope.eu/feed/"},
@@ -108,501 +115,23 @@ VARSAYILAN_KAYNAKLAR = {
         {"ad": "gasworld", "url": "https://www.gasworld.com/feed/"},
     ],
     "anahtar_kelimeler": [
-        "refinery", "petrochemical", "oil and gas", "atex", "hazardous", "inspection robot",
-        "inspection drone", "ot security", "industrial cybersecurity", "ics security",
-        "predictive maintenance", "industrial iot", "wireless sensor", "ndt", "corrosion",
-        "leak detection", "digital twin", "edge ai", "industrial ai", "autonomous robot",
-        "ultrasonic thickness", "solar inspection", "photovoltaic",
-        "hydrogen", "electrolyzer", "ccus", "carbon capture", "saf", "e-fuel",
-        "thermal storage", "cbam", "rfnbo", "membrane", "decarbonization",
+        "refinery", "petrochemical", "oil and gas", "atex", "iecex", "hazardous", "inspection robot",
+        "inspection drone", "confined space", "ot security", "industrial cybersecurity", "ics security",
+        "iec 62443", "nis2", "data diode", "predictive maintenance", "electrical signature",
+        "industrial iot", "wireless sensor", "lorawan", "wirelesshart", "valve position", "steam trap",
+        "loto", "smart padlock", "ndt", "corrosion", "ultrasonic thickness", "heat exchanger",
+        "furnace tube", "leak detection", "optical gas imaging", "digital twin", "laser scan",
+        "point cloud", "p&id", "edge ai", "industrial ai", "frontline worker", "maintenance copilot",
+        "computer vision", "workplace safety", "autonomous robot", "solar inspection", "photovoltaic",
+        "wastewater", "zero liquid discharge", "hydrogen", "electrolyzer", "ccus", "carbon capture",
+        "saf", "e-fuel", "thermal storage", "heat pump", "cbam", "rfnbo", "membrane", "decarbonization",
     ],
 }
 
 # ---------------------------------------------------------------- Bağlam Sözlüğü & Endüstriyel Bilgi Tabanı
-# Saha ihtiyaçlarını (Rafineri, GES, Boru Hattı, Tank, Eşanjör, OT vb.) teknik arama sorgularına çeviren kurallar
-BAGLAM_KURAL_SETI = [
-    {
-        "kod": "ut_ndt_korozyon",
-        "baslik": "UT Ölçüm Probu, Ultrasonik Et Kalınlığı & Korozyon İzleme (NDT)",
-        "tetikleyiciler": [
-            "ut", "ultrasonik", "ultrasonic", "prob", "probe", "kalınlık", "kalinlik", "thickness",
-            "ndt", "tahribatsız", "tahribatsiz", "korozyon", "corrosion", "emat", "paut", "phased array",
-            "waveguide", "boru et", "wall loss", "erosion", "erozyon", "cui", "izolasyon altı",
-        ],
-        "alan": "ndt-muayene",
-        "sorgular": [
-            "ultrasonic thickness sensor wireless probe corrosion monitoring startup",
-            "non-destructive testing ultrasonic probe high temperature pipeline inspection",
-        ],
-        "saha_ipucu": "Rafineri boru hatları ve basınçlı kaplarda yüksek sıcaklık (250°C–550°C), ATEX Zone 1/2 sertifikası ve kuru temas / kalıcı RFID-kablosuz prob mimarisi kritiktir.",
-    },
-    {
-        "kod": "ges_solar_yenilenebilir",
-        "baslik": "GES (Güneş Enerji Santrali) & Rüzgar Türbini Otonom Muayene / Analitik",
-        "tetikleyiciler": [
-            "ges", "güneş", "gunes", "solar", "pv", "fotovoltaik", "photovoltaic", "panel",
-            "hotspot", "termal drone", "inverter", "santral", "res", "rüzgar", "ruzgar", "wind turbine",
-            "kanat", "blade", "el görüntüleme", "electroluminescence",
-        ],
-        "alan": "robotik-drone",
-        "sorgular": [
-            "solar PV inspection thermal drone anomaly detection startup",
-            "photovoltaic plant electroluminescence hotspot AI software",
-        ],
-        "saha_ipucu": "GES/RES sahalarında ATEX zorunluluğu genellikle yoktur (Muaf); IEC 62446-3 termal uyumluluğu, dizi/string bazlı arıza haritalama ve SCADA entegrasyonu önceliklidir.",
-    },
-    {
-        "kod": "gaz_kacak_akustik_ogi",
-        "baslik": "Akustik Kamera, Optik Gaz Görüntüleme (OGI) & Buhar/Metan Kaçağı",
-        "tetikleyiciler": [
-            "kaçak", "kacak", "leak", "gaz", "gas", "metan", "methane", "voc", "hidrojen",
-            "buhar", "steam", "kondenstop", "akustik", "acoustic", "ogi", "termal kamera", "tdlas", "lidar",
-            "emisyon", "emission", "ldar", "flanş", "flans", "vana",
-        ],
-        "alan": "iiot-sensor",
-        "sorgular": [
-            "optical gas imaging acoustic leak detection camera industrial startup",
-            "methane VOC fugitive emissions TDLAS LiDAR sensor refinery",
-        ],
-        "saha_ipucu": "Kaçak tespitinde ATEX Zone 1/2 uyumu, rüzgar/arka plan gürültüsü altında ml/dk veya g/saat debimetrik kantifikasyon ve LDAR raporlama yeteneği aranır.",
-    },
-    {
-        "kod": "atex_robot_drone_kapali_alan",
-        "baslik": "ATEX Saha Robotu, Kapalı Alan (Tank/Kazan/Baca) Drone & Manyetik Tırmanıcı",
-        "tetikleyiciler": [
-            "robot", "drone", "uav", "rov", "bacaklı", "quadruped", "paletli", "crawler",
-            "tank", "kazan", "baca", "flare", "kapalı alan", "confined space", "iskele", "scaffolding",
-            "tırmanan", "climbing", "manyetik", "magnetic", "devriye", "manometre", "atex",
-        ],
-        "alan": "robotik-drone",
-        "sorgular": [
-            "ATEX Zone 1 inspection robot quadruped magnetic crawler startup",
-            "confined space tank inspection drone ultrasonic payload",
-        ],
-        "saha_ipucu": "Tank/kolon içi veya iskele kurulumunu ortadan kaldıran (rope/scaffold-free) muayenede temaslı UT prob taşıyabilme ve ATEX Zone 1/2 sertifikası belirleyicidir.",
-    },
-    {
-        "kod": "esanjor_firin_boru_ici",
-        "baslik": "Eşanjör, Fırın Borusu (Furnace Tube) & Boru İçi Akıllı Pig / Muayene",
-        "tetikleyiciler": [
-            "eşanjör", "esanjor", "heat exchanger", "fırın", "firin", "furnace", "heater",
-            "fouling", "tıkanıklık", "tikaniklik", "kireçlenme", "boru içi", "in-line", "pig", "pigging",
-            "demet", "bundle", "iris", "eddy current", "girdap akımı",
-        ],
-        "alan": "ndt-muayene",
-        "sorgular": [
-            "heat exchanger tube inspection fouling monitoring startup",
-            "furnace tube internal crawler ultrasonic pigging inspection",
-        ],
-        "saha_ipucu": "Duruş (turnaround) süresini kısaltmak için eşanjör tüp demetlerinde hızlı IRIS/Eddy-Current/Akustik muayene ve fırın borularında korozyon/fouling tahmini kritiktir.",
-    },
-    {
-        "kod": "ot_siber_guvenlik",
-        "baslik": "OT / ICS / SCADA Siber Güvenlik, Varlık Envanteri & Güvenli Uzaktan Erişim",
-        "tetikleyiciler": [
-            "siber", "cyber", "ot", "ics", "scada", "dcs", "plc", "modbus", "opc", "purdue",
-            "güvenlik duvarı", "firewall", "anomali", "zero trust", "uzaktan erişim", "iec 62443", "nis2",
-        ],
-        "alan": "ot-siber",
-        "sorgular": [
-            "OT cybersecurity ICS SCADA passive asset discovery startup",
-            "industrial network anomaly detection IEC 62443 on-premise",
-        ],
-        "saha_ipucu": "PLC/DCS döngüsünü bozmayan %100 pasif (SPAN/TAP) dinleme ve KoçDiligence/BT Port kuralları gereği air-gapped (dış bulutsuz) çalışma şarttır.",
-    },
-    {
-        "kod": "kestirimci_bakim_ai_ikiz",
-        "baslik": "Kestirimci Bakım, Döner Ekipman (Pompa/Kompresör) & Proses Dijital İkizi",
-        "tetikleyiciler": [
-            "kestirimci", "predictive", "bakım", "maintenance", "titreşim", "vibration",
-            "pompa", "pump", "kompresör", "compressor", "türbin", "rulman", "bearing",
-            "dijital ikiz", "digital twin", "anomali", " zaman serisi", "time series", "historian", "rbi",
-        ],
-        "alan": "endustriyel-ai",
-        "sorgular": [
-            "industrial predictive maintenance rotating equipment vibration AI startup",
-            "process industry digital twin time series analytics on-premise",
-        ],
-        "saha_ipucu": "Mevcut OSIsoft PI / Honeywell / SAP PM altyapısıyla OPC-UA veya REST üzerinden konuşabilen, yanlış alarm oranı düşük fizik-destekli (hybrid AI) modeller tercih edilir.",
-    },
-    {
-        "kod": "hidrojen_elektroliz",
-        "baslik": "Hidrojen Ekonomisi, Elektrolizör (PEM/AEM/SOEC) & Amonyak/H₂ Taşıma",
-        "tetikleyiciler": [
-            "hidrojen", "hydrogen", "h2", "elektroliz", "electrolyzer", "electrolysis",
-            "pem", "aem", "soec", "yeşil hidrojen", "green hydrogen", "amonyak", "ammonia", "rfnbo",
-        ],
-        "alan": "enerji-dekarb",
-        "sorgular": [
-            "green hydrogen electrolyzer PEM AEM SOEC startup",
-            "industrial clean hydrogen production ammonia cracking technology",
-        ],
-        "saha_ipucu": "AB RFNBO (≤3,38 kgCO₂e/kg H₂) saatlik yenilenebilir eşleşme kriteri, elektrolizör spesifik enerji tüketimi (kWh/kg) ve mevcut rafineri hidrojen şebekesine entegrasyon kritiktir.",
-    },
-    {
-        "kod": "ccus_karbon_yakalama",
-        "baslik": "CCUS, Karbon Yakalama (Baca Gazı / DAC / Membran) & CO₂ Kullanımı",
-        "tetikleyiciler": [
-            "ccus", "ccs", "karbon yakalama", "carbon capture", "co2", "dac",
-            "direct air capture", "karbon", "baca gazı", "flue gas", "mineralizasyon", "cbam",
-        ],
-        "alan": "enerji-dekarb",
-        "sorgular": [
-            "point source carbon capture flue gas CCUS startup",
-            "CO2 capture utilization mineralization industrial decarbonization",
-        ],
-        "saha_ipucu": "Rafineri FCC/SMR seyreltik baca gazlarında ($40–120/tCO₂ bandı) rejenerasyon ısısı ihtiyacı, amin kaybı/korozyon direnci ve CBAM maliyet avantajı değerlendirilir.",
-    },
-    {
-        "kod": "saf_dusuk_karbon_yakit",
-        "baslik": "Düşük Karbonlu Yakıtlar (SAF, HEFA, AtJ, e-SAF, e-Metanol)",
-        "tetikleyiciler": [
-            "saf", "e-yakıt", "e-fuel", "e-metanol", "e-methanol", "biyoyakıt", "biofuel",
-            "hefa", "atj", "havacılık yakıtı", "sustainable aviation", "fischer-tropsch", "refueleu", "corsia",
-        ],
-        "alan": "enerji-dekarb",
-        "sorgular": [
-            "sustainable aviation fuel SAF AtJ e-SAF production startup",
-            "power-to-liquids e-methanol synthetic fuel catalyst technology",
-        ],
-        "saha_ipucu": "ReFuelEU Aviation (2030 %6 SAF / %1,2 sentetik alt hedefi) ve ICAO CORSIA (≥%10 azaltım) uyumu ile mevcut hidro-işleme ünitelerine co-processing uygunluğu önceliklidir.",
-    },
-    {
-        "kod": "endustriyel_verimlilik_ayristirma",
-        "baslik": "Endüstriyel Verimlilik, Membran Ayrıştırma & Proses Isı Geri Kazanımı",
-        "tetikleyiciler": [
-            "membran", "membrane", "ayrıştırma", "separation", "desalination", "tuzsuzlaştırma",
-            "atık ısı", "waste heat", "orc", "verimlilik", "efficiency", "jeotermal", "geothermal",
-        ],
-        "alan": "enerji-dekarb",
-        "sorgular": [
-            "industrial membrane separation waste heat recovery startup",
-            "process intensification chemical separation low energy technology",
-        ],
-        "saha_ipucu": "Distilasyon/kurutma yerine membran veya gelişmiş ayırma kullanarak spesifik buhar/elektrik tüketimini düşüren ve mevcut boru hattına modüler eklenen çözümler aranır.",
-    },
-    {
-        "kod": "enerji_depolama_isi",
-        "baslik": "Termal Enerji Depolama (TES), Endüstriyel Isı Pompası & LDES",
-        "tetikleyiciler": [
-            "termal depolama", "thermal storage", "ısı bataryası", "heat battery", "ısı pompası",
-            "heat pump", "endüstriyel ısı", "industrial heat", "ldes", "enerji depolama", "energy storage", "batarya",
-        ],
-        "alan": "enerji-dekarb",
-        "sorgular": [
-            "industrial thermal energy storage heat battery high temperature steam startup",
-            "industrial high temperature heat pump long duration storage",
-        ],
-        "saha_ipucu": "Rafineri proses buharı (150°C–1000°C+) için yenilenebilir elektrikle şarj olan termal batarya / yüksek sıcaklık ısı pompası CAPEX ve pik tarife arbitrajı ile analiz edilir.",
-    },
-]
-
-# Saha ihtiyaçlarına anında, yüksek doğruluklu ve gerçek startup domain'leriyle yanıt veren Küratörlü Endüstriyel Katalog
-ENDUSTRIYEL_STARTUP_KATALOGU = [
-    # --- 1. UT ÖLÇÜM PROBU / ULTRASONİK KALINLIK / NDT SENSÖRLERİ ---
-    {
-        "ad": "Ionix Advanced Technologies",
-        "web": "https://ionixadvancedtechnologies.co.uk",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "yüksek sıcaklık", "kalınlık", "korozyon", "atex", "ndt", "paut"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "Leeds Üniversitesi spin-off'u;專利 piezoelektrik seramikleriyle -55°C ile +550°C arası aşırı sıcaklıklarda çalışan kalıcı ve el tipi ultrasonik et kalınlığı (UT) ölçüm probları ve korozyon izleme sensörleri üretir.",
-    },
-    {
-        "ad": "Inductosense",
-        "web": "https://www.inductosense.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "kablosuz", "kalınlık", "korozyon", "cui", "izolasyon altı", "atex", "ndt"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "Bristol Üniversitesi spin-off'u; WAND sistemi ile boru üzerine yapıştırılan pilsiz, kablosuz RFID tabanlı ince film ultrasonik kalınlık (UT) problarıyla izolasyon sökmeden saniyeler içinde et kalınlığı ölçümü sağlar.",
-    },
-    {
-        "ad": "Sensorlink",
-        "web": "https://www.sensorlink.no",
-        "ulke": "Norveç",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "kalınlık", "korozyon", "erozyon", "boru", "atex", "ndt"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "NTNU spin-off'u; UltraMonit ve PipeMonit non-intrusive ultrasonik dizilim problarıyla boru hatlarında 0.01 mm hassasiyetle iç korozyon ve erozyon kaynaklı et kalınlığı kaybını sürekli izler.",
-    },
-    {
-        "ad": "Tribosonics",
-        "web": "https://www.tribosonics.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "aşınma", "kalınlık", "sensör", "triboloji", "ndt", "kompresör"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 8",
-        "neden_uygun": "Gömülü ultrasonik dalga kılavuzu (waveguide) ve akustik sensör problarıyla yüksek basınç/sıcaklık altındaki ekipmanlarda aşınma, film kalınlığı ve korozyonu gerçek zamanlı ölçer.",
-    },
-    {
-        "ad": "Dolphitech",
-        "web": "https://www.dolphitech.com",
-        "ulke": "Norveç",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "ndt", "matris", "2d", "3d", "korozyon", "kompozit", "boru"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "DolphiCam 2D matris dizilimli (TRM) ultrasonik NDT prob platformu ile metal ve kompozit yüzeylerde yüksek çözünürlüklü 3B korozyon haritalaması ve delaminasyon tespiti yapar.",
-    },
-    {
-        "ad": "Guided Ultrasonics (GUL)",
-        "web": "https://www.guided-ultrasonics.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "guided wave", "kılavuzlu dalga", "boru", "korozyon", "cui", "atex", "ndt"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 9",
-        "neden_uygun": "Imperial College London spin-off'u; Wavemaker ve gPIMS kılavuzlu ultrasonik dalga (Guided Wave UT) bilezik problarıyla tek noktadan onlarca metre boru hattını CUI ve korozyona karşı tarar.",
-    },
-    {
-        "ad": "Sonomatic",
-        "web": "https://sonomatic.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "ndt-muayene",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "tofd", "paut", "robotik ndt", "korozyon", "tank", "boru"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 9",
-        "neden_uygun": "İleri seviye TOFD, Phased Array UT (PAUT) probları ve manyetik tarayıcılarla rafineri basınçlı kaplarında ve yüksek sıcaklık boru hatlarında korozyon haritalaması sunar.",
-    },
-    {
-        "ad": "Voliro",
-        "web": "https://voliro.com",
-        "ulke": "İsviçre",
-        "kategori": "ut_ndt_korozyon",
-        "alan": "robotik-drone",
-        "etiketler": ["ut", "ultrasonik", "prob", "probe", "drone", "emat", "kalınlık", "iskele", "yüksekte", "ndt", "baca", "tank"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "ETH Zürich spin-off'u; 360° eğimli (omni-directional) uçuş mimarisiyle yüksek baca, tank ve boru raflarına fiziksel temas kurarak yüksek sıcaklık UT (260°C), EMAT ve DFT probuyla iskele kurmadan kalınlık ölçer.",
-    },
-    # --- 2. GES (GÜNEŞ ENERJİ SANTRALİ) & RÜZGAR MUAYENE ---
-    {
-        "ad": "Raptor Maps",
-        "web": "https://raptormaps.com",
-        "ulke": "ABD",
-        "kategori": "ges_solar_yenilenebilir",
-        "alan": "robotik-drone",
-        "etiketler": ["ges", "güneş", "solar", "pv", "panel", "hotspot", "termal drone", "dijital ikiz", "anomali"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "MIT çıkışlı; GES sahalarında termal drone uçuşlarından gelen görüntüleri IEC 62446-3 standardında analiz ederek dizi/string/modül bazında hotspot, diyot ve inverter kayıplarını finansal (MWh/EUR) etkiyle raporlar.",
-    },
-    {
-        "ad": "Above Surveying",
-        "web": "https://www.abovesurveying.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "ges_solar_yenilenebilir",
-        "alan": "robotik-drone",
-        "etiketler": ["ges", "güneş", "solar", "pv", "panel", "hotspot", "termal", "mikro çatlak", "drone"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "SolarGain platformu ile büyük ölçekli GES santrallerinde termografik drone muayenesi, görsel kusur tespiti ve mobil saha bakım iş emri takibi sunar.",
-    },
-    {
-        "ad": "Sitemark",
-        "web": "https://www.sitemark.com",
-        "ulke": "Belçika",
-        "kategori": "ges_solar_yenilenebilir",
-        "alan": "robotik-drone",
-        "etiketler": ["ges", "güneş", "solar", "pv", "panel", "termal", "drone", "santral", "anomali"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Avrupa merkezli; GES kurulum ve işletme (O&M) aşamalarında yapay zekâ tabanlı termal drone analitiği ile hücre/modül arızalarını kök nedenine göre sınıflandırır.",
-    },
-    {
-        "ad": "Daylight Diagnostics (Heliolytics)",
-        "web": "https://www.zeitview.com",
-        "ulke": "ABD",
-        "kategori": "ges_solar_yenilenebilir",
-        "alan": "robotik-drone",
-        "etiketler": ["ges", "güneş", "solar", "pv", "rüzgar", "res", "el görüntüleme", "termal", "kanat"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "GES ve RES (rüzgar) portföyleri için hava tabanlı termal, elektrolüminesans (EL) mikro-çatlak tespiti ve türbin kanadı hasar analitiği sağlar.",
-    },
-    # --- 3. GAZ KAÇAĞI / AKUSTİK KAMERA / OGI ---
-    {
-        "ad": "Distran",
-        "web": "https://distran.ch",
-        "ulke": "İsviçre",
-        "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "iiot-sensor",
-        "etiketler": ["kaçak", "gaz", "buhar", "akustik", "kamera", "ultrasonik", "atex", "metan", "hidrojen", "vana"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 9",
-        "neden_uygun": "ETH Zürich spin-off'u; Ultra Pro X ATEX akustik kamerası ile basınçlı gaz, hidrojen, vakum ve buhar kaçaklarını uzaktan ses haritası üzerinde gerçek zamanlı görselleştirir.",
-    },
-    {
-        "ad": "Sensia Solutions",
-        "web": "https://sensiasolutions.com",
-        "ulke": "İspanya",
-        "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "iiot-sensor",
-        "etiketler": ["kaçak", "gaz", "ogi", "termal kamera", "metan", "voc", "atex", "emisyon", "flare"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "UC3M üniversitesi spin-off'u; soğutmasız ve soğutmalı Optik Gaz Görüntüleme (OGI) kameraları ve RedLook AI yazılımıyla 7/24 sabit veya mobil VOC/metan kaçağı ve flare yanma verimi izlemesi yapar.",
-    },
-    {
-        "ad": "QLM Technology",
-        "web": "https://qlmtech.com",
-        "ulke": "Birleşik Krallık",
-        "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "iiot-sensor",
-        "etiketler": ["kaçak", "metan", "gaz", "tdlas", "lidar", "emisyon", "atex", "kantifikasyon"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 8",
-        "neden_uygun": "Kuantum ТDLAS LiDAR gaz görüntüleme kamerası ile sera gazı ve metan sızıntılarını 200 metreye kadar mesafeden 3 boyutlu haritalayıp debi (kg/saat) miktarını ölçer.",
-    },
-    {
-        "ad": "Sorama",
-        "web": "https://sorama.eu",
-        "ulke": "Hollanda",
-        "kategori": "gaz_kacak_akustik_ogi",
-        "alan": "iiot-sensor",
-        "etiketler": ["akustik", "kamera", "kaçak", "buhar", "basınçlı hava", "titreşim", "robot payload"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "CAM1K akustik kameraları ve otonom robotlara entegre edilen L64 akustik sensör modülleriyle gaz/buhar kaçağı ve mekanik rulman anomalilerini tespit eder.",
-    },
-    # --- 4. ATEX ROBOT, DRONE & TANK/EŞANJÖR MUAYENE ---
-    {
-        "ad": "ANYbotics",
-        "web": "https://www.anybotics.com",
-        "ulke": "İsviçre",
-        "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "robotik-drone",
-        "etiketler": ["robot", "bacaklı", "atex", "devriye", "manometre", "termal", "akustik", "zone 1"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "ETH Zürich spin-off'u; ANYmal X dört bacaklı robotu ile ATEX Zone 1 patlayıcı rafineri sahalarında merdiven çıkarak otonom görsel, termal ve akustik devriye atar.",
-    },
-    {
-        "ad": "Taurob",
-        "web": "https://taurob.com",
-        "ulke": "Avusturya",
-        "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "robotik-drone",
-        "etiketler": ["robot", "paletli", "atex", "zone 1", "devriye", "gaz", "termal"],
-        "atex": "ATEX Zone 1",
-        "trl": "TRL 9",
-        "neden_uygun": "TotalEnergies ve Equinor ile geliştirilen ATEX Zone 1 sertifikalı paletli otonom denetim robotu.",
-    },
-    {
-        "ad": "Invert Robotics",
-        "web": "https://www.invertrobotics.com",
-        "ulke": "İrlanda",
-        "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "robotik-drone",
-        "etiketler": ["robot", "tırmanan", "tank", "kapalı alan", "ut", "ndt", "iskele", "vakumlu"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 9",
-        "neden_uygun": "Manyetik olmayan (paslanmaz çelik, karbon fiber, kaplamalı) ve çelik depolama tanklarının iç/dış duvarlarına vakumlu/manyetik sistemle tırmanarak UT kalınlık probu ve görsel kamera ile insan girmeden muayene yapar.",
-    },
-    {
-        "ad": "Gecko Robotics",
-        "web": "https://www.geckorobotics.com",
-        "ulke": "ABD",
-        "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "robotik-drone",
-        "etiketler": ["robot", "tırmanan", "manyetik", "tank", "kazan", "boru", "ut", "ultrasonik", "kalınlık", "ndt"],
-        "atex": "ATEX Zone 2",
-        "trl": "TRL 9",
-        "neden_uygun": "TOKA serisi manyetik duvar tırmanıcı robotları üzerinde çoklu ultrasonik (UT) prob taşıyarak tank, kazan ve kolonlarda dakikada binlerce kalınlık ölçümü alır ve Cantilever dijital ikizinde görselleştirir.",
-    },
-    {
-        "ad": "Flyability",
-        "web": "https://www.flyability.com",
-        "ulke": "İsviçre",
-        "kategori": "atex_robot_drone_kapali_alan",
-        "alan": "robotik-drone",
-        "etiketler": ["drone", "kapalı alan", "kafesli", "tank", "kazan", "baca", "ut", "lidar", "ndt"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Elios 3 kafesli kapalı alan drone'u; LiDAR haritalama ve yeni nesil UT (ultrasonik kalınlık ölçüm) prob eklentisiyle karanlık tank, fırın ve bacalarda insan girmeden muayene yapar.",
-    },
-    # --- 5. EŞANJÖR & BORU İÇİ MUAYENE ---
-    {
-        "ad": "Talcyon",
-        "web": "https://www.talcyon.com",
-        "ulke": "Singapur",
-        "kategori": "esanjor_firin_boru_ici",
-        "alan": "ndt-muayene",
-        "etiketler": ["eşanjör", "esanjor", "heat exchanger", "boru içi", "akustik", "ndt", "tıkanıklık", "delik"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "APR (Acoustic Pulse Reflectometry) teknolojisiyle eşanjör tüp demetlerinde tüp başına 10 saniyenin altında tıkanıklık, delinme ve et kalınlığı kaybını tespit eder.",
-    },
-    {
-        "ad": "TubeMaster",
-        "web": "https://www.tubemaster.com",
-        "ulke": "ABD",
-        "kategori": "esanjor_firin_boru_ici",
-        "alan": "ndt-muayene",
-        "etiketler": ["fırın", "reformer", "eşanjör", "katalizör", "boru içi", "muayene"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Rafineri reformer ve fırın tüplerinde iç çap, korozyon ve katalizör dolum/basınç düşümü denetimi için otomatik sensör sistemleri geliştirir.",
-    },
-    # --- 6. OT SİBER GÜVENLİK & KESTİRİMCİ BAKIM ---
-    {
-        "ad": "Claroty",
-        "web": "https://claroty.com",
-        "ulke": "ABD",
-        "kategori": "ot_siber_guvenlik",
-        "alan": "ot-siber",
-        "etiketler": ["ot", "siber", "ics", "scada", "dcs", "plc", "pasif", "uzaktan erişim"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Rafineri DCS/PLC ağlarında %100 pasif derin paket inceleme (DPI), varlık envanteri ve güvenli uzaktan erişim (xDome / CTD / SRA) sağlar.",
-    },
-    {
-        "ad": "Nozomi Networks",
-        "web": "https://www.nozominetworks.com",
-        "ulke": "ABD",
-        "kategori": "ot_siber_guvenlik",
-        "alan": "ot-siber",
-        "etiketler": ["ot", "siber", "ics", "scada", "anomali", "pasif", "iot"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Guardian sensörleriyle OT ve IoT ağlarında pasif varlık keşfi, zafiyet analizi ve yapay zekâ tabanlı anomali tespiti sunar.",
-    },
-    {
-        "ad": "Cenosco",
-        "web": "https://cenosco.com",
-        "ulke": "Hollanda",
-        "kategori": "kestirimci_bakim_ai_ikiz",
-        "alan": "endustriyel-ai",
-        "etiketler": ["rbi", "korozyon", "mekanik bütünlük", "ims", "ut", "kalınlık", "sib", "sil"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "Shell ile geliştirilen IMS (Integrity Management System) yazılımıyla UT kalınlık ölçümlerini API 580/581 tabanlı Risk Bazlı Muayene (RBI) ve kalan ömür hesabına dönüştürür.",
-    },
-    {
-        "ad": "Seeq",
-        "web": "https://www.seeq.com",
-        "ulke": "ABD",
-        "kategori": "kestirimci_bakim_ai_ikiz",
-        "alan": "endustriyel-ai",
-        "etiketler": ["zaman serisi", "historian", "pi", "proses", "kestirimci", "eşanjör", "anomali"],
-        "atex": "Muaf / Saha dışı",
-        "trl": "TRL 9",
-        "neden_uygun": "OSIsoft PI ve DCS zaman serisi verileri üzerinde proses mühendislerinin kod yazmadan eşanjör kirlenmesi, kompresör anomalisi ve enerji kaybı analizi yapmasını sağlar.",
-    },
-]
+# 18 problem kümesi ve 127 doğrulanmış endüstriyel deep-tech startup ortak veri katmanından (`katalog_verisi.py`) yüklenir.
+BAGLAM_KURAL_SETI = BAGLAM_KURAL_SETI_GENIS
+ENDUSTRIYEL_STARTUP_KATALOGU = ENDUSTRIYEL_KATALOG_GENIS
 
 # Web aramalarında startup olmayan haber/sosyal/ansiklopedi/pazar yeri domainlerini filtrelemek için hariç tutulanlar
 HARIC_DOMAINLER = {
@@ -739,11 +268,17 @@ def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
 
 
 _ATLAS_KAT_HARITA = {
-    "hydrogen": ("hidrojen_elektroliz", "Hidrojen Ekonomisi"),
-    "ccus": ("ccus_karbon_yakalama", "Karbon Yakalama & CCUS"),
-    "low_carbon_fuels": ("saf_dusuk_karbon_yakit", "SAF / e-Yakıt"),
-    "industrial_efficiency": ("endustriyel_verimlilik_ayristirma", "Endüstriyel Verimlilik & Ayrıştırma"),
-    "storage_heat": ("enerji_depolama_isi", "Enerji Depolama & Endüstriyel Isı"),
+    "robotics_drones": ("atex_robot_drone_kapali_alan", "Robotik & İHA", "robotik-drone"),
+    "ndt_integrity": ("ut_ndt_korozyon", "İleri NDT & Korozyon", "ndt-muayene"),
+    "iiot_edge_loto": ("iiot_kablosuz_vana_titresim", "IIoT, Edge & LOTO", "iiot-sensor"),
+    "ot_cyber": ("ot_siber_guvenlik", "OT Siber Güvenlik", "ot-siber"),
+    "industrial_ai_rag": ("kestirimci_bakim_ai_ikiz", "Endüstriyel & Bilgi AI", "endustriyel-ai"),
+    "vision_digital_twin": ("dijital_ikiz_3d_pid", "Görüntü AI & 3B İkiz", "dijital-ikiz-3d"),
+    "hydrogen": ("hidrojen_elektroliz", "Hidrojen Ekonomisi", "enerji-dekarb"),
+    "ccus": ("ccus_karbon_yakalama", "Karbon Yakalama & CCUS", "enerji-dekarb"),
+    "low_carbon_fuels": ("saf_dusuk_karbon_yakit", "SAF / e-Yakıt", "enerji-dekarb"),
+    "industrial_efficiency": ("endustriyel_verimlilik_ayristirma", "Verimlilik, Su & Membran", "enerji-dekarb"),
+    "storage_heat": ("enerji_depolama_isi", "Depolama, Isı & GES", "enerji-dekarb"),
 }
 
 
@@ -765,6 +300,7 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
     """Küratörlü Endüstriyel Deep-Tech Katalogu + Atlas şirketleri içinden bağlama en uygun startup'ları döndürür."""
     kucuk = (analiz.get("temiz_baglam") or ham_baglam or "").lower()
     hedef_kat = analiz.get("kategori_kodu", "")
+    hedef_alan = analiz.get("tahmini_alan", "")
 
     radar_db = radar_mod.db_yukle().get("kayitlar", {}) if radar_mod else {}
     radar_domain_map = {_alan_adi(r.get("web") or ""): r for r in radar_db.values()}
@@ -796,14 +332,25 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
         skor = 0
         eslesen_etiketler = []
         if aday["kategori"] == hedef_kat:
-            skor += 40
+            skor += 42
+        elif hedef_alan and aday.get("alan") == hedef_alan:
+            skor += 14
         for et in aday.get("etiketler", []):
             if et.lower() in kucuk:
                 skor += 18
                 eslesen_etiketler.append(et)
         if aday["ad"].lower() in kucuk:
-            skor += 50
+            skor += 55
             eslesen_etiketler.append(aday["ad"])
+        if aday.get("ulke") and len(kucuk) >= 4 and aday["ulke"].lower() in kucuk:
+            skor += 16
+            eslesen_etiketler.append(aday["ulke"])
+        if aday.get("yatirimcilar"):
+            for inv in aday["yatirimcilar"].split(","):
+                inv_s = inv.strip()
+                if len(inv_s) >= 4 and inv_s.lower() in kucuk:
+                    skor += 22
+                    eslesen_etiketler.append(inv_s)
 
         if skor <= 0:
             continue
@@ -817,7 +364,15 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             "web": aday["web"],
             "domain": dom,
             "ulke": aday["ulke"],
+            "kurulus": aday.get("kurulus"),
+            "asama": aday.get("asama", ""),
+            "fonlama": aday.get("fonlama", ""),
+            "fon_usd": aday.get("fon_usd"),
+            "yatirimcilar": aday.get("yatirimcilar", ""),
             "alan": aday["alan"],
+            "alt_alan": aday.get("alt_alan", ""),
+            "atlas_tema": aday.get("atlas_tema", ""),
+            "mimari": aday.get("mimari", ""),
             "atex": aday["atex"],
             "trl": aday["trl"],
             "neden_uygun": aday["neden_uygun"],
@@ -828,10 +383,10 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             "portfoyde": bool(pf_kayit),
             "havuzda": bool(h_kayit),
             "mevcut_skor": mevcut_skor,
-            "kaynak_tipi": "Endüstriyel Deep-Tech Katalogu",
+            "kaynak_tipi": "Endüstriyel Deep-Tech Kataloğu",
         })
 
-    # Atlas Dekarbonizasyon Radarı şirketlerini bağlam veya şirket adıyla eşleştir
+    # Atlas İstihbarat Radarı şirketlerini bağlam veya şirket adıyla eşleştir
     if atlas_intel is not None:
         try:
             atlas_d = atlas_intel.load_atlas_data()
@@ -843,12 +398,12 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
                 if not dom or dom in gorulen_dom:
                     continue
                 th = ac.get("theme") or ""
-                kat_kod, th_label = _ATLAS_KAT_HARITA.get(th, ("", "Dekarbonizasyon"))
+                kat_kod, th_label, th_alan = _ATLAS_KAT_HARITA.get(th, ("", "Teknoloji İstihbaratı", "enerji-dekarb"))
                 ad_v = (ac.get("name") or "").strip()
                 skor = 0
                 eslesen_etiketler = []
                 if kat_kod and kat_kod == hedef_kat:
-                    skor += 40
+                    skor += 38
                     eslesen_etiketler.append(th_label)
                 if ad_v and ad_v.lower() in kucuk:
                     skor += 55
@@ -861,25 +416,33 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
 
                 gorulen_dom.add(dom)
                 r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor = _durum_bul(ad_v, dom)
-                tur_str = ac.get("latest_round") or "Tur bilgisi"
-                amt_str = _fmt_usd_kisa(ac.get("latest_round_usd"))
+                tur_str = ac.get("latest_round") or ac.get("stage") or "Tur bilgisi"
+                amt_str = _fmt_usd_kisa(ac.get("total_funding_usd") or ac.get("latest_round_usd"))
                 dt_str = ac.get("latest_round_date") or ""
-                neden = f"Atlas Dekarbonizasyon Radarı ({th_label}) adayı"
+                neden = f"Atlas İstihbarat ({th_label}) adayı"
                 if ac.get("latest_round") or amt_str:
-                    neden += f" — Son tur: {tur_str}" + (f" · {amt_str}" if amt_str else "") + (f" ({dt_str})" if dt_str else "")
+                    neden += f" · Son tur: {tur_str}" + (f" · {amt_str}" if amt_str else "") + (f" ({dt_str})" if dt_str else "")
                 if ac.get("description"):
-                    neden += f". {str(ac['description'])[:150]}"
-                if ac.get("latest_round_usd"):
+                    neden += f". {str(ac['description'])[:170]}"
+                if ac.get("latest_round_usd") or ac.get("total_funding_usd"):
                     skor += 6
 
                 sonuclar.append({
                     "ad": ad_v,
                     "web": web_u,
                     "domain": dom,
-                    "ulke": ac.get("country") or "Teyit edilecek",
-                    "alan": "enerji-dekarb",
-                    "atex": "Teyit edilmedi",
-                    "trl": "TRL 7-9",
+                    "ulke": ac.get("country") or "Küresel",
+                    "kurulus": ac.get("founded"),
+                    "asama": ac.get("stage") or ac.get("latest_round") or "",
+                    "fonlama": amt_str,
+                    "fon_usd": ac.get("total_funding_usd") or ac.get("latest_round_usd"),
+                    "yatirimcilar": ac.get("investors") or "",
+                    "alan": ac.get("alan") or th_alan,
+                    "alt_alan": th_label,
+                    "atlas_tema": th,
+                    "mimari": ac.get("deployment") or "",
+                    "atex": ac.get("atex") or "Teyit edilmedi",
+                    "trl": ac.get("trl") or "TRL 7-9",
                     "neden_uygun": neden,
                     "eslesen_etiketler": eslesen_etiketler or [th_label],
                     "uyum_puani": min(96, 52 + skor // 2),
@@ -888,13 +451,13 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
                     "portfoyde": bool(pf_kayit),
                     "havuzda": bool(h_kayit),
                     "mevcut_skor": mevcut_skor,
-                    "kaynak_tipi": "Atlas Dekarbonizasyon Radarı",
+                    "kaynak_tipi": "Atlas İstihbarat Radarı",
                 })
         except Exception:
             pass
 
     sonuclar.sort(key=lambda x: (not x["radarda"], x["uyum_puani"]), reverse=True)
-    return sonuclar[:35]
+    return sonuclar[:40]
 
 
 def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handler_cls=None) -> list[dict]:
@@ -1063,7 +626,61 @@ VARSAYILAN_PERIYODIK_AYAR = {
         {
             "kod": "ut_ndt_korozyon",
             "ad": "UT Ölçüm Probu & Korozyon Sensörleri",
-            "baglam": "Yüksek sıcaklık boru hatları ve tanklarda ultrasonik et kalınlığı (UT) ölçüm probu ve korozyon izleme",
+            "baglam": "Yüksek sıcaklık boru hatları ve tanklarda ultrasonik et kalınlığı (UT) ölçüm probu ve CUI korozyon izleme",
+            "aktif": True,
+        },
+        {
+            "kod": "atex_robot_drone_kapali_alan",
+            "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+            "baglam": "ATEX Zone 1 otonom saha robotu, dolu tank içi dalgıç PAUT ve kapalı alan tank/baca muayene drone'u",
+            "aktif": True,
+        },
+        {
+            "kod": "gaz_kacak_akustik_ogi",
+            "ad": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+            "baglam": "ATEX sahada akustik kamera ve optik gaz görüntüleme ile metan, hidrojen, VOC ve buhar kaçağı tespiti",
+            "aktif": True,
+        },
+        {
+            "kod": "iiot_kablosuz_vana_titresim",
+            "ad": "Kablosuz Vana Konum, Kondenstop & Enerji Hasatlı IIoT",
+            "baglam": "ATEX LoRaWAN kablosuz manuel vana konum sensörü, pilsiz kondenstop ve titreşim izleme",
+            "aktif": True,
+        },
+        {
+            "kod": "gomulu_edge_loto_ex",
+            "ad": "Dijital LOTO (Akıllı Kilit), ATEX Edge & Özel 5G",
+            "baglam": "Endüstriyel dijital LOTO akıllı asma kilit, iş izni saha donanımı ve IEC 62443 OT edge gateway",
+            "aktif": True,
+        },
+        {
+            "kod": "ot_siber_guvenlik",
+            "ad": "OT / ICS Pasif Siber Güvenlik & Veri Diyodu",
+            "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri, veri diyodu ve Zero-Trust uzaktan erişim",
+            "aktif": True,
+        },
+        {
+            "kod": "kestirimci_bakim_ai_ikiz",
+            "ad": "Endüstriyel AI, MCC ESA Kestirimci Bakım & Kapalı Çevrim APC",
+            "baglam": "MCC pano içi elektriksel imza (ESA) kestirimci bakım ve rafineri kapalı çevrim sinir ağı proses optimizasyonu",
+            "aktif": True,
+        },
+        {
+            "kod": "kurumsal_bakim_bilgi_ai",
+            "ad": "Bakım Dokümanı RAG, Saha Copilot & On-Prem LLM Güvenliği",
+            "baglam": "Mühendislik bakım kılavuzu ve SAP PM iş emri RAG saha teknisyen asistanı ve on-prem LLM güvenlik katmanı",
+            "aktif": True,
+        },
+        {
+            "kod": "isg_goruntu_video_ai",
+            "ad": "İSG / KKD Kamera Analitiği & Erken Yangın/Flare Görüntü AI",
+            "baglam": "Mevcut CCTV kameralar üzerinde on-prem KKD, tehlikeli bölge, ramak kala ve erken duman/flare görüntü işleme",
+            "aktif": True,
+        },
+        {
+            "kod": "dijital_ikiz_3d_pid",
+            "ad": "3B Lazer Tarama (LiDAR) & Akıllı P&ID Sayısallaştırma",
+            "baglam": "Kahverengi saha 3B LiDAR nokta bulutu dijital ikizi ve taranmış PDF P&ID şemalarını DEXPI'ye çeviren AI",
             "aktif": True,
         },
         {
@@ -1073,27 +690,15 @@ VARSAYILAN_PERIYODIK_AYAR = {
             "aktif": True,
         },
         {
-            "kod": "gaz_kacak_akustik_ogi",
-            "ad": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
-            "baglam": "ATEX sahada akustik kamera ve optik gaz görüntüleme ile metan, hidrojen ve buhar kaçağı tespiti",
-            "aktif": True,
-        },
-        {
-            "kod": "atex_robot_drone_kapali_alan",
-            "ad": "ATEX Robot & Kapalı Alan Muayene Drone'u",
-            "baglam": "ATEX Zone 1 otonom saha robotu ve kapalı alan tank/baca muayene drone'u",
-            "aktif": True,
-        },
-        {
             "kod": "hidrojen_elektroliz",
             "ad": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
-            "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak taşıma girişimleri",
+            "baglam": "Yeşil hidrojen elektrolizör teknolojileri, RFNBO uyumu ve amonyak/off-gas H2 membran geri kazanımı",
             "aktif": True,
         },
         {
             "kod": "ccus_karbon_yakalama",
-            "ad": "CCUS & Karbon Yakalama (Baca Gazı / DAC)",
-            "baglam": "Endüstriyel baca gazı karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
+            "ad": "CCUS & Karbon Yakalama (Baca Gazı / MOF)",
+            "baglam": "Endüstriyel baca gazı modüler karbon yakalama CCUS, mineralizasyon ve CBAM uyum çözümleri",
             "aktif": True,
         },
         {
@@ -1104,15 +709,9 @@ VARSAYILAN_PERIYODIK_AYAR = {
         },
         {
             "kod": "enerji_depolama_isi",
-            "ad": "Termal Enerji Depolama & Endüstriyel Isı",
-            "baglam": "Endüstriyel yüksek sıcaklık termal enerji depolama, ısı bataryası ve LDES çözümleri",
+            "ad": "Termal Enerji Depolama, Isı Pompası & Su/ZLD",
+            "baglam": "Endüstriyel yüksek sıcaklık ısı bataryası, buhar ısı pompası ve atıksu geri kazanım ZLD çözümleri",
             "aktif": True,
-        },
-        {
-            "kod": "ot_siber_guvenlik",
-            "ad": "OT / SCADA Siber Güvenlik",
-            "baglam": "Endüstriyel OT ICS SCADA ağlarında pasif varlık envanteri ve anomali tespiti",
-            "aktif": False,
         },
     ],
     "son_calisma": "",

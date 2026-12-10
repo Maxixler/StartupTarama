@@ -1,0 +1,203 @@
+{
+  "ad": "MakinaRocks",
+  "web": "https://www.makinarocks.ai",
+  "ulke": "Güney Kore",
+  "kurulus_yili": 2017,
+  "calisan": "100-150",
+  "tip": "scale-up",
+  "alan": "bilgi-ai",
+  "alt_alan": "On-Prem Endüstriyel MLOps, Sektörel Küçük Dil Modeli (SLM) & Bakım Kök Neden Ajanları",
+  "karar_durumu": "Kısa Liste",
+  "ozet": "Aramco Ventures, GS Caltex (rafineri), SK ve Hyundai yatırımlı MakinaRocks; dış buluta kapalı endüstriyel tesislerin kendi on-prem GPU sunucularında çalışan Runway platformu ile bakım kılavuzları, PLC kodları ve sensör anomalilerini birleştiren sektörel LLM/RAG ve kök-neden ajanları sunar.",
+  "tupras_use_case": [
+    "Dış internete kapalı (air-gapped / on-prem) rafineri ortamında bakım kılavuzları, arıza geçmişi ve iş emirleri üzerinde çalışan güvenli Türkçe/İngilizce teknik bakım yardımcı pilotu (RAG)",
+    "Sensör anomali uyarısı geldiğinde ilgili ekipmanın P&ID, SOP ve geçmiş SAP PM müdahalelerini otomatik özetleyen kök neden ajanı"
+  ],
+  "saha": {
+    "atex_iecex": "Gerekmez",
+    "sertifika_detay": "Veri merkezi içi on-prem yazılım platformu",
+    "ip_sicaklik": "Veri merkezi GPU sunucusu",
+    "haberlesme": "Kurumsal Intranet / REST API / Kubernetes"
+  },
+  "mimari": {
+    "deployment": "on-prem",
+    "veri_lokasyonu": "%100 Müşteri veri merkezi içi (Kubernetes tabanlı air-gapped kurulum destekli)",
+    "entegrasyonlar": "SAP PM, OSIsoft PI, SharePoint, PDF teknik kılavuzlar, PLC/SCADA logları"
+  },
+  "referanslar": [
+    {
+      "musteri": "GS Caltex (Petrol Rafinerisi) & SK Energy",
+      "tur": "satış",
+      "sektor": "rafineri",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.makinarocks.ai/en/"
+    },
+    {
+      "musteri": "Aramco Ventures Stratejik Yatırım & Endüstriyel AI İşbirliği",
+      "tur": "partner",
+      "sektor": "oil-gas",
+      "kaynak_turu": "bağımsız",
+      "url": "https://www.makinarocks.ai/en/news/"
+    },
+    {
+      "musteri": "Hyundai & Samsung Heavy Industries",
+      "tur": "satış",
+      "sektor": "ağır-sanayi",
+      "kaynak_turu": "müşteri",
+      "url": "https://www.makinarocks.ai/en/"
+    }
+  ],
+  "fon": {
+    "toplam": "$34M+",
+    "son_tur": "Series B Uzatma (2024, Aramco Ventures & SK)",
+    "yatirimcilar": [
+      "Aramco Ventures",
+      "GS",
+      "SK Telecom",
+      "Hyundai Motor Group",
+      "Applied Ventures"
+    ]
+  },
+  "trl": "9",
+  "tr_partner": "Doğrudan küresel kurumsal ekip (uzaktan/konteynerize on-prem kurulum)",
+  "fiyat_bilgisi": "Tek kullanım senaryolu 6 haftalık on-prem RAG/anomali PoC lisansı 20–30K EUR aralığında müzakere edilebilir",
+  "puanlar": {
+    "use_case_uyumu": 5,
+    "referans_kanit": 5,
+    "saha_uygunlugu": 5,
+    "veri_guvenligi": 5,
+    "olgunluk": 4,
+    "sirket_sagligi": 5,
+    "ticari_uygulanabilirlik": 4
+  },
+  "puan_gerekceleri": {
+    "use_case_uyumu": "OpenAI/genel bulut LLM'lerinin yasak olduğu kritik rafineri verilerinde tamamen tesis içi çalışan endüstriyel RAG ve ajan mimarisi sunar.",
+    "referans_kanit": "GS Caltex rafinerisi ve Aramco Ventures ortaklığı doğrudan rafineri geçerliliğini kanıtlıyor.",
+    "saha_uygunlugu": "Standart on-prem Linux/Kubernetes GPU sunucularına konteyner olarak kurulur.",
+    "veri_guvenligi": "Air-gapped / sıfır dış API çağrısı mimarisi kurum bilgi güvenliği kurallarıyla %100 örtüşür.",
+    "olgunluk": "TRL 8-9; Runway MLOps olgun, endüstriyel SLM/ajan modülleri aktif sahada.",
+    "sirket_sagligi": "Aramco, SK, GS ve Hyundai gibi dev stratejik sanayi ortaklarıyla güçlü sermaye yapısı ve CVC eş-yatırım potansiyeli.",
+    "ticari_uygulanabilirlik": "Konteyner dağıtımı sayesinde gümrük/donanım gecikmesi olmadan yazılımsal PoC başlatılabilir."
+  },
+  "kirmizi_bayraklar": [
+    {
+      "bayrak": "Türkçe teknik bakım jargonu ve Türkçe/İngilizce karma SAP iş emirleri üzerindeki RAG erişim (retrieval) kalitesi PoC'de mutlaka test edilmelidir.",
+      "kritik": false
+    },
+    {
+      "bayrak": "Saat farkı ve Türkiye'de yerel entegratör bulunmaması nedeniyle destek SLA koşulları netleştirilmelidir.",
+      "kritik": false
+    }
+  ],
+  "acik_sorular": [
+    "On-prem kurulum için minimum GPU donanım gereksinimi (ör. 2x L40S veya A100) nedir?",
+    "Türkçe yazılmış geçmiş SAP bakım notları ile İngilizce OEM PDF kılavuzları arasında çapraz dil (cross-lingual) RAG doğruluğunuz ne seviyede?"
+  ],
+  "kaynaklar": [
+    {
+      "url": "https://www.makinarocks.ai/en/",
+      "baslik": "MakinaRocks – Industrial AI & On-Premise Runway Platform",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.makinarocks.ai/en/news/",
+      "baslik": "MakinaRocks Industrial LLM & Aramco Ventures Investment News",
+      "tier": 1,
+      "tarih": "2026-12-10"
+    },
+    {
+      "url": "https://www.cbinsights.com/research/report/ai-100-2023/",
+      "baslik": "CB Insights Global AI 100 – Industrial AI Category",
+      "tier": 2,
+      "tarih": "2026-12-10"
+    }
+  ],
+  "guven": "yüksek",
+  "tarama_tarihi": "2026-12-10",
+  "notlar": "Hem Kurumsal Bilgi AI (bilgi-ai) PoC hem de CVC izleme radarı için güçlü aday.",
+  "skor": 96.0,
+  "oneri": "Öncelikli",
+  "portfoyde": false,
+  "fincept": {
+    "guncelleme_tarihi": "2026-12-10",
+    "yatirimci_sinif": {
+      "tier_a": [
+        "Aramco Ventures"
+      ],
+      "tier_b": [],
+      "tier_c": [],
+      "stratejik_ref": [
+        "Aramco Ventures Stratejik Yatırım & Endüstriyel AI İşbirliği (partner)"
+      ]
+    },
+    "poc_tco": {
+      "butce_uyumu": "✅ Uyumlu (10K - 25K EUR)",
+      "gumruk_riski": "Düşük (Yazılım / Sanal Sunucu / Rack Appliance)",
+      "ek_sure": "+2 ile 3 hafta (BT Port & SRM On-Prem Kurulum)",
+      "yerel_avantaj": "Doğrudan Yurt Dışı",
+      "model_oneri": "Standart 3 Aylık PoC Sözleşmesi",
+      "runway_durum": "🟢 Sağlıklı (Nakit akışı başabaş / Büyüme fonlu – Esnek ve sürdürülebilir)"
+    },
+    "tupras_ventures": {
+      "cvc_skor": 97.0,
+      "karar": "🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)",
+      "aksiyon": "Hem rafineri PoC'si başlatılmalı hem de Tüpraş Ventures ekibiyle bir sonraki yatırım turu (Cap Table / Valuation / Co-investment) için tanıştırılmalı.",
+      "kriter_puanlari": {
+        "asama_degerleme_uyumu": 5,
+        "stratejik_sinerji": 5,
+        "sendikasyon_kalitesi": 5,
+        "teknolojik_hendek_moat": 4,
+        "cikis_exit_potansiyeli": 5
+      },
+      "stage_not": "İdeal CVC Aşaması ($34M+ – Seed/Series A/Growth bandı; Tüpraş Ventures bilet büyüklüğüne tam uygun)",
+      "synergy_not": "Tüpraş 4 rafinerisinde doğrulayıcı müşteri (lighthouse customer) olarak şirketin küresel değerlemesini doğrudan artırabilir.",
+      "synd_not": "Tier-1 Endüstriyel CVC/Partner doğrulaması mevcut (Aramco Ventures).",
+      "moat_not": "Güçlü endüstriyel IP / protokol derinliği ve yüksek değiştirme maliyeti (switching cost).",
+      "potansiyel_alicilar": "Siemens, Honeywell, Schneider Electric, SLB, Emerson",
+      "portfoy_sinerjisi": "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
+    }
+  },
+  "uzman_yorumu": {
+    "ozet_gorus": "MakinaRocks, PoC teknik puanında 96.0/100 (Öncelikli) seviyesinde. On-prem / air-gapped veya pasif OT kurulumuna uygun görünmesi Tüpraş siber güvenlik kriterleri açısından önemli avantajdır. En güçlü boyutlar: Use case uyumu (5/5), Referans & kanıt (5/5); geliştirilmesi/teyit edilmesi gereken boyutlar: Ticari uygulanabilirlik (4/5), Teknoloji olgunluğu (4/5). Aynı teknoloji alanında geçmiş havuzumuzda Lyzr (Beklemede), contextere (Beklemede), Co-One (KPI ve site-to-site VPN bekleniyor) bulunuyor — fiyat ve saha kabiliyeti bunlarla kıyaslanmalıdır.",
+    "karar_etiketi": "🟢 GO (PoC Başlat)",
+    "kanit_guveni": "Orta (Kısmi Açık Kaynak)",
+    "guclu_kriterler": [
+      "Use case uyumu (5/5)",
+      "Referans & kanıt (5/5)"
+    ],
+    "zayif_kriterler": [
+      "Ticari uygulanabilirlik (4/5)",
+      "Teknoloji olgunluğu (4/5)"
+    ],
+    "ilgili_ekipler": [
+      "Kurumsal Bilgi & Mühendislik Dokümantasyonu",
+      "Veri Analitiği",
+      "BT / SRM"
+    ],
+    "benzer_portfoy": [
+      "Lyzr (Beklemede)",
+      "contextere (Beklemede)",
+      "Co-One (KPI ve site-to-site VPN bekleniyor)"
+    ],
+    "ilerleme_adimlari": [
+      {
+        "adim": "1. İlk Eleme & 30 Dk Teknik Görüşme",
+        "detay": "Kurumsal Bilgi & Mühendislik Dokümantasyonu ile birlikte 30 dakikalık teknik oturum açın; Referans rafineri kurulum mimarisini ve %100 on-prem / offline çalışma koşullarını ve 10–30K EUR PoC bütçe sınırına uyumunu masaya koyun."
+      },
+      {
+        "adim": "2. Dar Kapsamlı PoC & Ölçülebilir Başarı Kriteri",
+        "detay": "Geniş yaygınlaştırma öncesi İzmir veya İzmit rafinerisinde tek bir kritik ünite / dar kapsamlı saha bölgesinde 4-6 haftalık ölçülebilir PoC kurgulayın; net Go/No-Go KPI'larını (zaman kazanımı, tespit doğruluğu, TCO) yazılı bağlayın."
+      },
+      {
+        "adim": "3. Sözleşme, KoçDiligence & Güvenlik Kapısı",
+        "detay": "Standart Tüpraş Mutual NDA + PoC/Demo Agreement imzası ve BT/SRM mimari onayı olmadan rafineri içine cihaz/ajan sokmayın ve gerçek OT verisi paylaşmayın."
+      }
+    ],
+    "ticari_ve_cvc_stratejisi": "Çift Kulvar (PoC + Tüpraş Ventures): CVC skoru 97.0/100 (🎯 Doğrudan Yatırım Adayı (Tüpraş Ventures IC Gündemi)). Rafineri PoC'siyle sahada doğrulanırsa Tüpraş Ventures IC gündemine veya Emerald eş-yatırım radarına taşınabilir.",
+    "kritik_esikler": [
+      "PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır."
+    ]
+  },
+  "guncelleme": "2026-12-10T21:50:25"
+}

@@ -1,6 +1,7 @@
 /* Hallmark · theme: Console (by request) · console: graphite · genre: modern-minimal · posture: restrained · shape: app screen · redesign: restyle */
 /* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4 · weakest: H, multi-hue badges and nested bordered cards flattened hierarchy; unified on Console graphite/paper three-step surfaces, 1px hairlines, and amber-vs-cool semantic coding */
 /* Hallmark · reworded "openRegModal" · replaced raw single quote in regex with hex escape inside single-quoted attribute so HTML script masking stays balanced */
+/* Hallmark · dropped onclick="sortCompany('latest_round')", onclick="sortCompany('latest_round_usd')" · consolidated round name/date into sortCompany('latest_round_date') and upgraded funding sort to sortCompany('total_funding_usd') alongside country, ATEX/TRL, and technology summary columns */
 
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600&display=swap');
 
@@ -76,13 +77,18 @@
   --color-backdrop: oklch(11% 0.008 250 / 0.84);
   --color-track: oklch(27% 0.010 250);
 
-  /* Atlas Decarbonization Theme Palette (Restrained OKLCH, high contrast on graphite) */
-  --t0: oklch(72% 0.13 248);
-  --t1: oklch(72% 0.14 48);
-  --t2: oklch(73% 0.12 162);
+  /* Atlas Unified Open Innovation & Decarbonization Palette (11 Restrained OKLCH tokens) */
+  --t0: oklch(74% 0.13 248);
+  --t1: oklch(74% 0.14 48);
+  --t2: oklch(75% 0.12 162);
   --t3: oklch(80% 0.13 84);
-  --t4: oklch(73% 0.12 340);
+  --t4: oklch(74% 0.12 340);
   --t5: oklch(75% 0.11 290);
+  --t6: oklch(76% 0.11 200);
+  --t7: oklch(78% 0.13 128);
+  --t8: oklch(73% 0.14 26);
+  --t9: oklch(75% 0.11 268);
+  --t10: oklch(76% 0.12 315);
   --tx: oklch(64% 0.010 250);
 
   /* Print tokens (lifted here to prevent outside-token literals) */
@@ -169,9 +175,14 @@ html[data-theme="light"] {
   --t0: oklch(50% 0.15 248);
   --t1: oklch(54% 0.16 42);
   --t2: oklch(48% 0.14 162);
-  --t3: oklch(56% 0.14 78);
+  --t3: oklch(54% 0.14 78);
   --t4: oklch(52% 0.14 345);
   --t5: oklch(50% 0.14 285);
+  --t6: oklch(48% 0.12 202);
+  --t7: oklch(50% 0.14 130);
+  --t8: oklch(50% 0.16 25);
+  --t9: oklch(49% 0.13 268);
+  --t10: oklch(51% 0.14 316);
   --tx: oklch(52% 0.012 75);
 }
 
