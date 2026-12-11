@@ -33,18 +33,211 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import atlas_intel  # noqa: E402
+import kesif  # noqa: E402
 import radar  # noqa: E402
 import web_app  # noqa: E402
 
 WEB = KOK / "web"
 SAYFALAR = ["index.html", "kesif.html", "radar.html", "atlas.html", "takip.html"]
 
-SHIM_JS = r"""/* Demo (salt okunur) ağ katmanı: /api/* GET isteklerini gömülü anlık görüntüden yanıtlar. */
+SHIM_JS = r"""/* Demo (salt okunur + offline Keşif/Scout destekli) ağ katmanı */
 (function () {
   const DATA = window.__DEMO_DATA || {};
   const realFetch = window.fetch ? window.fetch.bind(window) : null;
   const json = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers: { "Content-Type": "application/json" } });
   window.__DEMO_MODE__ = true;
+
+  const IC_RE_LIST = [
+    /(^|[^\p{L}\p{N}_])(tüpraş[\p{L}\p{N}_']*|tupras[\p{L}\p{N}_']*|koç\s+holding|koc\s+holding|koç|koc|entek[\p{L}\p{N}_']*|aygaz[\p{L}\p{N}_']*|opet[\p{L}\p{N}_']*|izmit\s+rafineri[\p{L}\p{N}_']*|izmir\s+rafineri[\p{L}\p{N}_']*|kırıkkale\s+rafineri[\p{L}\p{N}_']*|kirikkale\s+rafineri[\p{L}\p{N}_']*|batman\s+rafineri[\p{L}\p{N}_']*|aliağa[\p{L}\p{N}_']*|aliaga[\p{L}\p{N}_']*|körfez[\p{L}\p{N}_']*|korfez[\p{L}\p{N}_']*|koçdiligence|bt\s*port)(?=$|[^\p{L}\p{N}_])/giu
+  ];
+  const ATLAS_KAT_HARITA = {
+    robotics_drones: ["atex_robot_drone_kapali_alan", "Robotik & İHA", "robotik-drone"],
+    ndt_integrity: ["ut_ndt_korozyon", "İleri NDT & Korozyon", "ndt-muayene"],
+    iiot_edge_loto: ["iiot_kablosuz_vana_titresim", "IIoT, Edge & LOTO", "iiot-sensor"],
+    ot_cyber: ["ot_siber_guvenlik", "OT Siber Güvenlik", "ot-siber"],
+    industrial_ai_rag: ["kestirimci_bakim_ai_ikiz", "Endüstriyel & Bilgi AI", "endustriyel-ai"],
+    vision_digital_twin: ["dijital_ikiz_3d_pid", "Görüntü AI & 3B İkiz", "dijital-ikiz-3d"],
+    hydrogen: ["hidrojen_elektroliz", "Hidrojen Ekonomisi", "enerji-dekarb"],
+    ccus: ["ccus_karbon_yakalama", "Karbon Yakalama & CCUS", "enerji-dekarb"],
+    low_carbon_fuels: ["saf_dusuk_karbon_yakit", "SAF / e-Yakıt", "enerji-dekarb"],
+    industrial_efficiency: ["endustriyel_verimlilik_ayristirma", "Verimlilik, Su & Membran", "enerji-dekarb"],
+    storage_heat: ["enerji_depolama_isi", "Depolama, Isı & GES", "enerji-dekarb"]
+  };
+  const cleanDom = (u) => {
+    try { return new URL(String(u || "").includes("://") ? u : "https://" + u).hostname.replace(/^www\./, "").toLowerCase(); }
+    catch (_) { return ""; }
+  };
+  const normName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9çğıöşü]+/gi, "");
+  const fmtUsdKisa = (v) => {
+    const n = Number(v);
+    if (!n || isNaN(n)) return "";
+    if (n >= 1e9) return (n / 1e9).toFixed(1) + " mlr $";
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + " mn $";
+    if (n >= 1e3) return Math.round(n / 1e3) + " bin $";
+    return Math.round(n) + " $";
+  };
+
+  function offlineBaglamAra(body) {
+    const ham = String((body && body.baglam) || "").trim();
+    const secKat = String((body && body.kategori) || "").trim();
+    let temiz = ham;
+    const maskelenen = [];
+    IC_RE_LIST.forEach((rx) => {
+      temiz = temiz.replace(rx, (full, pre, term) => {
+        if (term && !maskelenen.some((x) => x.toLowerCase() === term.toLowerCase())) maskelenen.push(term);
+        return (pre || "") + " ";
+      });
+    });
+    temiz = temiz.replace(/\s{2,}/g, " ").trim();
+    const kucuk = (temiz || ham).toLowerCase();
+
+    const rules = DATA.kesif_rules || [];
+    const matched = [];
+    rules.forEach((kr) => {
+      if (secKat && kr.kod === secKat) { matched.push([100, kr]); return; }
+      let p = 0;
+      (kr.tetikleyiciler || []).forEach((t) => { if (kucuk.includes(String(t).toLowerCase())) p += t.length >= 4 ? 3 : 2; });
+      if (p > 0) matched.push([p, kr]);
+    });
+    matched.sort((a, b) => b[0] - a[0]);
+    const ana = matched.length ? matched[0][1] : null;
+    const sorgular = ana ? [...(ana.sorgular || [])] : [(temiz.replace(/[^a-zA-Z0-9 _-]/g, " ").trim().split(/\s+/).slice(0, 6).join(" ") || "industrial inspection sensor") + " industrial startup technology"];
+    if (matched.length > 1 && matched[1][0] >= 2 && matched[1][1].sorgular && !sorgular.includes(matched[1][1].sorgular[0])) {
+      sorgular.push(matched[1][1].sorgular[0]);
+    }
+
+    let ortam = "Rafineri / Proses Sahası (ATEX Öncelikli)";
+    if (/(ges|güneş|gunes|solar|pv|fotovoltaik|res|rüzgar)/.test(kucuk)) ortam = "GES / Yenilenebilir Enerji Sahası (ATEX Muaf / Dış Ortam IP65+)";
+    else if (/(scada|plc|dcs|siber|cyber|yazılım|historian|\bpi\b)/.test(kucuk)) ortam = "OT / BT Yazılım & Kontrol Ağı (Air-Gapped / On-Prem Öncelikli)";
+
+    const analiz = {
+      temiz_baglam: temiz,
+      maskelenen_ic_terimler: maskelenen,
+      gizlilik_kalkani_aktif: true,
+      kategori_kodu: ana ? ana.kod : "genel_endustriyel",
+      kategori_baslik: ana ? ana.baslik : "Genel Endüstriyel Dijitalleşme & Deep-Tech",
+      tahmini_alan: ana ? ana.alan : "endustriyel-ai",
+      saha_ortami: ortam,
+      saha_ipucu: ana ? ana.saha_ipucu : "Saha koşullarına göre ATEX gereksinimi ve On-Prem/OT entegrasyon mimarisi PoC öncesinde doğrulanmalıdır.",
+      dis_sorgular: sorgular.slice(0, 3)
+    };
+
+    const radarMap = ((DATA.state || {}).radar) || {};
+    const radarDom = {};
+    Object.values(radarMap).forEach((r) => { const d = cleanDom(r.web); if (d) radarDom[d] = r; });
+    const portfoyList = ((DATA.state || {}).portfoy) || [];
+    const havuzMap = {};
+    (((DATA.havuz || {}).adaylar) || []).forEach((h) => { if (h.id) havuzMap[h.id] = h; });
+
+    function durumBul(adV, domV) {
+      const rK = radarDom[domV];
+      const pfK = portfoyList.find((p) => normName(p.ad) === normName(adV));
+      const hK = havuzMap[domV];
+      let durum = "Yeni Keşif Adayı", skor = null;
+      if (rK) { durum = "Radarda (" + (rK.oneri || "İnceleniyor") + ")"; skor = rK.skor; }
+      else if (pfK) { durum = "Portföyde (" + (pfK.asama || "Kayıtlı") + ")"; }
+      else if (hK && hK.durum === "tamam") { durum = "Aday Havuzunda Hazır"; skor = hK.on_skor; }
+      return { rK, pfK, hK, durum, skor };
+    }
+
+    const hedefKat = analiz.kategori_kodu;
+    const hedefAlan = analiz.tahmini_alan;
+    const gorulen = new Set();
+    const adaylar = [];
+
+    (DATA.kesif_catalog || []).forEach((c) => {
+      let sk = 0;
+      const ets = [];
+      if (c.kategori === hedefKat) sk += 42;
+      else if (hedefAlan && c.alan === hedefAlan) sk += 14;
+      (c.etiketler || []).forEach((et) => { if (kucuk.includes(String(et).toLowerCase())) { sk += 18; ets.push(et); } });
+      if (kucuk.includes(String(c.ad || "").toLowerCase())) { sk += 55; ets.push(c.ad); }
+      if (c.ulke && kucuk.length >= 4 && kucuk.includes(c.ulke.toLowerCase())) { sk += 16; ets.push(c.ulke); }
+      if (c.yatirimcilar) {
+        c.yatirimcilar.split(",").forEach((inv) => {
+          const iv = inv.trim();
+          if (iv.length >= 4 && kucuk.includes(iv.toLowerCase())) { sk += 22; ets.push(iv); }
+        });
+      }
+      if (sk <= 0) return;
+      const dom = cleanDom(c.web);
+      gorulen.add(dom);
+      const st = durumBul(c.ad, dom);
+      adaylar.push({
+        ad: c.ad, web: c.web, domain: dom, ulke: c.ulke, kurulus: c.kurulus,
+        asama: c.asama || "", fonlama: c.fonlama || "", fon_usd: c.fon_usd,
+        yatirimcilar: c.yatirimcilar || "", alan: c.alan, alt_alan: c.alt_alan || "",
+        atlas_tema: c.atlas_tema || "", mimari: c.mimari || "", atex: c.atex, trl: c.trl,
+        neden_uygun: c.neden_uygun, eslesen_etiketler: ets.length ? ets : [c.kategori],
+        uyum_puani: Math.min(99, 55 + Math.floor(sk / 2)),
+        durum_etiketi: st.durum, radarda: !!st.rK, portfoyde: !!st.pfK, havuzda: !!st.hK,
+        mevcut_skor: st.skor, kaynak_tipi: "Endüstriyel Deep-Tech Kataloğu (Offline)"
+      });
+    });
+
+    const atlasCos = (((DATA.atlas || {}).team || {}).companies) || [];
+    atlasCos.forEach((ac) => {
+      const webU = (ac.website || "").trim();
+      const dom = cleanDom(webU);
+      if (!webU || !dom || gorulen.has(dom)) return;
+      const th = ac.theme || "";
+      const mapInfo = ATLAS_KAT_HARITA[th] || ["", "Teknoloji İstihbaratı", "enerji-dekarb"];
+      const adV = (ac.name || "").trim();
+      let sk = 0;
+      const ets = [];
+      if (mapInfo[0] && mapInfo[0] === hedefKat) { sk += 38; ets.push(mapInfo[1]); }
+      if (adV && kucuk.includes(adV.toLowerCase())) { sk += 55; ets.push(adV); }
+      else if (kucuk.includes(mapInfo[1].toLowerCase()) || (th && kucuk.includes(th))) { sk += 24; ets.push(mapInfo[1]); }
+      if (sk <= 0) return;
+      gorulen.add(dom);
+      const st = durumBul(adV, dom);
+      const amtStr = fmtUsdKisa(ac.total_funding_usd || ac.latest_round_usd);
+      let neden = "Atlas İstihbarat (" + mapInfo[1] + ") adayı";
+      if (ac.latest_round || amtStr) neden += " · Son tur: " + (ac.latest_round || ac.stage || "Tur") + (amtStr ? " · " + amtStr : "") + (ac.latest_round_date ? " (" + ac.latest_round_date + ")" : "");
+      if (ac.description) neden += ". " + String(ac.description).slice(0, 170);
+      if (ac.latest_round_usd || ac.total_funding_usd) sk += 6;
+      adaylar.push({
+        ad: adV, web: webU, domain: dom, ulke: ac.country || "Küresel", kurulus: ac.founded,
+        asama: ac.stage || ac.latest_round || "", fonlama: amtStr, fon_usd: ac.total_funding_usd || ac.latest_round_usd,
+        yatirimcilar: ac.investors || "", alan: ac.alan || mapInfo[2], alt_alan: mapInfo[1],
+        atlas_tema: th, mimari: ac.deployment || "", atex: ac.atex || "Teyit edilmedi", trl: ac.trl || "TRL 7-9",
+        neden_uygun: neden, eslesen_etiketler: ets.length ? ets : [mapInfo[1]],
+        uyum_puani: Math.min(96, 52 + Math.floor(sk / 2)),
+        durum_etiketi: st.durum, radarda: !!st.rK, portfoyde: !!st.pfK, havuzda: !!st.hK,
+        mevcut_skor: st.skor, kaynak_tipi: "Atlas İstihbarat Radarı (Offline)"
+      });
+    });
+
+    adaylar.sort((a, b) => {
+      if (a.radarda !== b.radarda) return a.radarda ? 1 : -1;
+      return b.uyum_puani - a.uyum_puani;
+    });
+
+    const targetTheme = (ana && ana.atlas_tema) || "";
+    const terms = (kucuk.match(/[a-z0-9çğıöşü-]{3,}/g) || []).slice(0, 5);
+    const atlasNews = (((DATA.atlas || {}).team || {}).news) || [];
+    const canliIpuclari = atlasNews
+      .filter((n) => (targetTheme && n.theme === targetTheme) || terms.some((t) => (n.title || "").toLowerCase().includes(t)))
+      .slice(0, 10)
+      .map((n) => ({
+        baslik: n.title || "",
+        link: n.url || "",
+        kaynak: n.publisher || "Atlas Arşivi",
+        tarih: n.date || "",
+        kanal: "Atlas Arşiv Sinyali",
+        ozet: (n.company ? "Eşleşen Şirket: " + n.company + " · " : "") + "Offline demo arşivi haberi",
+        aday_domain: ""
+      }));
+
+    return {
+      ok: true,
+      tarih: (DATA.meta && DATA.meta.tarih) || "",
+      analiz: analiz,
+      adaylar: adaylar.slice(0, 40),
+      canli_ipuclari: canliIpuclari,
+      havuza_eklenenler: []
+    };
+  }
 
   window.fetch = function (input, opts) {
     const raw = typeof input === "string" ? input : (input && input.url) || "";
@@ -52,6 +245,19 @@ SHIM_JS = r"""/* Demo (salt okunur) ağ katmanı: /api/* GET isteklerini gömül
     if (raw.indexOf("/api/") === -1) return realFetch ? realFetch(input, opts) : Promise.reject(new Error("offline"));
     const u = new URL(raw, "http://demo.local");
     const p = u.pathname;
+    if (method === "POST" && p === "/api/kesif/baglam_ara") {
+      let body = {};
+      try { body = JSON.parse((opts && opts.body) || "{}"); } catch (_) {}
+      return Promise.resolve(json(offlineBaglamAra(body)));
+    }
+    if (method === "POST" && p === "/api/scout") {
+      let body = {};
+      try { body = JSON.parse((opts && opts.body) || "{}"); } catch (_) {}
+      const dom = cleanDom(body.url || "");
+      const cached = (DATA.aday || {})[dom];
+      if (cached) return Promise.resolve(json({ ok: true, scout: cached }));
+      return Promise.resolve(json({ ok: false, error: "Demo sürümde yalnızca önbellekteki 48 aday Stüdyo'da taranabilir; yeni canlı web taraması kapalıdır." }, 403));
+    }
     if (method !== "GET") {
       return Promise.resolve(json({ ok: false, error: "Demo (salt okunur) sürümde bu işlem kapalı. Canlı sürümde kullanılabilir." }, 403));
     }
@@ -79,7 +285,7 @@ SHIM_JS = r"""/* Demo (salt okunur) ağ katmanı: /api/* GET isteklerini gömül
     const bar = document.createElement("div");
     bar.setAttribute("role", "status");
     bar.style.cssText = "position:sticky;top:0;z-index:9999;padding:6px 12px;text-align:center;font:500 12.5px system-ui,sans-serif;background:#3a2f0b;color:#ffe9a6;border-bottom:1px solid #8a6d12";
-    bar.textContent = "Demo anlık görüntüsü · " + (DATA.meta && DATA.meta.tarih || "") + " · salt okunur: kaydetme, canlı tarama ve yeni analiz bu sürümde kapalıdır.";
+    bar.textContent = "Demo anlık görüntüsü · " + (DATA.meta && DATA.meta.tarih || "") + " · salt okunur (Bağlam Odaklı Arama & önbellekli analiz çevrimdışı aktif; kaydetme kapalı).";
     document.body.insertBefore(bar, document.body.firstChild);
   });
 })();
@@ -161,6 +367,8 @@ def disa_aktar(out: Path, zip_yaz: bool = True) -> dict:
             "atlas": atlas,
             "onepager": onepager,
             "aday": aday,
+            "kesif_rules": kesif.BAGLAM_KURAL_SETI,
+            "kesif_catalog": kesif.ENDUSTRIYEL_STARTUP_KATALOGU,
         }
         blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
         (out / "demo_data.js").write_text("window.__DEMO_DATA = " + blob + ";\n", encoding="utf-8")
@@ -181,12 +389,18 @@ def disa_aktar(out: Path, zip_yaz: bool = True) -> dict:
         (out / "common.js").write_text(cj, encoding="utf-8")
 
         (out / "OKU.txt").write_text(
-            "Tüpraş Startup Radar - Demo (salt okunur anlık görüntü)\n"
+            "Tüpraş Startup Radar - İnteraktif Çevrimdışı Demo (salt okunur anlık görüntü)\n"
             f"Oluşturulma: {data['meta']['tarih']}\n\n"
-            "Açmak için: index.html dosyasına çift tıklayın (Chrome / Edge önerilir).\n"
-            "İnternet gerekmez; yalnızca yazı tipleri çevrimiçiyken daha güzel görünür.\n"
-            "Kaydetme, canlı tarama ve yeni startup analizi bu sürümde kapalıdır.\n"
-            "İç kullanım içindir; Atlas 'Ekip İçi' profili lisanslı veri içerir, dışarı göndermeyin.\n",
+            "Sunum İçin Önerilen Sayfa Akışı (çift tıklayarak açın, Chrome / Edge önerilir):\n"
+            "  1) radar.html  -> Değerlendirilen 29 startup, PoC/CVC skor matrisi ve one-pager raporları\n"
+            "  2) atlas.html  -> Atlas Açık İnovasyon & Dekarbonizasyon İstihbaratı (11 tema, 285 şirket, 1.493 haber)\n"
+            "  3) kesif.html  -> Bağlam Odaklı Startup Arama (18 saha kümesi & 127 katalog şirketiyle ÇEVRİMDIŞI çalışır!)\n"
+            "  4) index.html  -> Startup Stüdyosu (önbellekteki 48 aday ve radardaki 29 şirket incelenebilir)\n"
+            "  5) takip.html  -> 60 şirketlik Kurumsal Portföy Hafızası, NDA/PoC ve aksiyon takibi\n\n"
+            "Notlar:\n"
+            "- İnternet gerekmez; yalnızca yazı tipleri çevrimiçiyken yüklenir.\n"
+            "- Kaydetme, canlı web taraması ve yeni URL ekleme bu sürümde kapalıdır.\n"
+            "- İç kullanım içindir; Atlas 'Ekip İçi' profili lisanslı veri içerir, kurum dışına göndermeyin.\n",
             encoding="utf-8",
         )
 
