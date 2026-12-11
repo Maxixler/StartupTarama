@@ -230,7 +230,7 @@ window.renderCommandResults = function () {
     { title: "Startup Araştır & Değerlendir Stüdyosu", sub: "Yeni URL tarama, OSINT ve puanlama ekranı", href: "/", icon: "search" },
     { title: "Keşif & Aday Havuzu", sub: "Bağlam odaklı arama, periyodik tarama ve RSS akışları", href: "/kesif.html", icon: "compass" },
     { title: "Değerlendirilenler & Kıyaslama Matrisi", sub: "Tablo/Kart görünümü, radar grafiği ve CVC analizi", href: "/radar.html", icon: "target" },
-    { title: "Atlas Dekarbonizasyon & Pazar İstihbaratı", sub: "696 haber, 165 şirket, 196 fon turu, maliyet & mevzuat", href: "/atlas.html", icon: "globe" },
+    { title: "Atlas Açık İnovasyon & Dekarbonizasyon İstihbaratı", sub: "11 tema, canlı haber, şirket profilleri, fon turları, TCO & mevzuat", href: "/atlas.html", icon: "globe" },
     { title: "Geçmiş Portföy & Takip Merkezi", sub: "60 şirketlik kurumsal hafıza, NDA/PoC ve aksiyonlar", href: "/takip.html", icon: "folder" },
     { title: "Güncel Radar CSV İndir", sub: "Türkçe Excel uyumlu tüm değerlendirmeler", href: "/api/download/csv", icon: "download" },
   ].filter((n) => !q || `${n.title} ${n.sub}`.toLowerCase().includes(q));
