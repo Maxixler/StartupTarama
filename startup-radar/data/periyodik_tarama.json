@@ -94,9 +94,146 @@
       "aktif": true
     }
   ],
-  "son_calisma": "2026-12-10T21:24:57",
-  "sonraki_calisma": "2026-12-11T21:24:57",
+  "son_calisma": "2026-12-13T00:40:26",
+  "sonraki_calisma": "2026-12-14T00:40:26",
   "gecmis_calismalar": [
+    {
+      "tarih": "2026-12-13T00:40:26",
+      "taranan_profil_sayisi": 15,
+      "bulunan_aday_sayisi": 462,
+      "havuza_eklenen_yeni": [
+        "ionixadvancedtechnologies.co.uk",
+        "permasense.com",
+        "guided-ultrasonics.com",
+        "innerspec.com",
+        "tribosonics.com",
+        "dolphitech.com",
+        "sonomatic.com",
+        "dexon-technology.com",
+        "flyability.com",
+        "invertrobotics.com",
+        "scoutdi.com",
+        "terra-inspectioneering.com",
+        "seekops.com",
+        "distran.ch",
+        "kuvasystems.com",
+        "sensiasolutions.com",
+        "qlmtech.com",
+        "projectcanary.com",
+        "longpathtech.com",
+        "nanoprecise.io",
+        "aloxy.io",
+        "twtg.io",
+        "everactive.com",
+        "petasense.com",
+        "sensoteq.com",
+        "beanair.com",
+        "wipelot.com",
+        "proxxi.co",
+        "litmus.io",
+        "crosser.io",
+        "actility.com",
+        "celona.io",
+        "txone.com",
+        "radiflow.com",
+        "dispel.com",
+        "nozominetworks.com"
+      ],
+      "canli_haber_ipucu": 187,
+      "atlas_yeni_haber": 72,
+      "detaylar": [
+        {
+          "profil": "UT Ölçüm Probu & Korozyon Sensörleri",
+          "aday_sayisi": 28,
+          "yeni_havuz": 8,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "ATEX Robot & Kapalı Alan Muayene Drone'u",
+          "aday_sayisi": 40,
+          "yeni_havuz": 5,
+          "canli_ipucu": 11
+        },
+        {
+          "profil": "Akustik & Optik Gaz/Buhar Kaçağı (OGI/TDLAS)",
+          "aday_sayisi": 40,
+          "yeni_havuz": 7,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Kablosuz Vana Konum, Kondenstop & Enerji Hasatlı IIoT",
+          "aday_sayisi": 32,
+          "yeni_havuz": 7,
+          "canli_ipucu": 10
+        },
+        {
+          "profil": "Dijital LOTO (Akıllı Kilit), ATEX Edge & Özel 5G",
+          "aday_sayisi": 14,
+          "yeni_havuz": 8,
+          "canli_ipucu": 6
+        },
+        {
+          "profil": "OT / ICS Pasif Siber Güvenlik & Veri Diyodu",
+          "aday_sayisi": 14,
+          "yeni_havuz": 1,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Endüstriyel AI, MCC ESA Kestirimci Bakım & Kapalı Çevrim APC",
+          "aday_sayisi": 25,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Bakım Dokümanı RAG, Saha Copilot & On-Prem LLM Güvenliği",
+          "aday_sayisi": 11,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "İSG / KKD Kamera Analitiği & Erken Yangın/Flare Görüntü AI",
+          "aday_sayisi": 31,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "3B Lazer Tarama (LiDAR) & Akıllı P&ID Sayısallaştırma",
+          "aday_sayisi": 39,
+          "yeni_havuz": 0,
+          "canli_ipucu": 6
+        },
+        {
+          "profil": "GES (Güneş) & Rüzgar Otonom Muayene",
+          "aday_sayisi": 28,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Hidrojen Ekonomisi & Elektrolizör (PEM/AEM/SOEC)",
+          "aday_sayisi": 40,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "CCUS & Karbon Yakalama (Baca Gazı / MOF)",
+          "aday_sayisi": 40,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Düşük Karbonlu Yakıtlar (SAF / e-Yakıt)",
+          "aday_sayisi": 40,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        },
+        {
+          "profil": "Termal Enerji Depolama, Isı Pompası & Su/ZLD",
+          "aday_sayisi": 40,
+          "yeni_havuz": 0,
+          "canli_ipucu": 14
+        }
+      ]
+    },
     {
       "tarih": "2026-12-10T21:24:57",
       "taranan_profil_sayisi": 8,

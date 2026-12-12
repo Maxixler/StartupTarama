@@ -1171,6 +1171,12 @@ tr:last-child td { border-bottom: none; }
   margin-bottom: var(--space-xs);
 }
 
+.kanban-card .badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ==========================================================================
    MODALS, COMMAND PALETTE & PRESENTATION OVERLAY
    ========================================================================== */

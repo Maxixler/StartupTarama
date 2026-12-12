@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 21:50",
+  "generated_at": "2026-12-13 00:40",
   "title": "Atlas Açık İnovasyon & Dekarbonizasyon İstihbaratı",
   "subtitle": "Saha dijital teknolojileri (Robotik/İHA, NDT/UT, IIoT/LOTO, OT Siber, Endüstriyel & Bilgi AI, Görüntü & 3B İkiz) ve endüstriyel dekarbonizasyon (Hidrojen, CCUS, SAF, Verimlilik/Su, Termal Depolama)",
   "themes": [
@@ -108,6 +108,996 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-13",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "Aceso: Latency-Aware Geo-Distribution of Microservices for Cost-Effective Carbon Reduction",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1145/3801927.3858642"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "The Hydrogen Stream: Reolum selects EH2 for 200 MW electrolyzer in Spain",
+      "company": null,
+      "publisher": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/12/12/the-hydrogen-stream-reolum-selects-eh2-for-200-mw-electrolyzer-in-spain/"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "funding",
+      "theme": "storage_heat",
+      "title": "Spain allocates €581 million to 722 renewable energy projects",
+      "company": null,
+      "publisher": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "weak_signal",
+      "theme": "vision_digital_twin",
+      "title": "A Review Found Just 31 Close-Range Forest Biodiversity Studies - Bioengineer.org",
+      "company": null,
+      "publisher": "Bioengineer.org",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVWZ3blVUZ2dTaGxpb0NlLU9KQzg1RkxZR01CaXZnZWtjbDUyWEU3MWxxOEpfX0RhTzdhUGNLN0xSbmtFbUpocHpqRzVBb0dKcWtzb3lwdG9ydlJvQmV4ZUxCeUVBaE5NbHBhWDZkMnNWaW04TzNlVXd4Qnh5NXI5TzVheVV6QTk5X2lOc3ZhVTU?oc=5"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "weak_signal",
+      "theme": "low_carbon_fuels",
+      "title": "SAF: Spotlight On 45Z - Ethanol Producer Magazine",
+      "company": null,
+      "publisher": "Ethanol Producer Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1JbktLRWREaGNJRkFCV2tzMzUzeVA4a3lhcjdFVUtNdEhFUHhpRHp2N0NSQmxaOEpPdHZHRUxNdTlZbDhRaWxqenlONnhqWG05cEJEbVlOUks2akd0enppcFhoc0pVNkUw?oc=5"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "facility_opening",
+      "theme": "industrial_efficiency",
+      "title": "One Polish Treatment Plant Removed Most Measured Wastewater Surfactants - Bioengineer.org",
+      "company": null,
+      "publisher": "Bioengineer.org",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUjVEaGRxbWRLQldCV3NYLTlUa3NPRWFsa2NpalAtejUtclBneGFQMlNzUjBpUGc3OGlUOEIyNkRlQlJqbG5VUFhDUlpDWjdaLXFsd0t0NDhwb1BVT0RnaFU4Y1RHT0tNdjhDdXZxNEs2akRGWjM2d3kyNGhwRWJ3RHBHRU95UXVISmRrWVlKYXZidGx3Wm5pQW0xZXg?oc=5"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "Gradwood - Crunchbase",
+      "company": null,
+      "publisher": "Crunchbase",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5vaC1JSkY4VVVubDhfRWNIN1QxcDZqNVNHeGpETTR5dFRpdG9DZnE0bHNvVFo3am1vaTJWdmpHZzY0S3EyVGR4Vkl5TERfOFpTYWRsVEQyek9tNzJh?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "robotics_drones",
+      "title": "The hidden data problem holding back physical AI",
+      "company": null,
+      "publisher": "The Robot Report",
+      "url": "https://www.therobotreport.com/the-hidden-data-problem-holding-back-physical-ai/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "iiot_edge_loto",
+      "title": "Will Rising Industrial IoT Demand Boost Semtech's Revenue Growth? - Nasdaq",
+      "company": null,
+      "publisher": "Nasdaq",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZWNRWm54bEYwN21rTTVsSE5MYXJaQ2ZkcmFsSHhsRnozaWxDUkNwdjhZamFhS0w1Vk5fY1VEbmpzWVM5aGd3MHVYeFVHRDVmemJfWnluYUt1b2hBVXdQcWFmMUNlZ0NwUmw1Wjc3ektRc0xYZlg5dDJOR3RfdXN2MTVMRWwzM0J1RlIydW5ELW1NbVNmd1RVNVFUUQ?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "industrial_ai_rag",
+      "title": "Industrial AI And Edge Computing to Automate Quality Control - Mexico Business News",
+      "company": null,
+      "publisher": "Mexico Business News",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZUpOWTZZdVZFUG1NVkdlb1hKZlFGTThzYTc3a1VDRktmd25LemdyRDNLcUtIbnEtZVFIeGZfZFJyXzh6bTVvanU4eXdOWlhuNG8tNTljOEQxRTlGTXhnQjh5dzNFS1ZyWm45Ykd0TFdjUEVteWVKRzVwREtPcXVMRWcyVlBpWU1Ub0dZeTBVVXFRbnpISHhnZHN2UURtdlR0Ul9pQ3piMVFnNnBIbkdxVA?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Hydrogen crossover raises serious concerns on proton exchange membrane water electrolyzer - EurekAlert!",
+      "company": null,
+      "publisher": "EurekAlert!",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4ybE1ha04xbEdnQWtnTndhV1dEbXJ2dUlRWTdwNzlkTS1RdHEyQ09rY0tCTnJfczVQN1ZRWUp3TTVISEZkTWVsWXhIMGxDY1RDMUdNWEpwaFQ?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "regulatory_signal",
+      "theme": "industrial_efficiency",
+      "title": "Effective carbon price deductions could wipe out CBAM bills for some exporters - Fastmarkets",
+      "company": null,
+      "publisher": "Fastmarkets",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdGxKYVkxYUxhZ0p6R21JTnp0QlRtQU9nWWswQ0pWMXMwNFNYLXdBNkhPQXNzanNXS1IzTS1DbXpEXzMtNDI4N2haRTJhcUNnZDhjSFdWblh6R01aelc0SzREVUMteUs0a25RdVRnNlFOZ29fZXYzSjJ5MGk5YXVLYmx6TDBIbWFfTkZDcFlPZmxWajZnT3h0c0xNTzNENGdPR3cwUEh3UTg5d3RDVUZmSG1VRzdZQ1U?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Air Water eyes $186m Indian industrial gas investments through 2031 - gasworld",
+      "company": null,
+      "publisher": "gasworld",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSW1FaWlJdEFlQVN5TV9hbjNQbjViaU12MFlvTnNNak1helA4VWRkZ2d6aUpnckJJeWd5UnU5Tll6ZFV1dWpqWTVTX0kwMVZUemlrVGpYVzNKXzdjMFhFYjdiYnBpbjhyVDNlQWg2MmRrVHpWejBVWm5IVC1la2wzMzZxS1hsck0wcVREam5WQUlfSkN1LWVGWGVxem45MVJCbUtHaU5pemwxYkZQNU5hRFpLZmY?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "robotics_drones",
+      "title": "Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1146/annurev-control-041025-020524"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "vision_digital_twin",
+      "title": "Journal of the European Mathematical Society",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.4171/jems"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Prioritizing Early Opportunities to Enhance Carbon Efficiency at Biorefineries",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1021/acs.est.6c10316"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "In-line MEA manufacturing quality control with eddy current mapping – Method introduction and validation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.jpowsour.2026.242192"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Wind power to hydrogen carrier by tracking membrane technology role",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/b978-0-443-27502-9.00006-6"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "From catalyst to process in ammonia cracking: bridging research and industrial needs",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3389/fenrg.2026.1826597"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "Spatial distribution and socioeconomic associations of plastic and non-plastic debris in mangrove sediments along the Persian Gulf",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1080/10962247.2026.2778075"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "Biochar-Derived Materials for Catalytic CO2 Reduction and Emerging Integrated Capture–Conversion Systems",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/catal16121121"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "Genome-wide association study of dehydration response and oxidative stress under drought in a Korean soybean core collection",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1186/s12870-026-10572-z"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "low_carbon_fuels",
+      "title": "Improving the alkali metal tolerance of ZSM-5 catalysts: controlling the selectivity of acid sites through framework composition",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.26434/chemrxiv-2025-33mww/v2"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Experimental and density functional theory study of ciprofloxacin adsorption by a chitosan-modified nickel ferrite nanocomposite",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1038/s41598-026-83519-x"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "storage_heat",
+      "title": "Fast and accessible day-ahead electricity price forecasting with next-generation reservoir computing",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.21203/rs.3.rs-11962401/v1"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "storage_heat",
+      "title": "Thermodynamics of OH–F substitution in lithium clays and its implications for geothermometry and ore-forming processes in volcano-sedimentary deposits",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.clay.2026.108501"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "EFFECT OF H2O2 DOSAGE ON IMPURITY REMOVAL AND PHYSICOCHEMICAL PROPERTIES OF SPHERICAL GRAPHITE PURIFIED BY ALKALINE–ACID LEACHING",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.17222/mit.2026.1792"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "robotics_drones",
+      "title": "Why cataract surgery is an eye-opening challenge for robots",
+      "company": null,
+      "publisher": "The Robot Report",
+      "url": "https://www.therobotreport.com/why-cataract-surgery-is-an-eye-opening-challenge-for-robots/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Caspian Raven targets energy, defense and government organizations across Caspian region, Check Point finds",
+      "company": null,
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/ransomware/caspian-raven-targets-energy-defense-and-government-organizations-across-caspian-region-check-point-finds/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Dragos links STRUVITE hackers to TURNTAG malware campaign manipulating exposed industrial controllers",
+      "company": "Dragos",
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/industrial-cyber-attacks/dragos-links-struvite-hackers-to-turntag-malware-campaign-manipulating-exposed-industrial-controllers/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "NIST unveils SI RMF 2.0 draft to strengthen lifecycle risk management through governance, testing and monitoring",
+      "company": null,
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/nist/nist-unveils-si-rmf-2-0-draft-to-strengthen-lifecycle-risk-management-through-governance-testing-and-monitoring/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "ot_cyber",
+      "title": "CI-ISAC warns of escalating cyberattacks on Australian critical infrastructure as AI tools boost breaches, ransomware threats",
+      "company": null,
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/critical-infrastructure/ci-isac-warns-of-escalating-cyberattacks-on-australian-critical-infrastructure-as-ai-tools-boost-breaches-ransomware-threats/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Tosi adds passive discovery to OT platform to improve asset visibility across remote critical infrastructure sites",
+      "company": null,
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/news/tosi-adds-passive-discovery-to-ot-platform-to-improve-asset-visibility-across-remote-critical-infrastructure-sites/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "ot_cyber",
+      "title": "rasotec warns legacy OT systems, flat networks, Active Directory weaknesses raise manufacturing ransomware risks",
+      "company": null,
+      "publisher": "Industrial Cyber",
+      "url": "https://industrialcyber.co/news/rasotec-warns-legacy-ot-systems-flat-networks-active-directory-weaknesses-raise-manufacturing-ransomware-risks/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Amogy Earns Korea Gas Safety Corporation Certification for Ammonia Cracking Module",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/11/clean-energy/amogy-earns-korea-gas-safety-corporation-certification-for-ammonia-cracking-module"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "partnership",
+      "theme": "hydrogen",
+      "title": "Abu Dhabi Partners with Singapore’s ST Engineering to Explore Green Hydrogen for Buses and Taxis",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/11/fuel-cells/abu-dhabi-partners-with-singapore-s-st-engineering-to-explore-green-hydrogen-for-buses-and-taxis"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Hazer Eyes 2028 Investment Decision for Commercial-Scale Turquoise Hydrogen Plant in Australia",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/11/h2/hazer-eyes-2028-investment-decision-for-commercial-scale-turquoise-hydrogen-plant-in-australia"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Doosan Fuel Cell Plans New Hydrogen Power Plant in South Korea's Yangju Hydrogen City",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/10/clean-energy/doosan-fuel-cell-plans-new-hydrogen-power-plant-in-south-korea-s-yangju-hydrogen-city"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "India's NTPC Seeks Suppliers of Hydrogen Fuel Cells and Ammonia-Fired Engines for Stationary Power",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/10/fuel-cells/india-s-ntpc-seeks-suppliers-of-hydrogen-fuel-cells-and-ammonia-fired-engines-for-stationary-power"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Thyssenkrupp Nucera Wins 150MW Electrolyser Order for Repsol’s Tarragona Project",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/11/electrolyzer/thyssenkrupp-nucera-wins-150mw-electrolyser-order-for-repsol-s-tarragona-project"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "TES Canada Admits Hydrogen Truck Market Is ‘At Risk’ as $4 Billion Quebec Project Faces Scrutiny",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/10/h2/tes-canada-admits-hydrogen-truck-market-is-at-risk-as-4-billion-quebec-project-faces-scrutiny"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Shell's 200MW Holland Hydrogen 1 Plant Now Expected to Begin Operations in 2027",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/10/electrolyzer/shell-s-200mw-holland-hydrogen-1-plant-now-expected-to-begin-operations-in-2027"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Ontario Awards C$2.32 Million to Advance 100MW Green Hydrogen Plant in Sarnia",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/07/green-investment/ontario-awards-c-2-32-million-to-advance-100mw-green-hydrogen-plant-in-sarnia"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "SLAC and Stanford Researchers Take Steps Toward Cheaper, Longer-Lasting Sources of Hydrogen Fuel",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/08/h2/slac-and-stanford-researchers-take-steps-toward-cheaper-longer-lasting-sources-of-hydrogen-fuel"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "low_carbon_fuels",
+      "title": "Methanol Reformer Successfully Completes FAT of Two L18 Units for PowerCell's DLR Fuel-to-Power Project",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/06/electrolyzer/methanol-reformer-successfully-completes-fat-of-two-l18-units-for-powercell-s-dlr-fuel-to-power-project"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Germany’s Krefeld Still Waiting for Permit for 5MW Green Hydrogen Plant as Bus Fleet Expansion Moves Ahead",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/09/fuel-cells/germany-s-krefeld-still-waiting-for-permit-for-5mw-green-hydrogen-plant-as-bus-fleet-expansion-moves-ahead"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Air Liquide Says 200MW Rotterdam Hydrogen Plant Construction Unaffected by Pipeline Fire",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://fuelcellsworks.com/2026/12/11/h2/air-liquide-says-200mw-rotterdam-hydrogen-plant-construction-unaffected-by-pipeline-fire"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Reolum advances in the development of La Robla Green and selects Electric Hydrogen to supply its 200 MW electrolysis plant for approximately 185 million euros",
+      "company": null,
+      "publisher": "Hydrogen Europe",
+      "url": "https://hydrogeneurope.eu/reolum-advances-in-the-development-of-la-robla-green-and-selects-electric-hydrogen-to-supply-its-200-mw-electrolysis-plant-for-approximately-185-million-euros/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
+      "company": null,
+      "publisher": "Energy Storage News",
+      "url": "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "New York Power Authority targets 2.8GW of new battery storage in draft strategic plan",
+      "company": null,
+      "publisher": "Energy Storage News",
+      "url": "https://www.energy-storage.news/new-york-power-authority-targets-2-8gw-of-new-battery-storage-in-draft-strategic-plan/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "customer_announcement",
+      "theme": "storage_heat",
+      "title": "Saft signs 200MWh battery storage supply deal in Japan with RS Asset Advisors",
+      "company": null,
+      "publisher": "Energy Storage News",
+      "url": "https://www.energy-storage.news/saft-signs-200mwh-battery-storage-supply-deal-in-japan-with-rs-asset-advisors/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "storage_heat",
+      "title": "CATL opens 6.9GWh battery cell factory in Indonesia serving EV and BESS markets",
+      "company": null,
+      "publisher": "Energy Storage News",
+      "url": "https://www.energy-storage.news/catl-opens-6-9gwh-battery-cell-factory-in-indonesia-serving-ev-and-bess-markets/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "‘Petroleum mafia’: What drove Panama’s contrary positions at COP31 and shipping talks?",
+      "company": null,
+      "publisher": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/petroleum-mafia-what-drove-panamas-contrary-positions-at-cop31-and-shipping-talks"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "industrial_efficiency",
+      "title": "Governments Extend Long-Haul Flight Tax Exemptions Following Airline Lobbying",
+      "company": null,
+      "publisher": "CleanTechnica",
+      "url": "https://cleantechnica.com/2026/12/11/governments-extend-long-haul-flight-tax-exemptions-following-airline-lobbying/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "industrial_efficiency",
+      "title": "Geothermal Heating & Cooling Can Cut Costs & Carbon in US Buildings",
+      "company": null,
+      "publisher": "CleanTechnica",
+      "url": "https://cleantechnica.com/2026/12/10/geothermal-heating-cooling-can-cut-costs-carbon-in-us-buildings/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": "storage_heat",
+      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
+      "company": null,
+      "publisher": "TechCrunch Climate",
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "customer_announcement",
+      "theme": "storage_heat",
+      "title": "UrbanChain signs 200 GWh PPA for UK solar and wind",
+      "company": null,
+      "publisher": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/12/11/urbanchain-signs-200-gwh-ppa-for-uk-solar-and-wind/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "commercial_deployment",
+      "theme": "storage_heat",
+      "title": "Finnish solar park starts building 30 MW/60 MWh battery",
+      "company": null,
+      "publisher": "pv magazine",
+      "url": "https://www.pv-magazine.com/2026/12/11/finnish-solar-park-starts-building-30-mw-60-mwh-battery/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "low_carbon_fuels",
+      "title": "ENEOS selects ARA’s HCU Pretreat technology for SAF project in Japan",
+      "company": null,
+      "publisher": "Chemical Engineering Online",
+      "url": "https://www.chemengonline.com/eneos-selects-aras-hcu-pretreat-technology-for-saf-project-in-japan/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "industrial_efficiency",
+      "title": "Lummus’ Green Circle Labs earns first Texas accreditation for EPA Method 1633A PFAS testing",
+      "company": null,
+      "publisher": "Chemical Engineering Online",
+      "url": "https://www.chemengonline.com/lummus-green-circle-labs-earns-first-texas-accreditation-for-epa-method-1633a-pfas-testing/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "customer_announcement",
+      "theme": "ccus",
+      "title": "Fluor awarded contract for carbon capture project in Saskatchewan",
+      "company": null,
+      "publisher": "Chemical Engineering Online",
+      "url": "https://www.chemengonline.com/fluor-awarded-contract-for-carbon-capture-project-in-saskatchewan/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "low_carbon_fuels",
+      "title": "'First-of-its-kind’ methanol-ready energy subsea construction vessel set for naming ceremony",
+      "company": null,
+      "publisher": "Offshore Energy",
+      "url": "https://www.offshore-energy.biz/2026/12/11/first-of-its-kind-methanol-ready-energy-subsea-construction-vessel-set-for-naming-ceremony"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "vision_digital_twin",
+      "title": "Visionify Brings Agentic AI to the Manufacturing Floor With Computer Vision - Milwaukee Journal Sentinel",
+      "company": "Visionify",
+      "publisher": "Milwaukee Journal Sentinel",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQb1VxazNFY0dKbVJNMHhYU3ZoQWhwRXo3WFhYczVZYzFRbURjUWduZ1FQU3NkTThMa0YzYkR4elN1UmJKVUFnNXZvOTdOWDhON0pyd0F5NjRZMWlvNVAxTjF5ZlVmVExoZ3pYbkhzNEV1ZXdwTmZCMDJpSVZWOFM1UXRWSXdOd2NwOTM3QjQ3RkxCU2lTMVAyZXo3UHd5YlBoZUZPR0diUlVsSHphNGlRR3I4RnpHNGN0RFFSX3VkektSOFloZWNj?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Iberdrola & bp Fire Up Spain's Biggest Green Hydrogen Plant - Energy Digital",
+      "company": null,
+      "publisher": "Energy Digital",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPckl0V3JqT2hESWgwSHVMbGVGbG05cnFFX2NjdWxKcHNRMVowbmU5SlZ3U1NqdWhpVzFURE9JVXlDNmNIQjk1bTZWY1BRVkV0cV9hckh6RkJFRGVWQTlBd3lzQjFjSUUwNjl4RXF2M1N3a0FKYzJDdm5EWGFPa2dpa2xTSFB5U0FBYTNaQlZnTFJwNXBnSVlndW4xVFM5TFdnNWdGVnhUaw?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "Carbon Capture Edges Forward Despite Cost Challenge - EnergyNow.com",
+      "company": null,
+      "publisher": "EnergyNow.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcUxaR1N5YUxLNHE2dXI4Zk1wSDJHUWZkbzktMUlWb3VwaF9zYzljYnpTNHN2dHAzMmpJRHZfeFdnZWo3RDF3ajBCLTZOOWRJU3d0Yk5RNVJiRDZrWThlblZsclVJckRUV0dJaWJpWmo3V1RUYi1sNG5wSVNGTGVwUC1BXzQydkRjM0E?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "P&O Ferries Part of UK-Funded Carbon Capture Project - Ship & Bunker",
+      "company": null,
+      "publisher": "Ship & Bunker",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVENPOHRSMmdvcUo2NmpzRGdwTjJ4N0JfUU11MzlZbU5hd0VNZkE2NjF5cEN6N01KZ0NxblJZRkUwbHVKR0V0WXpCRC1uUEZQdzlqUzRFbjViMGdIdHFhbEJJV1RKRTJtN2VZTFk1ZDZEODdJeGMzdWVZUDdZMk4wMlFLSDBHV0RvRG52UDIxQ1dfdXA4QXJ1M1VnOA?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "low_carbon_fuels",
+      "title": "Spain e-methanol project lines up 200MW of Electric Hydrogen electrolysers - gasworld",
+      "company": null,
+      "publisher": "gasworld",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRDNURTVObjlHUDZYbS1uVFhwbGNJQVVrREJ0ZUlsOF9tMlpuQnpDNHZJbWdFV0EwLXpBVFNoU3VkaVZ4T0tzWE9TUU1HbDAzYzRZcjRHR1ZIUHlHRGlEeWhZaTZVb3V4aFBIa0xIcDdhMHYyLUN2MG5yblU5UU5XQks0NmV5YlR5NDRZNllISGRxamk0ZlMtM3Z1TEF1Vnh4VjNnbHdOWFNuZTNJYldQVVR6RU9pQVRDRHl6d0owQQ?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "customer_announcement",
+      "theme": null,
+      "title": "Lhyfe lowers 2026 revenue forecast, Messer deal closes - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSG5jYzY4TFZZbWJIdDFkYU9ESXNXcVV2NzRNdWZoanlDTl9lWGhEWHE0Y2V5STFnWHR3N0h4ZVNRQnh0Z0JMZlY3WXR5MDRzZzBCU1lIcVRjek5rX29ONWhMX1piTHlfOHdGYUtCZ3BVNU1wdFdFWHNvRXNWYVA2MnYyQ1hZS2NJcmFOMzZORlBBQVMwMFM2Xw?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "Equitix closes UK electricity storage fund at GBP 506m - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNm5nbEFlN09qdV9IcXUwemJ6R2lVUWpTNldEVVgtc3hBUmgyNXA2bnpYM2ZKRzZNUGFiNDZQMnhYZDIzTjZPZEpUVHA4bnlLNGZRN2dmdFhRNDFMR0dQYk5QMkVTa0RheE5IRmUyN3d5ZFRQYV8yZDhPSnpUdGZjc2NHcnB6X1loaHhXV2tnbzU1Zmp1S3dKYXJ3?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Qingqiji to supply 48 electrolysers for Sinopec green hydrogen project - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQc3R0emdBbmZHYXBkOU5yMUd0QWVFU3p5eTdsMWV5WkxIV3BZVHhEWlRYVWtkNGl0cXlDaGh0c0ZJMnVpY2lBUEgyRGxncUZSb2JHa050VlozUjlyYTVxVmpFb05mN1ZtT1pyeE5wQ3lPdmtYaTFGRFRXVjRNNTlpSWtQMGp3Yy1vcjM2dTZITnIxUmpXS3kxRUx2SVp2Z19POGhWaE9fUUtMM1ZfUmdN?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "funding",
+      "theme": null,
+      "title": "Austria adopts energy package, boosts wind tenders, storage funding - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbWlCbDExOUNLM25iZXFOTl9paVlLQWNrQXpCYnRQNkl5dk15NlJVVGQwWkpoMGtNakFPNVdwTW5oSFBoNEhVMzEwd2RVOGFtTE14UXJ2RjhrNHo2eUNWVlhFaWtPcU16M2hCLTNwR25iQW9IaEFDcGhyZG5zdVlUVDVVbklsMjVSNTN2dENsSGpIb000UU5NYUszZmFaa1FhYXRBaHdnTjk?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "China completes grid infrastructure for 700-MW CAES project - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcHRyeXo1cDFBWGRwMWZvZTJWYmRvX01SYUdEd0kweW51dkI3a2lNaml6STJVVFA4ZThsM2VJR0xZVjl6VDdFWUoyanZrTFFmNzQtV05pQTNqMVFrWXdQeHpyRlNZQ1pMdkF4Y3gzaEVMaGxGT1NvcUo3ME0zSGtBYWpVM1FDaEUxWndjQ1JwMUlmbDU3bXdxYmVNZlVqeU4t?oc=5"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Development and Application of Renewable Energy Communities in Sicily: Assessments of Feasibility and Implementation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://openalex.org/W7236516540"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Advancing AEM Electrolysis with a Scalable 100 cm2 Non-PGM Bifunctional Electrocatalyst toward Cost-Efficient Hydrogen Generation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1021/acssuschemeng.6c05292"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "CO2 Hydrogenation to Ethanol for Sustainable Aviation Fuel: Catalyst Design, Mechanistic Evidence, and Fixed-Bed Benchmarking",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1021/acs.energyfuels.6c04699"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "PROTECTIVE EFFECTS OF OPUNTIA FICUS-INDICA FRUIT AGAINST OBESITY-ASSOCIATED METABOLIC AND NEURODEGENERATIVE DYSFUNCTIONS",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://openalex.org/W7242556265"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "China Briefing 10 December 2026: 2025 oil peak | DiversifyEU launched | Corsia participation confirmed - Carbon Brief",
+      "company": null,
+      "publisher": "Carbon Brief",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOE15YzBlbE5GSHR0NUN0djRWeUIzZVIxNS1PaG9HUG9NQlhmYzVSSThfNXA3VDQwbkRDbjI3alhVb1IwLU96RnptSFo3VzB6VmpWeHQzXzZHZF9uejA0RmFqWHRRMzhERFYwM0hkQ2FHNWtNSU96OVNIYXBUYU5jcGoyTFlhYTVLeVhVTEFyUzVxUFAzNmN5NVVtWEY5YmlsT29JSThTTVhRU2xBVXo3V2dzZkZjdDJhUHNLalR2eHQzbk0?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "robotics_drones",
+      "title": "Magnetometry: Physical Principles, Technologies, Applications and Future Prospectives",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/s26247803"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "robotics_drones",
+      "title": "EMERGING TRENDS IN IMAGE PROCESSING AND DEEP LEARNING",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25036314"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "robotics_drones",
+      "title": "The State of Physical AI Data 2027: The Data Infrastructure Behind Embodied Intelligence",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25032205"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Surface Modification Strategies for Corrosion Protection of Welded Stainless Steel: From Conventional Treatments to Smart Composite Coatings",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/coatings16121463"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "iiot_edge_loto",
+      "title": "Hybrid-RF Energy Harvesting for Batteryless IoT and Wireless Sensor Nodes: A Review of Fundamentals, Architectures, and Challenges",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/s26247802"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "Compact High-Generativity Archival Seeds for Re-Expanding Relational Spacetimes: Unifying Generative Grammars and Dynamical-Substantive Carriers",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.17613/cnwpv-66b04"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "CWT-ADPCA-Net: A scalogram-aware compact network for multi-sensor bearing fault diagnosis",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1088/1361-6501/aecd0d"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "A Stochastic Maintenance-Scheduling Framework for Deployed Language Models: Theory and a Case Study on Small Pretrained Models",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/electronics15245807"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "Mechanism-guided residual spatio-temporal graph learning for multi-step axlebox bearing temperature forecasting with vibration–thermal fusion and simulation-informed heat-source features",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1088/1361-6501/aecd07"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Pathways to sustainability: A systematic review of the zinc‑carbon battery waste recycling",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.est.2026.125661"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Ensuring Lithium Supply Security: Current Status, Future Shortages, and the Role of Lithium-Ion Batteries in Global Energy Transition",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/su182412649"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "robotics_drones",
+      "title": "How Hai Robotics doubled its contracted robots in three months",
+      "company": null,
+      "publisher": "The Robot Report",
+      "url": "https://www.therobotreport.com/how-hai-robotics-doubled-its-contracted-robots-in-three-months/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "robotics_drones",
+      "title": "Black Forest Labs acquires mimic robotics",
+      "company": null,
+      "publisher": "The Robot Report",
+      "url": "https://www.therobotreport.com/black-forest-labs-acquires-mimic-robotics/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "pilot",
+      "theme": "industrial_efficiency",
+      "title": "First-of-a-kind geothermal heating network to expand in Massachusetts",
+      "company": null,
+      "publisher": "Canary Media",
+      "url": "https://www.canarymedia.com/articles/geothermal/framingham-massachusetts-geothermal-heating-cooling-network-expansion"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "industrial_efficiency",
+      "title": "Port & Maritime Logistics Sector and T&E Call for Meaningful Action to Prevent Relay Transhipment Relocation, Maintain the Environmental Integrity of EU ETS, and Preserve the Level Playing Field in the Internal Market",
+      "company": null,
+      "publisher": "CleanTechnica",
+      "url": "https://cleantechnica.com/2026/12/10/port-maritime-logistics-sector-and-te-call-for-meaningful-action-to-prevent-relay-transhipment-relocation-maintain-the-environmental-integrity-of-eu-ets-and-preserve-the-level-playing-field-in-th/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "Rheem’s New Torin Central Heat Pump Water Heater",
+      "company": null,
+      "publisher": "CleanTechnica",
+      "url": "https://cleantechnica.com/2026/12/10/rheems-new-torin-central-heat-pump-water-heater/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "ndt_integrity",
+      "title": "Industrial Videoscopes Market to 2035: Aerospace and Energy Inspection Demand Drives Forward Growth - IndexBox",
+      "company": null,
+      "publisher": "IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQMnpvZDBXYnZrRlZSTWxHVjVQbEpST2ZhTTUxQXgwc1BkNzFaQy1jcF91X0FDTTFlQjNvTU5aOHlFYjJUcm9rWml5bWxyRi1aMU1hdHFHUHFGc0hPTXlpcVAzVVNaUUxBSS11NWZqY0dWZTR2d19ZZHhpVWZoVXNNSUw5a0FsVlkyUVZSRkQ2b3R2WWhHRzU0TWRzV0kwdjNTbW5UUjBqYUFPTzNuejY4cnEzRGpPMWtwNy1xTXRjdVBVQXNQS1Zj?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Facilities had no protections against July controller breaches: report - Facilities Dive",
+      "company": null,
+      "publisher": "Facilities Dive",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONGYzcU9oQ1dqdjhHOHRscXZ5MURuX0FGR0l4RkdzMkZ0Tl9YSG9KWkJYMUFvUkZzTUxBd3M4dXlBWjlUMk0yT1dHalRZdUxhV3VtWk96Zk4zSlVpMk9vUkR2NDFzc3NwMjB6bjViNml5czVqVFNySmtZQnZvS3JtWmJ5a2JhZVhMQVg0YnlOVlV5RHcwT05kamlscS15MDFwS0Q1Z2dkYWV4bE5LaGdIR0pkaw?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "facility_opening",
+      "theme": "industrial_ai_rag",
+      "title": "Smarter manufacturing, better machines: What industrial AI means for equipment owners - Construction Briefing",
+      "company": null,
+      "publisher": "Construction Briefing",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdkV2c3dHeWNfTlJSdHI0YW9nMWUycVVtM01leDRZdVJPa2tEaXNQcGlhbGdLQkxfWXhaNnlWRnJ2N19Tc1BZT1Y5cjFJc0ZUZWVRUDhLR3d6WGNFYXVZU1dpaGFxNk1KZG0yM1lTUGM1M2hRWkJmVlJsSU9oTk42TDIxUVpxYjBic2JCQndGSmxvakU2MjZBd3Fabnhtdno1aTR1NHFGVXoyTVQxMzRpRk1XcWJUbTNBOXNtcHZZbHU4TW1WRDY5VV9LZDNOZmw3SFptUkJ6NVY?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "facility_opening",
+      "theme": "ccus",
+      "title": "Google-Backed Illinois Power Plant Advances With Carbon Capture - Carbon Herald",
+      "company": null,
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd29fTF9PZzZiRGpLV3ppNS1ZTFlfS0RxNjU1MmpRaUtTWGNkNTJNWFlNMmI3YmRHblpOdFBqNEczUS1seXlwMnlsaHZxUnJZWndyell4SW9KOVBoNklvTXFnR3JkdHUxUGdPOHY5dWgxekJVM1liRklZV3VfNTR2a20xeTVIekdRTllkM2tNY2JUM1U?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "facility_opening",
+      "theme": "ccus",
+      "title": "Gas, carbon capture plant’s future unclear under Illinois law - The Center Square",
+      "company": null,
+      "publisher": "The Center Square",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWWhISE1iNVByUkN3cU9KMmFNd0pVR1g2OW5PWGk3cnBSNTQzblVLcWZxbDJCOVBGZ0pORHAyV3c2YnJpdi1pekRYZkRmN1lvRkI1bkRkdE5Zakl4NUtpUGxxUDRyR2syYUltQ2NCYXgtLVg2LUJfcnFWUzJTbkhCSkliQ3djN2w4MlNHdktUMS0xdVpS0gGaAUFVX3lxTE1tTkNoR1V1NUNyUGtZLWpzeEV1NG56MThlTHlGR2hPdnJORUh1ekFrZ3hFamEwNC01dTFLcEkxSGVSOXQtOTZTdFVOZmdVN29INUE1Ti1ZRkN3WnNCVFBQaDdVa2RYUmZhbGhNMXU3eXFYXzVFLTdqam9TMlo4YzVnQ2hZdWdFR21RaFFHaHRtVjFMZmc4MFVqdnc?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Wastewater pipe break follows 100-pound ammonia leak at citrus plant - Leesburg Daily Commercial",
+      "company": null,
+      "publisher": "Leesburg Daily Commercial",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUXFkQnFzekVTZUd4Q2FJVEZFSTJiblpHN1BOZl9kdFlNWmdlTmpmYzlzeS1LZXdlWmE3N1RNNjJEMnlYejdsMjloWFA1VlBwbXZCaDQ2dnNNZEFkZjRhZFlHWTIxcjU4bWp6bTQ1RXJXbWw3NmYyckVheWhWVzNkM0VWYUViWHdiLU5zTzZkYlhMeEZpUEdWTjF0c0lKSnhfUlFmcHpTV0Q3cXBYcDVuYzRZOVN3M2JVYUxvY3FUN1ROQkVTdnlXQXVIMA?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "regulatory_signal",
+      "theme": "industrial_efficiency",
+      "title": "Blog: Putting a number on CBAM: introducing a new tool to estimate its revenues - NewClimate Institute",
+      "company": null,
+      "publisher": "NewClimate Institute",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRGYzeV9uc2xFUlNSSTNOYzdTQWo3XzBhYWstbXNQRDh4TnY3SzhEN0RraktuX3pBTWN1Ykl2WVhNZ2QwSGJJVHhBWlV0VUpYb1RvRWNldThrNEJpbTgwRFAxZVE3OWp3SFNPTXE2WlpSbkREcjFBekt3TGpuSnhLVU5zaUdQNlNWY0dzOWROUlNwY3g4Snp0Wmx3LXRONXpxNkE?oc=5"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Distributionally robust optimization strategy for collaborative operations of large-scale steel industrial park",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.egyr.2026.110021"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Analyzing the Hydrogen Supply Cost of Various Scenarios for Carbon Neutrality in Transport Sector",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.7467/ksae.2026.34.12.1405"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Optimal sizing and scheduling of standalone offshore wind solar hydrogen platforms considering spatial resilience",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1038/s44172-026-00855-6"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "hydrogen",
+      "title": "Carbon Aware Sizing and Dispatch of a Smart Parking Coupled Green Hydrogen Hub: A Digital Twin for the Turkish City of İzmir",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.ijhydene.2026.159187"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "storage_heat",
+      "title": "Simplified modeling of borehole thermal energy storage and reverse Brayton cycle rotation heat pumps for process simulation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.applthermaleng.2026.134367"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "ccus",
+      "title": "Competing Chemisorption and Physisorption of CO2 in Halide-Functionalized Zirconium Metal–Organic Frameworks",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1021/acsami.6c13463"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Lifecycle and Technoeconomic Assessment of Donnan Dialysis for Lithium Brine Concentration in Direct Lithium Extraction",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1021/acssuschemeng.6c10092"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Modern Green Chemistry: Principles and Emerging Technologies",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25010028"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "MXene based materials for environmental pollution control: Mechanistic insights, performance, emerging applications, and challenges for practical implementation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.nxmate.2026.104252"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "publication",
+      "theme": "storage_heat",
+      "title": "Synergistic regulation of electrons and structure in van der Waals restacking of MXene energy storage electrodes and machine learning- enabled design research",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.26599/jac.2026.9221422"
+    },
     {
       "date": "2026-12-10",
       "type": "government_grant",
@@ -629,6 +1619,213 @@
       "company": null,
       "publisher": "Akademik yayın",
       "url": "https://doi.org/10.1016/j.aei.2026.105534"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Hacks on water facilities more widespread than previously thought, new research finds - NPR",
+      "company": null,
+      "publisher": "NPR",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaGhzLXBQWWx1S285aWQzd3RPX2dueWNUaUpMb2ZkZzdwcFdIRFJUMEVwTXZyN2JsOEJBYVRhaEtWQmZ2blNnb0I1NHZLclB2aXpkaVRPZDJjX1JWMVJTMmV1T2w5amJlZ0tkY1ZFOEJ0eTlkWHhEZExMT3FZa2VpbFdVT1ZsMi1TeUE?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "vision_digital_twin",
+      "title": "Laser scanning of the Colosseum helped uncover the mystery of a 2,000-year-old inscription - Українські Національні Новини (УНН)",
+      "company": null,
+      "publisher": "Українські Національні Новини (УНН)",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNM2M0REpfTGNrX00tcjJZY2dEZ3NEYWpwWlZBM0FMNW5hcDV6YVUzeUVUMExEaUFhaFhHWmdwdDZvNlBZSnB5ZkRRNmpSZDNxMzlTRUQ5bDk0eFFHY0dNV21LNnE4TzFzcFZfY2t5VGxzNG5lWEFKcGx0VUMxUWRuRGJSMDQxbkxVUUVjSkJWVTloTmljY2F5ZVI5YjFZNy1VYzlub1JVOVNDZTdwQnZ0WWp30gGwAUFVX3lxTE44VU5aanhxVzlqX1JXWThaZDJkSW5CYTI4YUlOOHppY1R4dU1fNmdNVW94QURqQlF2c1RnQVJpd0lYd0dZTzlrQ1BKcUtxd1dWRTdyWDhMS2tTd2NmTkFOZ3NDOWtCVDJIRi1pTGVkYm1xWkNSR3BCMzZoOTRSdUNGMl8yUy1fNzJNNU51U2JjQkJ0ci1XaFRyaHRJVzdWcjBFVmNMejFINzBKdlhaSXpX?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "funding",
+      "theme": "industrial_efficiency",
+      "title": "Aquafortus raises $17M to scale oilfield water tech in the Permian - Dealroom",
+      "company": null,
+      "publisher": "Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeENzWHRicVRvWDBydmY0S2QweWFqNlRoYUNQdGNBdGc4bFFMOEhFdXIzcUF5T3hPZ2cyUk9xdlBTQ29JMUVfR1VtUGdGZkotb2wzeW5hcHU4QU1LelRsYWZQZkNJalljcVB4bm1Wak54MzJxekxjQlRJbnNXYlBEeUY0LUhjZWJlYlF5bzFzdXd1NDVLbi1nSWNhNXIza1Fj?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "Nvidia Withdraws From SBTi As Scrutiny Of AI’s Carbon Footprint Grows - Carbon Herald",
+      "company": null,
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSlNuQm1UdmFzT3I3RjFnY01wVi05QjJTdUxlaktyaDQ5Z2UxTG02YjViWXFJUXpsc0RfeGlmaURKcmNmWmxTUlRsRDYwN281OHBrSm5CZzh4YnBWYUhJeTlGa3BDc1hIdGVSWFgwMm01QTlNV2RwV0NOcnMtRC0xcmFXRnEzWHh4U3NFVXduVl9EM3B6OFJBMENB?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "FP Lux acquires 309-MWh German BESS project from Trianel - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTlU1MmlialBDRENsZHpHMlNXeWZnUzlFdDJpYkprVmdlUWtnVE0tNV83bHNYWU54a0ZxM2hsS08wWnl1Sm9WbldHX0xVUGtCX0RJMHNUREF4cm9iRmVIWWMwYllwbDdyVzNNVnduQXhYYzR5b0hrN3pTN3RNcjJGYURtSGdtUDE1X2RYU2dEeVRIdExIYXJfamRGVkw?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "facility_opening",
+      "theme": null,
+      "title": "Greensteel to develop USD-2bn plant in New South Wales - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUHFObDVyZTQtWkJ5cmJmX0hIZG55VDJ4ZWpxWVd4ck53ZWU4SVBSRmFkU3B1MElGMnc0aEFqd2M2UkhUdk9Bczlxd2NsaHc2OHFuVHRjZWt4c1RCZ0VGbTZWTTl6b2JtaUlPZnJXQjNxWXpNQkp2bVlvMl9xcWZLbmQ2b2JJNFBzcEtpcjhwNUVUTzQxU0tFVGhB?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "funding",
+      "theme": null,
+      "title": "Odoo becomes Europe’s latest decacorn at €10B as General Atlantic and Summit Partners invest €300M - Tech Funding News",
+      "company": null,
+      "publisher": "Tech Funding News",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOM2dZQVAzYmxEVXpTUUFBQ0M3ejhyeF96eTdVLXZuZzhwYUFFSmJKaGNfQmExWVUzX2xWZ1F1NHBRbGtQSUR2VWlLeEJmazhnaXNRbEFfOUhvX280TzRfWUJvZTZIdUVKQUIwSVlJZVUybHpKN3YwYWVkMWlhUFNrXzBTZEszUEdpUVBvSTZn?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "ndt_integrity",
+      "title": "Electromagnetic Acoustic Transducer Technology for Weld Inspection: A Review",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/s26247770"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "H2Giga Launches Mass Production of PEM Electrolyzers - Fuel Cells Works",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUVBhc2k2NVotci15eEVnS2FtOTFYelVZaFhqaTFfcEF4bG4yNTViV05Wa3ZaNGY0VzJialFrUzJ1dnV0am1BZEJhSWRLeldob0tPMllGN2NIMlhmRVloYUdXNXYyTkdGc25ObDUwVmwzSjJsVVlGbmFHUVp2dldmTE9nVkdnendoczhoTEt0MzMyRVgwTFNCZTZlY3hVTWFBMXphLUdYaVg3cE9sYTBfYTB6T3pwemtwbFJVYTEybE5ISnBhWW9v?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "EXCLUSIVE: Terradot And IGME-CSIC To Explore ERW Viability In Spain - Carbon Herald",
+      "company": null,
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbkRYd2dSTzF2LWw5aDNCY3VsMlVTeG5ObFRGZk4wNk9YMlhENFE5QWIydFVRTlpQLUVKdE5RTFlVajVXb3BjNjlsYnhaSUM5eHRiYTg0Uk1hX0hYbEFRb2pGTV9DNXktS294cm9VTW9CR3dXRng2QmNzU1dpdnZRcUVTeDdTcnNpSHpwT1VtZVJHYjJsS1pB?oc=5"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "ndt_integrity",
+      "title": "Performance Evaluation of Pulsed Eddy Current Testing for Detection and Thickness Estimation of Corrosion under Insulation in Carbon Steel Pipeline Structures",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.14445/23488360/ijme-v13i11p103"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "ndt_integrity",
+      "title": "Study on the Material Selection and Adaptability Evaluation of Non-Metallic Oil Skimmer",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.3390/pr14244010"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "iiot_edge_loto",
+      "title": "Thermoelectrics for building integration: A systematic review of materials, devices, applications, and standardization gaps",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.applthermaleng.2026.134260"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "ot_cyber",
+      "title": "The Topology of Emergent Cybersecurity Domains: Definitional Paradigms, Spacetime Mathematical Foundations, and Geo-Temporal Security Architectures",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25016898"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "ot_cyber",
+      "title": "LASER: Layered Assessment of Supply-Chain Exposure and Recovery for Critical Energy Systems",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://openalex.org/W7250277227"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "Digital_Twin_Research_Paper",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.24992780"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "A Dual-Stream Physics-Constrained Graph Convolutional Network for Cross-Scenario Fault Diagnosis in Liquid Rocket Engines",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.37965/jdmd.2026.1794"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "low_carbon_fuels",
+      "title": "Biomass-derived biochar as a sustainable catalyst support for fuel desulfurization: a critical review of adsorptive and oxidative pathways toward ultra-low-sulfur fuels",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1039/d6ra08209b"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "low_carbon_fuels",
+      "title": "2027 Full Year Outlook | Consolidating Gains, Navigating Uncertainty | Macros & Markets",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25027918"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "low_carbon_fuels",
+      "title": "SOFTWARE FRAMEWORK FOR SIMULATION-BASED ASSESSMENT OF THERMAL DEVIATIONS FOR MOBILE CATERING LOGISTICS",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.25002587"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "low_carbon_fuels",
+      "title": "The Uneven Geography of Clean Economic Convergence: Identifying Regional Development Gaps, Bottlenecks, and Opportunities for Accelerated Catch-Up",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.5281/zenodo.24994593"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "Freeze desalination for sustainable water production: scientific advances, techno-economic perspectives, and future opportunities",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1039/d6ra07262c"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "publication",
+      "theme": "industrial_efficiency",
+      "title": "A sustainable sugarcane bagasse-based adsorbent for efficient and selective removal of cationic dyes from multicomponent systems",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1039/d6ra08809k"
     },
     {
       "date": "2026-12-09",
@@ -1217,6 +2414,69 @@
     },
     {
       "date": "2026-12-08",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Electrogenos Raises $7.3M Seed to Build an Electrolyser Factory in Abu Dhabi - أراجيك - Arageek",
+      "company": null,
+      "publisher": "أراجيك - Arageek",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNenh5RU1VM0V3dDZBN2w3X1M0SnVKalRBdE4tTkNxRGNPUHhrRVFXSWJrNC1UR3VRXzlBaUVsLWo4WnlaYVlnVjdiSzUzOERDLVlSbFFxaE5ZYkNCWW4tc3duUGxSQWdZM1N0X1lnbXJHTHJueUc4R1JsT1lqYnJ2clZ3STE1QU9tQlFJOEtmRVZLaDlnUGZsUjhCYTRxbTF4UzJOUQ?oc=5"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Funding to fuel green hydrogen firm’s growth - Bdaily",
+      "company": null,
+      "publisher": "Bdaily",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdHlGaDZPM0NsN3VTRXdvUjRuX0pYUmNkTmRoaUJFNnJkYTJXcWFvVkphQjllOGJ4WkM3ZjdQLXgwVWo0dkpSWUw1X0ppWHNrczE2a2ViUmhXdEhyTXJUZ2JjNHZQZ1h4WnJabUJEdWN6V1JnZFYyNXJlRm9idFR1MjFZWFVaNHdsWHlnSw?oc=5"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "funding",
+      "theme": "storage_heat",
+      "title": "EarthEn Energy Raises USD 4.2 Mn to Scale Thermal Energy Storage - Energetica India Magazine",
+      "company": null,
+      "publisher": "Energetica India Magazine",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQVRuYkVsUlkzNDJHeTZwMm8xRjFhdGFLelozRUN2TmtTQXBwdWFhSWU3eWdaNUFXUUpHRGtrQjJZRkUxbUE0dzdEdzRtc2s3YkJYX28taDAzNEpCZTVFMzZhNlFRSllLbXZJWGdBbk04X0w3cWJfbFNwclZTVkZwSzVFMWt0aDdEYWV2TzIyZ2dDb2RRRXVyWFBZRDBob0hYX0dF?oc=5"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "customer_announcement",
+      "theme": "hydrogen",
+      "title": "‘IMO net zero shipping deal permanently on ice with no replacement in sight’: industry - Hydrogen Insight",
+      "company": null,
+      "publisher": "Hydrogen Insight",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNT1dPc2RFa0xZdUNQRkRWLXNyOGFHYV9sdmZfWFNCODR0Slc5WGdBb1FVZmtzNVN0N0xUVy1zU2ZJRGFlUWdHQjlzanRfTFl1TmZKSjBac2JWWkRpUS1NTWR0d29JYWNvamJzTnFzcnJBQ3lGQ2dUMlB2eDdKejRWaE54ZmpSX2pBSmRlY1B2VmRpbUVDSVZWN24yMGhsYlBMdTk1c000WnI2bDlsbWt4ZHRsMEh2cGxlYjNwX09uT3FVdGs2QV8wYjdLTFhISlBTTU43SQ?oc=5"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "publication",
+      "theme": "ndt_integrity",
+      "title": "Programming the Geography in Fluid Computing: Effective Field-Theoretic Control, Multi-Timescale Composite Substrates, Sustainable Materials Discovery, and Inverse Metric Compilation",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.17613/mrf8m-0pk52"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "publication",
+      "theme": "ndt_integrity",
+      "title": "Synergetic Effect of Micro and Nanoparticles in Composite Epoxy Coating",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.2174/0118748368513951261130134224"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "publication",
+      "theme": "industrial_ai_rag",
+      "title": "Cross-sensor acoustic fault diagnosis of induction motors using fault-frequency guided autoencoders and multi-objective learning",
+      "company": null,
+      "publisher": "Akademik yayın",
+      "url": "https://doi.org/10.1016/j.measurement.2026.124205"
+    },
+    {
+      "date": "2026-12-08",
       "type": "weak_signal",
       "theme": "robotics_drones",
       "title": "Burro’s mobile robots finding new fields of work",
@@ -1736,6 +2996,51 @@
       "company": null,
       "publisher": "Akademik yayın",
       "url": "https://doi.org/10.1002/cssc.71287"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "weak_signal",
+      "theme": "vision_digital_twin",
+      "title": "Gateway feeds PLC data to a live 3D digital twin - drivesncontrols.com",
+      "company": null,
+      "publisher": "drivesncontrols.com",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcG9MVGh0N0pFQmJzR1lyRm5iZk9jRkdnMjd4dDllUlpPaXgteEhYLUMwd2V1THJkUkVwSUU3bkRYMUZvRzU5QnE1bHc2TmtwR1doZmZPYkpLbl9KN2d0bEFtbjZtTk5sREwzX1lWRnZoWUk4NDdjek16VzV2VkFJWXp6OA?oc=5"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "Isometric And Bigadan Issue EU’s First Bio-CCS Certificates - Carbon Herald",
+      "company": "Isometric",
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaUI4RXJrQUt2S1o0VEhsTXA4S0RVRUViS1dFczRNTHhpZ1NBU29fN0h6S0RiRWZ0OG5XT2E3WVE5RnRrNnBHdklaWXdQOE5OdV9uNTdwLXZuSWkxT3pudEtxZVpibTBCeEhwVm9wSFNabXdSNGZFSnZzRGlLaGFOMGdITGI5VTRDTm5RMg?oc=5"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "weak_signal",
+      "theme": "robotics_drones",
+      "title": "U.S. Navy tests electromagnetic acoustic transducer tech on USS Mesa Verde - Homeland Preparedness News",
+      "company": null,
+      "publisher": "Homeland Preparedness News",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOHJvaGVyQlhaa0o1dFNVVks3cVF2OC1KQmpvWllfODZCTXZfOEpfVDlkc0Z4XzdCZnJzMV9wNkFwUWpQcVhVLXViVW5BRWtSem02TUQ2S2FPV2M0MWE5XzVscXJyVktVMjh2ZGM3V0hqcFVudzJUX0pfQXhIRTRZbEs1ZC1UR0tFa3QwOFNLaTE3akF4dk5zeHdRS2Jnd1g1UlFFU0ZhRTVEdmZTZU9jTzFpUGt3dDZt?oc=5"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "funding",
+      "theme": "industrial_efficiency",
+      "title": "EarthEn raises $4.2M seed to turn factory waste heat into savings - Dealroom",
+      "company": null,
+      "publisher": "Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNX2w5U3k4NXliNFd3c2NDQkJwU1AtTGVCWm53T0kydXdzclJiTUhBdEhmSXd2cjJBLVJQYUpwcy1YS3ROZWhpajZkZjBqU044NFRDSjJtT053aXNuSlI1ZUwwLUJDVllYMlk1RHVJWndHVHFjWmNtU1lxRldaMUREVlNGNlUwVU1ZNHJGUk5RZnYxaVBQZE45NTY0Sk1fOE0?oc=5"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Hydrogen fire breaks out in Rotterdam after leak from pipeline - Hydrogen Insight",
+      "company": null,
+      "publisher": "Hydrogen Insight",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdk53QXJTREJwSWxraTM4b3ZDSHNQejFsbUpQOTBveU1CUWFfRTJabUlqNl8xTzZpc0VYb2V6MTk3TlhkVDFaZDdxSURaY1ZrcmdGeHZUU2VraW5VY0tjdjhTb3JVQUV3dGllRU11YnptUERZckdQTEd0Sk9MLVpLdUs5MFVBM01XUmhQSHhLb3BCcWJfX2lfdkdVQ1JKdGhQVVlZVEFZdjkxR3k0cnh3c3ZTZExmSjdO?oc=5"
     },
     {
       "date": "2026-12-07",
@@ -2612,6 +3917,33 @@
     },
     {
       "date": "2026-12-03",
+      "type": "funding",
+      "theme": "robotics_drones",
+      "title": "Applied Impact Robotics raises $5 million to commercialize oil tank inspection robot - Robotics & Automation News",
+      "company": null,
+      "publisher": "Robotics & Automation News",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOd0ZqcWRBeHFyNm50NXhuMHFMczlkTEZ0RVNvT2NHcTNteWlyaHd5QmxKZG9oWHRYUHZjRll2bjJRTnk4MUhFaUVsREY1Z2NjMVFoNTMwbDBPOFFVbVVKN2g3Y1lhWDBIdjZEVDZ6SENPYmZFanV2am1MODZVc1BxTlNnZUZTUGhzSjlvdGZlZDNwVUtoTmV3YVA2NXIyZDdGamZ0MVZGX3l6b0pseTNVeXNTc2ZkeVNTOGNRZnJwUm1FUnpWOVFWcklwMGVReVFjYkg3dDgwNA?oc=5"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Smoltek Hydrogen receives Vinnova funding to validate low-iridium electrodes in 4-kW PEM electrolyzer with Hyworx - Energies Media",
+      "company": null,
+      "publisher": "Energies Media",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fS0JUYXNCaC1sbDZISm8tdF8waVBzZFBPVlIweThKWkMtbmZtS3dHWTluNGxZNjRFQUdlZE1XS2NoeVllOXNyX2I3OW5yX1NDQi1DRDFBazFFZnNySUFsVmZza2NuN05EdjlHNng3NnlkSm54WE5OeUgzQXNQUQ?oc=5"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "funding",
+      "theme": null,
+      "title": "Cybersecurity unicorn Aikido Security raises €342 million at a €3.6 billion valuation - EU-Startups",
+      "company": null,
+      "publisher": "EU-Startups",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOVGc0RjF3dkxnVV9GSmVRREMycm1zc0hZWXFkZ2Y3dmowdVB1OHphSTRLaWdCdWtxMlpyX216MVZIUkRObjd1WXFyNUpqbGpoUERpQWMxa3RzbTBJRVhGcVlqTHo1Y3BZajRVenVKc1NnOUFscFJLXzJiaVhNV1FvSi1fRG5jWDFxTU0wZHJDaXFrR3Q3MlJDakp1UVp3eTNIcjUyRUJ0ZUhFZ1VhNGFQcjRrWU11dU95R0FObEhxUEFFTkVzOVZXWG1n?oc=5"
+    },
+    {
+      "date": "2026-12-03",
       "type": "weak_signal",
       "theme": "robotics_drones",
       "title": "U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections",
@@ -2978,6 +4310,15 @@
       "company": null,
       "publisher": "Renewables Now",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdDVUSzJRYlU4WVVMT1V6T2lTcUNLbjRxU2pYNDgyUFlJZ2trTlhuTFAwRldicnVRV1FjWEpGM2JmUVZBenlXU1BoOWJZUjFSU2I4Zl8wOGRaakR4c2Z6cThtVmU3cjBaeVdzRTNzU1ZfSEJ1Zk9xdUlNREVib1ltLU4tOU5iczlZbGNNOXNCc3dobHZsT3hBdWtUd3l3UWs?oc=5"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "funding",
+      "theme": "robotics_drones",
+      "title": "Applied Impact Robotics Raises $5 Million Series A To Commercialize Oil Tank Inspection Robots - Pulse 2.0",
+      "company": null,
+      "publisher": "Pulse 2.0",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOanlyS1lnTWdOY1FpMTBFUV9DcnRkUlNSSGtGMldtcmdsZU42Qng3Z2JtN3kydVdNM3BDb014Y3NLOHFPc3NQb3RKUHg0OThrR0VDNXpCeGJYd3RjQjhRb1Y5cUxEMGt6X2pVVVc2TXFpYUt6RC1MVzB3VmxIYjZKQUotSms5d2pKOFppd0NEbWRNdGJkcko2XzY3ODRkd3ZaZTg4am1VejcwVWNWMDM4Z3R3TQ?oc=5"
     },
     {
       "date": "2026-12-02",
@@ -4169,6 +5510,15 @@
     },
     {
       "date": "2026-11-30",
+      "type": "funding",
+      "theme": "robotics_drones",
+      "title": "Puralink raises $4.25M seed to manufacture its pipe-inspection robot - Dealroom",
+      "company": null,
+      "publisher": "Dealroom",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdlhndkhkOTZOSE96NVplclE5cGR0Z09Nc2tJY2V3Qm5hNC1FQzR1anZyb0ZPNHN2d3kxbVFtdjlYNmo2SGdTOGhSRE9SWXNDWkI5ZEJkcDZ4X0RGSGMxTnlnM2pDTnFLVDNzX1Fuay1kS3ozZ0R3cGlxTF9YRUFxVjhId0JtOFBNMmNkSFZGWFZleXpSVXB4WDJxTXRnbU5QN084?oc=5"
+    },
+    {
+      "date": "2026-11-30",
       "type": "weak_signal",
       "theme": "iiot_edge_loto",
       "title": "Private 5G startups challenge incumbents as deployments near 10,000, says SNS Telecom & IT",
@@ -4603,6 +5953,15 @@
       "date": "2026-11-29",
       "type": "weak_signal",
       "theme": "hydrogen",
+      "title": "South Africa Advances $2.5B Green Hydrogen Project for Jet Fuel Production - Engineering News-Record",
+      "company": null,
+      "publisher": "Engineering News-Record",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOejMtZEV5ZHBLODl3dDNLLThFS093SmdPalRBblIxUTZIUDdKRkVDZHdpNG5QM05oS1NDbVpLZFFYMlRPS2s1RTlWc0ljLTBqNDlyakhndXBYQUU1ajlBTEthbUg4TEw5cUtnYm5DT0w3emdMZ3VmQzhwV25URGN0S05tRWtVSHhwNnRIcjlvblFUN0hGMTloczhqeEdxQ2xDUjc0ZkZpNnJVTTA?oc=5"
+    },
+    {
+      "date": "2026-11-29",
+      "type": "weak_signal",
+      "theme": "hydrogen",
       "title": "Resato Had 35% of Europe’s Hydrogen Fuelling Market. Now Its Stations Face Closure Risk.",
       "company": null,
       "publisher": "CleanTechnica",
@@ -4625,6 +5984,33 @@
       "company": null,
       "publisher": "GMK Center",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbGE5Z21NcHJVS2FCcExCMkQ4dE43TkRHVTVQS19Memp5WnhBbk1BTkJpN2EtQTNfWHJZbzdBbnEzWHlSc2NPQS1IT0hSMng5ZU9QMF9zd0pjWTVuMVlfcGtRT3hISXFodldiTW51SzhlSW9FWE91cUx1SkxlMEQ1SnVOY3FWb2hRc3dYX0dLUGZYd1N6ckJpUHBFWHJDamxESURibFdOOF82YU4zX0Qwb1YwZ9IBuAFBVV95cUxNZlBLRjl3d3Yya2lpTG54NENLYkZ5YWw5N1J1NkxMcXlvQTFQVnZ0c0lSYlhLRGFHdk95ZjFXRFNicG5yby1IUzMtdkJzbXV4ekx5VVotRHQ5MlNWYzdncUFmNThJdFQ1QUxHZ2NqbjBGblBuX3lDdGQxdTRyNFJ1SEk3TThvN1FWUkRTd3cxdmhoeURwZmNBRjhmTHM3eWdBaWVSZlZaNHAzeF92Z01MX3BxYjhYSTZ2?oc=5"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "BP Launches Spain's Largest Green Hydrogen Plant With Iberdrola - Yahoo Finance",
+      "company": null,
+      "publisher": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPekRfay1uUWF1UDJucXVFMGtxakFGTzVpUGlZSU5VY3pVQXpPNFQxaVc4a0xyMXVtai00UzF1ZkFzc2VpWE5ha3lkZVlYS1gtOWMyTHhTSm9vcHlVd3VSR0NFMUxJU015aXU4WTQwNVNJR2RXRUdCMHJ5aDc2b3llOTY5bnJqamVnSEFiM1VBZzRQX2s?oc=5"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "weak_signal",
+      "theme": "storage_heat",
+      "title": "Battery storage could reduce peak power costs in Italy - Ember - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbE9sX2ZWbVNTZGpSNTgyU0ZvZ1ZyMmJVTnFuQUZNdFhrcEFQSFdKN0dnREtSTnRiYTl2MkFfSkNhaF9iSjYxOHR2UUttY3hsbFhuOGNjQ0dCa0hSbVFRVjNiV1lJRE0zWmtadWk2Q0JUeVZDdFhnYmNUMS1OejVMQUwyeWxpZTNCVTdCcnViT2Q2SFhfblphYk9xVEpVZWFpUXc?oc=5"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "funding",
+      "theme": null,
+      "title": "Profitable French startup Korben raises €10.2 million to give Europe control over its robots’ brains - EU-Startups",
+      "company": null,
+      "publisher": "EU-Startups",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSjV0b3Z2M3Bfeldub0Fja2lIb3dqM2FlRExubjRueU11UU5QeFc5UjctVkNBVE5TSDhLVC1xbC1jMklTUjk2Q3MwcXJoSGp6QkdJV05GQkNhZUloVUFMclpZWWt0b0dBU2lacHBKUU1Eb3ItYjgzdWl5d2lkUUdBQXU1UHFaa2tRVjdmY1lHRVY2S0hHR1M2M0EzeE53di1Bc3kzT0xxVWFkcDRiRHBvbThkdWIxNHN0a1ZBU0xkVTV4bmJuZWNxVjk0cnBma3AtZVE?oc=5"
     },
     {
       "date": "2026-11-27",
@@ -4754,6 +6140,60 @@
     },
     {
       "date": "2026-11-26",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Mosaic Sells Ammonia Plant to CF Industries - Farms.com",
+      "company": null,
+      "publisher": "Farms.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOLU1nLURZT0Y4NHo4RDJkNjFGM0hYVnhKbnFDRWhEbDdRRkk5VXAydW9CaTJLOW4xeEpZUjkyNF9oMVU2bjNQWkJ3eGVOSVVyU0RmeFJOVUtOcmJIdHdxNG5DOFU1YmtMMmEtY3FMUnNESVJLZUNXMGpua29lR3M1cUJYU2VVX09GNlRuVUFwaVhMemc?oc=5"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "regulatory_signal",
+      "theme": "industrial_efficiency",
+      "title": "EU’s CBAM, Climate Finance for Farmers in Focus During COP 31 - SDG Knowledge Hub",
+      "company": null,
+      "publisher": "SDG Knowledge Hub",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxON2stRnYzU0x6ZzVsRWk1NEVlMEpYclEzZWZaY0REYVBzaG1aYWh6TkNkSDhHNDk0VUpzVHQtX1JzaE95MmtuLXBxWEEyMXJrLTZEdnZGNGZEd0Z2aG5MOUpMQ3FtLVdlMWhDaG1zQUk4TTJONzFwUk1YODZJSnZBVGVOZVZJQjllZkhR?oc=5"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "regulatory_signal",
+      "theme": "hydrogen",
+      "title": "BASF Gets RFNBO Certification for Renewable Ammonia - Fuel Cells Works",
+      "company": null,
+      "publisher": "Fuel Cells Works",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPbnp0djJ3dFcweHVfZzIzTWM5OUNvOE1IOHBROTFfVl8zdFlvY3RPNmRXeC1pN0txSDBKdWhZVW9aTXd0blh3TGpVd2I2WFJ2c3FlM3owMUhjd0cwUklMbDVXa0pCTE1FeGlXVkZ6eUpoNFRHZWxqWXBUSG1UT3I0LVJBUGZhMFBDME41a1lESUpvelhxVExNbEVlcjBlNmNPZ19maVg1dlBzRWVfbFlsVkpGT29rWDMxVEoyTFJOckpQeUUtMUxJeVNNT2ZEX2JTZHJhLUlrWExRWTZB?oc=5"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "CF to buy Louisiana ammonia plant in $600m deal, eyeing CO2 capture - gasworld",
+      "company": null,
+      "publisher": "gasworld",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYmplZmlMaWZ4OW8tY013Y1BCRWJPSzJXMVV2SWlEckR2U2o1bVpvalRwbm1yZVo0WU8xd2hYZ3R3TS11R3RkRzdjZHFKSXc0Q1BVMFhTSWl4cGlyVVc5amNwUzFrYlBtd05fd1lLV01qd3ZuWFNNUzBYS1FxZ0R2NUI5azVNWmxuelcxcWpwSTdLT1hoUjFDR3o3cXMtQ25UZlhxZlN5QzQ0WmZHZjdOb0ZFTQ?oc=5"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "funding",
+      "theme": "ccus",
+      "title": "ARK Capture Raises €5.4M To Scale All-Electric Carbon Capture - Carbon Herald",
+      "company": null,
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNjVZS3Rxb2UteUdyNWUzUXVCSGhzRW12MmJDVFJHaEtCQUN5Zm1GeWFQN2hISG1uOFFRTmdLTmU0TDZvNzN3Nzg5QzRGUEl4VkJENk9kVjJiMHQyd2RlSFdjV2tXNWJ6aWdKODNVQTFfMnp0eTV4MzhOR1BjQnF2bVdoRlBHX0w1RFlwYmhoWWc?oc=5"
+    },
+    {
+      "date": "2026-11-26",
+      "type": "funding",
+      "theme": "ccus",
+      "title": "Belgian cleantech ARK raises €5.4M to capture CO2 from low-concentration industrial emissions - Tech Funding News",
+      "company": null,
+      "publisher": "Tech Funding News",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9BdExvYWp1aUxjczlZWFY5Z0x1NnhWaUJrdW1UNHpVUmMyZDJLSm05eWd1c2tsaG1MV09aQnhIUGdTejJoTU1VdExGbmo2VzU5VTAyMV9xSzlfYWUwN3FmejVfMnZSZTdxcm4ydWZJVER3YlczSkFmN1hGeXc?oc=5"
+    },
+    {
+      "date": "2026-11-26",
       "type": "weak_signal",
       "theme": "robotics_drones",
       "title": "Anybotics launches world's first explosion-proof robot for oil and gas - CNBC",
@@ -4832,6 +6272,60 @@
       "company": null,
       "publisher": "gasworld",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZDYyQy1PUEVoQUZmMWtoZXRndU9seGFkZzAtekxxRmk0b2JNV1JNV0F4aGg4TVJXcGxKamRna0xMVTdmX2ZsVS1xUXVuc2ZDSU9pN1NJRF8ySm9VOFJ1eUFPWFQ2am1jTENzSFdRNE44ZWFGNjB6UlNMRWdBWnBGZGVrb3lPZ0NncWRnSmxhNVBJbV9GODVxYlNzeXhrOHRMVHFYZnVTOGQ?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "regulatory_signal",
+      "theme": "ndt_integrity",
+      "title": "Pipeline X-ray Machine Market 2026: Competitive Review, Compliance Trends and Growth Outlook Through 2032 - openPR.com",
+      "company": null,
+      "publisher": "openPR.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZmNMTk9VbzFzaXFOT184YlZ2ODRoZzJzYUEzU21yNGQ1RnRTV0VsR0FiVlRGcllpZ3BaX3Fpa3VtSm5hcnl5cVZoVVNEaG9iVkhzQkhSRFFoT3UtbldncjdwSGl6V01fbnIxQ1YzSjNBU1UxVy03X2I4SkVmU1N2XzhmcWUxMzJ1VFJPT0tFYVNVRlU?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "weak_signal",
+      "theme": "iiot_edge_loto",
+      "title": "How to Integrate AI With Industrial IoT Data While Keeping Humans in Control - IoT For All",
+      "company": null,
+      "publisher": "IoT For All",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90dlBjTmVZUzRsbUZUU3VrRnVOSEtSUXFqOHMyb1JkcFo1RW9xRVdORVBvV2N1QnNiWnY2TWx5NE5MbjgtVDIxNkZLZXdfcDB1XzBTNnlqV2hxZUZUbE1KOTNEYjRYNkVzMkpSaEthX24zMkxxbC1jUG1fMnQ?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Here’s how much green hydrogen was produced in Spain last year - Hydrogen Insight",
+      "company": null,
+      "publisher": "Hydrogen Insight",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZzVCb3g1RzRpWThSaXEtZENqUFlQOVNCVkxiVzBWc29sTFhhUVEyejc4MmppYW1NRzRkTmxYLVNGU254VUtDVHAxLUowS0xUQ3dTUGo5eHllOFFlSHpCNnZMYXJJT29UVnNwYk50bDR5N28yenV3NWFqcjh2YWlBTDE4Y0o4YVZGQlZVU3lQQVU5My1oVTNRMEdRN3dwXzhrM2tPUy1mX1R2RHpwQmxPS19vNW5ZcGc2?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "weak_signal",
+      "theme": "hydrogen",
+      "title": "Lack of off-take deals puts end to Polish green hydrogen project - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUkxRTHkxNWtiQkdtUVVDZFJnYnNQdFBWemdLcE1FS1k0ZnZDdXY4SGFFcDE1ZlgtRHRXRXZHbHI2aGozYWRUSzNfa0NsNnpLNUI0Y1lQNzNjY0FOYjRadEszQXJKb3ZMbzJLZkNmX0R0VndtSWJnWURLLW94Y3BHQW1Lek9tWEpndlJ1ZFJoMzFkQ3Jkb2h1UWJxSE9wWmt2N29STUJmUQ?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Mosaic announces agreement with CF Industries for sale of ammonia plant - Sun Herald",
+      "company": null,
+      "publisher": "Sun Herald",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xZkdHakw0LVduNzRCWFJJTVd5WFcxRnBPdkZlQ2ljOGJxRm5GbXJzZUpMVmlzU1B5bF9qRGQ0cU5VNUIzaGtNS0FCREY4SXhGWmF1UTZhRjloS25yTkJkaHlLUGptZkc0dThkYUtTeDZNb2JoZU5seTBUTUNaX2c?oc=5"
+    },
+    {
+      "date": "2026-11-25",
+      "type": "funding",
+      "theme": "ccus",
+      "title": "IEA Raises 2050 Carbon Removal Target By 30% As CO2 Capture Needs Surge - Carbon Herald",
+      "company": null,
+      "publisher": "Carbon Herald",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQXzNCMXQ3MVc0d3pPdXRiOVo4dDBkYTFQVjRENHdBOEJWNE10dEJoaHhDTUZwc2JrRDRNQ2dCaTEyM2JINjRVUDQtSFNIMmpZaHBhbzczVG1rR1BlYWZWWWdUejB0TUFLU3ZVUk5wRHRCemgxanNoSTAtRjhfUXJJNjZaTkpDZDVXTVZBM2tKaVhpS3BwQ3p3a1hVR3c?oc=5"
     },
     {
       "date": "2026-11-25",
@@ -4985,6 +6479,78 @@
       "company": null,
       "publisher": "ESG Dive",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ2Y1d1k3eG1aMnY5WmJsdk9NWk5tRk5hVzlQd1Vkc19rWlZIcmZORTBqTzRxU1BKUGxPTHl1MlBicXg4bnNuWkx0SHlsOHNBcE1MVzd2VlVjTC1sYV9RbHIxeThOdUU3SGhuQUc1elhudnlNUEg4c0NFOUhZcDZHLVVMSWhkREVPNTd2Ri14dw?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "weak_signal",
+      "theme": "ndt_integrity",
+      "title": "Neal L. GOODENOUGH, 90, of Gold, PA - Solomon's Words for the Wise",
+      "company": null,
+      "publisher": "Solomon's Words for the Wise",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaQVp3TWVHZ1UtLXlyZUNfaE54UzJuLUpreS1sS2x3N3lmMnFtTWRESGFWYW5tbEFZb0dRTXM0RTF2U01TaHFQVjE1QXJOLVlhNTd2NE1Zd0MwSXZaMDlKbnJ5NGMtS0JtT0x3VQ?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "weak_signal",
+      "theme": "ndt_integrity",
+      "title": "Neal L. Goodenough, 90, Gold PA - the wellsville sun",
+      "company": null,
+      "publisher": "the wellsville sun",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5mb0NKT2ZpakNxWXBnNUxvMW1zTDNBajRna2ZlaW1sT1B3X25YdE1aN1hnS2dhdDNUbC1rU1VzbHZqb01NdHN2aExsRURmOEtoQWhFYTJsNk1lZVZ0UGhMa1A2OWVqSFpQNkI5Q25yb1QxT08ybi10U1dtQQ?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "facility_opening",
+      "theme": "industrial_ai_rag",
+      "title": "Industrial AI still needs a deterministic factory - Manufacturing Today",
+      "company": null,
+      "publisher": "Manufacturing Today",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNVJyTEMyMlgwY2pUanAtTUZwMmgzVlN6clVmMmh1Z0ZfTGV3cUxYSXhsbWVXSHhuSEVDMmEtNW1Ra1R5b1k1NE9ISTVQN1h2OHpVdzZYOHVSWjNPTVd6bWRBM09IaEEyNWlwMnNRbFdfY19fTkdMdWdqdkJ0Z3ZfVU9oak4zZw?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "CF Industries strikes a $600M deal for Mosaic’s St. James ammonia plant - Baton Rouge Business Report",
+      "company": null,
+      "publisher": "Baton Rouge Business Report",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYkh6OEJVUWZpX0J5Q2VCM1hlZEFpWTkwX2pMa2hXNjFjdzNtSHJqeGVzNHpJM2k2S2oyRkhMQkNzcTk1UHBvM0RramZ3d0ZGRzY3Sk5tT0ZyMHI0aHEtOEVmSmI1Nk92emN2aUtKUFVneXhCZ2FLcnYxcHM3YzN1RjBjU1NJUUhmcms4aXJHMlVQT1hKTmNhSkRmNWl6RU82V24wQUd3?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "regulatory_signal",
+      "theme": "industrial_efficiency",
+      "title": "From compliance to competitive advantage: Strategic wastewater management in industrial operations - BIC Magazine",
+      "company": null,
+      "publisher": "BIC Magazine",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNN0lXaGFiSFpya1RWdFpEYko1NEgwV0RSNUJQb2gydnk3dXhrNXRKaU1MVVphUVZvVjk1eEsxWUd2SWxwb09mX0p2YkRhVXZlcmVmNEk5WFR3OXpELS1aM0pXOGxUVWw0LWE1N1BWRXR4bHQ1cWRYdzhWWHpGU3BXbWNQdVl6RFV3a1BQWFMtN1U1MXJIenZIR1pmd2FOSzlRZ2JKQ3o4aHBQU0thM29qS3d3aXFqYmNVVFVlNVFIOGxHcWJINUJUdG9vRG9FVlRtNzlMRTJn?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "funding",
+      "theme": null,
+      "title": "Amsterdam’s Good Heat raises €2 million to replace industrial gas-fired steam boilers with heat batteries - EU-Startups",
+      "company": null,
+      "publisher": "EU-Startups",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPaTZGM21GRm9PM1U5NnVKWW9GX0lFbTdqQnZZVzFJVl90UkNrVmhTQTI1Yk41VFRMUWgteFZyQmdxZ3pqVGVmemo0N2YzVzZrOGNUSm56WnFGNzZWd3YwTEpRam1wT2V1Y3F3dGxSd1JLeUxNMU83RHBvdXdMQlBlZ1BaM0RtN1NxWlpKYzVaVmdzeTVzZHczRTlSTHFlazJ5cEk4c3FHMjhYX2hESEhlZDVkeVYxUmlLLU9USlZYMVNzcHhzX2VQWUc4bjZmZFBnNWdvQXV0RUI?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "OPINION: Separate the hype from reality in China’s robotics race - EU-Startups",
+      "company": null,
+      "publisher": "EU-Startups",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPLXpmSExhSGNabnR1cUJOa21vNUcwMG1CWndtRFhGc0s2YjBhRGhfNC1GT0J3WGI1dFE5UzZZY3JYUEpFQlo2VjhqZUZUTmdKd2laZU1ITWIzODBzNWFBX1p6eWJsR0lfWTVzZVZQaFNJbGRaTDJ2ZEpaRC1xUGxKSEhKRk91ei1tVlpiTExwVlFJOFNhN1NiZzhkclFIVUxP?oc=5"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "Startups Are Picking Names That Can Work Even If The Original Business Model Doesn’t - Crunchbase News",
+      "company": null,
+      "publisher": "Crunchbase News",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1GS3p4MUVEMXlpTDYxcFJLMHl6SVJ6aEhjemJPdDNBakU2bTU4TElqRW1DNHRqdzdwX05zaVZtVjltX3YxT1FHR2R5UXlqZTU4TFhuOHBkMmNxVWpGSjBSX1FWSllnWVNYNW9ZeHNiQVhGajg?oc=5"
     },
     {
       "date": "2026-11-24",
@@ -5224,6 +6790,51 @@
       "date": "2026-11-23",
       "type": "weak_signal",
       "theme": "ndt_integrity",
+      "title": "Non-Destructive Testing [NDT] Market Size, Forecast 2034 - Fortune Business Insights",
+      "company": null,
+      "publisher": "Fortune Business Insights",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcjN1c005YTJhRjJDZ1VYMWVhVmc3eFV4NE1XM045bDBBRHF5TEY3YnMtODNrNE9Hak9IN2tSY05UcXNXb3ktVVR2QzdRSzQ4aDFpLWFaTFlIdG1aTERsN0NmUFp6U2o1bVlBdnpGTzhhM3NLS2dDbmVXd1hvZ01GN25JNU90LU9G?oc=5"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "weak_signal",
+      "theme": "iiot_edge_loto",
+      "title": "DIGITIMES Insight: Startups find opening in industrial IoT as focus shifts from connectivity to intelligence - digitimes",
+      "company": null,
+      "publisher": "digitimes",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMUNBWjJqQllQeEVNcW1nRF9ZcmpsbjNtOWRneHF2cXl6ZmNvOU80amstOHBzVngzRzZSMnV2VkREalFmdXI5Qml5eWtUSHVOUjdoQ3VXQmg4SFJ1c05nVnhaZ3hLMnU5NGY3R0VHTnFMNlVJREZjWC00UUJkMTBNVVV1ckVlSVVyMDdjZVBaSG5rbUx4OTVrdVlCRQ?oc=5"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "Dragos: Industrial Ransomware Attacks Rise 11% Led by Qilin - Cyber Magazine",
+      "company": "Dragos",
+      "publisher": "Cyber Magazine",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMjk2b2JibTVjYjc1X3RIU0RuT0diTEd4Z0o3czRqTDlfNFJwMS1IU0lvM2MzZ3YzaWUzZGV4T3I2SkRKNkZZaFNoeXpvYkFqZHRQbkh5VHo1ZTlSWlVndG9kLVNTRThDS0VUelJKYW5Vcnl0TTBzTlRNTW9ld1FfLW5TVkl2OWpZSUNDU0tnOVI?oc=5"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "facility_opening",
+      "theme": "low_carbon_fuels",
+      "title": "Green Sky Capital selects Axens tech for Morocco SAF plant - Renewables Now",
+      "company": null,
+      "publisher": "Renewables Now",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdmxaWHVyRjFid3laZU5wc18waV85SDg3eXFZUHN3bUN4TmpfRGFRdXZienFMZ3RGZXNmcHJpVXNUZEl6LU1LLWF0RnZGSk1lbHYwNl96ZDV4WEVITlBjcG1oM09fVkxhZEc1SERtLXZ4RGZjZ1JyV0ZVdFFHSzlyd3VKRlQxc0tZWlhzcHNWVTRxcmR2dFNrd0owTjlxTGM?oc=5"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "weak_signal",
+      "theme": "ot_cyber",
+      "title": "The Patch You Didn’t Apply: MTSA’s Risk Management Requirement - Dragos",
+      "company": "Dragos",
+      "publisher": "Dragos",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA0dm1JMEgtX2JzOHZEaXQzZ0MtVDhZWXV1a0JjMjMwa0NMbFdEejlqel95TGdCNG84aDlReDlZX3FIZkZqSHdoYnNGeW02b1RhSUF0bGpOUGhLWUVa?oc=5"
+    },
+    {
+      "date": "2026-11-23",
+      "type": "weak_signal",
+      "theme": "ndt_integrity",
       "title": "Robotic Non-Destructive Testing (NDT) Systems Market [2034] - Fortune Business Insights",
       "company": null,
       "publisher": "Fortune Business Insights",
@@ -5348,6 +6959,15 @@
     },
     {
       "date": "2026-11-22",
+      "type": "funding",
+      "theme": "ccus",
+      "title": "COP31 Climate Talks Collapse, Leaving Agriculture Facing Uncertainty Over Climate Funding - AgroLatam",
+      "company": null,
+      "publisher": "AgroLatam",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTGs0aFZxaTYzSHhwVERjYzQtOUxxQjJSYVZqdzJJT0taZE5TZXNldEYtQlk4YjJjaHltZFFNVlNDZDJoTURsRW9CZjRtMHg5bEpWR2NsUlJKUHBmei1pUlV1NHBPX2NMQ2t1TGkyU1dCLTBmdE0xWHRrX3hmUUtIaUVVazNNbHZfU0hfYzljazZMQnlaRTJUQk16MVhHTDFMTU9aRTgtNW1pZm9wZ2J3ZWhYZHU5clJFSEloakJzVlRZQQ?oc=5"
+    },
+    {
+      "date": "2026-11-22",
       "type": "weak_signal",
       "theme": "ot_cyber",
       "title": "Dragos & CrowdStrike Top Our Energy Cybersecurity Firms List - Energy Digital",
@@ -5363,6 +6983,15 @@
       "company": "Gecko Robotics",
       "publisher": "Tracxn",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVTFBU0Z6TEdGUDR2QThhMmVVNXFZZVNWMjBjaHdINExQRDhKbTZJd0ZMWnVFczJLMHRKMHNMSjdWTkZmdnY1OFBvZTY3ZUM4ZGo1R2ltb3VnZ240Q3d2R0w3RzRpb29LeG0xemxPd3RkU0Q3ZG5RUTZxRDdod2lsS3duSzBYWnphTDJWZUtFaWw0YURHaVFTVzNOWWxoT1NHWDhFWmJxSk1odEdUdGkxbFl0SQ?oc=5"
+    },
+    {
+      "date": "2026-11-20",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "UK Carbon Capture Technology: 2026 Rules and Cluster Costs - JournalArta",
+      "company": null,
+      "publisher": "JournalArta",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNazVGN0pVeHhIVVdoYy1IbE5CYmZYVHRjNXd5VWJFWWNfUjlvallPY1dmdjhkS2U1ZF9aSEF4SS1SaFhRMk1UMEQ5VU43ZG0xUEpSNTAxdnIyRmxxcE1nVkMxa08xQTE4WkVpMjJfczFyV3otd0thSTE3dVZCY24zS2xsR0VqSnlYN1gtam1EQzJ5UE0xY2x3a1hB?oc=5"
     },
     {
       "date": "2026-11-20",
@@ -5546,6 +7175,33 @@
     },
     {
       "date": "2026-11-19",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "India Hydrogen Alliance proposes INR 1,400-crore CfD funding pool to boost industrial green hydrogen offtake - pv magazine India",
+      "company": null,
+      "publisher": "pv magazine India",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOY0N0NDVOUG1wX29PM3BTemRtcDI5T29Bb2k3NzBRQy1IUy1WeXV2T1VmWVplakJFNk5maGhrd194bUxKNlNoOGxXTXQ0TWRWa0xHQXBMSUE3cVhCWklyUmxHX1d5b1N5bHRCclIxVkhxNTJIa1NrV05hQTVoVmlKek15R2NVTUl3VHpFNWlVV0Z3aC0xTVJ1VWkwLTdKMXE5a2U5OEVGMmdtWkZKTU15TTY0Z3NEdjJ3WlNQYkJZTTRlWnlvelVISGc4UUc5NVduVTNnWmtUSmF5eXRFcGhxaXU1VERiakZC?oc=5"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "weak_signal",
+      "theme": "industrial_ai_rag",
+      "title": "Industrial AI: How Agentic ERP Is Rewiring Manufacturing - Manufacturing Digital",
+      "company": null,
+      "publisher": "Manufacturing Digital",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeUtXSWJXTkJtOE9IcHNKQkt4SGlxTGVnVkNtdzhidlEzMVBaN3dzU1drQjZqR3dHbWFVQVpWRThfLWVXVjNncEt6LXNYb2M5SzlVU1NnSk1tdlpTTURsbm1ieEhTX3MxVmZTZUV2WTlBWHVTbXo1VlpzeEJtVlExWTlKSV80WFZnYTdPSGJJcmlJVFQ4eHc?oc=5"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "weak_signal",
+      "theme": "ccus",
+      "title": "Fact sheet: Carbon capture in Canada still faces weak economics - Institute for Energy Economics and Financial Analysis (IEEFA)",
+      "company": null,
+      "publisher": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcVJPU2Zkbk1OZVlWNW9EdWxUdDFIZVRZbXlFTFhva3BGTTdNeFEtM0p5RW93aTY1Q3NwdmJGbXNlWE9EcWNDdlR4cUhNemFyR2ZzYjhjcEN6NXFkc2VKU20xNDNLNllEd2t4S1Y5anpjRmZZMlJHektLWGhaTnVvLWFLOC1zckJ5R0l5dElkcGE?oc=5"
+    },
+    {
+      "date": "2026-11-19",
       "type": "weak_signal",
       "theme": "robotics_drones",
       "title": "Adaptive Genetic Algorithm Refines Motion Planning for Redundant Wing-Inspection Robots - Bioengineer.org",
@@ -5714,6 +7370,15 @@
       "company": null,
       "publisher": "ESG Dive",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNajM5RlloNVpubk82NEFGRnR4OVhyMW4zSkhjZVdzUlU0Rllhd2RUWE9FTktjVHNFMWNwTFB5VVp6ODFLMUIxSEducHRHWVpjWmFkOG9MLU5yRnFwcUpjZFRGSVBwZDJXVmM2Rm9DNDdfUDJLUE9ZeG01RnVlMHNwOU5yeE84b0JXMW02U0VwNU1INDdHNlVkRXFCaHhxQjFfV1NxS1RxN3FJYjJCczlHZlF0Yw?oc=5"
+    },
+    {
+      "date": "2026-11-18",
+      "type": "regulatory_signal",
+      "theme": "industrial_efficiency",
+      "title": "EU adopts rules for deducting carbon prices paid in third countries from CBAM - GMK Center",
+      "company": null,
+      "publisher": "GMK Center",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaWRQLS1qaXpXMGItdGozSGhkTHN4MzdCLXp5ck15eEtQVDJ2dVgzTGJ5MXVENXdQR2lLWXNQY0MyVnBBT2ZvTWNBVkhHcGZ3V3NmZElVUFFsTzA1aFMtN3h5WnhMSDV4Wkd2Z0RZeElXNFRwUGZCdEQ3bi1PQVA1Vi1hWFZ5S0ZVYV91Q2w4NnFnb2JTd1NadFc3dkZhV3FkQzJ5RWtHLU7SAa4BQVVfeXFMTlR1bGxmYW1vM08tY1BhcDhrQ2pVSGlMUjRZRlAwRFo4N0MtM3JMTEZlX1Q3MEx5c1l4SzFxNS1mbEptU01nTElOQzNKanZUTUczOEtEMkY0RHVCRUw3LUM5czZHZDV3TGd3cEd2UWFSc3o1N3I1ejU3Y3A2bGE5TXdfb1VzSTA2eUJYTEZFeFU2amo3emg1TjhJcnBkbnpBYnJkQ2NoQl9pX1JYX3hR?oc=5"
     },
     {
       "date": "2026-11-18",
@@ -5930,6 +7595,24 @@
       "company": null,
       "publisher": "Renewables Now",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRTVWRnNJMlJUUjJMV0VwempkeEZRWjVaLWVtWXVYNjVrUzlHUjZSNF9MU2MtZzZGUjdNU2pTNzVwb3JCNC1IY2ZBSmROZko5MEtyUTF2RFRBa2FNN0RIWi1Zak5uUGY4WHc3aGZ2c0djN0JqV29hUjdrdEc1UndKS1hpX0pYU0p0Tm5kS09wdnk5ZHdnbkR3?oc=5"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "facility_opening",
+      "theme": "hydrogen",
+      "title": "Plug Power launches GenEco Scale electrolyzer plant with Arcadia eFuels - ChemEngOnline",
+      "company": "Plug Power",
+      "publisher": "ChemEngOnline",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSlBhQWtvUjRJNzFvOUxPSlZBUHNMMDdBMF9JdnRQNTVKei1NdUFvblZvTWdJT3hXeTVuVWpkZDJEWXBKQXhkeWZuNTJTSTRVYWh5NlhxR1J1ZFBDMzhVSk81cERkdWZjQnZyVHlJQjhwd0xQUjk0WUltT2tEcGlBXy05dklfSmc2cFpvTVNES3M3Z3FDX0YwTWhaY04wOGRYeFFRUA?oc=5"
+    },
+    {
+      "date": "2026-11-17",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "INDUSTRIAL BOILERS AMERICA - Crunchbase",
+      "company": null,
+      "publisher": "Crunchbase",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5oLVFtYjlkMWxwUzlEVF9JalQxSTVna3ZyS2xMNkJ5ZGw2VnZ6M3hMaXFtdUhGVXM4T0k3bzV0ODV4OGY2X0dmRG5fYXE4VWlUWW5GbGZ5V1JWdWVoNVJ1YWs3OWk2MFBQd05pTElFemlvUVN6?oc=5"
     },
     {
       "date": "2026-11-17",
@@ -6455,12 +8138,39 @@
     },
     {
       "date": "2026-11-14",
+      "type": "funding",
+      "theme": "hydrogen",
+      "title": "Novacium, Axel’One and AD-VENTA Secure €1 Million in RAPID Funding from the DGA and AID for the METAGENE™ Green Hydrogen Project - Hydrogen Central",
+      "company": null,
+      "publisher": "Hydrogen Central",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZ3cyQ1JreERUS3czS2szMFRjUzRESWYyT2JKa2IzVEZaUEdxRDBYVllLRHJxN1YzMHUzLXZGTzdfSVFtcE00MDJmdExVYjhqLVpLLXF1Zm1Na2JNbnBZeEVDT1g2SndMYXY3eF9yUFN3ZnFYaWRMZXE2blU0YXB0NXFUM3RrMGFVdGh1YnVRYnFGQmpmSm1Qakd4aTEtNWVTVWJTdjNqTzhWRG1ENzNJZ3BEd3g2X1IwZGNEWm05b3Y4Rzl0Q21HMDd1dWYzSy11X0lVRTR2UVRNMUppcHpJMXVYNVNfRy1YWEY0?oc=5"
+    },
+    {
+      "date": "2026-11-14",
       "type": "customer_announcement",
       "theme": "robotics_drones",
       "title": "Gecko Robotics unveils faster Raptor inspection robot, with ADNOC as first customer - Robotics & Automation News",
       "company": "Gecko Robotics",
       "publisher": "Robotics & Automation News",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPV05HU2JMM0dmcC12WlJXaHBkWkNXTVBRNGt0VnZEOE5Uc1FWMElEeUJsd1BqcUJOcFdqd0xBaV8ySEo3XzZNSEMxeV9HdnlUT05NbVVZN1BhMWhGb1NxR2RxWGhCS0dDVHc5VjEtSUI4WlZtd2Y1akNVbGd1MDl3eDQ2WFlORG9Jd2V0WUFCbGhaOC1Fc0xMTklXOWpaU3RvRU1NOWdNWmNUTjZYZkdpUWZlRU4zNWQwSTZLa3lkakZBNHJZZ2VwYUUwN0JwOW16RElhSDNR?oc=5"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "weak_signal",
+      "theme": "ndt_integrity",
+      "title": "Hyderabad to host NDE 2026 and AeroNDT 2026, bringing together global experts in Non-Destructive Testing, Aerospace and Defence Technologies - Technology For You",
+      "company": null,
+      "publisher": "Technology For You",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOVkJMbXUwRjdickMyTDFHUWVNd0duZ282dmpTYnczZXR0X1REQV9NY3NkTHl3QlFqUVI1Ti03RGQzZi1aaW9JbU5oYkJQRGMwTjNaUnh2bGxyM25xYVRKVjJKOTlsM1FaM0t4bnVxdFdlMWdtYlhrek4ybm14RkFwMTM2Q2lkM3lNZnRwaVFILVdxRUNBRXEtdHBsSmt2ZFRJa3BPWU9CeUN6QV90Z2pvazNjMFA3VXRHaVByS1kwZV9LOFRzWHdnSEcwVzIzRVpVcnprT1NlZm53MUFQYnM3TExTUDNJWWxjZWktQ2VrSXd3RHZzX0FlWlF2WG1FUjktdVE?oc=5"
+    },
+    {
+      "date": "2026-11-13",
+      "type": "weak_signal",
+      "theme": "industrial_efficiency",
+      "title": "Tüpraş backs overlooked technologies to tackle industrial decarbonisation - Global Venturing",
+      "company": null,
+      "publisher": "Global Venturing",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOZThxR3hvaExDLWNfRjRMYkpMVElaZzFrZDk5eXA0cGUxb0JhUE9pLVYwaTEwWlp5cVZoNnlfR0Y3cmY5TFdnR0RxTUVkVjl1U3pGMUoxcjFMRlhmdHgyejNMa3FudkRVZnJDSHJJUWxYWWdfR2lPbGhsbUM0Q0cxVl9DN1NKUVVxWUdnaXpsNjZtN0thelJfTnBscms1T3RROXUxWW5kZWN0S3B2T0txeVVhaDVmSFFQSmV4aGJkZHA1WGItMVlJVFRLTmhVODRHc2UtZy1uRGU?oc=5"
     },
     {
       "date": "2026-11-13",
@@ -13535,6 +15245,15 @@
       "theme": "hydrogen",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVWRYMlhqakhOc2lVaXFWSVRxa3FuMGtfVVRvbHN3VjVvNUd3N2sxRnZSUEh6R2NFUExTeThKRFNvRHpKeDR4WTZqMGhQSFpPc2dMeVdmaUR3c0dDNUJjdklBbmE2dmlkWGF4REViNFJWV2lycUhJYTZMMWJTaTAwT1RVcFhMdXVVdXYzTFdsMEthdk9GNVVMY2xUekxHRm8wd0VWQk5oUU5uSzFPcWNDVnZmZVZpUzlRYTBPMGRTTGpCbVFpUG0tQWY1RnFtSTM1ejFlck9uekxQZW1n0gHiAUFVX3lxTE1ZWmR6UHVaQWtIdURXY2ZDbjVvOTBQVVI4LVZVV2did0szLWpueU9sdENUZjl3cjdmcnFFYWxqU291QnR6WnRnbFVZUzMtUGhBUXZDWS1oV3A3UXVWTmQ0cExQRUQ0Zlp5UFEzaHVKVWRhNkR3b0ZsUDk4Zl9SSXh3OVVZcEZqLVB6MlZDUi02SU5Dc3NYVGdiODZ2TjVNUXlRbzZ0ZkVNSGNQdGdqXzIxNEh6N3F2ZmlEWlZlSHBNTWVCejQ5UzlvZ3lkRm5HYjhvSzRRc1NDYzF1VXNGWklxNXc?oc=5",
       "publisher": "India.Com"
+    },
+    {
+      "date": "2026-03-05",
+      "type": "weak_signal",
+      "theme": null,
+      "title": "Noble Machines - Crunchbase",
+      "company": null,
+      "publisher": "Crunchbase",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5YTWdEdGdvUzJxNVVPSkJTanBKOFM5el9iUk10SjhqUFJRM0ViNUh2M1hnT3h5dTZOWVNkb1haTXdWSkZreHRKR2hLOEpoamh2cGE3UmdyTHg1N1FQZnNsUEdXTV8?oc=5"
     },
     {
       "date": "2026-02-26",
@@ -22827,6 +24546,7 @@
     "AeroMorning.com",
     "AeroTime",
     "African Development Bank Group",
+    "AgroLatam",
     "Agweek",
     "AI Insider",
     "Air Liquide",
@@ -22859,7 +24579,9 @@
     "AVweb",
     "Axios",
     "AZoM",
+    "Baton Rouge Business Report",
     "BBC",
+    "Bdaily",
     "Belfast News Letter",
     "Benzinga",
     "BetaKit",
@@ -22908,6 +24630,7 @@
     "CleanTechnica",
     "Cloud Security Alliance (CSA)",
     "CNBC",
+    "Construction Briefing",
     "Construction News",
     "Convergence Now",
     "Cornell Chronicle",
@@ -22916,6 +24639,7 @@
     "Crunchbase",
     "Crunchbase News",
     "CTVC Sightline Climate",
+    "Cyber Magazine",
     "Dallas Innovates",
     "DD News",
     "Dealroom",
@@ -22923,7 +24647,9 @@
     "Department of the Air Force (.mil)",
     "Design News",
     "DeSmog",
+    "digitimes",
     "Dragos",
+    "drivesncontrols.com",
     "DW.com",
     "E&E News by POLITICO",
     "Earth.com",
@@ -22943,6 +24669,7 @@
     "EnergyNow.com",
     "EnergyTech",
     "EnergyWatch",
+    "Engineering News-Record",
     "Enlit World",
     "Environment+Energy Leader",
     "Environment, Land & Resources",
@@ -22953,7 +24680,9 @@
     "ESS News",
     "ET EnergyWorld",
     "ET Manufacturing",
+    "Ethanol Producer Magazine",
     "EU-Startups",
+    "EurekAlert!",
     "European Climate, Infrastructure and Environment Executive Agency",
     "European Coatings",
     "European Commission",
@@ -22962,6 +24691,7 @@
     "Facebook",
     "Facilities Dive",
     "facilitiesmanagement-now.com",
+    "Farms.com",
     "Fast Company",
     "Fastmarkets",
     "Financial Times",
@@ -22978,6 +24708,7 @@
     "Global Advisory Experts",
     "Global AgInvesting",
     "Global Market Insights Inc.",
+    "Global Venturing",
     "GlobeNewswire",
     "GM Authority",
     "GMK Center",
@@ -22989,6 +24720,7 @@
     "Heatmap News",
     "High North News",
     "Holcim",
+    "Homeland Preparedness News",
     "https://ascendants.in/",
     "https://www.engine.online/",
     "Hydrocarbon Engineering",
@@ -23018,9 +24750,11 @@
     "IO+",
     "IoT Analytics",
     "IoT Business News",
+    "IoT For All",
     "IOT Insider",
     "IoT Now",
     "JD Supra",
+    "JournalArta",
     "KARV Tech Insider",
     "KBAK",
     "KED Global",
@@ -23031,11 +24765,13 @@
     "Latin Times",
     "Latitude Media",
     "leadersleague.com",
+    "Leesburg Daily Commercial",
     "Legal Planet",
     "LinuxGizmos.com",
     "London Daily News",
     "Macau Business",
     "Manufacturing Digital",
+    "Manufacturing Today",
     "Market Research Future",
     "MarketScale",
     "Maven's Notebook",
@@ -23043,8 +24779,10 @@
     "Mercom Capital Group",
     "Mercomindia.com",
     "Metrology and Quality News",
+    "Mexico Business News",
     "Michigan Engineering News",
     "Michigan Farm News",
+    "Milwaukee Journal Sentinel",
     "Mintz",
     "MIT Energy Initiative",
     "MLT Aikins",
@@ -23057,9 +24795,11 @@
     "Nature",
     "navy.mil",
     "New Orleans CityBusiness",
+    "NewClimate Institute",
     "Newswise",
     "Nikkei Asia",
     "North Dakota Monitor",
+    "NPR",
     "NRG Energy",
     "Offshore Energy",
     "Oil & Gas Journal",
@@ -23101,6 +24841,7 @@
     "SAF Investor",
     "safety4sea",
     "SCC Online",
+    "SDG Knowledge Hub",
     "Seacoastonline.com",
     "Security Info Watch",
     "Seeking Alpha",
@@ -23117,6 +24858,7 @@
     "Solar Builder",
     "SolarPACES",
     "SolarQuarter",
+    "Solomon's Words for the Wise",
     "South China Morning Post",
     "SSBCrack",
     "Startup Daily",
@@ -23124,6 +24866,7 @@
     "SteelOrbis",
     "Stock Titan",
     "Substack",
+    "Sun Herald",
     "Supply Chain Dive",
     "Sustainability Magazine",
     "Sustainability Online",
@@ -23139,9 +24882,11 @@
     "TechCrunch Climate",
     "TechNext.ng",
     "Technip Energies",
+    "Technology For You",
     "Tekedia",
     "The Africa Report",
     "The Business Journals",
+    "The Center Square",
     "The Daily Brief by Zerodha",
     "The Drone Girl",
     "The Economic Times",
@@ -23160,6 +24905,7 @@
     "The Tech Buzz",
     "The Times of India",
     "The Victoria Advocate",
+    "the wellsville sun",
     "ThinkGeoEnergy",
     "TICE News",
     "TNGlobal",
@@ -23197,6 +24943,8 @@
     "Yieh Corp.",
     "YourStory.com",
     "Zag Daily",
+    "Українські Національні Новини (УНН)",
+    "أراجيك - Arageek",
     "وكالة الأنباء العمانية (العمانية)",
     "매일경제"
   ]
