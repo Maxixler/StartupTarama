@@ -41,21 +41,126 @@ TUPRAS_VENTURES_PORTFOY = [
 # Tier-A: Doğrudan Petrol, Gaz ve Rafineri CVC'leri
 TIER_A_OIL_GAS_CVC = {
     "aramco", "saudi aramco", "wa'ed", "shell", "equinor", "bp ventures",
-    "chevron", "totalenergies", "repsol", "adnoc", "petronas", "eni next", "socar"
+    "chevron", "totalenergies", "repsol", "adnoc", "petronas", "eni next", "socar",
+    "ogci", "climate investment", "eneos", "mitsubishi", "inpc", "omv", "orlen"
 }
 
 # Tier-B: Endüstriyel Otomasyon, OT ve Ekipman Tedarikçileri + Emerald
 TIER_B_INDUSTRIAL_CVC = {
     "emerald", "siemens", "next47", "schneider", "se ventures", "rockwell", "honeywell",
-    "abb", "yokogawa", "emerson", "slb", "schlumberger", "wika", "baker hughes", "halliburton"
+    "abb", "yokogawa", "emerson", "emerson ventures", "slb", "schlumberger", "wika",
+    "baker hughes", "halliburton", "evok", "hy24", "basf venture", "bosch ventures", "ge vernova"
 }
 
 # Tier-C: Küresel Tier-1 Deep-Tech / Kurumsal VC'ler
 TIER_C_DEEPTECH_VC = {
     "bessemer", "founders fund", "walden catalyst", "sequoia", "andreessen", "a16z",
     "temasek", "softbank", "y combinator", "forward.one", "rotterdam port fund",
-    "ngp capital", "qualcomm", "swisscom", "cox enterprises", "usit", "golub"
+    "ngp capital", "qualcomm", "swisscom", "cox enterprises", "usit", "golub",
+    "breakthrough energy", "lightrock", "partech", "atomico", "redalpine",
+    "insight partners", "dcvc", "korys", "promus", "kvanted", "energy impact partners",
+    "eip", "lower carbon", "lowercarbon", "khosla", "lux capital"
 }
+
+
+def ventures_portfoy_eslestir(alan: str, ad: str, metin: str = "") -> list[dict]:
+    """Hedef girişimi Tüpraş Ventures mevcut 8 şirketlik portföyü ile çakışma ve sinerji açısından kıyaslar."""
+    m = f"{ad or ''} {metin or ''}".lower()
+    alan_k = (alan or "").lower()
+    ad_norm = re.sub(r"[^a-z0-9]", "", (ad or "").lower())
+
+    teknoloji_kurallari = {
+        "AISField": {
+            "anahtar": ("robot", "quadruped", "crawler", "drone", "uav", "visual inspection", "autonomous inspection", "ndt"),
+            "alanlar": {"robotik-drone", "ndt-muayene", "goruntu-ai"},
+            "cakisma_not": "AISField ile benzer otonom robotik/AI görsel muayene alanında; ürün ve fiyat konumlandırmasında doğrudan çakışma riski kontrol edilmeli.",
+            "sinerji_not": "AISField saha robotik muayene operasyonlarıyla sensör/NDT/analitik veri paylaşımı üzerinden tamamlayıcı sinerji kurabilir.",
+        },
+        "Via Separations": {
+            "anahtar": ("membrane", "separation", "filtration", "dewatering", "solvent recovery", "distillation"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Via Separations ile endüstriyel membran/sıvı ayırma alanında doğrudan teknoloji kesişimi var; patent ve proses segmenti kıyaslanmalı.",
+            "sinerji_not": "Rafineri proses verimliliği ve enerji yoğun ayırma hatlarında Via Separations projeleriyle ortak mühendislik öğrenimi sağlar.",
+        },
+        "Aqualung Carbon Capture": {
+            "anahtar": ("carbon capture", "ccus", "co2 capture", "flue gas", "post-combustion", "membrane capture"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Aqualung ile baca gazı/membran bazlı karbon yakalama (CCUS) tezinde doğrudan örtüşme; yakalama maliyeti ($/ton CO2) benchmark edilmeli.",
+            "sinerji_not": "CCUS değer zincirinde yakalama öncesi ısı/gaz hazırlama veya emisyon ölçüm katmanında tamamlayıcıdır.",
+        },
+        "Syzygy Plasmonics": {
+            "anahtar": ("saf", "sustainable aviation fuel", "photocataly", "reformer", "e-fuel", "efuel", "ammonia cracking"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Syzygy Plasmonics ile SAF / fotokatalitik reaktör ve düşük karbonlu yakıt sentezi segmentinde doğrudan kesişim kontrolü gerekir.",
+            "sinerji_not": "SAF ve sentetik yakıt ekosisteminde hidrojen/karbon besleme veya proses kontrolü üzerinden tamamlayıcı değer üretir.",
+        },
+        "Verdagy": {
+            "anahtar": ("electrolyzer", "electrolyser", "green hydrogen", "aem", "alkaline", "pem hydrogen"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Verdagy ile yeşil hidrojen elektrolizör donanımı segmentinde doğrudan çakışma ihtimali yüksek; CapEx ve dinamik yük esnekliği kıyaslanmalı.",
+            "sinerji_not": "Yeşil hidrojen üretimi ve rafineri hidrojen dengesi tarafında tamamlayıcı altyapı/izleme katmanı sunar.",
+        },
+        "Ionomr Innovations": {
+            "anahtar": ("ion exchange", "proton exchange", "pem", "aem", "polymer electrolyte", "fuel cell membrane"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Ionomr Innovations ile iyon değişim membranı ve elektrokimyasal polimer malzemesinde doğrudan kesişim riski değerlendirilmeli.",
+            "sinerji_not": "Hidrojen ve yakıt hücresi malzeme ekosisteminde ortak test/doğrulama fırsatları sunabilir.",
+        },
+        "Electrified Thermal Solutions": {
+            "anahtar": ("thermal energy storage", "electrified heat", "process heat", "joule", "firebrick", "decarbonizing heat"),
+            "alanlar": {"enerji-dekarb"},
+            "cakisma_not": "Electrified Thermal Solutions ile endüstriyel proses ısısının elektrifikasyonu/termal depolamada çakışma riski incelenmeli.",
+            "sinerji_not": "Rafineri buhar ve yüksek sıcaklık proses ısısı dönüşüm projeleriyle ortak enerji dengesi sinerjisi oluşturur.",
+        },
+    }
+
+    cakismalar: list[dict] = []
+    tamamlayicilar: list[dict] = []
+    emerald_item: dict | None = None
+
+    for p in TUPRAS_VENTURES_PORTFOY:
+        p_ad = p["ad"]
+        p_norm = re.sub(r"[^a-z0-9]", "", p_ad.lower())
+        if p_ad.startswith("Emerald"):
+            emerald_item = {
+                "portfoy_sirket": p_ad,
+                "ulke": p["ulke"],
+                "iliski_tipi": "Eş-Yatırım / LP Kanalı",
+                "not": "Emerald Technology Ventures LP ağı üzerinden sendikasyon, teknik DD paylaşımı ve co-investment fırsatı değerlendirilebilir.",
+            }
+            continue
+
+        kural = teknoloji_kurallari.get(p_ad, {})
+        if ad_norm and (ad_norm == p_norm or ad_norm in p_norm or p_norm in ad_norm):
+            cakismalar.append({
+                "portfoy_sirket": p_ad,
+                "ulke": p["ulke"],
+                "iliski_tipi": "Mevcut Portföy Şirketi",
+                "not": f"{p_ad} halihazırda Tüpraş Ventures portföyünde yer almaktadır; yeni değerlendirme follow-on / büyüme turu merceğinden yapılmalıdır.",
+            })
+            continue
+
+        key_hits = sum(1 for kw in kural.get("anahtar", ()) if kw in m)
+        alan_hit = alan_k in kural.get("alanlar", set())
+        if key_hits >= 2 or (key_hits == 1 and alan_hit and p_ad in ("AISField", "Aqualung Carbon Capture", "Verdagy", "Electrified Thermal Solutions")):
+            cakismalar.append({
+                "portfoy_sirket": p_ad,
+                "ulke": p["ulke"],
+                "iliski_tipi": "Doğrudan Çakışma / Rakip Kontrolü",
+                "not": kural.get("cakisma_not", p["odak"]),
+            })
+        elif alan_hit or key_hits == 1:
+            tamamlayicilar.append({
+                "portfoy_sirket": p_ad,
+                "ulke": p["ulke"],
+                "iliski_tipi": "Tamamlayıcı Sinerji",
+                "not": kural.get("sinerji_not", p["odak"]),
+            })
+
+    sonuc = cakismalar + tamamlayicilar
+    if emerald_item and len(sonuc) < 4:
+        sonuc.append(emerald_item)
+    return sonuc[:4]
 
 
 def fon_milyon_dolar_tahmin(toplam_str: str) -> float:
@@ -214,11 +319,23 @@ def tupras_ventures_cvc_hesapla(k: dict, cvc_sinif: dict) -> dict:
         karar = "⏸️ Yatırıma Uygun Değil"
         aksiyon = "Yalnızca operasyonel PoC bazında değerlendirilmeli."
 
-    # Mevcut Tüpraş Ventures Portföy Sinerjisi
-    if k["alan"] in ("robotik-drone", "ndt-muayene"):
-        port_sinerji = "Tüpraş Ventures portföyündeki **AISField** (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
+    # Mevcut Tüpraş Ventures Portföy Sinerjisi & Çakışma Analizi
+    portfoy_eslesme = ventures_portfoy_eslestir(
+        k.get("alan", ""),
+        k.get("ad", ""),
+        " ".join([
+            k.get("ozet", "") or "",
+            k.get("alt_alan", "") or "",
+            " ".join(k.get("tupras_use_case") or []),
+        ]),
+    )
+    if portfoy_eslesme:
+        ilk = portfoy_eslesme[0]
+        port_sinerji = f"{ilk['portfoy_sirket']} ({ilk['iliski_tipi']}): {ilk['not']}"
+    elif k["alan"] in ("robotik-drone", "ndt-muayene"):
+        port_sinerji = "Tüpraş Ventures portföyündeki AISField (robotik muayene) ile doğrudan teknik/saha sinerjisi ve kıyaslama imkanı."
     elif k["alan"] == "enerji-dekarb":
-        port_sinerji = "Tüpraş Ventures portföyündeki **Via Separations, Aqualung CCUS, Verdagy ve Electrified Thermal** ile enerji dönüşümü sinerjisi."
+        port_sinerji = "Tüpraş Ventures portföyündeki Via Separations, Aqualung CCUS, Verdagy ve Electrified Thermal ile enerji dönüşümü sinerjisi."
     else:
         port_sinerji = "Tüpraş Ventures'ın 'İleri Bilişim, Varlık Yönetimi ve Sürdürülebilir Rafinaj' yatırım teziyle doğrudan uyumlu."
 
@@ -239,6 +356,7 @@ def tupras_ventures_cvc_hesapla(k: dict, cvc_sinif: dict) -> dict:
         "moat_not": moat_not,
         "potansiyel_alicilar": exit_alici,
         "portfoy_sinerjisi": port_sinerji,
+        "portfoy_eslesme": portfoy_eslesme,
     }
 
 

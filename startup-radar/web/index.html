@@ -52,11 +52,25 @@
 <main class="page-wrap">
   <div class="page-head">
     <h1 class="page-title">Yeni Startup Araştır & Değerlendir</h1>
-    <p class="page-desc">Harici bir startup web adresini tarayın; ATEX/OT sinyallerini, Flowsint pasif OSINT ön-kontrolünü ve PoC / Tüpraş Ventures skorunu tek akışta çıkarın.</p>
+    <p id="pageSubtitleDesc" class="page-desc">Harici bir startup web adresini tarayın; ATEX/OT sinyallerini, Flowsint pasif OSINT ön-kontrolünü ve PoC / Tüpraş Ventures skorunu tek akışta çıkarın.</p>
   </div>
 
   <!-- BÖLÜM 1: ODAKLI ARAMA & TARAMA KOMUT ÇUBUĞU -->
   <section class="card card-hero">
+    <div class="lens-bar" role="region" aria-label="Araştırma Ekibi Merceği">
+      <div class="lens-switch" role="tablist" aria-label="Değerlendirme Modu Seçimi">
+        <button type="button" id="lensBtnInov" class="lens-btn active-inov" role="tab" aria-selected="true" onclick="switchLens('inovasyon')">
+          <span>Açık İnovasyon (PoC / Saha)</span>
+        </button>
+        <button type="button" id="lensBtnVent" class="lens-btn" role="tab" aria-selected="false" onclick="switchLens('ventures')">
+          <span>Tüpraş Ventures (CVC Yatırım)</span>
+        </button>
+      </div>
+      <div id="lensContextStrip" class="lens-context-strip">
+        <strong>Açık İnovasyon Merceği:</strong> Rafineri/GES sahası, ATEX/IECEx, On-Prem/Air-Gapped ve 10-30K EUR PoC uygunluğu önceliklidir.
+      </div>
+    </div>
+
     <div class="scout-url-grid">
       <div>
         <label class="lbl" for="scoutUrlInput">Startup Web Sitesi (URL veya Domain)</label>
@@ -120,7 +134,7 @@
       <div class="sub-well">
         <h3 class="sub-well-title">
           <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/></svg>
-          <span>Yakalanan Teknik & Rafineri Sinyalleri</span>
+          <span id="scoutSignalsTitle">Yakalanan Teknik & Rafineri Sinyalleri</span>
         </h3>
         <div id="scoutSignalsBox"></div>
       </div>
@@ -128,7 +142,7 @@
         <div class="row-between mb-xs">
           <h3 class="sub-well-title mb-0">
             <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-            <span>Flowsint OSINT & KoçDiligence Ön-Kontrol</span>
+            <span id="scoutRightWellTitle">Flowsint OSINT & KoçDiligence Ön-Kontrol</span>
           </h3>
           <span id="osintScoreBadge" class="badge b-gray mono"></span>
         </div>
@@ -138,7 +152,7 @@
 
     <div id="scoutGapsWrap" class="gaps-box" style="display:none;">
       <div class="row-between mb-xs">
-        <strong>Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)</strong>
+        <strong id="scoutGapsTitle">Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)</strong>
         <button type="button" class="btn btn-sm" onclick="addGapsToQuestions()">Açık Sorulara Aktar</button>
       </div>
       <ul id="scoutGapsBox"></ul>
@@ -161,147 +175,198 @@
 
       <div id="srcProofDetailBox" class="proof-pop" style="display:none; margin-bottom:10px;"></div>
 
-      <div class="section-subhead" style="margin-top:0;">Kimlik & Konum</div>
-      <div class="form-grid">
-        <div><label class="lbl" for="st_ad"><span>Startup Adı *</span></label><input id="st_ad" class="inp" placeholder="Şirket adı" /></div>
-        <div><label class="lbl" for="st_web"><span>Web URL *</span></label><input id="st_web" class="inp mono" placeholder="https://..." /></div>
-      </div>
-      <div class="form-grid">
-        <div>
-          <label class="lbl" for="st_alan">
-            <span>Teknoloji Alanı *</span>
-            <span id="src_alan" class="src-badge" onclick="showProofDetail('alan')"></span>
-          </label>
-          <select id="st_alan" class="inp" onchange="markFieldManual('alan'); recalcLiveScores()"></select>
+      <div id="studioFormFlow" class="studio-form-flow">
+        <div class="studio-sec-identity">
+          <div class="section-subhead" style="margin-top:0;">Kimlik & Konum</div>
+          <div class="form-grid">
+            <div><label class="lbl" for="st_ad"><span>Startup Adı *</span></label><input id="st_ad" class="inp" placeholder="Şirket adı" /></div>
+            <div><label class="lbl" for="st_web"><span>Web URL *</span></label><input id="st_web" class="inp mono" placeholder="https://..." /></div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="lbl" for="st_alan">
+                <span>Teknoloji Alanı *</span>
+                <span id="src_alan" class="src-badge" onclick="showProofDetail('alan')"></span>
+              </label>
+              <select id="st_alan" class="inp" onchange="markFieldManual('alan'); recalcLiveScores()"></select>
+            </div>
+            <div>
+              <label class="lbl" for="st_ulke">
+                <span>Ülke</span>
+                <span id="src_ulke" class="src-badge" onclick="showProofDetail('ulke')"></span>
+              </label>
+              <input id="st_ulke" class="inp" oninput="markFieldManual('ulke')" placeholder="Ör: İsviçre / Birleşik Krallık" />
+            </div>
+          </div>
         </div>
-        <div>
-          <label class="lbl" for="st_ulke">
-            <span>Ülke</span>
-            <span id="src_ulke" class="src-badge" onclick="showProofDetail('ulke')"></span>
-          </label>
-          <input id="st_ulke" class="inp" oninput="markFieldManual('ulke')" placeholder="Ör: İsviçre / Birleşik Krallık" />
-        </div>
-      </div>
 
-      <div class="section-subhead">Saha (ATEX) & OT Mimarisi</div>
-      <div class="form-grid">
-        <div>
-          <label class="lbl" for="st_atex">
-            <span>ATEX / IECEx Durumu</span>
-            <span id="src_atex_iecex" class="src-badge" onclick="showProofDetail('atex_iecex')"></span>
-          </label>
-          <select id="st_atex" class="inp" onchange="markFieldManual('atex_iecex'); recalcLiveScores()">
-            <option value="Var">Var (Zone 1 / Zone 2)</option>
-            <option value="Süreçte">Süreçte / Kısmi</option>
-            <option value="Yok">Yok</option>
-            <option value="Gerekmez">Gerekmez (Yazılım / Ofis)</option>
-            <option value="Teyit edilmedi" selected>Teyit edilmedi</option>
-          </select>
+        <div id="sahaOtFormSection" class="studio-sec-saha">
+          <div class="section-subhead">Saha (ATEX) & OT Mimarisi</div>
+          <div class="form-grid">
+            <div>
+              <label class="lbl" for="st_atex">
+                <span>ATEX / IECEx Durumu</span>
+                <span id="src_atex_iecex" class="src-badge" onclick="showProofDetail('atex_iecex')"></span>
+              </label>
+              <select id="st_atex" class="inp" onchange="markFieldManual('atex_iecex'); recalcLiveScores()">
+                <option value="Var">Var (Zone 1 / Zone 2)</option>
+                <option value="Süreçte">Süreçte / Kısmi</option>
+                <option value="Yok">Yok</option>
+                <option value="Gerekmez">Gerekmez (Yazılım / Ofis)</option>
+                <option value="Teyit edilmedi" selected>Teyit edilmedi</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="st_deploy">
+                <span>Deployment (On-Prem / Cloud)</span>
+                <span id="src_deployment" class="src-badge" onclick="showProofDetail('deployment')"></span>
+              </label>
+              <input id="st_deploy" class="inp" oninput="markFieldManual('deployment'); recalcLiveScores()" placeholder="Ör: %100 on-prem / air-gapped" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="lbl" for="st_karar_durumu"><span>Karar & İlerleme Durumu</span></label>
+              <select id="st_karar_durumu" class="inp">
+                <option value="Aday">Aday</option>
+                <option value="İnceleniyor" selected>İnceleniyor</option>
+                <option value="Kısa Liste">Kısa Liste</option>
+                <option value="Görüşme Önerildi">Görüşme Önerildi</option>
+                <option value="Elendi">Elendi</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="st_guven"><span>Veri Güvenilirliği</span></label>
+              <select id="st_guven" class="inp">
+                <option value="Yüksek">Yüksek (Çoklu birincil kanıt)</option>
+                <option value="Orta" selected>Orta (Web + OSINT)</option>
+                <option value="Düşük">Düşük (İlk sinyal)</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <div>
-          <label class="lbl" for="st_deploy">
-            <span>Deployment (On-Prem / Cloud)</span>
-            <span id="src_deployment" class="src-badge" onclick="showProofDetail('deployment')"></span>
-          </label>
-          <input id="st_deploy" class="inp" oninput="markFieldManual('deployment'); recalcLiveScores()" placeholder="Ör: %100 on-prem / air-gapped" />
-        </div>
-      </div>
-      <div class="form-grid">
-        <div>
-          <label class="lbl" for="st_karar_durumu"><span>Karar & İlerleme Durumu</span></label>
-          <select id="st_karar_durumu" class="inp">
-            <option value="Aday">Aday</option>
-            <option value="İnceleniyor" selected>İnceleniyor</option>
-            <option value="Kısa Liste">Kısa Liste</option>
-            <option value="Görüşme Önerildi">Görüşme Önerildi</option>
-            <option value="Elendi">Elendi</option>
-          </select>
-        </div>
-        <div>
-          <label class="lbl" for="st_guven"><span>Veri Güvenilirliği</span></label>
-          <select id="st_guven" class="inp">
-            <option value="Yüksek">Yüksek (Çoklu birincil kanıt)</option>
-            <option value="Orta" selected>Orta (Web + OSINT)</option>
-            <option value="Düşük">Düşük (İlk sinyal)</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="section-subhead">Değer Önerisi & Şeytanın Avukatı (Doubt-Driven)</div>
-      <div class="field">
-        <label class="lbl" for="st_ozet"><span>Kısa Yönetici Özeti *</span></label>
-        <textarea id="st_ozet" class="inp" placeholder="Startup ne üretiyor, rafineri operasyonunda neyi çözüyor?"></textarea>
-      </div>
-      <div class="field">
-        <label class="lbl" for="st_usecase"><span>Tüpraş Kullanım Senaryoları (Her satıra 1 senaryo)</span></label>
-        <textarea id="st_usecase" class="inp" placeholder="Ör: İzmit / İzmir rafinerisinde insansız sızıntı ve sıcaklık muayenesi"></textarea>
-      </div>
-      <div class="field">
-        <label class="lbl" for="st_sorular"><span>İlk Görüşmede Sorulacak Açık Sorular</span></label>
-        <textarea id="st_sorular" class="inp" oninput="recalcLiveScores()" placeholder="Doğrulanmamış ATEX/on-prem/referans soruları..."></textarea>
-      </div>
-      <div class="field">
-        <label class="lbl" for="st_bayraklar"><span>Kırmızı Bayraklar (Kritik olanların başına [KRİTİK] yazın)</span></label>
-        <textarea id="st_bayraklar" class="inp" style="min-height:54px;" oninput="recalcLiveScores()" placeholder="Ör: [KRİTİK] On-prem sürümü bulunmuyor&#10;Türkiye saha servisi teyit edilmedi"></textarea>
-      </div>
+        <div id="venturesFormSection" class="studio-sec-ventures ventures-panel">
+          <div class="ventures-panel-head">
+            <div class="section-subhead" style="margin:0;">Yatırım, Aşama & Cap Table (Tüpraş Ventures)</div>
+            <button type="button" id="toggleVenturesFieldsBtn" class="btn btn-sm btn-ghost" onclick="toggleVenturesFormBody()">Detayları Aç / Kapat</button>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="lbl" for="st_fon_toplam">
+                <span>Toplam Fonlama</span>
+                <span id="src_fon_toplam" class="src-badge" onclick="showProofDetail('fon_toplam')"></span>
+              </label>
+              <input id="st_fon_toplam" class="inp mono" oninput="markFieldManual('fon_toplam')" placeholder="Ör: 25M USD" />
+            </div>
+            <div><label class="lbl" for="st_fon_tur"><span>Son Tur</span></label><input id="st_fon_tur" class="inp" oninput="recalcLiveScores()" placeholder="Ör: Series A" /></div>
+            <div><label class="lbl" for="st_yatirimcilar"><span>Yatırımcılar (virgülle)</span></label><input id="st_yatirimcilar" class="inp" oninput="recalcLiveScores()" placeholder="Emerald, Aramco Ventures, SLB" /></div>
+          </div>
+          <div id="venturesExtraFields" style="display:none; margin-top:8px;">
+            <div class="form-grid">
+              <div><label class="lbl" for="st_v_degerleme"><span>Tahmini Değerleme / Hedef Bilet</span></label><input id="st_v_degerleme" class="inp" oninput="recalcLiveScores()" placeholder="Ör: 30M USD Pre-Money / 1-2M USD bilet" /></div>
+              <div><label class="lbl" for="st_v_arr"><span>Gelir Modeli, ARR & Çekiş</span></label><input id="st_v_arr" class="inp" oninput="recalcLiveScores()" placeholder="Ör: 2.5M USD ARR, %78 brüt marj, 8 rafineri" /></div>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="lbl" for="st_v_rol"><span>Yatırım Rolü</span></label>
+                <select id="st_v_rol" class="inp">
+                  <option value="">Seçiniz / Değerlendirilecek</option>
+                  <option value="Co-Investor">Co-Investor</option>
+                  <option value="Emerald LP Eş-Yatırım">Emerald LP Eş-Yatırım</option>
+                  <option value="Follow-on (PoC Sonrası)">Follow-on (PoC Sonrası)</option>
+                  <option value="Lead Yatırımcı">Lead Yatırımcı</option>
+                  <option value="Sadece Venture Client (PoC)">Sadece Venture Client (PoC)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="st_v_huni"><span>Yatırım Hunisi Aşaması</span></label>
+                <select id="st_v_huni" class="inp">
+                  <option value="">İlk Sinyal</option>
+                  <option value="Analist İncelemesi">Analist İncelemesi</option>
+                  <option value="Yatırım Tezi / Ön DD">Yatırım Tezi / Ön DD</option>
+                  <option value="IC Gündemi">IC Gündemi</option>
+                  <option value="Term Sheet / DD">Term Sheet / DD</option>
+                  <option value="Pas / İzleme">Pas / İzleme</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="st_v_tez"><span>Yatırım Tezi, Portföy Sinerjisi & Çıkış Senaryosu</span></label>
+              <textarea id="st_v_tez" class="inp" style="min-height:54px;" oninput="recalcLiveScores()" placeholder="Ör: AISField ile saha robotiği sinerjisi; Emerald sendikasyonuyla Series A ko-yatırım ve Yokogawa/Honeywell exit opsiyonu."></textarea>
+            </div>
+          </div>
+        </div>
 
-      <details class="clean-details">
-        <summary>
-          <span>Ek Teknik, Saha & Finansal Detaylar (TRL, Fonlama, Sertifika, Partner)</span>
-          <span class="muted" style="font-size:11px;">Aç / Kapat</span>
-        </summary>
-        <div class="form-grid">
-          <div><label class="lbl" for="st_alt_alan"><span>Alt Alan</span></label><input id="st_alt_alan" class="inp" /></div>
-          <div>
-            <label class="lbl" for="st_trl">
-              <span>TRL Seviyesi</span>
-              <span id="src_trl" class="src-badge" onclick="showProofDetail('trl')"></span>
-            </label>
-            <input id="st_trl" class="inp mono" value="TRL 7-8" oninput="markFieldManual('trl')" />
+        <div class="studio-sec-value">
+          <div class="section-subhead">Değer Önerisi & Şeytanın Avukatı (Doubt-Driven)</div>
+          <div class="field">
+            <label class="lbl" for="st_ozet"><span>Kısa Yönetici Özeti *</span></label>
+            <textarea id="st_ozet" class="inp" placeholder="Startup ne üretiyor, rafineri operasyonunda neyi çözüyor?"></textarea>
           </div>
-          <div><label class="lbl" for="st_kurulus"><span>Kuruluş Yılı</span></label><input id="st_kurulus" class="inp mono" /></div>
-          <div><label class="lbl" for="st_calisan"><span>Çalışan</span></label><input id="st_calisan" class="inp mono" /></div>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label class="lbl" for="st_sertifika">
-              <span>Sertifika Detayı</span>
-              <span id="src_sertifika_detay" class="src-badge" onclick="showProofDetail('sertifika_detay')"></span>
-            </label>
-            <input id="st_sertifika" class="inp" oninput="markFieldManual('sertifika_detay')" placeholder="IECEx Zone 1, II 2G" />
+          <div class="field">
+            <label class="lbl" for="st_usecase"><span>Tüpraş Kullanım Senaryoları (Her satıra 1 senaryo)</span></label>
+            <textarea id="st_usecase" class="inp" placeholder="Ör: İzmit / İzmir rafinerisinde insansız sızıntı ve sıcaklık muayenesi"></textarea>
           </div>
-          <div><label class="lbl" for="st_ip"><span>IP & Sıcaklık</span></label><input id="st_ip" class="inp" placeholder="IP67, -20..+55°C" /></div>
-          <div><label class="lbl" for="st_hab"><span>Haberleşme</span></label><input id="st_hab" class="inp" placeholder="LoRaWAN / WirelessHART / Wi-Fi" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl" for="st_verilok"><span>Veri Lokasyonu</span></label><input id="st_verilok" class="inp" placeholder="Müşteri rafineri içi" /></div>
-          <div><label class="lbl" for="st_enteg"><span>Entegrasyonlar</span></label><input id="st_enteg" class="inp" placeholder="SAP PM, OPC UA, OSIsoft PI" /></div>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label class="lbl" for="st_fon_toplam">
-              <span>Toplam Fonlama</span>
-              <span id="src_fon_toplam" class="src-badge" onclick="showProofDetail('fon_toplam')"></span>
-            </label>
-            <input id="st_fon_toplam" class="inp mono" oninput="markFieldManual('fon_toplam')" placeholder="Ör: 25M USD" />
+          <div class="field">
+            <label class="lbl" for="st_sorular"><span>İlk Görüşmede Sorulacak Açık Sorular</span></label>
+            <textarea id="st_sorular" class="inp" oninput="recalcLiveScores()" placeholder="Doğrulanmamış ATEX/on-prem/referans veya Cap Table soruları..."></textarea>
           </div>
-          <div><label class="lbl" for="st_fon_tur"><span>Son Tur</span></label><input id="st_fon_tur" class="inp" placeholder="Ör: Series A" /></div>
-          <div><label class="lbl" for="st_yatirimcilar"><span>Yatırımcılar (virgülle)</span></label><input id="st_yatirimcilar" class="inp" placeholder="Emerald, Aramco Ventures, SLB" /></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="lbl" for="st_tr"><span>Türkiye Partneri</span></label><input id="st_tr" class="inp" /></div>
-          <div>
-            <label class="lbl" for="st_fiyat">
-              <span>PoC Bütçe / Fiyat Bilgisi</span>
-              <span id="src_fiyat_bilgisi" class="src-badge" onclick="showProofDetail('fiyat_bilgisi')"></span>
-            </label>
-            <input id="st_fiyat" class="inp" oninput="markFieldManual('fiyat_bilgisi')" placeholder="Ör: 15.000 EUR PoC / RaaS" />
+          <div class="field">
+            <label class="lbl" for="st_bayraklar"><span>Kırmızı Bayraklar (Kritik olanların başına [KRİTİK] yazın)</span></label>
+            <textarea id="st_bayraklar" class="inp" style="min-height:54px;" oninput="recalcLiveScores()" placeholder="Ör: [KRİTİK] On-prem sürümü bulunmuyor&#10;Türkiye saha servisi teyit edilmedi"></textarea>
           </div>
         </div>
-        <div class="form-grid">
-          <div><label class="lbl" for="st_notlar"><span>Analist Notu</span></label><input id="st_notlar" class="inp" /></div>
+
+        <div class="studio-sec-extra">
+          <details class="clean-details">
+            <summary>
+              <span>Ek Teknik, Saha & Ticari Detaylar (TRL, Sertifika, IP, Partner)</span>
+              <span class="muted" style="font-size:11px;">Aç / Kapat</span>
+            </summary>
+            <div class="form-grid">
+              <div><label class="lbl" for="st_alt_alan"><span>Alt Alan</span></label><input id="st_alt_alan" class="inp" /></div>
+              <div>
+                <label class="lbl" for="st_trl">
+                  <span>TRL Seviyesi</span>
+                  <span id="src_trl" class="src-badge" onclick="showProofDetail('trl')"></span>
+                </label>
+                <input id="st_trl" class="inp mono" value="TRL 7-8" oninput="markFieldManual('trl')" />
+              </div>
+              <div><label class="lbl" for="st_kurulus"><span>Kuruluş Yılı</span></label><input id="st_kurulus" class="inp mono" /></div>
+              <div><label class="lbl" for="st_calisan"><span>Çalışan</span></label><input id="st_calisan" class="inp mono" /></div>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="lbl" for="st_sertifika">
+                  <span>Sertifika Detayı</span>
+                  <span id="src_sertifika_detay" class="src-badge" onclick="showProofDetail('sertifika_detay')"></span>
+                </label>
+                <input id="st_sertifika" class="inp" oninput="markFieldManual('sertifika_detay')" placeholder="IECEx Zone 1, II 2G" />
+              </div>
+              <div><label class="lbl" for="st_ip"><span>IP & Sıcaklık</span></label><input id="st_ip" class="inp" placeholder="IP67, -20..+55°C" /></div>
+              <div><label class="lbl" for="st_hab"><span>Haberleşme</span></label><input id="st_hab" class="inp" placeholder="LoRaWAN / WirelessHART / Wi-Fi" /></div>
+            </div>
+            <div class="form-grid">
+              <div><label class="lbl" for="st_verilok"><span>Veri Lokasyonu</span></label><input id="st_verilok" class="inp" placeholder="Müşteri rafineri içi" /></div>
+              <div><label class="lbl" for="st_enteg"><span>Entegrasyonlar</span></label><input id="st_enteg" class="inp" placeholder="SAP PM, OPC UA, OSIsoft PI" /></div>
+            </div>
+            <div class="form-grid">
+              <div><label class="lbl" for="st_tr"><span>Türkiye Partneri</span></label><input id="st_tr" class="inp" /></div>
+              <div>
+                <label class="lbl" for="st_fiyat">
+                  <span>PoC Bütçe / Fiyat Bilgisi</span>
+                  <span id="src_fiyat_bilgisi" class="src-badge" onclick="showProofDetail('fiyat_bilgisi')"></span>
+                </label>
+                <input id="st_fiyat" class="inp" oninput="markFieldManual('fiyat_bilgisi')" placeholder="Ör: 15.000 EUR PoC / RaaS" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div><label class="lbl" for="st_notlar"><span>Analist Notu</span></label><input id="st_notlar" class="inp" /></div>
+            </div>
+          </details>
         </div>
-      </details>
+      </div>
     </div>
 
     <!-- Sağ: Sabit (Sticky) Uzman Görüşü & Puanlama Konsolu -->
@@ -311,12 +376,18 @@
         <div class="card-head mb-xs">
           <h2 class="card-title">
             <svg class="ui-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            <span>Uzman Görüşü & Nasıl İlerlemeliyiz?</span>
+            <span id="expertCardTitle">Uzman Görüşü & Nasıl İlerlemeliyiz?</span>
           </h2>
-          <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">
-            <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            <span>Puanlara Göre Yenile</span>
-          </button>
+          <div class="flex-gap">
+            <button type="button" id="exportIcTeaserBtn" class="btn btn-sm" style="display:none;" onclick="exportIcTeaser()">
+              <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>IC Deal Teaser (.md)</span>
+            </button>
+            <button type="button" id="refreshExpertBtn" class="btn btn-sm" onclick="refreshExpertOpinion()">
+              <svg class="ui-icon" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <span>Puanlara Göre Yenile</span>
+            </button>
+          </div>
         </div>
 
         <div id="expertEmptyHint" class="muted">
@@ -388,10 +459,15 @@ const STATE = {
   alanlar: {},
   kriterler: {},
   agirliklar: {},
+  lens: "inovasyon",
+  lastScout: null,
   currentExpert: null,
+  currentVenturesExpert: null,
+  currentVenturesMeta: null,
   currentKaynaklar: null,
   currentAlanKanitlari: {},
   currentGaps: [],
+  venturesExtraExpanded: false,
 };
 
 const CVC_CRITERIA = [
@@ -401,6 +477,83 @@ const CVC_CRITERIA = [
   { key: "teknolojik_hendek_moat", label: "Teknolojik Hendek, IP & RaaS/ARR Modeli", weight: 15 },
   { key: "cikis_exit_potansiyeli", label: "Stratejik M&A Çıkış (Exit) Potansiyeli", weight: 15 },
 ];
+
+const CVC_LABELS_SHORT = {
+  asama_degerleme_uyumu: "Aşama & Değerleme",
+  stratejik_sinerji: "Stratejik Sinerji",
+  sendikasyon_kalitesi: "CVC Sendikasyon",
+  teknolojik_hendek_moat: "IP Moat & ARR",
+  cikis_exit_potansiyeli: "M&A Exit Potansiyeli",
+};
+
+function syncActiveExpertTextarea() {
+  const txtEl = document.getElementById("expertOzetInput");
+  if (!txtEl) return;
+  const val = txtEl.value.trim();
+  if (!val) return;
+  if (STATE.lens === "ventures" && STATE.currentVenturesExpert) {
+    STATE.currentVenturesExpert.ozet_gorus = val;
+  } else if (STATE.lens !== "ventures" && STATE.currentExpert) {
+    STATE.currentExpert.ozet_gorus = val;
+  }
+}
+
+function toggleVenturesFormBody(forceState) {
+  const el = document.getElementById("venturesExtraFields");
+  if (!el) return;
+  if (typeof forceState === "boolean") STATE.venturesExtraExpanded = forceState;
+  else STATE.venturesExtraExpanded = !STATE.venturesExtraExpanded;
+  el.style.display = STATE.venturesExtraExpanded ? "block" : "none";
+}
+
+function switchLens(mode, skipSave) {
+  const target = mode === "ventures" ? "ventures" : "inovasyon";
+  if (STATE.lens !== target) syncActiveExpertTextarea();
+  STATE.lens = target;
+  if (!skipSave) {
+    try { localStorage.setItem("tupras_studio_lens", target); } catch (_) {}
+  }
+
+  const bInov = document.getElementById("lensBtnInov");
+  const bVent = document.getElementById("lensBtnVent");
+  const strip = document.getElementById("lensContextStrip");
+  const desc = document.getElementById("pageSubtitleDesc");
+  const pasted = document.getElementById("scoutPastedInput");
+  const flow = document.getElementById("studioFormFlow");
+  const expTitle = document.getElementById("expertCardTitle");
+
+  if (bInov) {
+    bInov.className = target === "inovasyon" ? "lens-btn active-inov" : "lens-btn";
+    bInov.setAttribute("aria-selected", target === "inovasyon" ? "true" : "false");
+  }
+  if (bVent) {
+    bVent.className = target === "ventures" ? "lens-btn active-vent" : "lens-btn";
+    bVent.setAttribute("aria-selected", target === "ventures" ? "true" : "false");
+  }
+
+  if (target === "ventures") {
+    if (strip) strip.innerHTML = "<strong>Tüpraş Ventures Merceği:</strong> Seed - Series B değerleme/bilet, Tier-1 CVC &amp; Emerald LP sendikasyonu, 8 şirketli Ventures portföy sinerjisi, IP moat ve M&amp;A çıkışı önceliklidir.";
+    if (desc) desc.textContent = "Harici bir startup web adresini Tüpraş Ventures (CVC) merceğiyle tarayın; yatırım turları, sendikasyon, portföy çakışması ve IC Deal Teaser çıktısını tek akışta üretin.";
+    if (pasted) pasted.placeholder = "Ör: Pitch deck özeti, ARR/brüt marj metrikleri, Seed / Series A $12M led by Emerald & Aramco Ventures, ETH spin-off patentleri...";
+    if (flow) flow.classList.add("is-ventures");
+    if (expTitle) expTitle.textContent = "Tüpraş Ventures IC Görüşü & Yatırım Planı";
+    toggleVenturesFormBody(true);
+    switchScorePane("cvc");
+  } else {
+    if (strip) strip.innerHTML = "<strong>Açık İnovasyon Merceği:</strong> Rafineri/GES sahası, ATEX/IECEx, On-Prem/Air-Gapped ve 10-30K EUR PoC uygunluğu önceliklidir.";
+    if (desc) desc.textContent = "Harici bir startup web adresini tarayın; ATEX/OT sinyallerini, Flowsint pasif OSINT ön-kontrolünü ve PoC / Tüpraş Ventures skorunu tek akışta çıkarın.";
+    if (pasted) pasted.placeholder = "Ör: ATEX IECEx Zone 1 certified autonomous inspection robot, on-prem deployment, Shell & Aramco references, Series A $20M...";
+    if (flow) flow.classList.remove("is-ventures");
+    if (expTitle) expTitle.textContent = "Uzman Görüşü & Nasıl İlerlemeliyiz?";
+    toggleVenturesFormBody(false);
+    switchScorePane("poc");
+  }
+
+  if (Object.keys(STATE.radar || {}).length) populateSelectsAndChips();
+  if (STATE.lastScout) renderScoutResults(STATE.lastScout);
+  renderActiveExpertOpinion();
+  recalcLiveScores();
+}
 
 function switchScorePane(which) {
   const p = document.getElementById("pocSlidersPane");
@@ -468,6 +621,7 @@ function buildSliders() {
           <input id="cvc_rng_${c.key}" type="range" min="1" max="5" step="1" value="3" aria-label="${esc(c.label)} puanı" oninput="recalcLiveScores()" />
           <div class="score-steps">${stepBtns}</div>
         </div>
+        <input id="cvc_ger_${c.key}" class="inp" style="margin-top:5px; padding:4px 8px; font-size:11.5px;" aria-label="${esc(c.label)} gerekçesi" placeholder="CVC kriter gerekçesi (isteğe bağlı)..." />
       `;
       cvcPane.appendChild(div);
     });
@@ -533,6 +687,36 @@ function recalcLiveScores() {
     const bayrakSay = ((document.getElementById("st_bayraklar") || {}).value || "").split(/\n+/).filter((x) => x.trim()).length;
     const soruSay = ((document.getElementById("st_sorular") || {}).value || "").split(/\n+/).filter((x) => x.trim()).length;
     const srcSay = Array.isArray(STATE.currentKaynaklar) ? STATE.currentKaynaklar.length : 3;
+
+    if (STATE.lens === "ventures") {
+      const fonTop = ((document.getElementById("st_fon_toplam") || {}).value || "").trim();
+      const fonTur = ((document.getElementById("st_fon_tur") || {}).value || "").trim();
+      const invStr = ((document.getElementById("st_yatirimcilar") || {}).value || "").trim();
+      const degV = ((document.getElementById("st_v_degerleme") || {}).value || "").trim();
+      const tezV = ((document.getElementById("st_v_tez") || {}).value || "").trim();
+      const vUyarilar = [];
+      if (!fonTop || /doğrulanacak/i.test(fonTop) || !fonTur || /bekliyor/i.test(fonTur)) {
+        vUyarilar.push("Toplam fonlama ve son yatırım turu netleştirilmelidir.");
+      }
+      if (!invStr) {
+        vUyarilar.push("Mevcut yatırımcılar / CVC sendikasyonu henüz girilmedi.");
+      }
+      if (!degV && !tezV) {
+        vUyarilar.push("Tahmini değerleme / hedef bilet veya yatırım tezi notu IC öncesi eklenmelidir.");
+      }
+      if (bayrakSay < 2 || soruSay < 2) {
+        vUyarilar.push(`IC Diligence kuralı: En az 2 risk/bayrak (${bayrakSay}/2) ve 2 Cap Table/DD sorusu (${soruSay}/2) önerilir.`);
+      }
+      if (vUyarilar.length) {
+        qBox.className = "qgate-box qgate-warn";
+        qBox.innerHTML = `<strong>Tüpraş Ventures IC Kalite Kapısı:</strong><ul style="margin:4px 0 0; padding-left:18px;">${vUyarilar.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>`;
+      } else {
+        qBox.className = "qgate-box qgate-ok";
+        qBox.innerHTML = `<strong>Tüpraş Ventures IC Kalite Kapısı Uygun:</strong> Aşama (${esc(fonTur)}), sendikasyon, yatırım tezi ve DD (${bayrakSay} risk / ${soruSay} soru) hazır.`;
+      }
+      return;
+    }
+
     const uyarilar = [];
     if (["robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge"].includes(alanV) && atexV !== "Var") {
       uyarilar.push("Saha/proses alanı seçili ancak ATEX/IECEx 'Var' değil (Kural 2: Zone 1/2 teyidi gerekir).");
@@ -556,20 +740,36 @@ function recalcLiveScores() {
   }
 }
 
+function getCvcScoreForRecord(k) {
+  return (((k || {}).fincept || {}).tupras_ventures || {}).cvc_skor || 0;
+}
+
 function populateSelectsAndChips() {
   const alanSel = document.getElementById("st_alan");
+  const prevAlan = alanSel.value;
   alanSel.innerHTML = "";
   Object.entries(STATE.alanlar).forEach(([k, v]) => {
     const o = document.createElement("option");
     o.value = k; o.textContent = v;
     alanSel.appendChild(o);
   });
+  if (prevAlan && Array.from(alanSel.options).some((o) => o.value === prevAlan)) {
+    alanSel.value = prevAlan;
+  }
 
-  const entries = Object.entries(STATE.radar).sort((a, b) => (b[1].skor || 0) - (a[1].skor || 0));
+  const isVent = STATE.lens === "ventures";
+  const entries = Object.entries(STATE.radar).sort((a, b) => {
+    if (isVent) return getCvcScoreForRecord(b[1]) - getCvcScoreForRecord(a[1]);
+    return (b[1].skor || 0) - (a[1].skor || 0);
+  });
   document.getElementById("navRadarCount").textContent = entries.length;
   const chipsEl = document.getElementById("quickLoadChips");
-  chipsEl.innerHTML = '<span class="muted" style="font-size:11.5px;">Kayıtlılardan Yükle:</span>' +
-    entries.map(([slug, k]) => `<button type="button" class="chip-btn" onclick="loadExistingToForm('${esc(slug)}')"><span>${esc(k.ad)}</span><span class="chip-score">${k.skor}</span></button>`).join("");
+  const chipLabel = isVent ? "Ventures CVC Sırasıyla Yükle:" : "Kayıtlılardan Yükle:";
+  chipsEl.innerHTML = `<span class="muted" style="font-size:11.5px;">${chipLabel}</span>` +
+    entries.map(([slug, k]) => {
+      const sc = isVent ? `CVC ${getCvcScoreForRecord(k)}` : `${k.skor}`;
+      return `<button type="button" class="chip-btn" onclick="loadExistingToForm('${esc(slug)}')"><span>${esc(k.ad)}</span><span class="chip-score">${sc}</span></button>`;
+    }).join("");
 }
 
 async function runAutoScout() {
@@ -582,11 +782,17 @@ async function runAutoScout() {
   }
   const btn = document.getElementById("scoutRunBtn");
   btn.disabled = true;
-  const adimlar = [
-    "1/3 Ana sayfa & alt sayfalar taranıyor...",
-    "2/3 Flowsint DNS/RDAP/SSL OSINT sorgulanıyor...",
-    "3/3 Fincept & Uzman Görüşü hesaplanıyor...",
-  ];
+  const adimlar = STATE.lens === "ventures"
+    ? [
+        "1/3 Yatırımcı, ekip & fonlama sayfaları taranıyor...",
+        "2/3 CVC Sendikasyonu & Ventures Portföyü eşleniyor...",
+        "3/3 Fincept CVC skoru & IC Görüşü hesaplanıyor...",
+      ]
+    : [
+        "1/3 Ana sayfa & alt sayfalar taranıyor...",
+        "2/3 Flowsint DNS/RDAP/SSL OSINT sorgulanıyor...",
+        "3/3 Fincept & Uzman Görüşü hesaplanıyor...",
+      ];
   let idx = 0;
   btn.innerHTML = `${window.icon("refresh", 14)} <span>${adimlar[0]}</span>`;
   const stepTimer = setInterval(() => {
@@ -594,8 +800,9 @@ async function runAutoScout() {
     btn.innerHTML = `${window.icon("refresh", 14)} <span>${adimlar[idx]}</span>`;
   }, 1400);
   try {
-    const res = await apiPost("/api/scout", { url, ad, pasted_text });
+    const res = await apiPost("/api/scout", { url, ad, pasted_text, lens: STATE.lens });
     const s = res.scout;
+    STATE.lastScout = s;
     renderScoutResults(s);
     prefillFromScout(s);
     showToast(`${s.ad} analizi tamamlandı.`);
@@ -604,14 +811,21 @@ async function runAutoScout() {
   } finally {
     clearInterval(stepTimer);
     btn.disabled = false;
-    btn.innerHTML = `${window.icon("search", 15)} <span>Araştır & Analiz Et</span>`;
+    btn.innerHTML = `${window.icon("search", 15)} <span>Araştır &amp; Analiz Et</span>`;
   }
 }
 
 function renderScoutResults(s) {
+  if (!s) return;
+  STATE.lastScout = s;
   document.getElementById("scoutResultsBox").style.display = "block";
+  const isVent = STATE.lens === "ventures";
+  const va = s.ventures_analiz || {};
   const okPages = (s.cekilen_sayfalar || []).filter((p) => p.ok).length;
-  document.getElementById("scoutStatusBadge").textContent = `${s.toplam_sinyal} sinyal yakalandı`;
+  const sigCount = isVent ? (va.toplam_sinyal ?? s.toplam_sinyal ?? 0) : (s.toplam_sinyal || 0);
+  document.getElementById("scoutStatusBadge").textContent = isVent
+    ? `${sigCount} CVC sinyali`
+    : `${sigCount} sinyal yakalandı`;
   document.getElementById("scoutPageSummary").textContent = `${s.domain} • ${okPages} sayfa incelendi`;
 
   const dupEl = document.getElementById("scoutDuplicateBanner");
@@ -642,38 +856,114 @@ function renderScoutResults(s) {
   }
   dupEl.innerHTML = bannerHtml;
 
-  const katAd = {
-    sertifika_saha: "ATEX / IECEx & Saha",
-    mimari_ot: "OT Protokol & On-Prem Mimari",
-    guvenlik: "Siber Güvenlik",
-    rafineri_musteri: "Rafineri & Enerji Referansları",
-    yatirim_ip: "Yatırım / Patent / Gelir Modeli",
-  };
-  let sigHtml = "";
-  Object.entries(s.sinyaller || {}).forEach(([k, arr]) => {
-    if (!arr.length) return;
-    sigHtml += `<div style="margin-bottom:8px;">
-      <div style="font-size:11.5px; font-weight:700; color:var(--text-strong); margin-bottom:3px;">${esc(katAd[k] || k)}</div>
-      ${arr.map((b) => `<div style="font-size:12px; margin-bottom:3px;"><span class="badge b-teal">${esc(b.anahtar)}</span> <span class="muted">${esc(b.baglam)}</span></div>`).join("")}
-    </div>`;
-  });
-  document.getElementById("scoutSignalsBox").innerHTML = sigHtml || '<span class="muted" style="font-size:12.5px;">Otomatik anahtar kelime eşleşmesi yakalanamadı; varsa PDF/web metnini üstteki kutuya yapıştırarak tekrar tarayın.</span>';
-
+  const sigTitleEl = document.getElementById("scoutSignalsTitle");
+  const rightTitleEl = document.getElementById("scoutRightWellTitle");
+  const gapsTitleEl = document.getElementById("scoutGapsTitle");
   const os = s.osint || {};
   const deg = os.degerlendirme || {};
-  document.getElementById("osintScoreBadge").textContent = `${deg.skor || 0}/100 • ${deg.seviye || "-"}`;
-  document.getElementById("osintScoreBadge").className = `badge mono ${deg.skor >= 80 ? "b-green" : deg.skor >= 60 ? "b-amber" : "b-red"}`;
-  document.getElementById("scoutOsintBox").innerHTML = `
-    <div style="font-size:12.5px; line-height:1.6;">
-      <div><strong>Domain:</strong> <span class="mono">${esc(os.domain || s.domain)}</span> &nbsp;|&nbsp; <strong>IP:</strong> <span class="mono">${esc(((os.dns || {}).ips || []).slice(0,2).join(", ") || "-")}</span></div>
-      <div><strong>RDAP Kayıt:</strong> <span class="mono">${esc((os.rdap || {}).registration_date || "-")}</span> &nbsp;|&nbsp; <strong>TLS:</strong> ${os.ssl && os.ssl.valid ? esc(os.ssl.issuer_org) : "Doğrulanamadı"}</div>
-      <div><strong>Bulut / Altyapı:</strong> ${esc(((os.tech || {}).cloud_signals || []).join(", ") || "-")}</div>
-      ${(deg.bulgular || []).length ? `<div style="margin-top:6px; color:var(--green);">${deg.bulgular.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
-      ${(deg.riskler || []).length ? `<div style="margin-top:6px; color:var(--red);">${deg.riskler.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
-    </div>
-  `;
 
-  STATE.currentGaps = s.eksik_bilgiler || [];
+  if (isVent) {
+    if (sigTitleEl) sigTitleEl.textContent = "Yakalanan Yatırım, Sendikasyon & IP Sinyalleri";
+    if (rightTitleEl) rightTitleEl.textContent = "Tüpraş Ventures İstihbaratı & Portföy Sinerjisi";
+    if (gapsTitleEl) gapsTitleEl.textContent = "Yatırım DD Bilgi Boşlukları (Kurucu & Cap Table Görüşmesi)";
+
+    const vKatAd = {
+      fonlama_tur: "Yatırım Turu & Fonlama",
+      sendikasyon_cvc: "CVC / Kurumsal Yatırımcı Sendikasyonu",
+      ip_moat: "Patent, Spin-off & IP Hendeği",
+      is_modeli_arr: "Gelir Modeli, ARR & Birim Ekonomisi",
+      exit_sinyali: "Ticari Çekiş & M&A Çıkış Sinyali",
+    };
+    let vSigHtml = "";
+    Object.entries(va.sinyaller || {}).forEach(([k, arr]) => {
+      if (!arr.length) return;
+      vSigHtml += `<div style="margin-bottom:8px;">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-strong); margin-bottom:3px;">${esc(vKatAd[k] || k)}</div>
+        ${arr.map((b) => `<div style="font-size:12px; margin-bottom:3px;"><span class="badge b-amber">${esc(b.anahtar)}</span> <span class="muted">${esc(b.baglam)}</span></div>`).join("")}
+      </div>`;
+    });
+    const atlasRounds = va.atlas_turlar || [];
+    if (atlasRounds.length) {
+      vSigHtml += `<div class="ventures-highlight"><strong>Atlas Fonlama Geçmişi:</strong> ${atlasRounds.map((r) => `${esc(r.round_type || "Tur")} (${esc(r.announced_date || "-")})`).join(" · ")}</div>`;
+    }
+    document.getElementById("scoutSignalsBox").innerHTML = vSigHtml || '<span class="muted" style="font-size:12.5px;">Web metninde açık yatırım/IP sinyali yakalanamadı; varsa Pitch Deck veya yatırımcı notunu yapıştırıp tekrar tarayın.</span>';
+
+    const tv = va.tupras_ventures || {};
+    const sinif = va.cvc_sinif || {};
+    const cvcScoreNum = Number(tv.cvc_skor || 0);
+    document.getElementById("osintScoreBadge").textContent = `CVC ${cvcScoreNum}/100`;
+    document.getElementById("osintScoreBadge").className = `badge mono ${cvcScoreNum >= 80 ? "b-green" : cvcScoreNum >= 68 ? "b-purple" : "b-amber"}`;
+
+    const allBadges = []
+      .concat((sinif.tier_a || []).map((x) => `<span class="badge b-green">Tier-A O&amp;G: ${esc(x)}</span>`))
+      .concat((sinif.tier_b || []).map((x) => `<span class="badge b-teal">Tier-B Endüstri: ${esc(x)}</span>`))
+      .concat((sinif.tier_c || []).map((x) => `<span class="badge b-blue">Tier-1 VC: ${esc(x)}</span>`));
+    const syndHtml = allBadges.length
+      ? `<div class="syndicate-row">${allBadges.join("")}</div>`
+      : `<div class="muted" style="font-size:12px;">Açık kaynakta Tier-A/B CVC eş-yatırımcısı yakalanmadı.</div>`;
+
+    const overlaps = va.portfoy_eslesme || [];
+    const overlapHtml = overlaps.length
+      ? overlaps.map((po) => {
+          const isOvl = (po.iliski_tipi || "").indexOf("Çakışma") !== -1;
+          return `<div class="portfolio-overlap-item${isOvl ? " is-overlap" : ""}">
+            <strong>${esc(po.portfoy_sirket)}</strong> <span class="badge ${isOvl ? "b-amber" : "b-teal"}">${esc(po.iliski_tipi)}</span>
+            <div class="muted">${esc(po.not)}</div>
+          </div>`;
+        }).join("")
+      : `<div class="muted" style="font-size:12px;">8 şirketlik Ventures portföyüyle doğrudan çakışma görülmedi.</div>`;
+
+    document.getElementById("scoutOsintBox").innerHTML = `
+      <div style="font-size:12.5px; line-height:1.55;">
+        <div><strong>Karar:</strong> ${window.cleanDecisionBadge(tv.karar || "Stratejik İzleme")}</div>
+        <div class="mt-2xs"><strong>Aşama / Bilet Uyumu:</strong> ${esc(tv.stage_not || "-")}</div>
+        <div class="mt-2xs"><strong>Sendikasyon:</strong>${syndHtml}</div>
+        <div class="mt-2xs"><strong>Tüpraş Ventures Portföy Sinerji &amp; Çakışma:</strong>${overlapHtml}</div>
+        <div class="ventures-highlight">
+          <div><strong>M&amp;A Çıkış Alıcıları:</strong> ${esc(tv.potansiyel_alicilar || "-")}</div>
+          <div class="muted mt-2xs">OSINT Ön-Kontrol: ${deg.skor || 0}/100 (${esc(os.domain || s.domain)} · RDAP ${esc((os.rdap || {}).registration_date || "-")})</div>
+        </div>
+      </div>
+    `;
+
+    STATE.currentGaps = va.eksik_bilgiler || s.eksik_bilgiler || [];
+  } else {
+    if (sigTitleEl) sigTitleEl.textContent = "Yakalanan Teknik & Rafineri Sinyalleri";
+    if (rightTitleEl) rightTitleEl.textContent = "Flowsint OSINT & KoçDiligence Ön-Kontrol";
+    if (gapsTitleEl) gapsTitleEl.textContent = "Bilgi Boşlukları (İlk Görüşmede Teyit Edilecekler)";
+
+    const katAd = {
+      sertifika_saha: "ATEX / IECEx & Saha",
+      mimari_ot: "OT Protokol & On-Prem Mimari",
+      guvenlik: "Siber Güvenlik",
+      rafineri_musteri: "Rafineri & Enerji Referansları",
+      yatirim_ip: "Yatırım / Patent / Gelir Modeli",
+    };
+    let sigHtml = "";
+    Object.entries(s.sinyaller || {}).forEach(([k, arr]) => {
+      if (!arr.length) return;
+      sigHtml += `<div style="margin-bottom:8px;">
+        <div style="font-size:11.5px; font-weight:700; color:var(--text-strong); margin-bottom:3px;">${esc(katAd[k] || k)}</div>
+        ${arr.map((b) => `<div style="font-size:12px; margin-bottom:3px;"><span class="badge b-teal">${esc(b.anahtar)}</span> <span class="muted">${esc(b.baglam)}</span></div>`).join("")}
+      </div>`;
+    });
+    document.getElementById("scoutSignalsBox").innerHTML = sigHtml || '<span class="muted" style="font-size:12.5px;">Otomatik anahtar kelime eşleşmesi yakalanamadı; varsa PDF/web metnini üstteki kutuya yapıştırarak tekrar tarayın.</span>';
+
+    document.getElementById("osintScoreBadge").textContent = `${deg.skor || 0}/100 • ${deg.seviye || "-"}`;
+    document.getElementById("osintScoreBadge").className = `badge mono ${deg.skor >= 80 ? "b-green" : deg.skor >= 60 ? "b-amber" : "b-red"}`;
+    document.getElementById("scoutOsintBox").innerHTML = `
+      <div style="font-size:12.5px; line-height:1.6;">
+        <div><strong>Domain:</strong> <span class="mono">${esc(os.domain || s.domain)}</span> &nbsp;|&nbsp; <strong>IP:</strong> <span class="mono">${esc(((os.dns || {}).ips || []).slice(0,2).join(", ") || "-")}</span></div>
+        <div><strong>RDAP Kayıt:</strong> <span class="mono">${esc((os.rdap || {}).registration_date || "-")}</span> &nbsp;|&nbsp; <strong>TLS:</strong> ${os.ssl && os.ssl.valid ? esc(os.ssl.issuer_org) : "Doğrulanamadı"}</div>
+        <div><strong>Bulut / Altyapı:</strong> ${esc(((os.tech || {}).cloud_signals || []).join(", ") || "-")}</div>
+        ${(deg.bulgular || []).length ? `<div style="margin-top:6px; color:var(--green);">${deg.bulgular.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
+        ${(deg.riskler || []).length ? `<div style="margin-top:6px; color:var(--red);">${deg.riskler.map((x) => `• ${esc(x)}`).join("<br/>")}</div>` : ""}
+      </div>
+    `;
+
+    STATE.currentGaps = s.eksik_bilgiler || [];
+  }
+
   const gapsWrap = document.getElementById("scoutGapsWrap");
   const gapsBox = document.getElementById("scoutGapsBox");
   if (STATE.currentGaps.length) {
@@ -685,7 +975,7 @@ function renderScoutResults(s) {
   }
 
   const extBox = document.getElementById("scoutExtLinksBox");
-  const disLinks = s.dis_arastirma_linkleri || [];
+  const disLinks = isVent ? (va.dis_arastirma_linkleri || s.dis_arastirma_linkleri || []) : (s.dis_arastirma_linkleri || []);
   const pdfs = s.pdf_belgeler || [];
   if (disLinks.length || pdfs.length) {
     extBox.style.display = "block";
@@ -693,7 +983,8 @@ function renderScoutResults(s) {
     const pdfHtml = pdfs.length
       ? `<div style="margin-top:8px; font-size:12px;"><strong style="color:var(--teal);">Sitede Bulunan PDF Dokümanlar:</strong> ${pdfs.map((p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="badge b-blue" style="margin-left:6px; text-decoration:none;">${esc(p.baslik)}</a>`).join("")}</div>`
       : "";
-    extBox.innerHTML = `<div class="flex-gap" style="flex-wrap:wrap; align-items:center;"><span class="muted" style="font-size:11.5px; font-weight:600;">Derin Patent & Açık Kaynak Sorguları:</span>${disHtml}</div>${pdfHtml}`;
+    const extLabel = isVent ? "Yatırım &amp; Patent DD Sorguları:" : "Derin Patent &amp; Açık Kaynak Sorguları:";
+    extBox.innerHTML = `<div class="flex-gap" style="flex-wrap:wrap; align-items:center;"><span class="muted" style="font-size:11.5px; font-weight:600;">${extLabel}</span>${disHtml}</div>${pdfHtml}`;
   } else {
     extBox.style.display = "none";
     extBox.innerHTML = "";
@@ -756,6 +1047,7 @@ function markFieldManual(key) {
     el.className = "src-badge src-manuel";
     el.title = "Kullanıcı tarafından manuel düzenlendi (Detay için tıklayın)";
   }
+  if (key === "fon_toplam") recalcLiveScores();
 }
 
 function addGapsToQuestions() {
@@ -780,12 +1072,13 @@ async function sendCurrentToAgentQueue() {
   }
   const sorular = (document.getElementById("st_sorular").value || "").split(/\n+/).slice(0, 3).join(" | ");
   const odak = document.getElementById("st_alan").value || "";
+  const prefix = STATE.lens === "ventures" ? "[Tüpraş Ventures CVC DD] " : "";
   try {
     await apiPost("/api/kuyruk/ekle", {
       ad: ad || url,
       url,
       odak,
-      not: sorular || "Derin web/patent/referans araştırması",
+      not: prefix + (sorular || (STATE.lens === "ventures" ? "Değerleme, cap table, patent FTO ve sendikasyon araştırması" : "Derin web/patent/referans araştırması")),
     });
     showToast("Görev Antigravity ajan kuyruğuna eklendi (Keşif > Ajan Kuyruğu).");
   } catch (err) {
@@ -793,10 +1086,57 @@ async function sendCurrentToAgentQueue() {
   }
 }
 
-function renderExpertOpinion(y) {
-  STATE.currentExpert = y || null;
+function buildClientVenturesOpinionFallback(k) {
+  const tv = ((k || {}).fincept || {}).tupras_ventures || {};
+  const sinif = ((k || {}).fincept || {}).yatirimci_sinif || {};
+  if (!tv.cvc_skor && !k.ad) return null;
+  const kr = tv.kriter_puanlari || {};
+  const sorted = CVC_CRITERIA.map((c) => [CVC_LABELS_SHORT[c.key] || c.label, Number(kr[c.key] || 3)]).sort((a, b) => b[1] - a[1]);
+  const guclu = sorted.slice(0, 2).map(([l, v]) => `${l} (${v}/5)`);
+  const zayif = sorted.slice(-2).reverse().map(([l, v]) => `${l} (${v}/5)`);
+  const pStage = Number(kr.asama_degerleme_uyumu || 3);
+  const cvcScore = Number(tv.cvc_skor || 60);
+  const kararEtiket = pStage <= 1 ? "SADECE POC / GEÇ AŞAMA" : (cvcScore >= 80 && pStage >= 4 ? "IC GÜNDEMİ (GO)" : (cvcScore >= 68 ? "STRATEJİK İZLEME" : "PAS / YATIRIMA UYGUN DEĞİL"));
+  const sends = (sinif.tier_a || []).concat(sinif.tier_b || [], sinif.tier_c || []);
+  const fon = k.fon || {};
+  return {
+    karar_etiketi: kararEtiket,
+    kanit_guveni: k.guven || "Orta",
+    guclu_kriterler: guclu,
+    zayif_kriterler: zayif,
+    ozet_gorus: `${k.ad}, Tüpraş Ventures CVC skorunda ${cvcScore}/100 (${kararEtiket}) seviyesinde. ${tv.stage_not || ""} ${sends.length ? "Sendikasyon: " + sends.slice(0, 3).join(", ") + "." : "CVC sendikasyonu doğrulanmalı."}`.trim(),
+    ilgili_ekipler: ["Tüpraş Ventures Yatırım Ekibi", "Emerald LP / Sendikasyon Kanalı", "Tüpraş Açık İnovasyon (Saha Doğrulama)", "Koç Holding Hukuk & IP DD"],
+    benzer_portfoy: (tv.portfoy_eslesme || []).map((p) => `${p.portfoy_sirket} (${p.iliski_tipi})`),
+    ilerleme_adimlari: [
+      { adim: "1. Kurucu, Cap Table & Değerleme Görüşmesi", detay: `Son tur (${fon.son_tur || "-"}) değerlemesi, güncel runway ve bir sonraki yatırım turu takvimini doğrulayın.` },
+      { adim: "2. Açık İnovasyon + Emerald Sendikasyon Doğrulaması", detay: "Rafineri sahasında doğrulama kaldıracını ölçün ve mevcut endüstriyel CVC/Emerald LP ağından referans alın." },
+      { adim: "3. IC Deal Teaser, IP/FTO & Hukuki DD", detay: "Patent sahipliği, portföy çakışma analizi ve finansal birim ekonomisiyle IC Deal Teaser hazırlayın." },
+    ],
+    ticari_ve_cvc_stratejisi: `${tv.aksiyon || ""} Potansiyel M&A Alıcıları: ${tv.potansiyel_alicilar || "-"}.`.trim(),
+    kritik_esikler: [
+      tv.portfoy_sinerjisi || "Mevcut Tüpraş Ventures portföyüyle çakışma ve sinerji kontrolü yapılmalıdır.",
+      "Pre-money değerleme, hedef bilet ve ARR/brüt marj metrikleri ilk kurucu görüşmesinde teyit edilmelidir.",
+    ],
+  };
+}
+
+function renderActiveExpertOpinion() {
+  const active = STATE.lens === "ventures" ? STATE.currentVenturesExpert : STATE.currentExpert;
+  renderExpertOpinion(active);
+}
+
+function renderExpertOpinion(y, explicitSlot) {
+  if (explicitSlot === "ventures") STATE.currentVenturesExpert = y || null;
+  else if (explicitSlot === "inovasyon") STATE.currentExpert = y || null;
+  else if (STATE.lens === "ventures") STATE.currentVenturesExpert = y || null;
+  else STATE.currentExpert = y || null;
+
   const emptyEl = document.getElementById("expertEmptyHint");
   const bodyEl = document.getElementById("expertBody");
+  const icBtn = document.getElementById("exportIcTeaserBtn");
+  const hasName = !!(document.getElementById("st_ad") && document.getElementById("st_ad").value.trim());
+  if (icBtn) icBtn.style.display = (STATE.lens === "ventures" && (y || hasName)) ? "inline-flex" : "none";
+
   if (!y || !y.ozet_gorus) {
     emptyEl.style.display = "block";
     bodyEl.style.display = "none";
@@ -810,7 +1150,7 @@ function renderExpertOpinion(y) {
   if (hdrEl) {
     const karar = y.karar_etiketi || "KOŞULLU GO";
     const guven = y.kanit_guveni || "Orta";
-    const guclu = (y.guclu_kriterler || []).length ? `<span class="badge b-teal" title="En güçlü 2 PoC kriteri">Güçlü: ${esc(y.guclu_kriterler.join(" • "))}</span>` : "";
+    const guclu = (y.guclu_kriterler || []).length ? `<span class="badge b-teal" title="En güçlü 2 kriter">Güçlü: ${esc(y.guclu_kriterler.join(" • "))}</span>` : "";
     const zayif = (y.zayif_kriterler || []).length ? `<span class="badge b-gray" title="Geliştirilecek/teyit edilecek 2 kriter">İncele: ${esc(y.zayif_kriterler.join(" • "))}</span>` : "";
     hdrEl.innerHTML = `
       ${window.cleanDecisionBadge(karar)}
@@ -825,8 +1165,9 @@ function renderExpertOpinion(y) {
     .join("");
 
   const peers = y.benzer_portfoy || [];
+  const peerLabel = STATE.lens === "ventures" ? "Ventures Portföy İlişkisi:" : "İç Portföy Benzerleri:";
   document.getElementById("expertPeersRow").innerHTML = peers.length
-    ? `<strong>İç Portföy Benzerleri:</strong> ${peers.map((p) => esc(p)).join(" • ")}`
+    ? `<strong>${peerLabel}</strong> ${peers.map((p) => esc(p)).join(" • ")}`
     : "";
 
   document.getElementById("expertStepsBox").innerHTML = (y.ilerleme_adimlari || []).map((st) => `
@@ -836,10 +1177,21 @@ function renderExpertOpinion(y) {
     </div>
   `).join("");
 
-  document.getElementById("expertCvcBox").innerHTML = `<strong>Ticari & Ventures Stratejisi:</strong> ${esc(y.ticari_ve_cvc_stratejisi || "-")}`;
+  const stratLabel = STATE.lens === "ventures" ? "CVC Yatırım Aksiyonu & M&amp;A Çıkışı:" : "Ticari &amp; Ventures Stratejisi:";
+  document.getElementById("expertCvcBox").innerHTML = `<strong>${stratLabel}</strong> ${esc(y.ticari_ve_cvc_stratejisi || "-")}`;
   document.getElementById("expertThresholdsBox").innerHTML = (y.kritik_esikler || [])
     .map((e) => `<li>${esc(e)}</li>`)
     .join("");
+}
+
+function collectVenturesNotes() {
+  return {
+    degerleme_bilet: (document.getElementById("st_v_degerleme") || {}).value ? document.getElementById("st_v_degerleme").value.trim() : "",
+    gelir_arr: (document.getElementById("st_v_arr") || {}).value ? document.getElementById("st_v_arr").value.trim() : "",
+    yatirim_rolu: (document.getElementById("st_v_rol") || {}).value || "",
+    huni_asama: (document.getElementById("st_v_huni") || {}).value || "",
+    yatirim_tezi: (document.getElementById("st_v_tez") || {}).value ? document.getElementById("st_v_tez").value.trim() : "",
+  };
 }
 
 function collectCurrentScoresAndMeta() {
@@ -850,8 +1202,11 @@ function collectCurrentScoresAndMeta() {
     puan_gerekceleri[k] = document.getElementById(`poc_ger_${k}`).value.trim();
   });
   const cvc_puanlar = {};
+  const cvc_gerekceler = {};
   CVC_CRITERIA.forEach((c) => {
     cvc_puanlar[c.key] = parseInt(document.getElementById(`cvc_rng_${c.key}`).value || "3", 10);
+    const gEl = document.getElementById(`cvc_ger_${c.key}`);
+    if (gEl && gEl.value.trim()) cvc_gerekceler[c.key] = gEl.value.trim();
   });
   const kirmizi_bayraklar = (document.getElementById("st_bayraklar").value || "")
     .split(/\n+/).map((x) => x.trim()).filter(Boolean)
@@ -859,7 +1214,7 @@ function collectCurrentScoresAndMeta() {
       bayrak: line.replace(/^\[kritik\]\s*/i, "").trim(),
       kritik: /^\[kritik\]/i.test(line),
     }));
-  return { puanlar, puan_gerekceleri, cvc_puanlar, kirmizi_bayraklar };
+  return { puanlar, puan_gerekceleri, cvc_puanlar, cvc_gerekceler, kirmizi_bayraklar };
 }
 
 async function refreshExpertOpinion() {
@@ -867,12 +1222,18 @@ async function refreshExpertOpinion() {
   const btn = document.getElementById("refreshExpertBtn");
   btn.disabled = true;
   try {
-    const { puanlar, cvc_puanlar, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+    const { puanlar, cvc_puanlar, cvc_gerekceler, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+    const ventures_notlari = collectVenturesNotes();
     const res = await apiPost("/api/expert_opinion", {
       ad,
+      lens: STATE.lens,
       alan: document.getElementById("st_alan").value,
+      ozet: document.getElementById("st_ozet").value.trim(),
+      fiyat_bilgisi: document.getElementById("st_fiyat").value.trim(),
       puanlar,
       cvc_puanlar,
+      cvc_gerekceler,
+      ventures_notlari,
       kirmizi_bayraklar,
       saha: {
         atex_iecex: document.getElementById("st_atex").value,
@@ -888,7 +1249,16 @@ async function refreshExpertOpinion() {
         yatirimcilar: document.getElementById("st_yatirimcilar").value.trim(),
       },
     });
-    renderExpertOpinion(res.uzman_yorumu);
+    if (res.uzman_yorumu) STATE.currentExpert = res.uzman_yorumu;
+    if (res.ventures_uzman_yorumu) STATE.currentVenturesExpert = res.ventures_uzman_yorumu;
+    if (res.tupras_ventures || res.cvc_sinif || res.portfoy_eslesme) {
+      STATE.currentVenturesMeta = {
+        tupras_ventures: res.tupras_ventures || {},
+        cvc_sinif: res.cvc_sinif || {},
+        portfoy_eslesme: res.portfoy_eslesme || [],
+      };
+    }
+    renderActiveExpertOpinion();
     showToast("Uzman görüşü ve yol haritası puanlara göre güncellendi.");
   } catch (err) {
     showToast("Görüş üretme hatası: " + err.message, true);
@@ -897,14 +1267,108 @@ async function refreshExpertOpinion() {
   }
 }
 
+function exportIcTeaser() {
+  syncActiveExpertTextarea();
+  const ad = (document.getElementById("st_ad").value || "").trim() || "Startup";
+  const web = (document.getElementById("st_web").value || "").trim();
+  const ulke = (document.getElementById("st_ulke").value || "").trim();
+  const alanKey = document.getElementById("st_alan").value;
+  const alanAd = STATE.alanlar[alanKey] || alanKey;
+  const ozet = (document.getElementById("st_ozet").value || "").trim();
+  const fonTop = (document.getElementById("st_fon_toplam").value || "").trim() || "-";
+  const fonTur = (document.getElementById("st_fon_tur").value || "").trim() || "-";
+  const yats = (document.getElementById("st_yatirimcilar").value || "").trim() || "-";
+  const vn = collectVenturesNotes();
+  const { puanlar, cvc_puanlar, cvc_gerekceler, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+  const cvcScore = document.getElementById("liveCvcScore").textContent;
+  const cvcKarar = document.getElementById("liveCvcKarar").textContent;
+  const pocScore = document.getElementById("livePocScore").textContent;
+  const pocOneri = document.getElementById("livePocOneri").textContent;
+  const vy = STATE.currentVenturesExpert || {};
+  const meta = STATE.currentVenturesMeta || (STATE.lastScout && {
+    tupras_ventures: (STATE.lastScout.ventures_analiz || {}).tupras_ventures || {},
+    cvc_sinif: (STATE.lastScout.ventures_analiz || {}).cvc_sinif || {},
+    portfoy_eslesme: (STATE.lastScout.ventures_analiz || {}).portfoy_eslesme || [],
+  }) || {};
+  const tv = meta.tupras_ventures || {};
+  const overlaps = meta.portfoy_eslesme || tv.portfoy_eslesme || [];
+  const sorular = (document.getElementById("st_sorular").value || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const tarih = new Date().toISOString().slice(0, 10);
+
+  const lines = [
+    `# Tüpraş Ventures IC Deal Teaser: ${ad} (${tarih})`,
+    "",
+    `- **Web / Ülke / Alan:** ${web || "-"} | ${ulke || "-"} | ${alanAd}`,
+    `- **Tüpraş Ventures CVC Skoru:** **${cvcScore}/100** (${cvcKarar})`,
+    `- **Açık İnovasyon PoC Skoru:** ${pocScore}/100 (${pocOneri})`,
+    `- **Huni Aşaması & Yatırım Rolü:** ${vn.huni_asama || "İlk Sinyal"} | ${vn.yatirim_rolu || "Değerlendirilecek"}`,
+    "",
+    "## 1. Yönetici Özeti & Yatırım Tezi",
+    ozet || "-",
+    "",
+    `- **Tahmini Değerleme / Hedef Bilet:** ${vn.degerleme_bilet || "-"}`,
+    `- **Gelir Modeli, ARR & Çekiş:** ${vn.gelir_arr || "-"}`,
+    `- **Yatırım Tezi & Sinerji Notu:** ${vn.yatirim_tezi || vy.ozet_gorus || "-"}`,
+    "",
+    "## 2. Fonlama & Sendikasyon",
+    `- **Toplam Fon:** ${fonTop} | **Son Tur:** ${fonTur}`,
+    `- **Yatırımcılar:** ${yats}`,
+    "",
+    "## 3. CVC Değerlendirme Matrisi (5 Kriter)",
+    "| Kriter | Ağırlık | Puan (1-5) | Analist Gerekçesi |",
+    "|---|---:|---:|---|",
+  ];
+  CVC_CRITERIA.forEach((c) => {
+    lines.push(`| ${c.label} | %${c.weight} | ${cvc_puanlar[c.key] || 3}/5 | ${cvc_gerekceler[c.key] || "-"} |`);
+  });
+  lines.push("");
+  lines.push("## 4. Tüpraş Ventures Portföy Sinerjisi & M&A Çıkış Perspektifi");
+  if (overlaps.length) {
+    overlaps.forEach((o) => lines.push(`- **${o.portfoy_sirket}** (${o.iliski_tipi}): ${o.not}`));
+  } else {
+    lines.push(`- ${tv.portfoy_sinerjisi || "Portföy sinerji notu hazırlanacak."}`);
+  }
+  if (tv.potansiyel_alicilar) lines.push(`- **Potansiyel Stratejik Alıcılar (M&A):** ${tv.potansiyel_alicilar}`);
+  lines.push("");
+  lines.push("## 5. Yatırım Komitesi Yol Haritası & Kritik Riskler");
+  (vy.ilerleme_adimlari || []).forEach((s) => lines.push(`- **${s.adim}:** ${s.detay}`));
+  kirmizi_bayraklar.forEach((b) => lines.push(`- **[${b.kritik ? "KRİTİK" : "RİSK"}]** ${b.bayrak}`));
+  if (sorular.length) {
+    lines.push("");
+    lines.push("## 6. Kurucu & Cap Table Görüşmesi Soruları");
+    sorular.forEach((q) => lines.push(`- ${q}`));
+  }
+
+  const md = lines.join("\n") + "\n";
+  const slug = ad.toLowerCase().replace(/[^a-z0-9çğıöşü]+/gi, "_").replace(/^_+|_+$/g, "") || "startup";
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${slug}_ic_deal_teaser.md`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+  showToast(`${ad} için IC Deal Teaser (.md) indirildi.`);
+}
+
 function normalizeAtexSelect(val) {
   if (val === "Belirsiz") return "Teyit edilmedi";
   if (val === "Kısmi") return "Süreçte";
   return ["Var", "Süreçte", "Yok", "Gerekmez", "Teyit edilmedi"].includes(val) ? val : "Teyit edilmedi";
 }
 
+function setVenturesNotesFields(vn) {
+  const d = vn || {};
+  if (document.getElementById("st_v_degerleme")) document.getElementById("st_v_degerleme").value = d.degerleme_bilet || "";
+  if (document.getElementById("st_v_arr")) document.getElementById("st_v_arr").value = d.gelir_arr || "";
+  if (document.getElementById("st_v_rol")) document.getElementById("st_v_rol").value = d.yatirim_rolu || "";
+  if (document.getElementById("st_v_huni")) document.getElementById("st_v_huni").value = d.huni_asama || "";
+  if (document.getElementById("st_v_tez")) document.getElementById("st_v_tez").value = d.yatirim_tezi || "";
+}
+
 function prefillFromScout(s) {
   const p = s.prefill || {};
+  const va = s.ventures_analiz || {};
   document.getElementById("st_ad").value = p.ad || s.ad || "";
   document.getElementById("st_web").value = p.web || s.url || "";
   const alanVal = p.alan || s.tahmini_alan || "endustriyel-ai";
@@ -915,7 +1379,9 @@ function prefillFromScout(s) {
   document.getElementById("st_deploy").value = p.deployment || "";
   document.getElementById("st_ozet").value = p.ozet || s.aciklama || s.baslik || "";
   document.getElementById("st_usecase").value = Array.isArray(p.tupras_use_case) ? p.tupras_use_case.join("\n") : (p.tupras_use_case || "");
-  document.getElementById("st_sorular").value = Array.isArray(p.acik_sorular) ? p.acik_sorular.join("\n") : (s.doubt_sorular || []).join("\n");
+  document.getElementById("st_sorular").value = Array.isArray(p.acik_sorular)
+    ? p.acik_sorular.join("\n")
+    : ((STATE.lens === "ventures" ? va.eksik_bilgiler : s.doubt_sorular) || []).join("\n");
   document.getElementById("st_bayraklar").value = Array.isArray(p.kirmizi_bayraklar) ? p.kirmizi_bayraklar.join("\n") : (p.kirmizi_bayraklar || "");
 
   document.getElementById("st_alt_alan").value = p.alt_alan || "";
@@ -935,6 +1401,7 @@ function prefillFromScout(s) {
   document.getElementById("st_guven").value = p.guven || "Orta";
   document.getElementById("st_karar_durumu").value = p.karar_durumu || "Aday";
   document.getElementById("st_notlar").value = p.notlar || "";
+  setVenturesNotesFields(p.ventures_notlari || {});
 
   const puanMap = p.puanlar || s.tahmini_puanlar || {};
   const gerMap = p.puan_gerekceleri || {};
@@ -945,15 +1412,25 @@ function prefillFromScout(s) {
     if (g) g.value = gerMap[k] || "";
   });
 
-  const cvcMap = p.cvc_puanlar || {};
+  const cvcMap = p.cvc_puanlar || (va.tupras_ventures || {}).kriter_puanlari || {};
+  const cvcGerMap = p.cvc_gerekceler || (va.tupras_ventures || {}).kriter_gerekceleri || {};
   CVC_CRITERIA.forEach((c) => {
     const r = document.getElementById(`cvc_rng_${c.key}`);
+    const g = document.getElementById(`cvc_ger_${c.key}`);
     if (r && cvcMap[c.key] !== undefined) r.value = cvcMap[c.key];
+    if (g) g.value = cvcGerMap[c.key] || "";
   });
 
   STATE.currentKaynaklar = Array.isArray(p.kaynaklar) ? p.kaynaklar : null;
+  STATE.currentExpert = s.uzman_yorumu || null;
+  STATE.currentVenturesExpert = va.uzman_yorumu || null;
+  STATE.currentVenturesMeta = {
+    tupras_ventures: va.tupras_ventures || {},
+    cvc_sinif: va.cvc_sinif || {},
+    portfoy_eslesme: va.portfoy_eslesme || [],
+  };
   recalcLiveScores();
-  renderExpertOpinion(s.uzman_yorumu || null);
+  renderActiveExpertOpinion();
   applySourceBadges(s.alan_kanitlari || {});
 }
 
@@ -990,6 +1467,7 @@ function loadExistingToForm(slug) {
   document.getElementById("st_guven").value = k.guven || "Orta";
   document.getElementById("st_karar_durumu").value = k.karar_durumu || (k.skor >= 75 ? "Kısa Liste" : "İnceleniyor");
   document.getElementById("st_notlar").value = k.notlar || "";
+  setVenturesNotesFields(k.ventures_notlari || {});
 
   Object.entries(k.puanlar || {}).forEach(([ck, val]) => {
     const r = document.getElementById(`poc_rng_${ck}`);
@@ -997,28 +1475,45 @@ function loadExistingToForm(slug) {
     if (r) r.value = val;
     if (g) g.value = (k.puan_gerekceleri || {})[ck] || "";
   });
-  const tv = ((k.fincept || {}).tupras_ventures || {}).kriter_puanlari || {};
-  Object.entries(tv).forEach(([ck, val]) => {
-    const r = document.getElementById(`cvc_rng_${ck}`);
-    if (r) r.value = val;
+  const tvObj = ((k.fincept || {}).tupras_ventures) || {};
+  const tv = tvObj.kriter_puanlari || {};
+  const tvGer = tvObj.kriter_gerekceleri || {};
+  CVC_CRITERIA.forEach((c) => {
+    const r = document.getElementById(`cvc_rng_${c.key}`);
+    const g = document.getElementById(`cvc_ger_${c.key}`);
+    if (r && tv[c.key] !== undefined) r.value = tv[c.key];
+    if (g) g.value = tvGer[c.key] || "";
   });
   STATE.currentKaynaklar = Array.isArray(k.kaynaklar) ? k.kaynaklar : null;
+  STATE.currentExpert = k.uzman_yorumu || null;
+  STATE.currentVenturesExpert = k.ventures_uzman_yorumu || buildClientVenturesOpinionFallback(k);
+  STATE.currentVenturesMeta = {
+    tupras_ventures: tvObj,
+    cvc_sinif: ((k.fincept || {}).yatirimci_sinif) || {},
+    portfoy_eslesme: tvObj.portfoy_eslesme || [],
+  };
   recalcLiveScores();
-  renderExpertOpinion(k.uzman_yorumu || null);
+  renderActiveExpertOpinion();
   applySourceBadges(k.alan_kanitlari || {});
   showToast(`${k.ad} forma yüklendi.`);
 }
 
 function resetStudio() {
-  ["scoutUrlInput","scoutNameInput","scoutPastedInput","st_ad","st_web","st_ulke","st_deploy","st_ozet","st_usecase","st_sorular","st_bayraklar","st_alt_alan","st_kurulus","st_calisan","st_sertifika","st_ip","st_hab","st_verilok","st_enteg","st_fon_toplam","st_fon_tur","st_yatirimcilar","st_tr","st_fiyat","st_notlar"].forEach((id) => {
+  ["scoutUrlInput","scoutNameInput","scoutPastedInput","st_ad","st_web","st_ulke","st_deploy","st_ozet","st_usecase","st_sorular","st_bayraklar","st_alt_alan","st_kurulus","st_calisan","st_sertifika","st_ip","st_hab","st_verilok","st_enteg","st_fon_toplam","st_fon_tur","st_yatirimcilar","st_tr","st_fiyat","st_notlar","st_v_degerleme","st_v_arr","st_v_tez"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
+  if (document.getElementById("st_v_rol")) document.getElementById("st_v_rol").value = "";
+  if (document.getElementById("st_v_huni")) document.getElementById("st_v_huni").value = "";
   document.getElementById("st_trl").value = "TRL 7-8";
   document.getElementById("st_atex").value = "Teyit edilmedi";
   document.getElementById("st_karar_durumu").value = "Aday";
   document.getElementById("scoutResultsBox").style.display = "none";
   document.getElementById("afterSaveHint").style.display = "none";
+  STATE.lastScout = null;
+  STATE.currentExpert = null;
+  STATE.currentVenturesExpert = null;
+  STATE.currentVenturesMeta = null;
   STATE.currentKaynaklar = null;
   STATE.currentAlanKanitlari = {};
   STATE.currentGaps = [];
@@ -1031,10 +1526,12 @@ function resetStudio() {
   });
   CVC_CRITERIA.forEach((c) => {
     const r = document.getElementById(`cvc_rng_${c.key}`);
+    const g = document.getElementById(`cvc_ger_${c.key}`);
     if (r) r.value = 3;
+    if (g) g.value = "";
   });
   recalcLiveScores();
-  renderExpertOpinion(null);
+  renderActiveExpertOpinion();
 }
 
 async function saveRadarRecord() {
@@ -1045,16 +1542,24 @@ async function saveRadarRecord() {
     return;
   }
 
-  const { puanlar, puan_gerekceleri, cvc_puanlar, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
+  syncActiveExpertTextarea();
+  const { puanlar, puan_gerekceleri, cvc_puanlar, cvc_gerekceler, kirmizi_bayraklar } = collectCurrentScoresAndMeta();
   const ozetGorus = (document.getElementById("expertOzetInput").value || "").trim();
   let uzman_yorumu = null;
-  if (STATE.currentExpert || ozetGorus) {
+  if (STATE.currentExpert || (STATE.lens !== "ventures" && ozetGorus)) {
     uzman_yorumu = Object.assign({}, STATE.currentExpert || {});
-    if (ozetGorus) uzman_yorumu.ozet_gorus = ozetGorus;
+    if (STATE.lens !== "ventures" && ozetGorus) uzman_yorumu.ozet_gorus = ozetGorus;
+  }
+  let ventures_uzman_yorumu = null;
+  if (STATE.currentVenturesExpert || (STATE.lens === "ventures" && ozetGorus)) {
+    ventures_uzman_yorumu = Object.assign({}, STATE.currentVenturesExpert || {});
+    if (STATE.lens === "ventures" && ozetGorus) ventures_uzman_yorumu.ozet_gorus = ozetGorus;
   }
 
   const payload = {
     ad, web,
+    kaynak_ekip: STATE.lens,
+    ventures_notlari: collectVenturesNotes(),
     alan: document.getElementById("st_alan").value,
     ulke: document.getElementById("st_ulke").value.trim() || "Bilinmiyor",
     alt_alan: document.getElementById("st_alt_alan").value.trim(),
@@ -1083,11 +1588,12 @@ async function saveRadarRecord() {
     fiyat_bilgisi: document.getElementById("st_fiyat").value.trim(),
     acik_sorular: document.getElementById("st_sorular").value,
     kirmizi_bayraklar,
-    puanlar, puan_gerekceleri, cvc_puanlar,
+    puanlar, puan_gerekceleri, cvc_puanlar, cvc_gerekceler,
     kaynaklar: STATE.currentKaynaklar,
     alan_kanitlari: STATE.currentAlanKanitlari,
     karar_durumu: document.getElementById("st_karar_durumu").value,
     uzman_yorumu,
+    ventures_uzman_yorumu,
     guven: document.getElementById("st_guven").value,
     notlar: document.getElementById("st_notlar").value.trim(),
   };
@@ -1098,7 +1604,9 @@ async function saveRadarRecord() {
     const res = await apiPost("/api/radar/save", payload);
     showToast(`${res.kayit.ad} kaydedildi! PoC: ${res.kayit.skor}/100 | CVC: ${res.kayit.fincept.tupras_ventures.cvc_skor}/100`);
     document.getElementById("afterSaveHint").style.display = "block";
-    renderExpertOpinion(res.kayit.uzman_yorumu || null);
+    STATE.currentExpert = res.kayit.uzman_yorumu || null;
+    STATE.currentVenturesExpert = res.kayit.ventures_uzman_yorumu || null;
+    renderActiveExpertOpinion();
     const fresh = await apiGet("/api/radar");
     STATE.radar = fresh.radar || {};
     populateSelectsAndChips();
@@ -1111,6 +1619,12 @@ async function saveRadarRecord() {
 
 (async function init() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLens = params.get("lens");
+    let savedLens = "inovasyon";
+    try { savedLens = localStorage.getItem("tupras_studio_lens") || "inovasyon"; } catch (_) {}
+    const initialLens = (paramLens === "ventures" || paramLens === "inovasyon") ? paramLens : savedLens;
+
     const data = await apiGet("/api/radar");
     STATE.radar = data.radar || {};
     STATE.alanlar = data.alanlar || {};
@@ -1119,8 +1633,8 @@ async function saveRadarRecord() {
     populateSelectsAndChips();
     buildSliders();
     setupBookmarklet();
+    switchLens(initialLens, true);
 
-    const params = new URLSearchParams(window.location.search);
     const loadSlug = params.get("load");
     const havuzId = params.get("havuz");
     const sUrl = params.get("scout_url") || params.get("url");
@@ -1132,6 +1646,7 @@ async function saveRadarRecord() {
       if (hRes && hRes.scout) {
         document.getElementById("scoutUrlInput").value = hRes.scout.url || "";
         document.getElementById("scoutNameInput").value = hRes.scout.ad || "";
+        STATE.lastScout = hRes.scout;
         renderScoutResults(hRes.scout);
         prefillFromScout(hRes.scout);
         showToast(`${hRes.scout.ad} aday havuzundan Stüdyo'ya yüklendi.`);

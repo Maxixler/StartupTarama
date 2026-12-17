@@ -22,6 +22,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import atlas_intel  # noqa: E402
+import fincept_intel  # noqa: E402
 import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
 import radar  # noqa: E402
@@ -336,6 +337,112 @@ class RadarSecurityAndCoreTests(unittest.TestCase):
         self.assertTrue(all(c.get("country") and c.get("stage") and c.get("description") and c.get("theme") and c.get("pillar") for c in team_v["companies"]))
         self.assertTrue(all(c.get("public") is not False and not c.get("licensed") for c in pub_v["companies"]))
         self.assertTrue(all(not r.get("licensed") for r in pub_v["rounds"]))
+
+    def test_dual_lens_ventures_portfolio_matching_and_ic_opinion(self):
+        # 1) Tüpraş Ventures portföy çakışma & sinerji motoru
+        ovl_robot = fincept_intel.ventures_portfoy_eslestir(
+            "robotik-drone",
+            "Unitree Industrial",
+            "Quadruped autonomous inspection robot crawler for visual inspection",
+        )
+        self.assertTrue(any(x["portfoy_sirket"] == "AISField" and "Çakışma" in x["iliski_tipi"] for x in ovl_robot))
+        self.assertTrue(any("Emerald" in x["portfoy_sirket"] for x in ovl_robot))
+
+        ovl_h2 = fincept_intel.ventures_portfoy_eslestir(
+            "enerji-dekarb",
+            "ElectrolyzerX",
+            "Green hydrogen PEM electrolyzer stack for industrial decarbonization",
+        )
+        self.assertTrue(any(x["portfoy_sirket"] == "Verdagy" for x in ovl_h2))
+
+        # 2) CVC manuel güncelleme ve gerekçe saklama
+        base_tv = fincept_intel.tupras_ventures_cvc_hesapla(
+            {
+                "ad": "DemoStartup",
+                "alan": "robotik-drone",
+                "saha": {"atex_iecex": "Var"},
+                "puanlar": {c: 4 for c in radar.AGIRLIKLAR},
+                "fon": {"toplam": "$15M", "son_tur": "Series A", "yatirimcilar": ["Emerald"]},
+                "fiyat_bilgisi": "RaaS",
+                "referanslar": [],
+            },
+            {"tier_a": [], "tier_b": ["Emerald"], "tier_c": [], "stratejik_ref": []},
+        )
+        self.assertIn("portfoy_eslesme", base_tv)
+        updated_tv = web_app.cvc_manuel_hesapla(
+            base_tv,
+            {"asama_degerleme_uyumu": 5, "stratejik_sinerji": 5},
+            {"asama_degerleme_uyumu": "Series A 25M pre-money ideal bilet"},
+        )
+        self.assertGreaterEqual(updated_tv["cvc_skor"], 80.0)
+        self.assertEqual(
+            updated_tv["kriter_gerekceleri"]["asama_degerleme_uyumu"],
+            "Series A 25M pre-money ideal bilet",
+        )
+
+        # 3) Ventures IC uzman görüşü: erken aşama GO vs geç aşama SADECE POC
+        vy_go = web_app.ventures_uzman_yorumu_uret(
+            ad="DemoStartup",
+            alan="robotik-drone",
+            tv_cvc=updated_tv,
+            cvc_sinif={"tier_a": [], "tier_b": ["Emerald"], "tier_c": []},
+            portfoy_eslesme=ovl_robot,
+            fon={"toplam": "$15M", "son_tur": "Series A"},
+            ventures_notlari={"degerleme_bilet": "$25M pre / $1.5M ticket"},
+        )
+        self.assertEqual(vy_go["karar_etiketi"], "IC GÜNDEMİ (GO)")
+        self.assertEqual(len(vy_go["ilerleme_adimlari"]), 3)
+
+        late_tv = web_app.cvc_manuel_hesapla(base_tv, {"asama_degerleme_uyumu": 1})
+        vy_late = web_app.ventures_uzman_yorumu_uret(
+            ad="UnicornCorp",
+            alan="ot-siber",
+            tv_cvc=late_tv,
+            cvc_sinif={"tier_a": [], "tier_b": [], "tier_c": ["Sequoia"]},
+            portfoy_eslesme=[],
+            fon={"toplam": "$600M", "son_tur": "Series F"},
+        )
+        self.assertEqual(vy_late["karar_etiketi"], "SADECE POC / GEÇ AŞAMA")
+
+    def test_otomatik_scout_analizi_ventures_lens_offline_mock(self):
+        orig_sayfa_cek = web_app.sayfa_cek
+        orig_osint = web_app.osint_enrich.calistir_tek
+        try:
+            web_app.sayfa_cek = lambda url, timeout=6: {
+                "url": url,
+                "status": 200,
+                "ok": True,
+                "title": "H2Membrane Tech",
+                "description": "ETH Zurich spin-off building patented green hydrogen electrolyzer membranes.",
+                "text": "Series A $12M backed by Emerald and Shell Ventures. Patented membrane technology with enterprise annual subscription and ARR growth.",
+                "links": [],
+            }
+            web_app.osint_enrich.calistir_tek = lambda url, ad, kayit=None, kaydet=False: {
+                "ad": ad,
+                "domain": "h2membrane.example",
+                "degerlendirme": {"skor": 82, "seviye": "Güçlü", "bulgular": ["Valid TLS"], "riskler": []},
+                "dns": {"ips": ["1.2.3.4"]},
+                "ssl": {"valid": True, "issuer_org": "Let's Encrypt"},
+                "rdap": {"registration_date": "2021-03-10"},
+                "tech": {"cloud_signals": []},
+            }
+            res = web_app.otomatik_scout_analizi("https://h2membrane.example", "H2Membrane", lens="ventures")
+            self.assertEqual(res["lens"], "ventures")
+            va = res["ventures_analiz"]
+            self.assertGreaterEqual(va["toplam_sinyal"], 3)
+            self.assertTrue(va["sinyaller"]["fonlama_tur"])
+            self.assertTrue(va["sinyaller"]["sendikasyon_cvc"])
+            self.assertIn("tupras_ventures", va)
+            self.assertIn("portfoy_eslesme", va)
+            self.assertTrue(va["uzman_yorumu"]["karar_etiketi"])
+            # Dış DD linklerinde hiçbir kurum içi gizli ifade olmamalı (CONSTRAINTS.md)
+            for lnk in va["dis_arastirma_linkleri"]:
+                u_low = lnk["url"].lower()
+                for yasak in ("tupras", "tüpraş", "koc", "koç", "entek", "izmit", "aliağa"):
+                    self.assertNotIn(yasak, u_low)
+        finally:
+            web_app.sayfa_cek = orig_sayfa_cek
+            web_app.osint_enrich.calistir_tek = orig_osint
 
 
 if __name__ == "__main__":

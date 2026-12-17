@@ -54,6 +54,11 @@ import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
 import radar  # noqa: E402
 
+try:
+    import katalog_verisi  # noqa: E402
+except Exception:
+    katalog_verisi = None
+
 WEB_DIR = KOK / "web"
 TAKIP_JSON = KOK / "data" / "kisisel_takip.json"
 SESSION_TOKEN = secrets.token_hex(16)
@@ -129,6 +134,62 @@ SANAYI_SINYAL_KALIPLARI = {
         r"\bspin-?off\b",
         r"\braas\b|\bsubscription\b|\blicensing\b",
     ],
+}
+
+# Tüpraş Ventures (CVC Yatırım) merceğinde taranacak yatırım, sendikasyon, IP moat ve çıkış sinyalleri
+VENTURES_SINYAL_KALIPLARI = {
+    "fonlama_tur": [
+        r"\bpre-?seed\b",
+        r"\bseed\b",
+        r"\bseries\s*[abcde]\b",
+        r"\bgrowth\s+equity\b",
+        r"\braised\b",
+        r"\bfunding\b",
+        r"\bbacked\s+by\b",
+        r"\bvaluation\b",
+        r"\boversubscribed\b",
+        r"\beic\s+accelerator\b|\bdoe\s+grant\b|\barpa-e\b|\bgrant\b",
+    ],
+    "sendikasyon_cvc": [
+        r"\bemerald\b",
+        r"\baramco\b",
+        r"\bshell\s+ventures\b",
+        r"\bbp\s+ventures\b",
+        r"\bchevron\b",
+        r"\bequinor\b",
+        r"\btotalenergies\b",
+        r"\bsiemens\b|\bnext47\b|\bschneider\b",
+        r"\bhoneywell\b|\babb\b|\bslb\b|\byokogawa\b",
+        r"\bbreakthrough\s+energy\b|\bogci\b|\bhy24\b|\benergy\s+impact\b",
+    ],
+    "ip_moat": [
+        r"\bpatent(?:ed|s)?\b",
+        r"\bproprietary\b",
+        r"\bspin-?off\b|\bspinoff\b",
+        r"\beth\s+zurich\b|\bmit\b|\bstanford\b|\bepfl\b|\bimperial\b|\bfraunhofer\b",
+        r"\btrade\s*secret\b|\btrademark\b",
+        r"\bbreakthrough\b|\bfirst-of-a-kind\b|\bfoak\b",
+    ],
+    "is_modeli_arr": [
+        r"\barr\b|\brecurring\s+revenue\b",
+        r"\bsaas\b|\braas\b|\bsubscription\b",
+        r"\benterprise\s+contract\b|\bmulti-?year\b",
+        r"\bgross\s+margin\b|\bunit\s+economics\b",
+        r"\bannual\s+license\b|\binspection-as-a-service\b|\bper\s+asset\b",
+    ],
+    "exit_sinyali": [
+        r"\bacquisition\b|\bstrategic\s+partnership\b|\bjoint\s+venture\b",
+        r"\boem\s+partner\b|\bglobal\s+rollout\b|\bipo\b",
+        r"\bfortune\s*500\b|\btier-?1\b|\bcommercial\s+deployment\b|\bfleet\b",
+    ],
+}
+
+CVC_KRITER_AD = {
+    "asama_degerleme_uyumu": "Aşama & Değerleme",
+    "stratejik_sinerji": "Stratejik Sinerji",
+    "sendikasyon_kalitesi": "CVC Sendikasyon",
+    "teknolojik_hendek_moat": "IP Moat & ARR",
+    "cikis_exit_potansiyeli": "M&A Exit Potansiyeli",
 }
 
 
@@ -786,8 +847,131 @@ def uzman_yorumu_uret(
     }
 
 
-def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
-    """Verilen dış startup URL'si üzerinde canlı sayfa taraması + Flowsint OSINT + otomatik form doldurma + uzman yorumu üretir."""
+def ventures_uzman_yorumu_uret(
+    ad: str,
+    alan: str,
+    tv_cvc: dict,
+    cvc_sinif: dict,
+    portfoy_eslesme: list | None = None,
+    fon: dict | None = None,
+    ventures_notlari: dict | None = None,
+    kirmizi_bayraklar: list | None = None,
+    osint_skor: int | None = None,
+    kanit_guveni: str = "Orta",
+) -> dict:
+    """Tüpraş Ventures (CVC Yatırım Komitesi) merceğinden yatırım değerlendirmesi ve 3 adımlı IC planı üretir."""
+    tv_cvc = tv_cvc or {}
+    cvc_sinif = cvc_sinif or {}
+    fon = fon or {}
+    ventures_notlari = ventures_notlari or {}
+    kriter_puanlari = tv_cvc.get("kriter_puanlari") or {}
+    cvc_skor = float(tv_cvc.get("cvc_skor") or 60.0)
+    p_stage = int(kriter_puanlari.get("asama_degerleme_uyumu", 3))
+
+    sirali = sorted(
+        [(k, int(kriter_puanlari.get(k, 3))) for k in CVC_KRITER_AD],
+        key=lambda x: x[1],
+        reverse=True,
+    )
+    guclu_kriterler = [f"{CVC_KRITER_AD[k]} ({v}/5)" for k, v in sirali[:2]]
+    zayif_kriterler = [f"{CVC_KRITER_AD[k]} ({v}/5)" for k, v in reversed(sirali[-2:])]
+
+    if p_stage <= 1:
+        karar_etiketi = "SADECE POC / GEÇ AŞAMA"
+    elif cvc_skor >= 80 and p_stage >= 4:
+        karar_etiketi = "IC GÜNDEMİ (GO)"
+    elif cvc_skor >= 68:
+        karar_etiketi = "STRATEJİK İZLEME"
+    else:
+        karar_etiketi = "PAS / YATIRIMA UYGUN DEĞİL"
+
+    send_list = (cvc_sinif.get("tier_a") or []) + (cvc_sinif.get("tier_b") or []) + (cvc_sinif.get("tier_c") or [])
+    send_ozet = (
+        f"Sendikasyonda {', '.join(send_list[:3])} bulunuyor."
+        if send_list
+        else "Kurumsal enerji/endüstriyel CVC sendikasyonu henüz teyit edilmedi; Emerald LP kanalı sorgulanmalı."
+    )
+    cakisma_var = any((p.get("iliski_tipi") or "").startswith("Doğrudan Çakışma") for p in (portfoy_eslesme or []))
+    benzer_portfoy = [
+        f"{p.get('portfoy_sirket')} ({p.get('iliski_tipi')})"
+        for p in (portfoy_eslesme or [])
+        if p.get("portfoy_sirket")
+    ][:4]
+    portfoy_cumlesi = (
+        f" Dikkat: Mevcut Tüpraş Ventures portföyüyle doğrudan kesişim kontrolü gerekiyor ({benzer_portfoy[0]})."
+        if cakisma_var and benzer_portfoy
+        else (f" Portföy sinerjisi: {', '.join(benzer_portfoy[:2])}." if benzer_portfoy else "")
+    )
+    not_ek = ""
+    if ventures_notlari.get("degerleme_bilet") or ventures_notlari.get("gelir_arr"):
+        parcalar = [x for x in (ventures_notlari.get("degerleme_bilet"), ventures_notlari.get("gelir_arr")) if x]
+        not_ek = f" Yatırım notları: {' | '.join(parcalar)}."
+
+    ozet_gorus = (
+        f"{ad}, Tüpraş Ventures CVC skorunda {cvc_skor}/100 ({karar_etiketi}) seviyesinde. "
+        f"{tv_cvc.get('stage_not') or ''} {send_ozet}{portfoy_cumlesi}{not_ek}"
+    ).strip()
+
+    ilgili_ekipler = [
+        "Tüpraş Ventures Yatırım Ekibi",
+        "Emerald LP / Sendikasyon Kanalı",
+        "Tüpraş Açık İnovasyon (Saha Doğrulama)",
+        "Koç Holding Hukuk & IP DD",
+    ]
+    alan_ek = ALAN_EKIPLER.get(alan) or []
+    if alan_ek:
+        ilgili_ekipler.append(alan_ek[0])
+
+    ilerleme_adimlari = [
+        {
+            "adim": "1. Kurucu, Cap Table & Değerleme Görüşmesi",
+            "detay": f"Son tur ({fon.get('son_tur') or 'Aşama'}) değerlemesi, mevcut runway/burn rate, pro-rata hakları ve bir sonraki tur zamanlamasını teyit edin.",
+        },
+        {
+            "adim": "2. Açık İnovasyon + Emerald Sendikasyon Doğrulaması",
+            "detay": f"{ad} için rafineri pilotu (lighthouse customer) değerini Açık İnovasyon ile ölçün; Emerald LP ve mevcut Tier-A/B ortak yatırımcılardan referans kontrolü alın.",
+        },
+        {
+            "adim": "3. IC Deal Teaser, IP/FTO & Hukuki DD",
+            "detay": "Patent mülkiyeti/spin-off lisans hakları, Tüpraş Ventures portföy çakışma analizi ve KoçDiligence (OSINT: "
+            + (f"{osint_skor}/100" if osint_skor is not None else "bekliyor")
+            + ") çıktılarıyla IC Deal Teaser hazırlayın.",
+        },
+    ]
+
+    ticari_cvc = (
+        f"{tv_cvc.get('aksiyon') or ''} Potansiyel M&A Çıkış Alıcıları: {tv_cvc.get('potansiyel_alicilar') or '-'}."
+    ).strip()
+
+    esikler = []
+    if cakisma_var:
+        esikler.append("Mevcut Tüpraş Ventures portföy şirketiyle (örn. AISField / Aqualung / Verdagy) ürün & müşteri çakışması IC öncesi çözülmelidir.")
+    if p_stage <= 1:
+        esikler.append("Değerleme/aşama CVC bilet bandının üzerinde: yatırım yerine yalnızca Açık İnovasyon PoC/tedarikçi kulvarında ilerleyin.")
+    else:
+        esikler.append("Pre-money değerleme, hedef bilet büyüklüğü ve minimum 18 ay runway teyit edilmelidir.")
+    esikler.append("ARR, brüt marj (%65+ yazılım / donanım RaaS birim ekonomisi) ve müşteri yoğunlaşma riski doğrulanmalıdır.")
+    esikler.append("Çekirdek patent ailesi üzerinde üçüncü taraf FTO (Freedom to Operate) ve üniversite spin-off lisans kısıtı bulunmamalıdır.")
+    if kirmizi_bayraklar and any(b.get("kritik") for b in kirmizi_bayraklar if isinstance(b, dict)):
+        esikler.append("Kritik kırmızı bayraklar çözülmeden Term Sheet / IC onayı verilmemelidir.")
+
+    return {
+        "ozet_gorus": ozet_gorus,
+        "karar_etiketi": karar_etiketi,
+        "kanit_guveni": kanit_guveni,
+        "guclu_kriterler": guclu_kriterler,
+        "zayif_kriterler": zayif_kriterler,
+        "ilgili_ekipler": ekipler if False else ilgili_ekipler[:5],
+        "benzer_portfoy": benzer_portfoy,
+        "ilerleme_adimlari": ilerleme_adimlari,
+        "ticari_ve_cvc_stratejisi": ticari_cvc,
+        "kritik_esikler": esikler,
+    }
+
+
+def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "", lens: str = "inovasyon") -> dict:
+    """Verilen dış startup URL'si üzerinde canlı sayfa taraması + Flowsint OSINT + Dual-Lens (Açık İnovasyon & Tüpraş Ventures) analiz üretir."""
+    lens_modu = "ventures" if lens == "ventures" else "inovasyon"
     temiz_url = guvenli_url_dogrula(url)
     if not temiz_url:
         raise ValueError("Geçerli bir http/https URL adresi veya alan adı giriniz.")
@@ -846,15 +1030,17 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
     cekilen_sayfalar.append(ana_sayfa)
 
     base_origin = f"{urllib.parse.urlparse(temiz_url).scheme}://{urllib.parse.urlparse(temiz_url).netloc}"
-    hedef_yollar = ["/about", "/technology", "/product", "/products", "/solutions", "/security", "/customers", "/case-studies", "/news", "/press", "/careers", "/sitemap.xml"]
+    if lens_modu == "ventures":
+        hedef_yollar = ["/investors", "/company", "/about", "/team", "/leadership", "/pricing", "/partners", "/news", "/technology", "/solutions"]
+        path_anahtarlar = ("invest", "company", "about", "team", "leader", "pricing", "partner", "news", "press", "fund", "tech", "solution")
+    else:
+        hedef_yollar = ["/about", "/technology", "/product", "/products", "/solutions", "/security", "/customers", "/case-studies", "/news", "/press", "/careers", "/sitemap.xml"]
+        path_anahtarlar = ("about", "tech", "product", "solution", "security", "atex", "platform", "customer", "case", "press", "career", "whitepaper", "cert")
     aday_linkler: list[str] = []
     if ana_sayfa.get("ok"):
         for lnk in ana_sayfa.get("links", []):
             p = urllib.parse.urlparse(lnk)
-            if osint_enrich.clean_domain(lnk) == domain and any(
-                k in p.path.lower()
-                for k in ("about", "tech", "product", "solution", "security", "atex", "platform", "customer", "case", "press", "career", "whitepaper", "cert")
-            ):
+            if osint_enrich.clean_domain(lnk) == domain and any(k in p.path.lower() for k in path_anahtarlar):
                 if lnk not in aday_linkler and lnk.rstrip("/") != temiz_url.rstrip("/") and not p.path.lower().endswith(".pdf"):
                     aday_linkler.append(lnk)
 
@@ -976,6 +1162,42 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
     ulke = (mevcut_radar or {}).get("ulke") or _ulke_tahmin_et(domain, birlesik_metin)
     detay = _teknik_detay_cikar(tahmini_alan, birlesik_metin, osint, ulke)
 
+    # Endüstriyel deep-tech kataloğu (katalog_verisi) çapraz zenginleştirme
+    katalog_eslesme = None
+    if not mevcut_radar and katalog_verisi is not None:
+        ad_norm_k = radar.normalize(tahmini_ad)
+        for kc in getattr(katalog_verisi, "ENDUSTRIYEL_KATALOG_GENIS", []):
+            k_dom = osint_enrich.clean_domain(kc.get("web", ""))
+            if (domain and k_dom == domain) or (ad_norm_k and radar.normalize(kc.get("ad", "")) == ad_norm_k):
+                katalog_eslesme = kc
+                break
+        if katalog_eslesme:
+            if alan_eslesme == "Varsayılan sınıflandırma" and katalog_eslesme.get("alan") in radar.ALANLAR:
+                tahmini_alan = katalog_eslesme["alan"]
+                alan_eslesme = "Endüstriyel Deep-Tech Kataloğu"
+            if ulke.startswith("Belirsiz") and katalog_eslesme.get("ulke"):
+                ulke = katalog_eslesme["ulke"]
+            if katalog_eslesme.get("kurulus") and not detay.get("kurulus_yili"):
+                detay["kurulus_yili"] = str(katalog_eslesme["kurulus"])
+            if katalog_eslesme.get("alt_alan"):
+                detay["alt_alan"] = katalog_eslesme["alt_alan"]
+            if katalog_eslesme.get("fonlama") and "doğrulanacak" in detay["fon_toplam"].lower():
+                detay["fon_toplam"] = katalog_eslesme["fonlama"]
+            elif katalog_eslesme.get("fon_usd") and "doğrulanacak" in detay["fon_toplam"].lower():
+                amt_k = float(katalog_eslesme["fon_usd"])
+                detay["fon_toplam"] = f"${amt_k/1e9:.2f}B" if amt_k >= 1e9 else f"${amt_k/1e6:.1f}M"
+            if katalog_eslesme.get("asama") and ("bekliyor" in detay["son_tur"].lower() or "doğrulanacak" in detay["son_tur"].lower()):
+                detay["son_tur"] = katalog_eslesme["asama"]
+            if katalog_eslesme.get("yatirimcilar") and not detay["yatirimcilar"]:
+                detay["yatirimcilar"] = [x.strip() for x in str(katalog_eslesme["yatirimcilar"]).split(",") if x.strip()]
+            if katalog_eslesme.get("atex") and detay["atex_iecex"] == "Teyit edilmedi":
+                detay["atex_iecex"] = "Var" if "zone" in katalog_eslesme["atex"].lower() or "atex" in katalog_eslesme["atex"].lower() else katalog_eslesme["atex"]
+                detay["sertifika_detay"] = katalog_eslesme["atex"]
+            if katalog_eslesme.get("trl"):
+                detay["trl"] = katalog_eslesme["trl"]
+            if not aciklama and katalog_eslesme.get("neden_uygun"):
+                aciklama = katalog_eslesme["neden_uygun"]
+
     # Atlas Dekarbonizasyon Radarı çapraz zenginleştirme
     try:
         atlas_eslesme = atlas_intel.lookup_company_in_atlas(tahmini_ad, temiz_url)
@@ -1080,21 +1302,32 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
             doubt_sorular.append("Küresel veya bölgesel bir rafineri / petrokimya tesisinde doğrulanmış referans verisi istenecek.")
         use_cases = list(ALAN_USE_CASE_SABLON.get(tahmini_alan, []))
 
-    # Fincept CVC tahmini
+    # Fincept CVC tahmini + Tüpraş Ventures portföy eşleştirme
     temp_rec = {
-        "ad": tahmini_ad,
+        "ad": mevcut_radar["ad"] if mevcut_radar else tahmini_ad,
         "alan": tahmini_alan,
+        "ozet": aciklama,
+        "alt_alan": detay["alt_alan"],
+        "tupras_use_case": use_cases,
         "saha": {"atex_iecex": detay["atex_iecex"]},
         "puanlar": tahmini_puanlar,
         "fon": {"toplam": detay["fon_toplam"], "son_tur": detay["son_tur"], "yatirimcilar": detay["yatirimcilar"]},
         "fiyat_bilgisi": detay["fiyat_bilgisi"],
-        "referanslar": [{"musteri": b["anahtar"]} for b in sinyaller.get("rafineri_musteri", [])],
+        "referanslar": [{"musteri": b["anahtar"], "tur": "Referans"} for b in sinyaller.get("rafineri_musteri", [])],
     }
+    cvc_sinif = (
+        (mevcut_radar.get("fincept") or {}).get("yatirimci_sinif")
+        if mevcut_radar and (mevcut_radar.get("fincept") or {}).get("yatirimci_sinif")
+        else fincept_intel.yatirimci_siniflandir(detay["yatirimcilar"], temp_rec["referanslar"])
+    )
     if mevcut_radar and (mevcut_radar.get("fincept") or {}).get("tupras_ventures"):
-        tv_cvc = mevcut_radar["fincept"]["tupras_ventures"]
+        tv_cvc = dict(mevcut_radar["fincept"]["tupras_ventures"])
     else:
-        cvc_sinif = fincept_intel.yatirimci_siniflandir(detay["yatirimcilar"], temp_rec["referanslar"])
         tv_cvc = fincept_intel.tupras_ventures_cvc_hesapla(temp_rec, cvc_sinif)
+    portfoy_eslesme = tv_cvc.get("portfoy_eslesme") or fincept_intel.ventures_portfoy_eslestir(
+        tahmini_alan, temp_rec["ad"], f"{aciklama} {birlesik_metin[:3000]}"
+    )
+    tv_cvc["portfoy_eslesme"] = portfoy_eslesme
 
     poc_skor_val = radar.skor_hesapla(tahmini_puanlar)
     bayrak_objs = [{"bayrak": x.replace("[KRİTİK]", "").strip(), "kritik": "[KRİTİK]" in x} for x in bayraklar]
@@ -1253,6 +1486,75 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
             alan_kanitlari=alan_kanitlari,
         )
 
+    # Mercek 2 (Tüpraş Ventures CVC) sinyalleri, eksikleri, dış yatırım linkleri ve IC görüşü
+    v_sinyaller: dict[str, list[dict]] = {}
+    v_toplam_sinyal = 0
+    for kat, kaliplar in VENTURES_SINYAL_KALIPLARI.items():
+        bul_v = cumle_baglami_bul(birlesik_metin, kaliplar, limit=5)
+        v_sinyaller[kat] = bul_v
+        v_toplam_sinyal += len(bul_v)
+
+    v_notlari = (mevcut_radar or {}).get("ventures_notlari") or {}
+    v_eksikler = []
+    if detay["fon_toplam"] == "Açık kaynakta doğrulanacak" or "bekliyor" in (detay["son_tur"] or "").lower():
+        v_eksikler.append("Son yatırım turu, toplam fonlama ve cap table (ortaklık yapısı) doğrulanmadı.")
+    if not v_notlari.get("degerleme_bilet"):
+        v_eksikler.append("Güncel pre-money değerleme, hedef bilet büyüklüğü ve minimum 18 ay nakit pisti (runway) teyit edilmedi.")
+    if not (cvc_sinif.get("tier_a") or cvc_sinif.get("tier_b")):
+        v_eksikler.append("Tier-A enerji veya Tier-B endüstriyel/Emerald eş-yatırımcı sendikasyonu henüz doğrulanmadı.")
+    if not v_sinyaller.get("is_modeli_arr") and not v_notlari.get("gelir_arr"):
+        v_eksikler.append("Yıllık tekrarlayan gelir (ARR), brüt marj ve kurumsal sözleşme çekişi (traction) görüşmede sorulmalı.")
+    if not v_sinyaller.get("ip_moat"):
+        v_eksikler.append("Çekirdek patent ailesi, FTO (Freedom to Operate) ve üniversite spin-off lisans sahipliği teyit edilmedi.")
+
+    v_dis_linkler = [
+        {"etiket": "Crunchbase", "url": f"https://www.crunchbase.com/textsearch?q={q_ad}", "aciklama": "Yatırım turları ve yatırımcı listesi"},
+        {"etiket": "Dealroom", "url": f"https://app.dealroom.co/search?q={q_ad}", "aciklama": "Avrupa/Küresel büyüme ve fon geçmişi"},
+        {"etiket": "SEC EDGAR Form D", "url": f"https://efts.sec.gov/LATEST/search-index?q={q_ad}", "aciklama": "ABD özel plasman bildirimleri"},
+        {"etiket": "Google Patents", "url": f"https://patents.google.com/?assignee={q_ad}", "aciklama": "Patent portföyü & IP moat"},
+        {"etiket": "Espacenet (EPO)", "url": f"https://worldwide.espacenet.com/patent/search?q=pa%3D%22{q_ad}%22", "aciklama": "Avrupa Patent Ofisi kayıtları"},
+        {"etiket": "LinkedIn Şirket", "url": f"https://www.linkedin.com/search/results/companies/?keywords={q_ad}", "aciklama": "Kurucu ekip ve çalışan büyümesi"},
+    ]
+
+    # Kanıt güven oranı
+    v_kanit_say = sum(1 for v in alan_kanitlari.values() if isinstance(v, dict) and v.get("tur") in ("site", "osint", "hafiza"))
+    v_oran = v_kanit_say / max(1, len(alan_kanitlari))
+    v_kanit_guven = (
+        f"Yüksek ({v_kanit_say}/{len(alan_kanitlari)} alan kanıtlı)"
+        if v_oran >= 0.7
+        else (f"Orta ({v_kanit_say}/{len(alan_kanitlari)} alan kanıtlı)" if v_oran >= 0.4 else f"Düşük ({v_kanit_say}/{len(alan_kanitlari)} alan kanıtlı)")
+    )
+
+    ventures_uzman_yorumu = (
+        mevcut_radar.get("ventures_uzman_yorumu")
+        if mevcut_radar and mevcut_radar.get("ventures_uzman_yorumu")
+        else ventures_uzman_yorumu_uret(
+            ad=temp_rec["ad"],
+            alan=tahmini_alan,
+            tv_cvc=tv_cvc,
+            cvc_sinif=cvc_sinif,
+            portfoy_eslesme=portfoy_eslesme,
+            fon=temp_rec["fon"],
+            ventures_notlari=v_notlari,
+            kirmizi_bayraklar=bayrak_objs,
+            osint_skor=osint_skor,
+            kanit_guveni=v_kanit_guven,
+        )
+    )
+
+    atlas_turlar = ((atlas_eslesme or {}).get("rounds") or [])[:5]
+    ventures_analiz = {
+        "sinyaller": v_sinyaller,
+        "toplam_sinyal": v_toplam_sinyal,
+        "cvc_sinif": cvc_sinif,
+        "tupras_ventures": tv_cvc,
+        "portfoy_eslesme": portfoy_eslesme,
+        "eksik_bilgiler": v_eksikler[:5],
+        "dis_arastirma_linkleri": v_dis_linkler,
+        "uzman_yorumu": ventures_uzman_yorumu,
+        "atlas_turlar": atlas_turlar,
+    }
+
     prefill = {
         "ad": mevcut_radar["ad"] if mevcut_radar else tahmini_ad,
         "web": mevcut_radar["web"] if mevcut_radar else temiz_url,
@@ -1282,12 +1584,15 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
         "puanlar": tahmini_puanlar,
         "puan_gerekceleri": tahmini_gerekceler,
         "cvc_puanlar": tv_cvc.get("kriter_puanlari", {}),
+        "cvc_gerekceler": tv_cvc.get("kriter_gerekceleri", {}),
+        "ventures_notlari": v_notlari,
         "kaynaklar": oto_kaynaklar,
         "guven": (mevcut_radar or {}).get("guven") or ("Yüksek" if ok_count_hint(cekilen_sayfalar) >= 2 and toplam_sinyal >= 3 else "Orta"),
         "notlar": (mevcut_radar or {}).get("notlar") or "",
     }
 
     return {
+        "lens": lens_modu,
         "ad": prefill["ad"],
         "url": prefill["web"],
         "domain": domain,
@@ -1314,6 +1619,7 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "") -> dict:
         "atlas_eslesme": atlas_eslesme,
         "prefill": prefill,
         "uzman_yorumu": uzman_yorumu,
+        "ventures_analiz": ventures_analiz,
     }
 
 
@@ -1321,8 +1627,8 @@ def ok_count_hint(pages: list) -> int:
     return sum(1 for p in pages if p.get("ok"))
 
 
-def cvc_manuel_hesapla(base_cvc: dict, manuel_puanlar: dict | None) -> dict:
-    """Fincept tabanlı 5 CVC kriterini kullanıcının Stüdyo slider'ları ile günceller."""
+def cvc_manuel_hesapla(base_cvc: dict, manuel_puanlar: dict | None, gerekceler: dict | None = None) -> dict:
+    """Fincept tabanlı 5 CVC kriterini kullanıcının Stüdyo slider'ları ve gerekçeleri ile günceller."""
     sonuc = dict(base_cvc)
     p = dict(sonuc.get("kriter_puanlari") or {})
     if manuel_puanlar:
@@ -1351,6 +1657,16 @@ def cvc_manuel_hesapla(base_cvc: dict, manuel_puanlar: dict | None) -> dict:
     )
     sonuc["kriter_puanlari"] = p
     sonuc["cvc_skor"] = cvc_skor
+    if isinstance(gerekceler, dict):
+        temiz_ger = {
+            k: str(v).strip()
+            for k, v in gerekceler.items()
+            if k in CVC_KRITER_AD and v is not None and str(v).strip()
+        }
+        if temiz_ger:
+            mevcut_g = dict(sonuc.get("kriter_gerekceleri") or {})
+            mevcut_g.update(temiz_ger)
+            sonuc["kriter_gerekceleri"] = mevcut_g
     p_stage = p.get("asama_degerleme_uyumu", 3)
     if p_stage <= 1:
         sonuc["karar"] = "🏢 Yatırım İçin Geç (Sadece PoC / Tedarikçi)"
@@ -1773,10 +2089,11 @@ class RadarHandler(BaseHTTPRequestHandler):
                 url = body.get("url", "")
                 ad = body.get("ad", "")
                 pasted_text = body.get("pasted_text", "")
+                lens = "ventures" if body.get("lens") == "ventures" else "inovasyon"
                 if not url:
                     self._send_json(400, {"ok": False, "error": "URL alanı boş olamaz"})
                     return
-                res = otomatik_scout_analizi(url, ad, pasted_text=pasted_text)
+                res = otomatik_scout_analizi(url, ad, pasted_text=pasted_text, lens=lens)
                 self._send_json(200, {"ok": True, "scout": res})
                 return
 
@@ -1877,8 +2194,25 @@ class RadarHandler(BaseHTTPRequestHandler):
                 skor_v = radar.skor_hesapla(puanlar)
                 bayraklar_v = body.get("kirmizi_bayraklar") or []
                 oneri_v = radar.oneri_hesapla(skor_v, bayraklar_v)
+                fon_v = dict(body.get("fon") or {})
+                y_raw = fon_v.get("yatirimcilar")
+                if isinstance(y_raw, str):
+                    fon_v["yatirimcilar"] = [x.strip() for x in y_raw.split(",") if x.strip()]
+                cvc_sinif_v = fincept_intel.yatirimci_siniflandir(fon_v.get("yatirimcilar") or [], [])
+                base_tv = fincept_intel.tupras_ventures_cvc_hesapla(
+                    {
+                        "ad": ad,
+                        "alan": alan,
+                        "ozet": body.get("ozet") or "",
+                        "saha": body.get("saha") or {},
+                        "puanlar": puanlar,
+                        "fon": fon_v,
+                        "fiyat_bilgisi": body.get("fiyat_bilgisi") or "",
+                    },
+                    cvc_sinif_v,
+                )
                 cvc_p = body.get("cvc_puanlar") or {}
-                cvc_v = cvc_manuel_hesapla({"kriter_puanlari": cvc_p}, cvc_p)
+                cvc_v = cvc_manuel_hesapla(base_tv, cvc_p, body.get("cvc_gerekceler"))
                 slug_k = radar.slugify(ad)
                 os_rec = osint_hepsini_yukle().get(slug_k) or {}
                 os_sk = (os_rec.get("degerlendirme") or {}).get("skor")
@@ -1891,13 +2225,37 @@ class RadarHandler(BaseHTTPRequestHandler):
                     cvc_karar=cvc_v["karar"],
                     saha=body.get("saha") or {},
                     mimari=body.get("mimari") or {},
-                    fon=body.get("fon") or {},
+                    fon=fon_v,
                     ic_eslesmeler=[],
                     osint_skor=os_sk,
                     puanlar=puanlar,
                     alan_kanitlari=body.get("alan_kanitlari") or {},
                 )
-                self._send_json(200, {"ok": True, "uzman_yorumu": yorum})
+                portfoy_eslesme_v = cvc_v.get("portfoy_eslesme") or fincept_intel.ventures_portfoy_eslestir(
+                    alan, ad, f"{body.get('ozet') or ''} {(body.get('ventures_notlari') or {}).get('yatirim_tezi') or ''}"
+                )
+                v_yorum = ventures_uzman_yorumu_uret(
+                    ad=ad,
+                    alan=alan,
+                    tv_cvc=cvc_v,
+                    cvc_sinif=cvc_sinif_v,
+                    portfoy_eslesme=portfoy_eslesme_v,
+                    fon=fon_v,
+                    ventures_notlari=body.get("ventures_notlari") or {},
+                    kirmizi_bayraklar=bayraklar_v,
+                    osint_skor=os_sk,
+                )
+                self._send_json(
+                    200,
+                    {
+                        "ok": True,
+                        "uzman_yorumu": yorum,
+                        "ventures_uzman_yorumu": v_yorum,
+                        "portfoy_eslesme": portfoy_eslesme_v,
+                        "tupras_ventures": cvc_v,
+                        "cvc_sinif": cvc_sinif_v,
+                    },
+                )
                 return
 
             if yol == "/api/radar/status":
@@ -2087,6 +2445,16 @@ class RadarHandler(BaseHTTPRequestHandler):
             if karar_durumu not in KARAR_DURUMLARI:
                 karar_durumu = "İnceleniyor"
 
+            ventures_not_in = k.get("ventures_notlari") if isinstance(k.get("ventures_notlari"), dict) else (mevcut.get("ventures_notlari") or {})
+            ventures_notlari = {
+                "degerleme_bilet": str(ventures_not_in.get("degerleme_bilet") or "").strip(),
+                "gelir_arr": str(ventures_not_in.get("gelir_arr") or "").strip(),
+                "yatirim_rolu": str(ventures_not_in.get("yatirim_rolu") or "").strip(),
+                "huni_asama": str(ventures_not_in.get("huni_asama") or "").strip(),
+                "yatirim_tezi": str(ventures_not_in.get("yatirim_tezi") or "").strip(),
+            }
+            kaynak_ekip = k.get("kaynak_ekip") if k.get("kaynak_ekip") in ("inovasyon", "ventures") else (mevcut.get("kaynak_ekip") or "inovasyon")
+
             kayit = {
                 "ad": ad,
                 "web": web_url,
@@ -2119,6 +2487,8 @@ class RadarHandler(BaseHTTPRequestHandler):
                 "guven": k.get("guven") or mevcut.get("guven") or "Orta",
                 "tarama_tarihi": k.get("tarama_tarihi") or dt.date.today().isoformat(),
                 "notlar": k.get("notlar") if k.get("notlar") is not None else mevcut.get("notlar", ""),
+                "kaynak_ekip": kaynak_ekip,
+                "ventures_notlari": ventures_notlari,
             }
 
             hatalar, uyarilar = radar.dogrula(kayit)
@@ -2136,8 +2506,8 @@ class RadarHandler(BaseHTTPRequestHandler):
             )
             poc_tco = fincept_intel.poc_tco_hesapla(kayit)
             tv_cvc = fincept_intel.tupras_ventures_cvc_hesapla(kayit, cvc_sinif)
-            if k.get("cvc_puanlar"):
-                tv_cvc = cvc_manuel_hesapla(tv_cvc, k["cvc_puanlar"])
+            if k.get("cvc_puanlar") or k.get("cvc_gerekceler"):
+                tv_cvc = cvc_manuel_hesapla(tv_cvc, k.get("cvc_puanlar"), k.get("cvc_gerekceler"))
             kayit["fincept"] = {
                 "guncelleme_tarihi": dt.date.today().isoformat(),
                 "yatirimci_sinif": cvc_sinif,
@@ -2168,6 +2538,24 @@ class RadarHandler(BaseHTTPRequestHandler):
                 kayit["uzman_yorumu"] = merged_y
             else:
                 kayit["uzman_yorumu"] = otomatik_yorum
+
+            otomatik_v_yorum = ventures_uzman_yorumu_uret(
+                ad=kayit["ad"],
+                alan=kayit["alan"],
+                tv_cvc=tv_cvc,
+                cvc_sinif=cvc_sinif,
+                portfoy_eslesme=tv_cvc.get("portfoy_eslesme") or [],
+                fon=kayit["fon"],
+                ventures_notlari=ventures_notlari,
+                kirmizi_bayraklar=kayit["kirmizi_bayraklar"],
+                osint_skor=os_sk,
+            )
+            if isinstance(k.get("ventures_uzman_yorumu"), dict) and k["ventures_uzman_yorumu"].get("ozet_gorus"):
+                merged_vy = dict(otomatik_v_yorum)
+                merged_vy.update({x: v for x, v in k["ventures_uzman_yorumu"].items() if v})
+                kayit["ventures_uzman_yorumu"] = merged_vy
+            else:
+                kayit["ventures_uzman_yorumu"] = otomatik_v_yorum
 
             gecmis = list(mevcut.get("gecmis") or [])
             gecmis.insert(

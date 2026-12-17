@@ -256,7 +256,43 @@ SHIM_JS = r"""/* Demo (salt okunur + offline Keşif/Scout destekli) ağ katmanı
       const dom = cleanDom(body.url || "");
       const cached = (DATA.aday || {})[dom];
       if (cached) return Promise.resolve(json({ ok: true, scout: cached }));
-      return Promise.resolve(json({ ok: false, error: "Demo sürümde yalnızca önbellekteki 48 aday Stüdyo'da taranabilir; yeni canlı web taraması kapalıdır." }, 403));
+      return Promise.resolve(json({ ok: false, error: "Demo sürümde yalnızca önbellekteki adaylar Stüdyo'da taranabilir; yeni canlı web taraması kapalıdır." }, 403));
+    }
+    if (method === "POST" && p === "/api/expert_opinion") {
+      let body = {};
+      try { body = JSON.parse((opts && opts.body) || "{}"); } catch (_) {}
+      const ad = String(body.ad || "Aday Startup");
+      const adLow = ad.toLowerCase();
+      const radarRec = Object.values((DATA.radar && DATA.radar.radar) || {}).find((r) => (r.ad || "").toLowerCase() === adLow);
+      const cp = body.cvc_puanlar || {};
+      const cvcSkor = Math.round(((Number(cp.asama_degerleme_uyumu || 3) * 25 + Number(cp.stratejik_sinerji || 3) * 25 + Number(cp.sendikasyon_kalitesi || 3) * 20 + Number(cp.teknolojik_hendek_moat || 3) * 15 + Number(cp.cikis_exit_potansiyeli || 3) * 15) / 5.0) * 10) / 10;
+      const baseUzm = (radarRec && radarRec.uzman_yorumu) || {
+        karar_etiketi: "KOŞULLU GO (Eksikleri Teyit Et)",
+        kanit_guveni: "Orta (Demo)",
+        ozet_gorus: ad + " için Demo modunda puan bazlı ön değerlendirme güncellendi (CVC: " + cvcSkor + "/100).",
+        ilgili_ekipler: ["Açık İnovasyon Ekibi", "Tüpraş Ventures", "İlgili Rafineri Birimi"],
+        ilerleme_adimlari: [
+          { adim: "1. İlk Eleme & 30 Dk Teknik Görüşme", detay: "ATEX / on-prem mimari ve PoC bütçe teyidi." },
+          { adim: "2. Dar Kapsamlı PoC Kurgusu", detay: "İzmit veya İzmir sahasında ölçülebilir KPI tanımlama." },
+          { adim: "3. Sözleşme & BT Güvenliği Kapısı", detay: "NDA + SRM / KoçDiligence onayı." }
+        ],
+        ticari_ve_cvc_stratejisi: "PoC doğrulaması ve Tüpraş Ventures takip değerlendirmesi (CVC: " + cvcSkor + "/100).",
+        kritik_esikler: ["ATEX / IECEx ve on-prem mimari teyidi."]
+      };
+      const baseVen = (radarRec && radarRec.ventures_uzman_yorumu) || {
+        karar_etiketi: cvcSkor >= 80 ? "IC GÜNDEMİ (GO)" : (cvcSkor >= 68 ? "STRATEJİK İZLEME" : "PAS / YATIRIMA UYGUN DEĞİL"),
+        kanit_guveni: "Orta (Demo)",
+        ozet_gorus: ad + ", Demo CVC puanlamasında " + cvcSkor + "/100 seviyesindedir. Sendikasyon ve portföy sinerjisi canlı ortamda doğrulanmalıdır.",
+        ilgili_ekipler: ["Tüpraş Ventures Yatırım Ekibi", "Emerald LP / Sendikasyon Kanalı", "Tüpraş Açık İnovasyon (Saha Doğrulama)", "Koç Holding Hukuk & IP DD"],
+        ilerleme_adimlari: [
+          { adim: "1. Kurucu, Cap Table & Değerleme Görüşmesi", detay: "Pre-money değerleme, runway ve tur takvimini netleştirin." },
+          { adim: "2. Açık İnovasyon + Emerald Sendikasyon Doğrulaması", detay: "Lighthouse rafineri değeri ve eş-yatırımcı referansı alın." },
+          { adim: "3. IC Deal Teaser, IP/FTO & Hukuki DD", detay: "Patent sahipliği ve portföy çakışma kontrolünü tamamlayın." }
+        ],
+        ticari_ve_cvc_stratejisi: "Tüpraş Ventures CVC IC çerçevesinde değerlendirme (Skor: " + cvcSkor + "/100).",
+        kritik_esikler: ["Değerleme, ARR/brüt marj ve portföy çakışma kontrolü."]
+      };
+      return Promise.resolve(json({ ok: true, uzman_yorumu: baseUzm, ventures_uzman_yorumu: baseVen, tupras_ventures: { cvc_skor: cvcSkor } }));
     }
     if (method !== "GET") {
       return Promise.resolve(json({ ok: false, error: "Demo (salt okunur) sürümde bu işlem kapalı. Canlı sürümde kullanılabilir." }, 403));
