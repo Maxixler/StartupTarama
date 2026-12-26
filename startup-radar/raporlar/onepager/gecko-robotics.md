@@ -64,9 +64,9 @@ Rafineri depolama tankları, basınçlı kaplar, kazanlar ve boru hatlarında is
 
 ## Kaynaklar
 
-- [T3] [Gecko Robotics – Industrial Inspection Robotics & Cantilever Platform](https://www.geckorobotics.com/) 2026-11-13
-- [T2] [Gecko Robotics raises $125M Series D for infrastructure inspection robots](https://www.therobotreport.com/) 2026-11-13
-- [T1] [SPE – Robotic Ultrasonic NDT Inspection in Oil & Gas Assets](https://www.spe.org/) 2026-11-13
+- [T1] [Cantilever | Operating Platform for the Built World - Gecko Robotics](https://www.geckorobotics.com/cantilever) 2026-12-26
+- [T1] [Digital Transformation for Oil & Gas - Gecko Robotics](https://www.geckorobotics.com/oil-and-gas) 2026-12-26
+- [T1] [Case Studies | Gecko Robotics](https://www.geckorobotics.com/case-studies) 2026-12-26
 
 ## Notlar
 

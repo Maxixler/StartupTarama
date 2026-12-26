@@ -53,6 +53,7 @@ import fincept_intel  # noqa: E402
 import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
 import radar  # noqa: E402
+import veritabani  # noqa: E402
 
 try:
     import katalog_verisi  # noqa: E402
@@ -831,6 +832,9 @@ def uzman_yorumu_uret(
         esikler.append("Proses sahası (Zone 1/2) için ATEX/IECEx sertifikası olmadan saha denemesi yapılmaz.")
     if not onprem_ok:
         esikler.append("OT verisinin buluta çıktığı mimari SRM/BT'den geçmez; on-prem şartı aranmalıdır.")
+    poc_dersi = PORTFOY_POC_DERSLERI.get(alan, "")
+    if poc_dersi:
+        esikler.insert(0, poc_dersi)
     esikler.append("PoC donanım/gümrük + lisans toplam maliyeti net 30K EUR tavanıyla karşılaştırılmalıdır.")
 
     return {
@@ -967,6 +971,90 @@ def ventures_uzman_yorumu_uret(
         "ticari_ve_cvc_stratejisi": ticari_cvc,
         "kritik_esikler": esikler,
     }
+
+
+# Aktif PoC ve 60 şirketlik portfoy.csv deneyimlerinden çıkarılmış alan bazlı kıyas kuralları
+PORTFOY_POC_DERSLERI = {
+    "robotik-drone": "Kewazo/Alerion dersi: ATEX Zone 1/2 belgesi olmayan robot/drone proses sahasına giremez; UN3480 batarya gümrük süresi ve Ex-proof muhafaza baştan doğrulanmalı.",
+    "ot-siber": "Ironloop/Claroty dersi: Üretim OT ağına yalnızca %100 pasif (SPAN/TAP) veya fiziksel veri diyodu ile bağlanılmalı; aktif PLC sorgulaması yasaktır.",
+    "ndt-muayene": "Eddyfi/CorrosionRADAR/3-Sci dersi: Sabit vs mobil prob TCO farkı, sürekli çalışma sıcaklığı (°C) ve ATEX/CUI erişimi net kıyaslanmalı.",
+    "iiot-sensor": "Aloxy/AEInnova dersi: Mevcut LoRaWAN/WirelessHART gateway altyapısıyla uyumluluk (TCO düşürür) ve pil ömrü/enerji hasadı sahada test edilmeli.",
+    "gomulu-edge": "RotIoT/Tapa İzleme dersi: Enablon/iş izni entegrasyonu, store-and-forward tamponlama ve yerel PLC/DCS sürücü desteği kritik eşiktir.",
+    "endustriyel-ai": "UptimeAI/Archimetis dersi: OT ve proses verisi dış buluta çıkamaz; %100 on-prem / air-gapped çalışmayan SaaS modelleri SRM kapısından geçmez.",
+    "bilgi-ai": "Co-One/contextere dersi: Bulut LLM ve Azure-native RAG yerine lokal/on-prem LLM çalıştırma ve prompt-injection güvenliği zorunludur.",
+    "goruntu-ai": "Khenda Vision/Grandperspective dersi: Mevcut CCTV üzerinde on-prem GPU çalıştırma şarttır; bulut panoya görüntü gönderen SaaS elenmelidir.",
+    "dijital-ikiz-3d": "SAMP.AI/Render-a dersi: Tarama donanımının Ex-proof kısıtı ve AWS bulut barındırma engeli (offline/on-prem masaüstü opsiyonu) kontrol edilmeli.",
+    "enerji-dekarb": "AtmosZero/Enurgen/Waterwhelm dersi: Buhar sıcaklığı (165-200°C), elektrik OPEX/COP verimi ve mevcut Tüpraş Ventures portföy çakışması mutlaka değerlendirilmelidir.",
+}
+
+_ALAN_KELIME_KURALLARI: dict[str, list[tuple[str, int]]] = {
+    "ot-siber": [
+        (r"\bot\s+security\b|\bot\s+cybersecurity\b|\bics\s+security\b|\bscada\s+security\b", 6),
+        (r"\biec\s*62443\b|\bdata\s+diode\b|\bpurdue\b|\bnis2\b", 5),
+        (r"\bindustrial\s+cyber|\bcybersecurity\b|\bpassive\s+span\b|\bplc\s+security\b", 4),
+    ],
+    "robotik-drone": [
+        (r"\bquadruped\b|\banymal\b|\bconfined\s+space\s+drone\b|\bclimbing\s+robot\b", 6),
+        (r"\binspection\s+robot\b|\bautonomous\s+drone\b|\bcrawler\b|\btdlas\b", 5),
+        (r"\brobot(?:ics|ic)?\b|\bdrone\b|\buav\b", 3),
+    ],
+    "ndt-muayene": [
+        (r"\bultrasonic\s+thickness\b|\bguided\s+wave\b|\bnon-?destructive\b|\bpaut\b|\bemat\b|\bcui\b", 6),
+        (r"\bcorrosion\s+(?:monitoring|under\s+insulation)\b|\bwall\s+thickness\b|\bsmart\s+pig\b|\bheat\s+exchanger\b", 5),
+        (r"\bndt\b|\bultrasonic\b|\bcorrosion\b|\bradiograph\b|\bapi\s*58[01]\b|\bapi\s*653\b", 4),
+    ],
+    "iiot-sensor": [
+        (r"\blorawan\b|\bwirelesshart\b|\bvalve\s+position\b|\bsteam\s+trap\b|\benergy\s+harvesting\b", 6),
+        (r"\bwireless\s+(?:sensor|vibration)\b|\bacoustic\s+camera\b|\buwb\b|\brtls\b", 5),
+        (r"\biiot\b|\bvibration\s+sensor\b|\btransmitter\b", 3),
+    ],
+    "gomulu-edge": [
+        (r"\bdigital\s+loto\b|\blockout\b|\bsmart\s+padlock\b|\bprivate\s+5g\b", 6),
+        (r"\bedge\s+gateway\b|\bstore-?and-?forward\b|\bopc\s*ua\b|\bembedded\b", 5),
+        (r"\bedge\s+platform\b|\bindustrial\s+edge\b|\bmqtt\s+broker\b", 4),
+    ],
+    "goruntu-ai": [
+        (r"\boptical\s+gas\s+imaging\b|\bogi\b|\bppe\s+detection\b|\bworkplace\s+safety\s+ai\b", 6),
+        (r"\bcomputer\s+vision\b|\bvideo\s+analytics\b|\bcctv\b|\brtsp\b|\bfire\s+detection\b", 4),
+        (r"\bcamera\s+ai\b|\bthermal\s+camera\b", 3),
+    ],
+    "dijital-ikiz-3d": [
+        (r"\bpoint\s+cloud\b|\blaser\s+scan(?:ning)?\b|\bp&id\b|\bdexpi\b|\bas-?built\b", 6),
+        (r"\b3d\s+digital\s+twin\b|\bslam\s+lidar\b|\bphotogrammetry\b", 5),
+        (r"\bdigital\s+twin\b|\blidar\b", 3),
+    ],
+    "bilgi-ai": [
+        (r"\bmaintenance\s+copilot\b|\bfrontline\s+worker\b|\bprompt\s+injection\b|\brag\b", 6),
+        (r"\bknowledge\s+(?:graph|base|ai)\b|\bwork\s+order\b|\bsop\b|\bllm\s+security\b", 5),
+        (r"\benterprise\s+search\b|\bai\s+assistant\b", 3),
+    ],
+    "endustriyel-ai": [
+        (r"\belectrical\s+signature\b|\bclosed-?loop\b|\bpredictive\s+maintenance\b|\bosisoft\b", 6),
+        (r"\bmachine\s+health\b|\btime-?series\s+analytics\b|\bprocess\s+optimization\b|\bhistorian\b", 5),
+        (r"\bindustrial\s+ai\b|\bdataops\b|\banomaly\s+detection\b", 4),
+    ],
+    "enerji-dekarb": [
+        (r"\belectroly[sz]er\b|\bgreen\s+hydrogen\b|\bcarbon\s+capture\b|\bccus\b|\bsaf\b|\be-?fuel\b", 6),
+        (r"\bheat\s+battery\b|\bthermal\s+energy\s+storage\b|\bheat\s+pump\b|\bzero\s+liquid\s+discharge\b|\bzld\b", 5),
+        (r"\bhydrogen\b|\bdecarboni[sz]ation\b|\bmembrane\s+separation\b|\bwastewater\b|\bammonia\b|\bcbam\b", 4),
+    ],
+}
+
+
+def _on_alan_tahmin_et(metin_low: str) -> tuple[str, str]:
+    """Kelime sınırlı (\\b) ağırlıklı puanlamayla 10 resmi alandan en doğrusunu seçer ('ics' alt-dize hatası yok)."""
+    if not metin_low:
+        return "endustriyel-ai", "Varsayılan sınıflandırma"
+    en_iyi_alan = "endustriyel-ai"
+    en_iyi_puan = 0
+    for alan_kod, kurallar in _ALAN_KELIME_KURALLARI.items():
+        puan = sum(agirlik for pat, agirlik in kurallar if re.search(pat, metin_low, flags=re.IGNORECASE))
+        if puan > en_iyi_puan:
+            en_iyi_puan = puan
+            en_iyi_alan = alan_kod
+    if en_iyi_puan <= 0:
+        return "endustriyel-ai", "Varsayılan sınıflandırma"
+    return en_iyi_alan, f"Kelime-sınırlı teknik sinyal eşleşmesi (güven: {en_iyi_puan})"
 
 
 def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "", lens: str = "inovasyon") -> dict:
@@ -1131,38 +1219,8 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "", lens: str =
     if not aciklama and birlesik_metin:
         aciklama = birlesik_metin[:280].strip()
 
-    # 4) Alan ve Teknik Detay Çıkarımı (Radarda zaten varsa mevcut zengin kayıtla birleştir)
+    # 4) Alan ve Teknik Detay Çıkarımı (Katalog/Portföy/Radar öncelikli, kelime-sınırlı 10 alan sınıflandırıcı)
     m_low = birlesik_metin.lower()
-    alan_eslesme = ""
-    if mevcut_radar:
-        tahmini_alan = mevcut_radar.get("alan", "endustriyel-ai")
-        alan_eslesme = "Mevcut radar kaydı"
-    elif mevcut_portfoy and mevcut_portfoy.get("alan") in radar.ALANLAR:
-        tahmini_alan = mevcut_portfoy["alan"]
-        alan_eslesme = "Kurumsal portföy kaydı"
-    elif any(k in m_low for k in ("ot security", "ics", "cyber", "purdue", "iec 62443", "asset inventory")):
-        tahmini_alan = "ot-siber"
-        alan_eslesme = "OT/ICS siber güvenlik anahtar kelimeleri"
-    elif any(k in m_low for k in ("robot", "quadruped", "drone", "uav", "autonomous inspection", "crawler")):
-        tahmini_alan = "robotik-drone"
-        alan_eslesme = "Robotik / İHA anahtar kelimeleri"
-    elif any(k in m_low for k in ("ultrasonic", "corrosion", "ndt", "inspection", "radiography", "thermograph")):
-        tahmini_alan = "ndt-muayene"
-        alan_eslesme = "NDT / korozyon anahtar kelimeleri"
-    elif any(k in m_low for k in ("lorawan", "wirelesshart", "vibration", "sensor", "iiot", "valve")):
-        tahmini_alan = "iiot-sensor"
-        alan_eslesme = "Sensör / IIoT anahtar kelimeleri"
-    elif any(k in m_low for k in ("hydrogen", "carbon", "ccus", "decarbon", "boiler", "electrif", "emissions")):
-        tahmini_alan = "enerji-dekarb"
-        alan_eslesme = "Enerji / dekarbonizasyon anahtar kelimeleri"
-    else:
-        tahmini_alan = "endustriyel-ai"
-        alan_eslesme = "Varsayılan sınıflandırma"
-
-    ulke = (mevcut_radar or {}).get("ulke") or _ulke_tahmin_et(domain, birlesik_metin)
-    detay = _teknik_detay_cikar(tahmini_alan, birlesik_metin, osint, ulke)
-
-    # Endüstriyel deep-tech kataloğu (katalog_verisi) çapraz zenginleştirme
     katalog_eslesme = None
     if not mevcut_radar and katalog_verisi is not None:
         ad_norm_k = radar.normalize(tahmini_ad)
@@ -1171,32 +1229,54 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "", lens: str =
             if (domain and k_dom == domain) or (ad_norm_k and radar.normalize(kc.get("ad", "")) == ad_norm_k):
                 katalog_eslesme = kc
                 break
-        if katalog_eslesme:
-            if alan_eslesme == "Varsayılan sınıflandırma" and katalog_eslesme.get("alan") in radar.ALANLAR:
-                tahmini_alan = katalog_eslesme["alan"]
-                alan_eslesme = "Endüstriyel Deep-Tech Kataloğu"
-            if ulke.startswith("Belirsiz") and katalog_eslesme.get("ulke"):
-                ulke = katalog_eslesme["ulke"]
-            if katalog_eslesme.get("kurulus") and not detay.get("kurulus_yili"):
-                detay["kurulus_yili"] = str(katalog_eslesme["kurulus"])
-            if katalog_eslesme.get("alt_alan"):
-                detay["alt_alan"] = katalog_eslesme["alt_alan"]
-            if katalog_eslesme.get("fonlama") and "doğrulanacak" in detay["fon_toplam"].lower():
-                detay["fon_toplam"] = katalog_eslesme["fonlama"]
-            elif katalog_eslesme.get("fon_usd") and "doğrulanacak" in detay["fon_toplam"].lower():
-                amt_k = float(katalog_eslesme["fon_usd"])
-                detay["fon_toplam"] = f"${amt_k/1e9:.2f}B" if amt_k >= 1e9 else f"${amt_k/1e6:.1f}M"
-            if katalog_eslesme.get("asama") and ("bekliyor" in detay["son_tur"].lower() or "doğrulanacak" in detay["son_tur"].lower()):
-                detay["son_tur"] = katalog_eslesme["asama"]
-            if katalog_eslesme.get("yatirimcilar") and not detay["yatirimcilar"]:
-                detay["yatirimcilar"] = [x.strip() for x in str(katalog_eslesme["yatirimcilar"]).split(",") if x.strip()]
-            if katalog_eslesme.get("atex") and detay["atex_iecex"] == "Teyit edilmedi":
-                detay["atex_iecex"] = "Var" if "zone" in katalog_eslesme["atex"].lower() or "atex" in katalog_eslesme["atex"].lower() else katalog_eslesme["atex"]
-                detay["sertifika_detay"] = katalog_eslesme["atex"]
-            if katalog_eslesme.get("trl"):
-                detay["trl"] = katalog_eslesme["trl"]
-            if not aciklama and katalog_eslesme.get("neden_uygun"):
-                aciklama = katalog_eslesme["neden_uygun"]
+
+    alan_eslesme = ""
+    if mevcut_radar:
+        tahmini_alan = mevcut_radar.get("alan", "endustriyel-ai")
+        alan_eslesme = "Mevcut radar kaydı"
+    elif mevcut_portfoy and mevcut_portfoy.get("alan") in radar.ALANLAR:
+        tahmini_alan = mevcut_portfoy["alan"]
+        alan_eslesme = "Kurumsal portföy kaydı"
+    elif katalog_eslesme and katalog_eslesme.get("alan") in radar.ALANLAR:
+        tahmini_alan = katalog_eslesme["alan"]
+        alan_eslesme = "Endüstriyel Deep-Tech Kataloğu"
+    else:
+        tahmini_alan, alan_eslesme = _on_alan_tahmin_et(m_low)
+
+    ulke = (mevcut_radar or {}).get("ulke") or _ulke_tahmin_et(domain, birlesik_metin)
+    detay = _teknik_detay_cikar(tahmini_alan, birlesik_metin, osint, ulke)
+
+    # Endüstriyel deep-tech kataloğu (katalog_verisi) çapraz zenginleştirme
+    if not mevcut_radar and katalog_eslesme:
+        if ulke.startswith("Belirsiz") and katalog_eslesme.get("ulke"):
+            ulke = katalog_eslesme["ulke"]
+        if katalog_eslesme.get("kurulus") and not detay.get("kurulus_yili"):
+            detay["kurulus_yili"] = str(katalog_eslesme["kurulus"])
+        if katalog_eslesme.get("alt_alan"):
+            detay["alt_alan"] = katalog_eslesme["alt_alan"]
+        if katalog_eslesme.get("fonlama") and "doğrulanacak" in detay["fon_toplam"].lower():
+            detay["fon_toplam"] = katalog_eslesme["fonlama"]
+        elif katalog_eslesme.get("fon_usd") and "doğrulanacak" in detay["fon_toplam"].lower():
+            amt_k = float(katalog_eslesme["fon_usd"])
+            detay["fon_toplam"] = f"${amt_k/1e9:.2f}B" if amt_k >= 1e9 else f"${amt_k/1e6:.1f}M"
+        if katalog_eslesme.get("asama") and ("bekliyor" in detay["son_tur"].lower() or "doğrulanacak" in detay["son_tur"].lower()):
+            detay["son_tur"] = katalog_eslesme["asama"]
+        if katalog_eslesme.get("yatirimcilar") and not detay["yatirimcilar"]:
+            detay["yatirimcilar"] = [x.strip() for x in str(katalog_eslesme["yatirimcilar"]).split(",") if x.strip()]
+        if katalog_eslesme.get("atex") and detay["atex_iecex"] == "Teyit edilmedi":
+            detay["atex_iecex"] = "Var" if "zone" in katalog_eslesme["atex"].lower() or "atex" in katalog_eslesme["atex"].lower() else katalog_eslesme["atex"]
+            detay["sertifika_detay"] = katalog_eslesme["atex"]
+        if katalog_eslesme.get("mimari") and "teyit edilecek" in detay["deployment"].lower():
+            detay["deployment"] = katalog_eslesme["mimari"]
+            ml = katalog_eslesme["mimari"].lower()
+            if any(x in ml for x in ("on-prem", "lokal", "offline", "air-gap")):
+                detay["onprem_var"] = True
+            if any(x in ml for x in ("bulut", "cloud", "saas")):
+                detay["cloud_var"] = True
+        if katalog_eslesme.get("trl"):
+            detay["trl"] = katalog_eslesme["trl"]
+        if not aciklama and katalog_eslesme.get("neden_uygun"):
+            aciklama = katalog_eslesme["neden_uygun"]
 
     # Atlas Dekarbonizasyon Radarı çapraz zenginleştirme
     try:
@@ -1257,14 +1337,17 @@ def otomatik_scout_analizi(url: str, ad: str, pasted_text: str = "", lens: str =
         tahmini_puanlar = dict(mevcut_radar["puanlar"])
         tahmini_gerekceler = dict(mevcut_radar.get("puan_gerekceleri") or {})
     else:
+        trl_s = str(detay.get("trl") or "").upper()
+        bulut_tek = bool(detay["cloud_var"] and not detay["onprem_var"])
+        saha_alan_mi = tahmini_alan in ("robotik-drone", "ndt-muayene", "iiot-sensor", "gomulu-edge")
         tahmini_puanlar = {
-            "use_case_uyumu": 4 if (ref_say >= 1 or mim_say >= 2 or mevcut_portfoy) else 3,
-            "referans_kanit": 4 if ref_say >= 2 else (3 if ref_say == 1 else 2),
-            "saha_uygunlugu": 5 if atex_var else (4 if tahmini_alan in ("ot-siber", "ai-analitik") and detay["onprem_var"] else (3 if sinyaller.get("sertifika_saha") else 2)),
-            "veri_guvenligi": 4 if (detay["onprem_var"] or guv_say >= 1) else 3,
-            "olgunluk": 4 if (ref_say >= 1 and mim_say >= 1) else 3,
-            "sirket_sagligi": 4 if osint_skor >= 80 else (3 if osint_skor >= 60 else 2),
-            "ticari_uygulanabilirlik": 3,
+            "use_case_uyumu": 5 if (katalog_eslesme and (ref_say >= 1 or detay["onprem_var"])) else (4 if (katalog_eslesme or ref_say >= 1 or mim_say >= 2 or mevcut_portfoy) else 3),
+            "referans_kanit": 4 if ref_say >= 2 else (3 if (ref_say == 1 or "TRL 9" in trl_s) else 2),
+            "saha_uygunlugu": 5 if atex_var else (4 if (not saha_alan_mi and detay["onprem_var"]) else (2 if (saha_alan_mi and not atex_var) else 3)),
+            "veri_guvenligi": 4 if (detay["onprem_var"] and not bulut_tek) else (2 if bulut_tek else 3),
+            "olgunluk": 5 if "TRL 9" in trl_s else (4 if ("TRL 8" in trl_s or "TRL 7" in trl_s or (ref_say >= 1 and mim_say >= 1)) else 3),
+            "sirket_sagligi": 4 if (osint_skor >= 80 or detay["yatirimcilar"]) else (3 if osint_skor >= 55 else 2),
+            "ticari_uygulanabilirlik": 4 if (ulke == "Türkiye" or "raas" in (detay["fiyat_bilgisi"] or "").lower()) else (2 if bulut_tek else 3),
         }
         tahmini_gerekceler = {
             "use_case_uyumu": f"Otomatik taramada {radar.ALAN_ETIKET.get(tahmini_alan)} alanında {ref_say} referans ve {mim_say} OT mimari sinyali yakalandı.",
@@ -1911,6 +1994,43 @@ class RadarHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {"ok": False, "error": str(e)})
             return
 
+        if yol == "/api/kesif/oturumlar":
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "oturumlar": veritabani.oturumlari_listele(25),
+                    "son_oturum": veritabani.son_oturum_getir(),
+                },
+            )
+            return
+
+        if yol.startswith("/api/kesif/oturum/"):
+            ot_id = urllib.parse.unquote(yol[len("/api/kesif/oturum/"):]).strip()
+            ot = veritabani.oturum_getir(ot_id)
+            if not ot:
+                self._send_json(404, {"ok": False, "error": "Keşif oturumu bulunamadı."})
+                return
+            self._send_json(200, {"ok": True, "oturum": ot})
+            return
+
+        if yol == "/api/studyo/taslak":
+            qs = urllib.parse.parse_qs(parsed.query)
+            t_id = (qs.get("id") or ["aktif"])[0].strip() or "aktif"
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "taslak": veritabani.taslak_getir(t_id),
+                    "taslaklar": veritabani.taslaklari_listele(8),
+                },
+            )
+            return
+
+        if yol == "/api/veritabani/durum":
+            self._send_json(200, {"ok": True, **veritabani.db_durum_ozeti(radar, kesif)})
+            return
+
         if yol == "/api/kesif/havuz":
             h = kesif.havuz_yukle()["adaylar"]
             radar_db = radar.db_yukle().get("kayitlar", {})
@@ -2101,6 +2221,10 @@ class RadarHandler(BaseHTTPRequestHandler):
                 sonuc = kesif.toplu_baslat(
                     body.get("urls", ""), otomatik_scout_analizi, radar, guvenli_url_dogrula
                 )
+                try:
+                    veritabani.json_kaynaklarindan_senkronla(radar, kesif)
+                except Exception:
+                    pass
                 self._send_json(200, {"ok": True, **sonuc})
                 return
 
@@ -2115,8 +2239,38 @@ class RadarHandler(BaseHTTPRequestHandler):
                     guvenli_url_fn=guvenli_url_dogrula,
                     url_kontrol_fn=guvenli_dis_url_mi,
                     redirect_handler_cls=SafeRedirectHandler,
+                    arama_modu=str(body.get("arama_modu", "tumu")),
+                    kaydet_oturum=True,
+                    ai_sentez_kullan=bool(body.get("ai_sentez_kullan", False)),
                 )
                 self._send_json(200, {"ok": True, **sonuc})
+                return
+
+            if yol == "/api/kesif/oturum/sil":
+                self._send_json(200, {"ok": veritabani.oturum_sil(str(body.get("id", "")))})
+                return
+
+            if yol == "/api/studyo/taslak":
+                t_res = veritabani.taslak_kaydet(body)
+                self._send_json(200, {"ok": True, "taslak": t_res})
+                return
+
+            if yol == "/api/studyo/taslak/sil":
+                self._send_json(200, {"ok": veritabani.taslak_sil(str(body.get("id", "aktif")))})
+                return
+
+            if yol == "/api/veritabani/ayarlar":
+                guncel = veritabani.ayarlar_kaydet(body)
+                self._send_json(200, {"ok": True, "ayarlar": guncel})
+                return
+
+            if yol == "/api/veritabani/senkronla":
+                res = veritabani.bulut_senkronla(
+                    radar_mod=radar,
+                    kesif_mod=kesif,
+                    hedef=str(body.get("hedef", "tumu")),
+                )
+                self._send_json(200, res)
                 return
 
             if yol == "/api/kesif/periyodik_ayar":
@@ -2606,6 +2760,17 @@ class RadarHandler(BaseHTTPRequestHandler):
             )
             takip_kaydet(takip)
 
+        try:
+            veritabani.json_kaynaklarindan_senkronla(radar, kesif)
+            if veritabani.ayarlar_oku().get("otomatik_drive_senkron"):
+                threading.Thread(
+                    target=veritabani.bulut_senkronla,
+                    kwargs={"radar_mod": radar, "kesif_mod": kesif, "hedef": "tumu"},
+                    daemon=True,
+                ).start()
+        except Exception:
+            pass
+
         self._send_json(
             200,
             {
@@ -2814,6 +2979,11 @@ class RadarHandler(BaseHTTPRequestHandler):
 
 def sunucu_baslat(port: int = 8080, open_browser: bool = True):
     host = "127.0.0.1"
+    try:
+        veritabani.sema_hazirla()
+        veritabani.json_kaynaklarindan_senkronla(radar, kesif)
+    except Exception as e:
+        print(f"SQLite başlangıç senkron uyarısı: {e}")
     kesif.periyodik_zamanlayici_baslat(
         ua=BROWSER_UA,
         scout_fn=otomatik_scout_analizi,

@@ -4,7 +4,7 @@
 
 ## Kimlik kartı
 
-- **Web:** https://percepto.co
+- **Web:** https://percepto.com
 - **Ülke / kuruluş:** ABD / İsrail / 2014
 - **Çalışan:** 150-250  |  **Tip:** Scale-up
 - **Alan:** robotik-drone – Otonom Drone-in-a-Box (Percepto Air) & Görsel/Termal/OGI Rafineri Denetim AI Platformu (AIM)
@@ -65,9 +65,9 @@ Percepto, rafineri ve petrokimya tesislerinde 7/24 sahada konuşlu otonom Drone-
 
 ## Kaynaklar
 
-- [T1] [Percepto Resmi Web Sitesi – Autonomous Refinery Inspection](https://percepto.co) 2026-11-14
-- [T2] [PR Newswire – Percepto Koch & Delek Refinery Deployment](https://www.prnewswire.com) 2026-11-14
-- [T1] [percepto.co RDAP Domain Sicil Kaydı](https://rdap.org/domain/percepto.co) 2026-11-14
+- [T1] [Oil & Gas Autonomous Inspections | Percepto](https://percepto.com/oil-gas/) 2026-12-26
+- [T1] [Autonomous Gas Leak Detection System | Percepto](https://percepto.com/autonomous-gas-leak-detection-system/) 2026-12-26
+- [T1] [AIM Autonomous Inspection & Monitoring | Percepto](https://percepto.com/aim/) 2026-12-26
 
 ## Notlar
 

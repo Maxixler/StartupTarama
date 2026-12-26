@@ -64,9 +64,9 @@ Hollanda Lahey merkezli Cenosco, Shell ile birlikte geliştirip IP haklarını d
 
 ## Kaynaklar
 
-- [T1] [Cenosco Resmi Web Sitesi – IMS Asset Integrity & RBI Suite](https://cenosco.com) 2026-11-14
-- [T2] [Verdantix – Cenosco Asset Integrity & Shell IMS Analizi](https://www.verdantix.com) 2026-11-14
-- [T1] [cenosco.com RDAP Domain Sicil Kaydı](https://rdap.org/domain/cenosco.com) 2026-11-14
+- [T1] [IMS Software Suite | Cenosco](https://cenosco.com/products) 2026-12-26
+- [T1] [Oil & Gas Asset Integrity Software | Cenosco](https://cenosco.com/industries/asset-integrity-management-software-for-oil-and-gas) 2026-12-26
+- [T1] [Middle East Refiner Case Study | Cenosco IMS](https://cenosco.com/insights/leading-middle-east-refiner-cuts-costs-with-ims) 2026-12-26
 
 ## Notlar
 

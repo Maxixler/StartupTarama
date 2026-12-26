@@ -4,7 +4,7 @@
 
 ## Kimlik kartı
 
-- **Web:** https://www.exrobotics.global
+- **Web:** https://www.exrobotics.com
 - **Ülke / kuruluş:** Hollanda / 2017
 - **Çalışan:** 30-50  |  **Tip:** startup
 - **Alan:** robotik-drone – IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5)
@@ -64,9 +64,9 @@ Petrol, gaz ve rafineri tesislerinin patlayıcı (Zone 1) sahaları için özel 
 
 ## Kaynaklar
 
-- [T3] [ExRobotics – IECEx & ATEX Zone 1 Autonomous Inspection Robots](https://www.exrobotics.global/) 2026-11-13
-- [T1] [Yokogawa and ExRobotics Partnership for Hazardous Area Robotics](https://www.yokogawa.com/) 2026-11-13
-- [T2] [FORWARD.one leads €7M growth investment in ExRobotics](https://forward.one/) 2026-11-13
+- [T1] [ExRobotics Products - ExR-2 / ExR-2.5 Hazardous Area Robots](https://www.exrobotics.com/products) 2026-12-26
+- [T1] [ExRobotics Certification - ATEX & IECEx Zone 1 Compliance](https://www.exrobotics.com/certification) 2026-12-26
+- [T1] [ExRobotics Solutions - Autonomous Industrial Inspection](https://www.exrobotics.com/solutions) 2026-12-26
 
 ## Notlar
 

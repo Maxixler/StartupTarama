@@ -512,6 +512,63 @@ ENDUSTRIYEL_KATALOG_GENIS: list[dict] = [
         ["rbi", "risk bazlı muayene", "api 580", "api 581", "korozyon döngüsü", "varlık bütünlüğü", "ndt", "ut"],
         "Shell mühendisliğiyle geliştirilen IMS Suite platformu; UT kalınlık ölçümlerini API 581 Risk Bazlı Muayene (RBI), HAZOP ve SIL bütünlük yönetiminde birleştirir.",
     ),
+    # === 1B. ASYA UT ÖLÇÜM PROBU & KOROZYON / NDT (7) ===
+    _g(
+        "Detect Technologies", "https://detecttechnologies.com", "Hindistan", 2016,
+        "Series B", 28_000_000, "28 mn $", "2022-07-12", "Shell Ventures, Accel, Elevation Capital",
+        "ut_ndt_korozyon", "ndt-muayene", "Yüksek Sıcaklık Sürekli UT Prob & GUMPS Boru İzleme", "ndt_integrity",
+        "ATEX / IECEx Zone 1", "TRL 9", "Kablosuz Edge + On-Prem / Hibrit",
+        ["ut", "prob", "probe", "ultrasonik", "ultrasonic", "kalınlık", "high-temp", "yüksek sıcaklık", "gumps", "korozyon", "ndt", "asya", "hindistan"],
+        "IIT Madras spin-off'u; GUMPS sürekli yüksek sıcaklık ultrasonik kalınlık/gerilme izleme problarıyla rafineri boru hatlarında korozyonu duruşsuz takip eder.",
+    ),
+    _g(
+        "Japan Probe", "https://www.jp-probe.com", "Japonya", 1990,
+        "Kurumsal / Gelirle Büyüyen", None, "Kurumsal Ölçek", "2024-01-01", "Özel / Gelirle Büyüyen (Yokohama)",
+        "ut_ndt_korozyon", "ndt-muayene", "Yüksek Sıcaklık UT Prob, Esnek Kuru Temas & 1-3 Kompozit PAUT Transdüser", "ndt_integrity",
+        "Saha Prob (Ex Bariyer Uygun)", "TRL 9", "Donanım / OEM UT Transdüser",
+        ["ut", "prob", "probe", "transducer", "ultrasonik", "ultrasonic", "paut", "high-temp", "yüksek sıcaklık", "kuru temas", "kalınlık", "ndt", "asya", "japonya"],
+        "1-3 kompozit piezoelektrik dizi, esnek kuru temas ve yüksek sıcaklık özel UT ölçüm problarında Japonya merkezli küresel OEM transdüser üreticisidir.",
+    ),
+    _g(
+        "HiBot", "https://www.hibot.co.jp", "Japonya", 2004,
+        "Series B", 15_000_000, "15 mn $", "2022-05-18", "Emerald Technology Ventures, Shinsei, Tokyo Tech Spin-off",
+        "ut_ndt_korozyon", "robotik-drone", "Boru Rafı & Kazan Tüpü UT Kalınlık Probu Taşıyıcı RaaS Robot (Float Arm / SQUID)", "ndt_integrity",
+        "Zone 2 / Kapalı Alan", "TRL 8-9", "RaaS / Lokal Saha Verisi",
+        ["ut", "prob", "probe", "ultrasonik", "kalınlık", "robot", "float arm", "squid", "ndt", "asya", "japonya", "raas"],
+        "Tokyo Tech spin-off'u; Float Arm ve SQUID robotik kollarına entegre UT ölçüm problarıyla ulaşılması güç boru rafı ve basınçlı kaplarda kalınlık haritalaması yapar.",
+    ),
+    _g(
+        "Planys Technologies", "https://www.planystech.com", "Hindistan", 2015,
+        "Series A", 8_000_000, "8 mn $", "2023-03-09", "IIT Madras Spin-off, ONGC Startup Fund, Shell E4",
+        "ut_ndt_korozyon", "robotik-drone", "Dolu Tank & Su Altı Boru Hattı UT Kalınlık Probu / PAUT Muayene ROV", "ndt_integrity",
+        "Su Altı / Dolu Tank NDT", "TRL 8-9", "Lokal Saha Raporlama / Hizmet + Donanım",
+        ["ut", "prob", "probe", "ultrasonik", "kalınlık", "rov", "dolu tank", "paut", "korozyon", "ndt", "asya", "hindistan"],
+        "IIT Madras çıkışlı ROV girişimi; su altı ve dolu depolama yapılarında UT kalınlık ölçüm probları taşıyarak boşaltma gerektirmeyen korozyon muayenesi sunar.",
+    ),
+    _g(
+        "Doppler Electronic Technologies", "https://www.cndoppler.com", "Çin", 2008,
+        "Scale-up", None, "Kurumsal / Gelirle Büyüyen", "2023-11-01", "Guangzhou Yüksek Teknoloji",
+        "ut_ndt_korozyon", "ndt-muayene", "PAUT Faz Dizili Prob, TOFD & Yüksek Sıcaklık Korozyon UT Transdüser OEM", "ndt_integrity",
+        "Standart NDT Donanım", "TRL 9", "Lokal Cihaz & OEM Prob",
+        ["ut", "prob", "probe", "transducer", "ultrasonik", "paut", "tofd", "kalınlık", "korozyon", "ndt", "asya", "çin", "vendor"],
+        "Faz dizili (PAUT), TOFD ve çift kristalli korozyon kalınlık ölçüm probları ile endüstriyel ultrasonik test cihazlarını kendi fabrikasında üreten büyük ölçekli Asya OEM tedarikçisidir.",
+    ),
+    _g(
+        "EECI (Electronic & Engineering Controls)", "https://www.eecindia.com", "Hindistan", 1993,
+        "Kurumsal / Gelirle Büyüyen", None, "Kurumsal Ölçek", "2023-06-01", "Özel / Gelirle Büyüyen (Mumbai)",
+        "ut_ndt_korozyon", "ndt-muayene", "Çift Kristalli Korozyon Kalınlık & Gecikme Hatlı UT Ölçüm Probu", "ndt_integrity",
+        "Standart NDT Prob", "TRL 9", "Donanım / OEM Transdüser",
+        ["ut", "prob", "probe", "transducer", "ultrasonik", "çift kristal", "kalınlık", "korozyon", "ndt", "asya", "hindistan", "vendor"],
+        "Normal ışın, çift kristalli (dual-element) korozyon kalınlık ve değiştirilebilir gecikme hatlı endüstriyel UT probları üreten köklü Hindistan NDT ekipman tedarikçisidir.",
+    ),
+    _g(
+        "Terra Drone (Terra Inspectioneering)", "https://www.terra-drone.net", "Japonya", 2016,
+        "Series C", 100_000_000, "100 mn $", "2024-09-20", "Wa'ed Ventures (Aramco), Mitsui, SBI",
+        "atex_robot_drone_kapali_alan", "robotik-drone", "Depolama Tankı İçi Temaslı UT Kalınlık Ölçüm Probu Taşıyan Muayene Drone'u", "robotics_drones",
+        "Kapalı Tank NDT", "TRL 9", "Lokal 3B Kalınlık Haritalama",
+        ["ut", "ultrasonic thickness", "ut prob", "prob", "drone", "tank", "kapalı alan", "ndt", "korozyon", "asya", "japonya"],
+        "UT ölçüm probu taşıyan UT-Drone platformuyla iskele kurmadan ham petrol ve kimyasal depolama tanklarında temaslı kalınlık ölçümü ve 3B korozyon haritalaması gerçekleştirir.",
+    ),
 
     # === 2. EŞANJÖR, FIRIN BORUSU & AKILLI PİG (7) ===
     _g(

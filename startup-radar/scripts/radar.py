@@ -127,9 +127,17 @@ def portfoy_yukle() -> list:
         return list(csv.DictReader(f, delimiter=";"))
 
 
+GENEL_MARKA_KELIMELERI = {
+    "atlas", "green", "smart", "power", "energy", "water", "robot", "solar",
+    "clean", "turbo", "micro", "hyper", "cyber", "cloud", "alpha", "delta",
+    "total", "prime", "first", "super", "metal", "light", "fluid", "pulse",
+}
+
+
 def eslesme_bul(ad: str):
-    """Portföy ve radar DB'de benzer isim arar. [(kaynak, ad, oran, satır)] döner."""
+    """Portföy ve radar DB'de benzer isim (tam, alt-dize ve güvenli tek-kelime marka öneki) arar."""
     hedef = normalize(ad)
+    hedef_ilk = re.split(r"[^a-z0-9]+", slugify(ad))[0] if ad else ""
     sonuc = []
     for r in portfoy_yukle():
         adlar = [r["ad"]] + [x for x in (r.get("diger_adlar") or "").split(",") if x.strip()]
@@ -140,12 +148,23 @@ def eslesme_bul(ad: str):
             oran = difflib.SequenceMatcher(None, hedef, n).ratio()
             if hedef == n or (len(n) >= 4 and (n in hedef or hedef in n)):
                 oran = max(oran, 0.95)
+            # Tek kelimelik belirgin marka kökü öneki (ör. "Ionix" <-> "Ionix Advanced Technologies")
+            parcalar = [x for x in re.split(r"[^a-z0-9]+", slugify(a)) if x]
+            if (
+                oran < 0.82
+                and len(parcalar) == 1
+                and len(parcalar[0]) >= 5
+                and parcalar[0] not in GENEL_MARKA_KELIMELERI
+                and hedef_ilk == parcalar[0]
+            ):
+                oran = 0.88
             if oran >= 0.82:
                 sonuc.append(("portföy", r["ad"], round(oran, 2), r))
                 break
     for slug, k in db_yukle()["kayitlar"].items():
-        oran = difflib.SequenceMatcher(None, hedef, normalize(k["ad"])).ratio()
-        if hedef == normalize(k["ad"]) or (len(normalize(k["ad"])) >= 4 and (normalize(k["ad"]) in hedef or hedef in normalize(k["ad"]))):
+        kn = normalize(k["ad"])
+        oran = difflib.SequenceMatcher(None, hedef, kn).ratio()
+        if hedef == kn or (len(kn) >= 4 and (kn in hedef or hedef in kn)):
             oran = max(oran, 0.95)
         if oran >= 0.82:
             sonuc.append(("radar", k["ad"], round(oran, 2), k))

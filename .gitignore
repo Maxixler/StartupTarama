@@ -4,3 +4,7 @@ __pycache__/
 .env
 .DS_Store
 Thumbs.db
+startup-radar/data/yerel_ayarlar.json
+startup-radar/data/*.sqlite3
+startup-radar/data/*.sqlite3-wal
+startup-radar/data/*.sqlite3-shm

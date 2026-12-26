@@ -26,6 +26,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import kaynak_kalitesi  # noqa: E402
 from katalog_verisi import (
     ATLAS_BENCHMARKS_INOVASYON,
     ATLAS_MEVZUAT_INOVASYON,
@@ -59,14 +60,18 @@ SIGNAL_TYPES = {
 }
 
 ATLAS_RSS_FEEDS = [
-    # Açık İnovasyon & Saha Dijital Uzman Yayınlar
-    {"ad": "The Robot Report", "url": "https://www.therobotreport.com/feed/", "specialist": True, "default_theme": "robotics_drones"},
+    # Açık İnovasyon & Saha Dijital Uzman Yayınlar (canlı doğrulanan HTTP 200 XML)
+    {"ad": "Robotics & Automation News", "url": "https://roboticsandautomationnews.com/feed/", "specialist": True, "default_theme": "robotics_drones"},
+    {"ad": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss", "specialist": True, "default_theme": "robotics_drones"},
     {"ad": "Industrial Cyber", "url": "https://industrialcyber.co/feed/", "specialist": True, "default_theme": "ot_cyber"},
-    {"ad": "Inspectioneering", "url": "https://inspectioneering.com/feed", "specialist": True, "default_theme": "ndt_integrity"},
+    {"ad": "Dark Reading", "url": "https://www.darkreading.com/rss.xml", "specialist": False, "default_theme": "ot_cyber"},
     {"ad": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "specialist": False, "default_theme": None},
-    {"ad": "Automation World", "url": "https://www.automationworld.com/rss.xml", "specialist": False, "default_theme": None},
     {"ad": "IoT Now", "url": "https://www.iot-now.com/feed/", "specialist": False, "default_theme": None},
     {"ad": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/", "specialist": False, "default_theme": None},
+    {"ad": "Tech.eu", "url": "https://tech.eu/feed/", "specialist": False, "default_theme": None},
+    {"ad": "EU-Startups", "url": "https://www.eu-startups.com/feed/", "specialist": False, "default_theme": None},
+    {"ad": "Crunchbase News", "url": "https://news.crunchbase.com/feed/", "specialist": False, "default_theme": None},
+    {"ad": "MIT News", "url": "https://news.mit.edu/rss/topic/engineering", "specialist": False, "default_theme": None},
     # Dekarbonizasyon & Enerji Uzman Yayınlar
     {"ad": "Fuel Cells Works", "url": "https://fuelcellsworks.com/feed/", "specialist": True, "default_theme": "hydrogen"},
     {"ad": "Hydrogen Central", "url": "https://hydrogen-central.com/feed/", "specialist": True, "default_theme": "hydrogen"},
@@ -79,39 +84,43 @@ ATLAS_RSS_FEEDS = [
     {"ad": "Canary Media", "url": "https://www.canarymedia.com/rss.rss", "specialist": False, "default_theme": None},
     {"ad": "CleanTechnica", "url": "https://cleantechnica.com/feed/", "specialist": False, "default_theme": None},
     {"ad": "Power Magazine", "url": "https://www.powermag.com/feed/", "specialist": False, "default_theme": None},
-    {"ad": "TechCrunch Climate", "url": "https://techcrunch.com/category/climate/feed/", "specialist": False, "default_theme": None},
+    {"ad": "TechCrunch", "url": "https://techcrunch.com/category/climate/feed/", "specialist": False, "default_theme": None},
     {"ad": "pv magazine", "url": "https://www.pv-magazine.com/feed/", "specialist": False, "default_theme": None},
     {"ad": "Utility Dive", "url": "https://www.utilitydive.com/feeds/news/", "specialist": False, "default_theme": None},
     {"ad": "ESG Today", "url": "https://www.esgtoday.com/feed/", "specialist": False, "default_theme": None},
     {"ad": "Chemical Engineering Online", "url": "https://www.chemengonline.com/feed/", "specialist": False, "default_theme": None},
     {"ad": "Offshore Energy", "url": "https://www.offshore-energy.biz/feed/", "specialist": False, "default_theme": None},
-    {"ad": "Sifted Climate Tech", "url": "https://sifted.eu/feed", "specialist": False, "default_theme": None},
+    {"ad": "Sifted", "url": "https://sifted.eu/feed", "specialist": False, "default_theme": None},
     {"ad": "Latitude Media", "url": "https://www.latitudemedia.com/feed/", "specialist": False, "default_theme": None},
 ]
 
 ATLAS_GNEWS_QUERIES = [
-    # Açık İnovasyon & Saha Dijital Sorgular (kurum içi özel terim içermez)
-    {"label": "Google News Industrial Robotics", "query": '("inspection robot" OR "confined space drone" OR "ATEX robot" OR ANYbotics OR Flyability OR "Gecko Robotics") (industrial OR refinery OR funding OR pilot) when:30d', "default_theme": "robotics_drones"},
-    {"label": "Google News NDT & Corrosion", "query": '("ultrasonic thickness" OR "non-destructive testing" OR "corrosion monitoring" OR "heat exchanger inspection") (sensor OR pipeline OR startup OR robotic) when:30d', "default_theme": "ndt_integrity"},
-    {"label": "Google News IIoT, Edge & LOTO", "query": '("industrial IoT" OR LoRaWAN OR WirelessHART OR "digital LOTO" OR "steam trap" OR "acoustic camera") (ATEX OR sensor OR industrial OR startup) when:30d', "default_theme": "iiot_edge_loto"},
-    {"label": "Google News OT Cybersecurity", "query": '("OT cybersecurity" OR "ICS security" OR "IEC 62443" OR Claroty OR Dragos OR "Nozomi Networks" OR TXOne) (industrial OR funding OR energy OR NIS2) when:30d', "default_theme": "ot_cyber"},
-    {"label": "Google News Industrial & Knowledge AI", "query": '("predictive maintenance" OR "electrical signature analysis" OR "industrial AI" OR "maintenance copilot") (startup OR funding OR manufacturing OR process) when:30d', "default_theme": "industrial_ai_rag"},
-    {"label": "Google News Vision AI & 3D Twin", "query": '("optical gas imaging" OR "workplace safety AI" OR "3D digital twin" OR "P&ID" OR "laser scanning") (industrial OR plant OR startup OR funding) when:30d', "default_theme": "vision_digital_twin"},
+    # RSS'i kapalı uzman endüstriyel yayınlar (site: sorgularıyla yüksek sinyalli)
+    {"label": "Inspectioneering & NDT", "query": "(site:inspectioneering.com OR site:ndt.net OR site:qualitymag.com) when:45d", "default_theme": "ndt_integrity"},
+    {"label": "The Robot Report & Automation World", "query": "(site:therobotreport.com OR site:automationworld.com) (industrial OR inspection OR robot OR OT OR AI) when:30d", "default_theme": "robotics_drones"},
+    {"label": "Hydrocarbon Processing & Control Global", "query": "(site:hydrocarbonprocessing.com OR site:controlglobal.com OR site:worldoil.com) (digital OR sensor OR AI OR hydrogen OR safety OR corrosion) when:30d", "default_theme": "industrial_efficiency"},
+    # Açık İnovasyon & Saha Dijital Sorgular (kurum içi özel terim içermez, SEO gürültü filtresi ekli)
+    {"label": "Google News Industrial Robotics", "query": '("inspection robot" OR "confined space drone" OR "ATEX robot" OR ANYbotics OR Flyability OR "Gecko Robotics") (industrial OR refinery OR funding OR pilot) -"market size" -CAGR when:30d', "default_theme": "robotics_drones"},
+    {"label": "Google News NDT & Corrosion", "query": '("ultrasonic thickness" OR "non-destructive testing" OR "corrosion monitoring" OR "heat exchanger inspection") (sensor OR pipeline OR startup OR robotic) -"market size" -CAGR when:30d', "default_theme": "ndt_integrity"},
+    {"label": "Google News IIoT, Edge & LOTO", "query": '("industrial IoT" OR LoRaWAN OR WirelessHART OR "digital LOTO" OR "steam trap" OR "acoustic camera") (ATEX OR sensor OR industrial OR startup) -"market size" -CAGR when:30d', "default_theme": "iiot_edge_loto"},
+    {"label": "Google News OT Cybersecurity", "query": '("OT cybersecurity" OR "ICS security" OR "IEC 62443" OR Claroty OR Dragos OR "Nozomi Networks" OR TXOne) (industrial OR funding OR energy OR NIS2) -"market size" -CAGR when:30d', "default_theme": "ot_cyber"},
+    {"label": "Google News Industrial & Knowledge AI", "query": '("predictive maintenance" OR "electrical signature analysis" OR "industrial AI" OR "maintenance copilot") (startup OR funding OR manufacturing OR process) -"market size" -CAGR when:30d', "default_theme": "industrial_ai_rag"},
+    {"label": "Google News Vision AI & 3D Twin", "query": '("optical gas imaging" OR "workplace safety AI" OR "3D digital twin" OR "P&ID diagram" OR "laser scanning") (industrial OR plant OR startup OR funding) -"market size" -CAGR -Nigeria when:30d', "default_theme": "vision_digital_twin"},
     # Dekarbonizasyon & Enerji Sorguları
-    {"label": "Google News H2 Funding", "query": '("green hydrogen" OR electrolyzer OR electrolyser) (funding OR raises OR Series OR grant) when:30d', "default_theme": "hydrogen"},
-    {"label": "Google News H2 Projects", "query": '("green hydrogen" OR "clean hydrogen" OR ammonia) (plant OR facility OR pilot OR offtake) when:30d', "default_theme": "hydrogen"},
-    {"label": "Google News CCUS Funding", "query": '("carbon capture" OR CCUS OR "direct air capture") (funding OR raises OR startup OR grant) when:30d', "default_theme": "ccus"},
-    {"label": "Google News CCUS Projects", "query": '("carbon capture" OR CCUS OR "CO2 storage") (plant OR project OR deal OR offtake) when:30d', "default_theme": "ccus"},
-    {"label": "Google News SAF & e-Fuel", "query": '("sustainable aviation fuel" OR SAF OR e-fuel OR "e-methanol") (plant OR funding OR offtake OR refinery) when:30d', "default_theme": "low_carbon_fuels"},
-    {"label": "Google News Thermal Storage", "query": '("thermal energy storage" OR "heat battery" OR "industrial heat pump" OR LDES) (funding OR pilot OR deal OR startup) when:30d', "default_theme": "storage_heat"},
-    {"label": "Google News Industrial Decarb", "query": '("industrial decarbonization" OR "membrane separation" OR "zero liquid discharge" OR "industrial wastewater") (startup OR funding OR plant) when:30d', "default_theme": "industrial_efficiency"},
-    {"label": "Google News Regulations", "query": '(CBAM OR RFNBO OR "ReFuelEU" OR CORSIA OR NIS2 OR "EU AI Act") (hydrogen OR carbon OR industrial OR cybersecurity) when:30d', "default_theme": None},
+    {"label": "Google News H2 Funding", "query": '("green hydrogen" OR electrolyzer OR electrolyser) (funding OR raises OR Series OR grant) -"market size" -CAGR when:30d', "default_theme": "hydrogen"},
+    {"label": "Google News H2 Projects", "query": '("green hydrogen" OR "clean hydrogen" OR ammonia) (plant OR facility OR pilot OR offtake) -"cold storage" -"market size" -CAGR when:30d', "default_theme": "hydrogen"},
+    {"label": "Google News CCUS Funding", "query": '("carbon capture" OR CCUS OR "direct air capture") (funding OR raises OR startup OR grant) -"market size" -CAGR when:30d', "default_theme": "ccus"},
+    {"label": "Google News CCUS Projects", "query": '("carbon capture" OR CCUS OR "CO2 storage") (plant OR project OR deal OR offtake) -"market size" -CAGR when:30d', "default_theme": "ccus"},
+    {"label": "Google News SAF & e-Fuel", "query": '("sustainable aviation fuel" OR SAF OR e-fuel OR "e-methanol") (plant OR funding OR offtake OR refinery) -"market size" -CAGR when:30d', "default_theme": "low_carbon_fuels"},
+    {"label": "Google News Thermal Storage", "query": '("thermal energy storage" OR "heat battery" OR "industrial heat pump" OR LDES) (funding OR pilot OR deal OR startup) -"market size" -CAGR when:30d', "default_theme": "storage_heat"},
+    {"label": "Google News Industrial Decarb", "query": '("industrial decarbonization" OR "membrane separation" OR "zero liquid discharge" OR "industrial wastewater") (startup OR funding OR plant) -"market size" -CAGR when:30d', "default_theme": "industrial_efficiency"},
+    {"label": "Google News Regulations", "query": '(CBAM OR RFNBO OR "ReFuelEU" OR CORSIA OR NIS2 OR "EU AI Act") (hydrogen OR carbon OR industrial OR cybersecurity) -"market size" when:30d', "default_theme": None},
     {"label": "Hydrogen Insight", "query": "site:hydrogeninsight.com when:30d", "default_theme": "hydrogen"},
     {"label": "Carbon Herald", "query": "site:carbonherald.com when:30d", "default_theme": "ccus"},
     {"label": "gasworld Industry", "query": "site:gasworld.com hydrogen OR carbon OR industrial when:30d", "default_theme": "hydrogen"},
     {"label": "Renewables Now", "query": "site:renewablesnow.com hydrogen OR storage OR biofuel when:30d", "default_theme": None},
     {"label": "EU-Startups / Funding", "query": "site:eu-startups.com OR site:techfundingnews.com industrial OR robotics OR hydrogen OR carbon OR cybersecurity when:30d", "default_theme": None},
-    {"label": "ESG Dive / Crunchbase", "query": "site:esgdive.com OR site:crunchbase.com decarbonization OR hydrogen OR CCUS OR SAF OR industrial AI when:30d", "default_theme": None},
+    {"label": "ESG Dive / Crunchbase News", "query": "site:esgdive.com OR site:news.crunchbase.com decarbonization OR hydrogen OR CCUS OR SAF OR \"industrial AI\" when:30d", "default_theme": None},
 ]
 
 ATLAS_OPENALEX_QUERIES = [
@@ -513,7 +522,11 @@ def _fetch_single_rss(feed: dict, known_companies: list[dict], ua: str, url_kont
         combined = f"{title} {desc}"
         matched_co = _match_company(title, known_companies)
 
-        # Genel yayınlarda tüketici/EV/akıllı telefon vb. konu dışı gürültüyü ele
+        # Genel yayınlarda tüketici/EV/akıllı telefon vb. konu dışı gürültüyü ele ve kalite kapısından geçir
+        kalite = kaynak_kalitesi.haber_kaynagi_degerlendir(feed["ad"], link, title, strict_allowlist=False)
+        if not kalite["gecerli"]:
+            filtered_out += 1
+            continue
         if not is_specialist and not matched_co and _NOISE_EXCLUDE_RE.search(combined):
             filtered_out += 1
             continue
@@ -530,7 +543,8 @@ def _fetch_single_rss(feed: dict, known_companies: list[dict], ua: str, url_kont
             "theme": theme,
             "title": title,
             "company": matched_co,
-            "publisher": feed["ad"],
+            "publisher": kalite["yayinci"],
+            "source_tier": kalite["tier"],
             "url": link,
         })
         if len(items) >= 25:
@@ -564,7 +578,12 @@ def _fetch_gnews_query(q_obj: dict, known_companies: list[dict], ua: str, url_ko
             continue
         link = (elem.findtext("link") or "").strip()
         src_el = elem.find("source")
-        publisher = (src_el.text or q_obj["label"]).strip() if src_el is not None else q_obj["label"]
+        raw_pub = (src_el.text or q_obj["label"]).strip() if src_el is not None else q_obj["label"]
+        src_url = (src_el.attrib.get("url") or link).strip() if src_el is not None else link
+        kalite = kaynak_kalitesi.haber_kaynagi_degerlendir(raw_pub, src_url, title, strict_allowlist=True)
+        if not kalite["gecerli"]:
+            filtered_out += 1
+            continue
         date_iso = _parse_pubdate(elem.findtext("pubDate") or "")
         theme = classify_theme(title, q_obj.get("default_theme"))
         sig_type = classify_signal_type(title)
@@ -574,7 +593,8 @@ def _fetch_gnews_query(q_obj: dict, known_companies: list[dict], ua: str, url_ko
             "theme": theme,
             "title": title,
             "company": matched_co,
-            "publisher": publisher,
+            "publisher": kalite["yayinci"],
+            "source_tier": kalite["tier"],
             "url": link,
         })
     return {"ad": q_obj["label"], "channel": "gnews", "ok": True, "error": "", "items": items, "filtered_out": filtered_out}
@@ -603,9 +623,11 @@ def _fetch_openalex_query(q_obj: dict, ua: str, url_kontrol_fn=None, redirect_ha
         return {"ad": "OpenAlex", "channel": "openalex", "ok": False, "error": str(e)[:120], "items": [], "filtered_out": 0}
 
     items = []
+    filtered_out = 0
     for w in data.get("results", []):
         title = (w.get("title") or "").strip()
-        if not title:
+        if not title or not kaynak_kalitesi.akademik_yayin_uygun_mu(title):
+            filtered_out += 1
             continue
         date_iso = _parse_pubdate(w.get("publication_date") or "")
         url = w.get("doi") or w.get("id") or ""
@@ -617,9 +639,57 @@ def _fetch_openalex_query(q_obj: dict, ua: str, url_kontrol_fn=None, redirect_ha
             "title": title,
             "company": None,
             "publisher": "Akademik yayın",
+            "source_tier": 1,
             "url": url,
         })
-    return {"ad": "OpenAlex", "channel": "openalex", "ok": True, "error": "", "items": items, "filtered_out": 0}
+    return {"ad": "OpenAlex", "channel": "openalex", "ok": True, "error": "", "items": items, "filtered_out": filtered_out}
+
+
+def clean_and_verify_atlas_sources() -> dict:
+    """
+    Mevcut `data/atlas_data.json` içindeki haberleri `kaynak_kalitesi` kapısından geçirir:
+    - Çöp/SEO rapor fabrikası/yerel TV/borsa clickbait/ilgisiz OpenAlex kayıtlarını temizler.
+    - Yayıncı adlarını kanonik tek biçime dönüştürür.
+    - Her habere `source_tier` (1 veya 2) işler ve `publishers` listesini yeniden oluşturur.
+    """
+    with LOCK:
+        cur = load_atlas_data()
+        old_news = list(cur.get("news") or [])
+        old_pubs = {str(n.get("publisher") or "").strip() for n in old_news if n.get("publisher")}
+        clean_news = []
+        removed_by_reason: dict[str, int] = {}
+        tier_counts: dict[int, int] = {1: 0, 2: 0}
+
+        for n in old_news:
+            raw_pub = n.get("publisher") or ""
+            url = n.get("url") or ""
+            title = n.get("title") or ""
+            kal = kaynak_kalitesi.haber_kaynagi_degerlendir(raw_pub, url, title, strict_allowlist=True)
+            if not kal["gecerli"]:
+                r_key = kal["neden"]
+                removed_by_reason[r_key] = removed_by_reason.get(r_key, 0) + 1
+                continue
+            item = dict(n)
+            item["publisher"] = kal["yayinci"]
+            item["source_tier"] = kal["tier"]
+            tier_counts[kal["tier"]] = tier_counts.get(kal["tier"], 0) + 1
+            clean_news.append(item)
+
+        clean_news.sort(key=lambda x: x.get("date") or "", reverse=True)
+        cur["news"] = clean_news
+        cur["publishers"] = sorted({n["publisher"] for n in clean_news if n.get("publisher")}, key=str.lower)
+        cur["generated_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+        _atomik_yaz(ATLAS_DATA_JSON, cur)
+
+        return {
+            "old_news": len(old_news),
+            "new_news": len(clean_news),
+            "removed": len(old_news) - len(clean_news),
+            "old_publishers": len(old_pubs),
+            "new_publishers": len(cur["publishers"]),
+            "tier_counts": tier_counts,
+            "removed_by_reason": removed_by_reason,
+        }
 
 
 def refresh_atlas_live(ua: str = DEFAULT_UA, url_kontrol_fn=None, redirect_handler_cls=None) -> dict:

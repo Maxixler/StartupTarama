@@ -59,6 +59,10 @@
       <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="10" x="3" y="11" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
       <span>Ajan Kuyruğu</span> <span id="kuyrukBadge" class="badge b-purple" style="display:none;"></span>
     </button>
+    <button id="tabBtnVeritabani" class="seg-btn" onclick="switchTab('veritabani')">
+      <svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+      <span>Veritabanı & Drive</span>
+    </button>
   </div>
 
   <!-- ==================== SEKME 1: BAĞLAM ODAKLI ANLIK STARTUP ARAMA ==================== -->
@@ -99,13 +103,22 @@
 
       <div class="field">
         <label class="lbl">Saha İhtiyacı / Araştırma Bağlamı *</label>
-        <textarea id="baglamInput" class="inp" style="min-height:78px;" placeholder="Ör: Rafineride yüksek sıcaklık boru hatlarında izolasyon sökmeden korozyon ve et kalınlığı takibi için kablosuz UT ölçüm probu araştırmam gerekiyor..."></textarea>
+        <textarea id="baglamInput" class="inp" style="min-height:78px;" oninput="kesifFormTaslakKaydet()" placeholder="Ör: Rafineride yüksek sıcaklık boru hatlarında izolasyon sökmeden korozyon ve et kalınlığı takibi için kablosuz UT ölçüm probu araştırmam gerekiyor..."></textarea>
       </div>
 
       <div class="form-grid" style="align-items:end;">
         <div>
+          <label class="lbl" for="baglamAramaModu">Arama Amacı (PoC / Startup / Vendor)</label>
+          <select id="baglamAramaModu" class="inp" onchange="kesifFormTaslakKaydet()">
+            <option value="tumu">Tüm Adaylar (PoC + Startup + Vendor)</option>
+            <option value="poc">PoC Arama (TRL 7-9 Hızlı Saha Pilotu)</option>
+            <option value="startup">Startup Arama (Seed - Seri B Deep-Tech / CVC)</option>
+            <option value="vendor">Vendor Arama (TRL 9 Olgun Tedarikçi / OEM)</option>
+          </select>
+        </div>
+        <div>
           <label class="lbl">Problem Kümesi (Otomatik Algılanır veya Seçilebilir)</label>
-          <select id="baglamKategori" class="inp">
+          <select id="baglamKategori" class="inp" onchange="kesifFormTaslakKaydet()">
             <option value="">Otomatik Algıla (Bağlam Metnine Göre)</option>
           </select>
         </div>
@@ -123,6 +136,14 @@
           <span>İhtiyaca Uygun Girişimleri Keşfet & Tara</span>
         </button>
         <span id="baglamDurum" class="muted"></span>
+      </div>
+
+      <div id="kayitliOturumWrap" class="sub-well mt-sm" style="display:none;">
+        <div class="flex-gap" style="justify-content:space-between; margin-bottom:6px;">
+          <strong style="font-size:12.5px;">Kaydedilen Keşif Oturumları (Otomatik SQLite Geçmişi)</strong>
+          <span id="kayitliOturumSayi" class="badge b-gray mono-num">0</span>
+        </div>
+        <div id="kayitliOturumList" class="flex-gap" style="flex-wrap:wrap;"></div>
       </div>
     </div>
 
@@ -147,6 +168,13 @@
           </div>
         </div>
         <div id="baglamAdayBox"></div>
+        <details id="kureselRefWrap" class="clean-details mt-sm" style="display:none;">
+          <summary>
+            <span>Bölge Dışı Küresel Kıyas Referansları</span>
+            <span id="kureselRefSayi" class="badge b-gray mono-num">0</span>
+          </summary>
+          <div id="kureselRefBox" class="mt-xs"></div>
+        </details>
       </div>
 
       <div class="card">
@@ -341,6 +369,116 @@
       <div id="kuyrukBox"></div>
     </div>
   </section>
+
+  <!-- ==================== SEKME 6: VERİTABANI & GOOGLE DRIVE / AI PRO ==================== -->
+  <section id="tabVeritabani" style="display:none;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span class="card-title-icon"><svg class="ui-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+          <span>Yerel SQLite Veritabanı & Google Drive / AI Pro Köprüsü</span>
+        </h2>
+        <button id="dbSenkronBtn" class="btn btn-primary btn-sm" onclick="dbSenkronla()">Şimdi Yedekle & Senkronla</button>
+      </div>
+      <p class="muted mb-sm">Tüm keşif oturumları, alt-ajan günlükleri ve Stüdyo taslakları yerel <code>radar_veritabani.sqlite3</code> (WAL) dosyasında otomatik saklanır; sayfadan çıkınca silinmez. İsterseniz Google Drive masaüstü klasörüne veya Google One AI Pro (5 TB Drive + Google Sheets) hesabınıza tek tuşla yedekleyebilirsiniz.</p>
+
+      <div class="metric-strip metric-strip-4">
+        <div class="metric-cell">
+          <span class="lbl">Radar Kaydı</span>
+          <div class="val" id="dbSayiRadar">0</div>
+          <div class="sub">İndekslenen şirket</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">Aday Havuzu</span>
+          <div class="val" id="dbSayiHavuz">0</div>
+          <div class="sub">Ön skorlu aday</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">Keşif Oturumu</span>
+          <div class="val" id="dbSayiOturum">0</div>
+          <div class="sub">Kalıcı arama geçmişi</div>
+        </div>
+        <div class="metric-cell">
+          <span class="lbl">SQLite Boyutu</span>
+          <div class="val" id="dbBoyutKb">0 KB</div>
+          <div class="sub">Yerel WAL veritabanı</div>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-sm">
+        <div class="sub-well">
+          <h3 class="sub-well-title">1. Google Drive Masaüstü Klasör Yedeği</h3>
+          <div class="field">
+            <label class="lbl" for="dbDriveKlasor">Google Drive Klasör Yolu</label>
+            <input id="dbDriveKlasor" class="inp mono" placeholder="Ör: G:\Drive'ım\Tupras_Startup_Radar_DB" />
+          </div>
+          <div id="dbDriveOneri" class="muted mb-xs" style="font-size:12px;"></div>
+          <label class="lbl" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="dbOtoDrive" style="width:15px; height:15px;" />
+            <span>Her radar kaydı sonrasında Google Drive klasörünü otomatik yedekle</span>
+          </label>
+        </div>
+
+        <div class="sub-well">
+          <h3 class="sub-well-title">2. Google One AI Pro (5 TB Drive + Google Sheets)</h3>
+          <div class="field">
+            <label class="lbl" for="dbWebhookUrl">Apps Script Web Uygulaması URL</label>
+            <input id="dbWebhookUrl" class="inp mono" type="password" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div id="dbWebhookDurum" class="muted mb-xs" style="font-size:12px;"></div>
+          <label class="lbl" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="dbMaskele" checked style="width:15px; height:15px;" />
+            <span>Dış senkronda iç kurum / lokasyon adlarını maskele (CONSTRAINTS.md)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sub-well mt-sm">
+        <h3 class="sub-well-title">3. Google One AI Pro: Gemini Flash-Lite Sentez Ajanı (Opsiyonel, &lt;1K Token)</h3>
+        <div class="form-grid" style="align-items:end;">
+          <div>
+            <label class="lbl" style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-bottom:8px;">
+              <input type="checkbox" id="dbGeminiAktif" style="width:15px; height:15px;" />
+              <span>Ajan-5 düşük-token özet sentezini aç</span>
+            </label>
+          </div>
+          <div>
+            <label class="lbl" for="dbGeminiKey">Google AI Studio API Anahtarı</label>
+            <input id="dbGeminiKey" class="inp mono" type="password" placeholder="AIza... (boş bırakılırsa 0 token yerel mod)" />
+          </div>
+          <div>
+            <label class="lbl" for="dbGeminiModel">Model</label>
+            <select id="dbGeminiModel" class="inp">
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (En ekonomik)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+          </div>
+        </div>
+        <div id="dbGeminiDurum" class="muted mt-2xs" style="font-size:12px;"></div>
+        <div class="flex-gap mt-sm">
+          <button class="btn btn-primary btn-sm" onclick="dbAyarlariKaydet()">Ayarları Kaydet</button>
+          <span id="dbIslemDurum" class="muted"></span>
+        </div>
+      </div>
+
+      <details class="clean-details mt-sm">
+        <summary>
+          <span>Hazır Google Sheets + Drive Apps Script Kodu (Tek Tıkla Kopyala)</span>
+          <span class="muted">Aç / Kapat</span>
+        </summary>
+        <div class="flex-gap mb-xs" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-xs" onclick="appsScriptKopyala()">Kodu Kopyala</button>
+        </div>
+        <textarea id="dbAppsScriptBox" class="inp mono" readonly style="min-height:170px; font-size:11.5px;"></textarea>
+      </details>
+
+      <div class="sub-well mt-sm">
+        <h3 class="sub-well-title">Son Senkronizasyon Geçmişi</h3>
+        <div id="dbSenkronGecmis"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="toast" class="toast"></div>
@@ -439,12 +577,42 @@ async function api(url, body) {
 }
 
 function switchTab(t) {
-  ["Baglam", "Periyodik", "Toplu", "Haber", "Kuyruk"].forEach((n) => {
+  ["Baglam", "Periyodik", "Toplu", "Haber", "Kuyruk", "Veritabani"].forEach((n) => {
     const sec = document.getElementById("tab" + n);
     const btn = document.getElementById("tabBtn" + n);
     if (sec) sec.style.display = n.toLowerCase() === t ? "block" : "none";
     if (btn) btn.classList.toggle("active", n.toLowerCase() === t);
   });
+  try { localStorage.setItem("tupras_kesif_aktif_sekme", t); } catch (_) {}
+  if (t === "veritabani") dbDurumYukle();
+}
+
+function kesifFormTaslakKaydet() {
+  try {
+    const veri = {
+      baglam: (document.getElementById("baglamInput") || {}).value || "",
+      arama_modu: (document.getElementById("baglamAramaModu") || {}).value || "tumu",
+      kategori: (document.getElementById("baglamKategori") || {}).value || "",
+    };
+    localStorage.setItem("tupras_kesif_form_taslak", JSON.stringify(veri));
+  } catch (_) {}
+}
+
+function kesifFormTaslakYukle() {
+  try {
+    const raw = localStorage.getItem("tupras_kesif_form_taslak");
+    if (!raw) return;
+    const v = JSON.parse(raw);
+    if (v.baglam && !document.getElementById("baglamInput").value) {
+      document.getElementById("baglamInput").value = v.baglam;
+    }
+    if (v.arama_modu && document.getElementById("baglamAramaModu")) {
+      document.getElementById("baglamAramaModu").value = v.arama_modu;
+    }
+    if (v.kategori && document.getElementById("baglamKategori")) {
+      document.getElementById("baglamKategori").value = v.kategori;
+    }
+  } catch (_) {}
 }
 
 function ornekBaglamSec(kod) {
@@ -459,6 +627,7 @@ function ornekBaglamSec(kod) {
 async function baglamAraCalistir() {
   const baglam = document.getElementById("baglamInput").value.trim();
   const kategori = document.getElementById("baglamKategori").value;
+  const arama_modu = (document.getElementById("baglamAramaModu") || {}).value || "tumu";
   const otoHavuz = document.getElementById("baglamOtoHavuz").checked;
   if (!baglam && !kategori) {
     showToast("Lütfen bir saha ihtiyacı / bağlam yazın veya yukarıdan hazır şablon seçin.", true);
@@ -467,20 +636,23 @@ async function baglamAraCalistir() {
   const btn = document.getElementById("baglamBtn");
   const durum = document.getElementById("baglamDurum");
   btn.disabled = true;
-  durum.textContent = "Gizlilik kalkanı kontrol ediliyor, katalog ve canlı web kaynakları taranıyor...";
+  durum.textContent = "Gizlilik kalkanı kontrol ediliyor, katalog ve güvenilir canlı kaynaklar taranıyor...";
   try {
     const r = await api("/api/kesif/baglam_ara", {
       baglam,
       kategori,
+      arama_modu,
       otomatik_havuza_ekle: otoHavuz
     });
     SON_BAGLAM_ADAYLARI = r.adaylar || [];
     renderBaglamSonuc(r);
+    kesifFormTaslakKaydet();
     if (r.havuza_eklenenler && r.havuza_eklenenler.length) {
       showToast(`${r.adaylar.length} uygun startup bulundu; ${r.havuza_eklenenler.length} yeni aday havuzda canlı ön puanlamaya alındı.`);
     } else {
-      showToast(`${r.adaylar.length} uygun startup adayı ve ${r.canli_ipuclari.length} canlı sinyal bulundu.`);
+      showToast(`${r.adaylar.length} uygun startup adayı ve ${(r.canli_ipuclari || []).length} canlı sinyal bulundu.`);
     }
+    await oturumlariYukle(false);
     await yenile(true);
   } catch (e) {
     showToast(e.message, true);
@@ -493,24 +665,48 @@ async function baglamAraCalistir() {
 function renderBaglamSonuc(r) {
   document.getElementById("baglamSonucAlan").style.display = "block";
   const an = r.analiz || {};
+  const bolge = r.bolge_bilgisi || {};
+  const altAjanlar = r.alt_ajanlar || [];
   const maskelenen = (an.maskelenen_ic_terimler || []);
   const sorgular = (an.dis_sorgular || []);
+  const tokStr = (r.token_kullanimi || 0) > 0 ? `${r.token_kullanimi} Token` : "0 Token (Yerel)";
+  const sureStr = r.sure_ms ? ` • ${(r.sure_ms / 1000).toFixed(1)}s` : "";
 
   document.getElementById("baglamAnalizBox").innerHTML = `
-    <div class="flex-gap" style="justify-content:space-between; margin-bottom:8px;">
-      <div class="flex-gap">
+    <div class="flex-gap" style="justify-content:space-between; flex-wrap:wrap; margin-bottom:8px;">
+      <div class="flex-gap" style="flex-wrap:wrap;">
         <span class="badge b-teal">${esc(an.kategori_baslik || "Endüstriyel Keşif")}</span>
-        <span class="badge b-blue">${esc(an.saha_ortami || "")}</span>
+        <span class="badge b-purple">${esc(an.arama_modu_etiketi || "Karma Keşif")}</span>
+        <span class="badge b-amber">${esc(bolge.etiket || "Küresel")}</span>
+        <span class="badge b-blue mono-num">${esc(tokStr + sureStr)}</span>
       </div>
       <span class="badge b-green">
         <span class="status-dot dot-green"></span>
-        ${maskelenen.length ? `Gizlilik Kalkanı: "${esc(maskelenen.join(", "))}" dış aramadan maskelendi` : "Gizlilik Kalkanı: İç veri sızıntısı yok"}
+        ${maskelenen.length ? `Gizlilik Kalkanı: "${esc(maskelenen.join(", "))}" maskelendi` : "Gizlilik Kalkanı: İç veri sızıntısı yok"}
       </span>
     </div>
     <div style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">
       <strong style="color:var(--text);">Saha & Mühendislik Kriteri:</strong> ${esc(an.saha_ipucu || "")}
     </div>
-    <div class="flex-gap" style="font-size:11.5px;">
+    ${altAjanlar.length ? `
+      <div class="metric-strip metric-strip-4 mt-xs mb-xs">
+        ${altAjanlar.filter((aj) => aj.durum !== "atlandi" || altAjanlar.length <= 4).slice(0, 4).map((aj) => `
+          <div class="metric-cell">
+            <span class="lbl">${esc(aj.ad || aj.kod)}</span>
+            <div class="val" style="font-size:16px;">${aj.bulunan} sonuç</div>
+            <div class="sub">${esc(aj.ozet || aj.gorev || "")}</div>
+          </div>
+        `).join("")}
+      </div>
+    ` : ""}
+    ${r.ai_sentez && r.ai_sentez.ozet ? `
+      <div class="sub-well mb-xs">
+        <strong>${esc(r.ai_sentez.model || "Gemini")} Sentezi (${r.ai_sentez.token || 0} token):</strong>
+        <span>${esc(r.ai_sentez.ozet)}</span>
+        ${r.ai_sentez.oncelik_notu ? `<div class="muted" style="font-size:12px; margin-top:4px;">${esc(r.ai_sentez.oncelik_notu)}</div>` : ""}
+      </div>
+    ` : ""}
+    <div class="flex-gap" style="font-size:11.5px; flex-wrap:wrap;">
       <span class="muted">Dış Web Sorguları:</span>
       ${sorgular.map((q) => `<code style="background:var(--bg); padding:2px 8px; border-radius:4px; border:1px solid var(--border); font-family:var(--font-mono); color:var(--teal);">${esc(q)}</code>`).join("")}
     </div>
@@ -538,9 +734,11 @@ function renderBaglamSonuc(r) {
           const badgeCls = a.radarda ? "b-green" : a.portfoyde ? "b-amber" : a.havuzda ? "b-teal" : "b-purple";
           const atexStr = a.atex || "";
           const atexCls = atexStr.includes("Zone 0") || atexStr.includes("Zone 1") ? "b-green" : atexStr.includes("Zone 2") ? "b-teal" : "b-gray";
+          const tipCls = a.cozum_tipi === "olgun_vendor" ? "b-blue" : a.cozum_tipi === "poc_scaleup" ? "b-teal" : "b-amber";
           return `<tr>
             <td style="max-width:220px;">
               <strong>${esc(a.ad)}</strong>
+              ${a.cozum_etiketi ? `<div class="mt-2xs"><span class="badge ${tipCls}">${esc(a.cozum_etiketi)}</span></div>` : ""}
               <div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain)} • ${esc(a.ulke)}${a.kurulus ? " • " + esc(a.kurulus) : ""}</div>
               ${a.alt_alan ? `<div style="font-size:11.5px; color:var(--text); margin-top:2px;">${esc(a.alt_alan)}</div>` : ""}
             </td>
@@ -556,7 +754,11 @@ function renderBaglamSonuc(r) {
               </div>
               ${a.mimari ? `<div class="muted" style="font-size:11px; margin-top:3px;">${esc(a.mimari)}</div>` : ""}
             </td>
-            <td style="max-width:390px; font-size:12.5px; color:var(--text-secondary);">${esc(a.neden_uygun)}</td>
+            <td style="max-width:390px; font-size:12.5px; color:var(--text-secondary);">
+              ${esc(a.neden_uygun)}
+              ${a.dogrulama_notu ? `<div class="mt-2xs" style="font-size:11.5px; color:var(--teal);"><strong>Canlı Doğrulama:</strong> ${esc(a.dogrulama_notu)}</div>` : ""}
+              ${a.poc_fark_notu ? `<div class="mt-2xs" style="font-size:11.5px; color:var(--text);"><strong>PoC / Radar Farkı:</strong> ${esc(a.poc_fark_notu)}</div>` : ""}
+            </td>
             <td>
               <span class="badge ${badgeCls}">${esc(a.durum_etiketi)}</span>
               ${a.mevcut_skor != null ? `<div class="muted mono-num" style="font-size:11px; margin-top:3px;">Skor: ${a.mevcut_skor}/100</div>` : ""}
@@ -571,6 +773,26 @@ function renderBaglamSonuc(r) {
     </table></div>`;
   }
 
+  const kRef = r.kuresel_referanslar || [];
+  const kWrap = document.getElementById("kureselRefWrap");
+  if (kWrap) {
+    if (kRef.length) {
+      kWrap.style.display = "block";
+      document.getElementById("kureselRefSayi").textContent = kRef.length;
+      document.getElementById("kureselRefBox").innerHTML = `<div class="tbl-wrap"><table>
+        <thead><tr><th>Şirket</th><th>Ülke</th><th>Aşama</th><th>Uyum</th><th>İşlem</th></tr></thead>
+        <tbody>${kRef.map((k) => `<tr>
+          <td><strong>${esc(k.ad)}</strong><div class="muted" style="font-size:11px;">${esc(k.alt_alan || "")}</div></td>
+          <td>${esc(k.ulke)}</td>
+          <td>${esc(k.asama || "—")}</td>
+          <td class="mono-num">${k.uyum_puani}%</td>
+          <td><a class="btn btn-xs" href="/?url=${encodeURIComponent(k.web)}&ad=${encodeURIComponent(k.ad)}">Stüdyoda Analiz Et</a></td>
+        </tr>`).join("")}</tbody></table></div>`;
+    } else {
+      kWrap.style.display = "none";
+    }
+  }
+
   const canli = r.canli_ipuclari || [];
   document.getElementById("baglamCanliSayi").textContent = canli.length;
   document.getElementById("baglamCanliBox").innerHTML = canli.length ? canli.map((c, idx) => `
@@ -578,6 +800,7 @@ function renderBaglamSonuc(r) {
       <div style="max-width:72%;">
         <div class="flex-gap" style="margin-bottom:3px;">
           <span class="badge ${c.kanal.includes('Akademik') ? 'b-purple' : 'b-blue'}">${esc(c.kanal)}</span>
+          ${c.kaynak_tier ? `<span class="badge ${c.kaynak_tier.includes('Tier-1') || c.kaynak_tier.includes('Akademik') ? 'b-green' : 'b-teal'}">${esc(c.kaynak_tier)}</span>` : ""}
           <span class="muted" style="font-size:11.5px;">${esc(c.kaynak)} ${c.tarih ? "• " + esc(c.tarih) : ""}</span>
         </div>
         <a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--text); font-weight:600; font-size:13px;">${esc(c.baslik)}</a>
@@ -752,13 +975,19 @@ function renderHavuz() {
       const ready = a.durum === "tamam";
       const uyar = [];
       if (a.radarda) uyar.push(`<span class="badge b-amber">Radarda: ${esc(a.radarda)}</span>`);
+      if (a.karar_etiketi) {
+        const kc = a.karar_etiketi.includes("ÖNCELİKLİ") ? "b-green" : a.karar_etiketi.includes("VENTURES") ? "b-purple" : "b-blue";
+        uyar.push(`<span class="badge ${kc}">${esc(a.karar_etiketi)}</span>`);
+      }
+      if (a.cozum_etiketi) uyar.push(`<span class="badge b-teal">${esc(a.cozum_etiketi)}</span>`);
       (a.ic_eslesme || []).forEach((e) => uyar.push(`<span class="badge b-amber">Hafızada: ${esc(e)}</span>`));
       (a.benzer_portfoy || []).forEach((b) => uyar.push(`<span class="badge b-purple" title="Aynı teknoloji alanındaki geçmiş portföy kaydı">Benzer: ${esc(b)}</span>`));
       if (a.uyari) uyar.push(`<span class="badge b-gray" title="${esc(a.uyari)}">Site korumalı</span>`);
       if (a.hata) uyar.push(`<span class="badge b-red" title="${esc(a.hata)}">${esc(a.hata.slice(0, 40))}</span>`);
       return `<tr>
-        <td><strong>${esc(a.ad || a.id)}</strong><div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain || a.id)}${a.ulke ? " • " + esc(a.ulke) : ""}</div>
-          ${ready && a.ozet ? `<div class="muted" style="font-size:11.5px; max-width:340px; margin-top:3px;">${esc(a.ozet.slice(0, 140))}</div>` : ""}</td>
+        <td><strong>${esc(a.ad || a.id)}</strong><div class="muted" style="font-size:11px; font-family:var(--font-mono);">${esc(a.domain || a.id)}${a.ulke ? " • " + esc(a.ulke) : ""}${a.alan ? " • " + esc(a.alan) : ""}</div>
+          ${ready && a.ozet ? `<div class="muted" style="font-size:11.5px; max-width:340px; margin-top:3px;">${esc(a.ozet.slice(0, 140))}</div>` : ""}
+          ${a.poc_fark_notu ? `<div style="font-size:11.5px; max-width:340px; margin-top:3px;"><strong>PoC Farkı:</strong> ${esc(a.poc_fark_notu)}</div>` : ""}</td>
         <td><span class="badge ${d[1]}"><span class="status-dot ${d[2]}"></span>${d[0]}</span></td>
         <td>${ready && a.on_skor != null ? `<span class="score-pill">${a.on_skor}</span>` : "-"}</td>
         <td>${ready && a.on_cvc != null ? `<span class="score-pill score-pill-cvc">${a.on_cvc}</span>` : "-"}</td>
@@ -904,7 +1133,143 @@ function renderKuyruk() {
     : '<div class="muted" style="font-size:13px;">Görev yok.</div>';
 }
 
+/* ---------- Kalıcı Keşif Oturumları & Veritabanı ---------- */
+let KAYITLI_OTURUMLAR = [];
+
+async function oturumlariYukle(otomatikGeriYukle = false) {
+  try {
+    const r = await api("/api/kesif/oturumlar");
+    KAYITLI_OTURUMLAR = r.oturumlar || [];
+    const wrap = document.getElementById("kayitliOturumWrap");
+    const list = document.getElementById("kayitliOturumList");
+    const cnt = document.getElementById("kayitliOturumSayi");
+    if (wrap && list && cnt) {
+      cnt.textContent = KAYITLI_OTURUMLAR.length;
+      wrap.style.display = KAYITLI_OTURUMLAR.length ? "block" : "none";
+      list.innerHTML = KAYITLI_OTURUMLAR.slice(0, 8).map((o) => {
+        const kisa = (o.baglam || "").length > 44 ? o.baglam.slice(0, 44) + "…" : (o.baglam || "Oturum");
+        const tarih = (o.olusturma_tarihi || "").slice(5, 16).replace("T", " ");
+        return `<span class="flex-gap" style="gap:4px;">
+          <button type="button" class="btn btn-xs" onclick="oturumYukle('${esc(o.id)}')" title="${esc(o.baglam || "")}">
+            <span>${esc(kisa)}</span>
+            <span class="badge b-amber">${esc(o.bolge_etiketi || "Küresel")}</span>
+            <span class="badge b-teal mono-num">${o.aday_sayisi}</span>
+            <span class="muted mono-num">${esc(tarih)}</span>
+          </button>
+          <button type="button" class="btn btn-xs" aria-label="Oturumu sil" onclick="oturumSil('${esc(o.id)}')">×</button>
+        </span>`;
+      }).join("");
+    }
+    if (otomatikGeriYukle && r.son_oturum) {
+      const s = r.son_oturum;
+      if (s.ham_baglam) document.getElementById("baglamInput").value = s.ham_baglam;
+      if (s.analiz && s.analiz.arama_modu && document.getElementById("baglamAramaModu")) {
+        document.getElementById("baglamAramaModu").value = s.analiz.arama_modu;
+      }
+      SON_BAGLAM_ADAYLARI = s.adaylar || [];
+      renderBaglamSonuc(s);
+    }
+  } catch (_) {}
+}
+
+async function oturumYukle(id) {
+  try {
+    const r = await api("/api/kesif/oturum/" + encodeURIComponent(id));
+    if (r.oturum) {
+      const s = r.oturum;
+      if (s.ham_baglam) document.getElementById("baglamInput").value = s.ham_baglam;
+      SON_BAGLAM_ADAYLARI = s.adaylar || [];
+      renderBaglamSonuc(s);
+      showToast("Kayıtlı keşif oturumu 0 token ile geri yüklendi.");
+    }
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function oturumSil(id) {
+  try {
+    await api("/api/kesif/oturum/sil", { id });
+    await oturumlariYukle(false);
+    showToast("Oturum geçmişten silindi.");
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function dbDurumYukle() {
+  try {
+    const d = await api("/api/veritabani/durum");
+    const s = d.sayilar || {};
+    document.getElementById("dbSayiRadar").textContent = s.radar || 0;
+    document.getElementById("dbSayiHavuz").textContent = s.aday_havuzu || 0;
+    document.getElementById("dbSayiOturum").textContent = s.kesif_oturumlari || 0;
+    document.getElementById("dbBoyutKb").textContent = `${d.db_boyut_kb || 0} KB`;
+    const ay = d.ayarlar || {};
+    document.getElementById("dbDriveKlasor").value = ay.drive_klasoru || "";
+    document.getElementById("dbOtoDrive").checked = Boolean(ay.otomatik_drive_senkron);
+    document.getElementById("dbMaskele").checked = ay.ic_notlari_maskele !== false;
+    document.getElementById("dbWebhookUrl").value = ay.apps_script_webhook_url || "";
+    document.getElementById("dbWebhookDurum").textContent = ay.webhook_var ? "Bağlı (maskeli olarak korunuyor)." : "Henüz bağlı değil.";
+    document.getElementById("dbGeminiAktif").checked = Boolean(ay.gemini_aktif);
+    document.getElementById("dbGeminiKey").value = ay.gemini_api_key || "";
+    document.getElementById("dbGeminiModel").value = ay.gemini_model || "gemini-2.5-flash-lite";
+    document.getElementById("dbGeminiDurum").textContent = ay.gemini_anahtar_var ? "API anahtarı kayıtlı (maskeli)." : "Anahtar girilmedi; sistem 0 token yerel modda çalışır.";
+    document.getElementById("dbDriveOneri").textContent = d.onerilen_drive_klasoru
+      ? `Algılanan Drive yolu: ${d.onerilen_drive_klasoru}`
+      : "Bilgisayarda bağlı Google Drive sürücüsü bulunamadı (isterseniz manuel klasör yolu yazın veya Apps Script kullanın).";
+    document.getElementById("dbAppsScriptBox").value = d.apps_script_sablonu || "";
+    const gecmis = d.senkron_gecmisi || [];
+    document.getElementById("dbSenkronGecmis").innerHTML = gecmis.length ? `<div class="tbl-wrap"><table>
+      <thead><tr><th>Tarih</th><th>Hedef</th><th>Durum</th><th>Detay</th></tr></thead>
+      <tbody>${gecmis.map((g) => `<tr>
+        <td class="mono-num">${esc((g.tarih || "").replace("T", " "))}</td>
+        <td>${esc(g.hedef)}</td>
+        <td><span class="badge ${g.durum === "tamam" ? "b-green" : "b-red"}">${esc(g.durum)}</span></td>
+        <td style="font-size:12px;">${esc(g.detay)}</td>
+      </tr>`).join("")}</tbody></table></div>` : '<div class="muted" style="font-size:12.5px;">Henüz senkron kaydı yok.</div>';
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function dbAyarlariKaydet() {
+  try {
+    const r = await api("/api/veritabani/ayarlar", {
+      drive_klasoru: document.getElementById("dbDriveKlasor").value.trim(),
+      otomatik_drive_senkron: document.getElementById("dbOtoDrive").checked,
+      apps_script_webhook_url: document.getElementById("dbWebhookUrl").value.trim(),
+      ic_notlari_maskele: document.getElementById("dbMaskele").checked,
+      gemini_aktif: document.getElementById("dbGeminiAktif").checked,
+      gemini_api_key: document.getElementById("dbGeminiKey").value.trim(),
+      gemini_model: document.getElementById("dbGeminiModel").value,
+    });
+    document.getElementById("dbIslemDurum").textContent = "Ayarlar kaydedildi.";
+    showToast("Veritabanı ve Google Drive / AI Pro ayarları kaydedildi.");
+    await dbDurumYukle();
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function dbSenkronla() {
+  const btn = document.getElementById("dbSenkronBtn");
+  btn.disabled = true;
+  document.getElementById("dbIslemDurum").textContent = "Senkronlanıyor...";
+  try {
+    const r = await api("/api/veritabani/senkronla", { hedef: "tumu" });
+    showToast(r.ok ? "SQLite ve bulut senkronizasyonu tamamlandı." : "Bazı hedeflerde uyarı oluştu; geçmişe bakın.", !r.ok);
+    document.getElementById("dbIslemDurum").textContent = r.ok ? "Tamamlandı." : "Kısmi uyarı.";
+    await dbDurumYukle();
+  } catch (e) {
+    showToast(e.message, true);
+    document.getElementById("dbIslemDurum").textContent = "";
+  } finally { btn.disabled = false; }
+}
+
+function appsScriptKopyala() {
+  const el = document.getElementById("dbAppsScriptBox");
+  if (!el) return;
+  el.select();
+  try { navigator.clipboard.writeText(el.value); showToast("Apps Script kodu panoya kopyalandı."); }
+  catch (_) { showToast("Metin seçildi; Ctrl+C ile kopyalayabilirsiniz."); }
+}
+
+kesifFormTaslakYukle();
 yenile();
+oturumlariYukle(true);
 </script>
 </body>
 </html>

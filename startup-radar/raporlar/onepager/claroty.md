@@ -65,9 +65,9 @@ Endüstriyel kontrol sistemleri (ICS/OT), SCADA ve DCS ağları için derin pake
 
 ## Kaynaklar
 
-- [T3] [Claroty Continuous Threat Detection (CTD) – On-Premise OT Security](https://claroty.com/industrial/continuous-threat-detection) 2026-11-13
-- [T2] [Claroty Newsroom & Strategic Funding Announcements](https://claroty.com/company/newsroom) 2026-11-13
-- [T1] [Claroty Industrial Cybersecurity Platform for Oil & Gas](https://claroty.com/industrial) 2026-11-13
+- [T1] [Continuous Threat Detection (CTD) | Claroty](https://claroty.com/industrial-cybersecurity/ctd) 2026-12-26
+- [T1] [Oil & Gas Cybersecurity Solution | Claroty](https://claroty.com/industrial-cybersecurity/oil-and-gas) 2026-12-26
+- [T1] [Secure Access for CPS Environments | Claroty](https://claroty.com/industrial-cybersecurity/xdome-secure-access) 2026-12-26
 
 ## Notlar
 

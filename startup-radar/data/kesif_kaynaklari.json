@@ -1,24 +1,40 @@
 {
   "akislar": [
     {
-      "ad": "The Robot Report",
-      "url": "https://www.therobotreport.com/feed/"
+      "ad": "Robotics & Automation News",
+      "url": "https://roboticsandautomationnews.com/feed/"
+    },
+    {
+      "ad": "IEEE Spectrum Robotics",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
     },
     {
       "ad": "Industrial Cyber",
       "url": "https://industrialcyber.co/feed/"
     },
     {
+      "ad": "Dark Reading",
+      "url": "https://www.darkreading.com/rss.xml"
+    },
+    {
       "ad": "SecurityWeek",
       "url": "https://www.securityweek.com/feed/"
     },
     {
-      "ad": "Inspectioneering (NDT & Integrity)",
-      "url": "https://inspectioneering.com/feed"
+      "ad": "Tech.eu",
+      "url": "https://tech.eu/feed/"
     },
     {
-      "ad": "Automation World",
-      "url": "https://www.automationworld.com/rss.xml"
+      "ad": "EU-Startups",
+      "url": "https://www.eu-startups.com/feed/"
+    },
+    {
+      "ad": "Crunchbase News",
+      "url": "https://news.crunchbase.com/feed/"
+    },
+    {
+      "ad": "MIT News Engineering",
+      "url": "https://news.mit.edu/rss/topic/engineering"
     },
     {
       "ad": "TechCrunch Startups",
@@ -85,7 +101,7 @@
       "url": "https://www.offshore-energy.biz/feed/"
     },
     {
-      "ad": "Sifted Europe Tech",
+      "ad": "Sifted",
       "url": "https://sifted.eu/feed"
     },
     {

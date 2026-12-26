@@ -1,4 +1,4 @@
-# Startup Radar Özeti – 2026-12-10
+# Startup Radar Özeti – 2026-12-26
 
 Toplam kayıt: 29
 
@@ -76,7 +76,7 @@ Toplam kayıt: 29
 |---:|---|---|---|---|---|---|---|---|
 | **94.0** | Öncelikli | [Square Robot](https://www.squarerobot.com) | 🌟 Yeni Keşif | ABD | Dolu Petrokimya/Yakıt Depolama Tankı İçi Otonom Dalgıç PAUT NDT Robotu (Zone 0) | Var | on-prem | - |
 | **93.0** | Öncelikli | [ANYbotics](https://www.anybotics.com) | Portföyde (Araştırılacak) | İsviçre | Dört bacaklı otonom Ex/ATEX denetim robotu (ANYmal X) | Var | hibrit | - |
-| **93.0** | Öncelikli | [ExRobotics](https://www.exrobotics.global) | 🌟 Yeni Keşif | Hollanda | IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5) | Var | hibrit | - |
+| **93.0** | Öncelikli | [ExRobotics](https://www.exrobotics.com) | 🌟 Yeni Keşif | Hollanda | IECEx / ATEX Zone 1 sertifikalı otonom tekerlekli/paletli rafineri devriye robotu (ExR-2.5) | Var | hibrit | - |
 | **91.0** | Öncelikli | [Taurob](https://taurob.com) | 🌟 Yeni Keşif | Avusturya | ATEX / IECEx Zone 1 Sertifikalı Paletli Otonom Rafineri Denetim Robotu | Var | On-prem / yerel kontrol odası sunucusu ve edge AI işleme | - |
 | **82.0** | Öncelikli | [Voliro](https://voliro.com) | 🌟 Yeni Keşif | İsviçre | 360° Eğilebilir Rotorlu Temaslı NDT (UT / PEC / EMAT) Muayene Dronu | Yok | On-prem / Saha tableti üzerinde yerel kayıt ve çevrimdışı NDT raporlama (bulut senkronizasyonu kapatılabilir) | - |
-| **72.0** | İzle | [Percepto](https://percepto.co) | 🌟 Yeni Keşif | ABD / İsrail | Otonom Drone-in-a-Box (Percepto Air) & Görsel/Termal/OGI Rafineri Denetim AI Platformu (AIM) | Yok | Hibrit / Bulut ağırlıklı (AIM platformu bulut tabanlıdır; on-prem/özel kurulum seçenekleri BT ile teyit edilmelidir) | AIM yazılımının bulut bağımlılığı ve rafineri havadan görüntülerinin dış buluta çıkması Tüpraş BT/güvenlik kurallarına takılabilir |
+| **72.0** | İzle | [Percepto](https://percepto.com) | 🌟 Yeni Keşif | ABD / İsrail | Otonom Drone-in-a-Box (Percepto Air) & Görsel/Termal/OGI Rafineri Denetim AI Platformu (AIM) | Yok | Hibrit / Bulut ağırlıklı (AIM platformu bulut tabanlıdır; on-prem/özel kurulum seçenekleri BT ile teyit edilmelidir) | AIM yazılımının bulut bağımlılığı ve rafineri havadan görüntülerinin dış buluta çıkması Tüpraş BT/güvenlik kurallarına takılabilir |

@@ -208,8 +208,45 @@ SHIM_JS = r"""/* Demo (salt okunur + offline Keşif/Scout destekli) ağ katmanı
       });
     });
 
+    const aramaModu = (body && body.arama_modu) || "tumu";
+    function siniflaAday(c) {
+      const as = String(c.asama || "").toLowerCase();
+      const trl = String(c.trl || "").toUpperCase();
+      const mim = String(c.mimari || "").toLowerCase();
+      const atex = String(c.atex || "").toLowerCase();
+      const kur = Number(c.kurulus || 2018);
+      const fon = c.fon_usd != null ? Number(c.fon_usd) : null;
+      const isOlgun = as.includes("public") || as.includes("kurumsal") || as.includes("gelirle") || as.includes("series d") || as.includes("series e") || as.includes("series f") || (as === "scale-up" && (fon === null || kur <= 2010)) || (as === "growth" && fon === null) || (kur <= 2007 && (fon || 0) >= 20000000);
+      const isPoc = !isOlgun && (as.includes("series b+") || as.includes("series c") || as.includes("scale-up") || as.includes("growth") || (fon || 0) >= 50000000);
+      const tip = isOlgun ? "olgun_vendor" : (isPoc ? "poc_scaleup" : "startup");
+      const etiket = isOlgun ? "Olgun Vendor / OEM" : (isPoc ? "PoC Hazır Scale-Up" : "Erken/Büyüme Startup");
+      const modlar = [];
+      if (tip === "startup" || (tip === "poc_scaleup" && as.includes("series b") && kur >= 2015)) modlar.push("startup");
+      if ((trl.includes("TRL 7") || trl.includes("TRL 8") || trl.includes("TRL 9")) && (mim.includes("on-prem") || mim.includes("lokal") || mim.includes("raas") || !atex.includes("yok"))) modlar.push("poc");
+      if (tip === "olgun_vendor" || (tip === "poc_scaleup" && trl.includes("TRL 9"))) modlar.push("vendor");
+      return { tip, etiket, modlar };
+    }
+    const modEtiketMap = {
+      tumu: "Karma Keşif (PoC + Startup + Vendor)",
+      poc: "PoC Arama (Hızlı Saha Pilotu, TRL 7-9)",
+      startup: "Startup Arama (Erken/Büyüme Deep-Tech & CVC)",
+      vendor: "Vendor Arama (TRL 9 Olgun Tedarikçi & OEM)"
+    };
+    analiz.arama_modu = aramaModu;
+    analiz.arama_modu_etiketi = modEtiketMap[aramaModu] || modEtiketMap.tumu;
+
+    adaylar.forEach((a) => {
+      const s = siniflaAday(a);
+      a.cozum_tipi = s.tip;
+      a.cozum_etiketi = s.etiket;
+      a.uygun_modlar = s.modlar;
+    });
     adaylar.sort((a, b) => {
-      if (a.radarda !== b.radarda) return a.radarda ? 1 : -1;
+      if (aramaModu !== "tumu") {
+        const am = (a.uygun_modlar || []).includes(aramaModu) ? 1 : 0;
+        const bm = (b.uygun_modlar || []).includes(aramaModu) ? 1 : 0;
+        if (am !== bm) return bm - am;
+      }
       return b.uyum_puani - a.uyum_puani;
     });
 
@@ -223,17 +260,38 @@ SHIM_JS = r"""/* Demo (salt okunur + offline Keşif/Scout destekli) ağ katmanı
         baslik: n.title || "",
         link: n.url || "",
         kaynak: n.publisher || "Atlas Arşivi",
+        kaynak_tier: n.source_tier === 1 ? "Tier-1 Uzman Yayın" : "Tier-2 Sektör Basını",
         tarih: n.date || "",
         kanal: "Atlas Arşiv Sinyali",
         ozet: (n.company ? "Eşleşen Şirket: " + n.company + " · " : "") + "Offline demo arşivi haberi",
         aday_domain: ""
       }));
 
+    const bolgeTanim = [
+      { kod: "asya", etiket: "Asya / APAC Pazarı", re: /(asya|asia|apac|japon|japan|kore|korea|singap|tayvan|taiwan|çin|cin|china|hindistan|india|israil|israel)/i, ulkeler: ["Japonya", "Singapur", "Güney Kore", "Tayvan", "Çin", "Hindistan", "İsrail", "Avustralya"] },
+      { kod: "avrupa", etiket: "Avrupa Pazarı", re: /(avrupa|europe|almanya|germany|ingiltere|birleşik krallık|isviçre|hollanda|norveç|fransa|isveç|finlandiya|ispanya)/i, ulkeler: ["Almanya", "Birleşik Krallık", "İsviçre", "Hollanda", "Norveç", "Fransa", "İsveç", "Finlandiya", "İspanya", "Belçika", "Avusturya", "İtalya", "Letonya", "İrlanda"] },
+      { kod: "kuzey_amerika", etiket: "Kuzey Amerika Pazarı", re: /(kuzey amerika|north america|\babd\b|\busa\b|kanada|canada)/i, ulkeler: ["ABD", "Kanada"] }
+    ];
+    let bolgeKod = "kuresel", bolgeEtiket = "Küresel", bolgeUlkeler = [];
+    for (const b of bolgeTanim) {
+      if (b.re.test(kucuk)) { bolgeKod = b.kod; bolgeEtiket = b.etiket; bolgeUlkeler = b.ulkeler; break; }
+    }
+    const seciliListe = bolgeKod !== "kuresel" ? adaylar.filter((a) => bolgeUlkeler.includes(a.ulke)) : adaylar;
+    const disariListe = bolgeKod !== "kuresel" ? adaylar.filter((a) => !bolgeUlkeler.includes(a.ulke)).slice(0, 5) : [];
+
     return {
       ok: true,
       tarih: (DATA.meta && DATA.meta.tarih) || "",
       analiz: analiz,
-      adaylar: adaylar.slice(0, 40),
+      bolge_bilgisi: { kod: bolgeKod, etiket: bolgeEtiket, ulkeler: bolgeUlkeler, birincil_ulkeler: [] },
+      alt_ajanlar: [
+        { kod: "ajan1_katalog", ad: "Ajan-1 · Katalog & Hafıza (Demo)", gorev: "Offline katalog ve bölge filtresi", bulunan: seciliListe.length, sure_ms: 12, token: 0, durum: "tamam", ozet: seciliListe.length + " bölgesel aday eşleşti." },
+        { kod: "ajan3_basin", ad: "Ajan-3 · Atlas Arşivi (Demo)", gorev: "Yerel haber arşivi eşleştirme", bulunan: canliIpuclari.length, sure_ms: 8, token: 0, durum: "tamam", ozet: canliIpuclari.length + " arşiv sinyali bulundu." }
+      ],
+      token_kullanimi: 0,
+      sure_ms: 20,
+      adaylar: seciliListe.slice(0, 40),
+      kuresel_referanslar: disariListe,
       canli_ipuclari: canliIpuclari,
       havuza_eklenenler: []
     };
@@ -301,6 +359,9 @@ SHIM_JS = r"""/* Demo (salt okunur + offline Keşif/Scout destekli) ağ katmanı
     if (p === "/api/radar") return Promise.resolve(json(DATA.radar));
     if (p === "/api/takip") return Promise.resolve(json(DATA.takip));
     if (p === "/api/kesif/havuz") return Promise.resolve(json(DATA.havuz));
+    if (p === "/api/kesif/oturumlar") return Promise.resolve(json({ ok: true, oturumlar: [], son_oturum: null }));
+    if (p === "/api/studyo/taslak") return Promise.resolve(json({ ok: true, taslak: null, taslaklar: [] }));
+    if (p === "/api/veritabani/durum") return Promise.resolve(json({ ok: true, db_yolu: "demo_salt_okunur", db_boyut_kb: 0, sayilar: { radar: Object.keys((DATA.radar && DATA.radar.radar) || {}).length, aday_havuzu: (((DATA.havuz || {}).adaylar) || []).length, kesif_oturumlari: 0, alt_ajan_loglari: 0, studyo_taslaklari: 0 }, senkron_gecmisi: [], ayarlar: {}, onerilen_drive_klasoru: "", apps_script_sablonu: "" }));
     if (p === "/api/atlas") {
       const prof = u.searchParams.get("profile") === "public" ? "public" : "team";
       return Promise.resolve(json(DATA.atlas[prof]));

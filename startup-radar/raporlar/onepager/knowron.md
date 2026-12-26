@@ -62,9 +62,10 @@ Münih merkezli Knowron, endüstriyel bakım teknisyenlerinin sahada tablet veya
 
 ## Kaynaklar
 
-- [T1] [Knowron – AI Assistant for Industrial Maintenance & Field Service](https://www.knowron.com/) 2026-12-10
-- [T2] [Knowron raises €5M led by Redalpine](https://tech.eu/2024/04/09/knowron-raises-5m-to-empower-industrial-workers-with-ai-powered-personal-assistant/) 2026-12-10
-- [T1] [knowron.com Kurumsal Domain Kaydı](https://rdap.org/domain/knowron.com) 2026-12-10
+- [T1] [Product - AI Agents for Industrial Workers | KNOWRON](https://www.knowron.com/product) 2026-12-26
+- [T1] [Technology | KNOWRON](https://www.knowron.com/technology) 2026-12-26
+- [T1] [Trust Center & Security | KNOWRON](https://www.knowron.com/trust-center) 2026-12-26
+- [T2] [Tech.eu - KNOWRON Raises EUR 5M](https://tech.eu/2024/04/09/knowron-raises-5m-to-empower-industrial-workers-with-ai-powered-personal-assistant/) 2024-04-09
 
 ## Notlar
 

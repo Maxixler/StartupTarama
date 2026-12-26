@@ -64,9 +64,9 @@ Seattle merkezli Seeq, rafinerilerdeki mevcut zaman serisi veri tabanlarına (OS
 
 ## Kaynaklar
 
-- [T1] [Seeq Resmi Web Sitesi – Industrial Analytics & AI for Oil & Gas](https://www.seeq.com) 2026-11-14
-- [T2] [GeekWire – Seeq 50M USD Series D (Aramco Ventures & Chevron)](https://www.geekwire.com) 2026-11-14
-- [T1] [seeq.com RDAP Domain Sicil Kaydı](https://rdap.org/domain/seeq.com) 2026-11-14
+- [T1] [Industrial AI Platform | Seeq](https://www.seeq.com/products/) 2026-12-26
+- [T1] [Seeq Industrial AI Analytics](https://www.seeq.com/products/seeq-ai/) 2026-12-26
+- [T1] [Oil & Gas Analytics Software | Seeq](https://www.seeq.com/industries/oil-gas/) 2026-12-26
 
 ## Notlar
 

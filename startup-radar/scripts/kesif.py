@@ -38,6 +38,14 @@ try:
 except Exception:  # pragma: no cover
     atlas_intel = None  # type: ignore
 
+try:
+    import fincept_intel
+except Exception:  # pragma: no cover
+    fincept_intel = None  # type: ignore
+
+import kaynak_kalitesi  # noqa: E402
+import kesif_orkestrator  # noqa: E402
+import veritabani  # noqa: E402
 from katalog_verisi import BAGLAM_KURAL_SETI_GENIS, ENDUSTRIYEL_KATALOG_GENIS
 
 KOK = Path(__file__).resolve().parent.parent
@@ -86,11 +94,15 @@ IC_GIZLI_TERIMLER = [
 
 VARSAYILAN_KAYNAKLAR = {
     "akislar": [
-        {"ad": "The Robot Report", "url": "https://www.therobotreport.com/feed/"},
+        {"ad": "Robotics & Automation News", "url": "https://roboticsandautomationnews.com/feed/"},
+        {"ad": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"},
         {"ad": "Industrial Cyber", "url": "https://industrialcyber.co/feed/"},
+        {"ad": "Dark Reading", "url": "https://www.darkreading.com/rss.xml"},
         {"ad": "SecurityWeek", "url": "https://www.securityweek.com/feed/"},
-        {"ad": "Inspectioneering (NDT & Integrity)", "url": "https://inspectioneering.com/feed"},
-        {"ad": "Automation World", "url": "https://www.automationworld.com/rss.xml"},
+        {"ad": "Tech.eu", "url": "https://tech.eu/feed/"},
+        {"ad": "EU-Startups", "url": "https://www.eu-startups.com/feed/"},
+        {"ad": "Crunchbase News", "url": "https://news.crunchbase.com/feed/"},
+        {"ad": "MIT News Engineering", "url": "https://news.mit.edu/rss/topic/engineering"},
         {"ad": "TechCrunch Startups", "url": "https://techcrunch.com/category/startups/feed/"},
         {"ad": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/"},
         {"ad": "IoT Now", "url": "https://www.iot-now.com/feed/"},
@@ -99,7 +111,7 @@ VARSAYILAN_KAYNAKLAR = {
         {"ad": "Power Magazine", "url": "https://www.powermag.com/feed/"},
         {"ad": "Bioenergy International", "url": "https://bioenergyinternational.com/feed/"},
         {"ad": "TechCrunch Climate", "url": "https://techcrunch.com/category/climate/feed/"},
-        {"ad": "Energy Storage News", "url": "https://www.energy-storage.news/feed/" },
+        {"ad": "Energy Storage News", "url": "https://www.energy-storage.news/feed/"},
         {"ad": "pv magazine", "url": "https://www.pv-magazine.com/feed/"},
         {"ad": "Utility Dive", "url": "https://www.utilitydive.com/feeds/news/"},
         {"ad": "ESG Today", "url": "https://www.esgtoday.com/feed/"},
@@ -107,7 +119,7 @@ VARSAYILAN_KAYNAKLAR = {
         {"ad": "Chemical Engineering Online", "url": "https://www.chemengonline.com/feed/"},
         {"ad": "Hydrogen Central", "url": "https://hydrogen-central.com/feed/"},
         {"ad": "Offshore Energy", "url": "https://www.offshore-energy.biz/feed/"},
-        {"ad": "Sifted Europe Tech", "url": "https://sifted.eu/feed"},
+        {"ad": "Sifted", "url": "https://sifted.eu/feed"},
         {"ad": "Latitude Media", "url": "https://www.latitudemedia.com/feed/"},
         {"ad": "Carbon Brief", "url": "https://www.carbonbrief.org/feed/"},
         {"ad": "Hydrogen Europe", "url": "https://hydrogeneurope.eu/feed/"},
@@ -198,14 +210,92 @@ def baglam_gizlilik_temizle(ham_metin: str) -> tuple[str, list[str]]:
     return metin, temizlenenler
 
 
-def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
+ARAMA_MODU_ETIKET = {
+    "tumu": "Karma Keşif (PoC + Startup + Vendor)",
+    "poc": "PoC Arama (Hızlı Saha Pilotu, TRL 7-9)",
+    "startup": "Startup Arama (Erken/Büyüme Deep-Tech & CVC)",
+    "vendor": "Vendor Arama (TRL 9 Olgun Tedarikçi & OEM)",
+}
+
+
+def aday_olgunluk_sinifla(aday: dict) -> dict:
     """
-    Kullanıcının Türkçe/İngilizce saha ihtiyacını (ör. 'Rafineride yüksek sıcaklık boru hattı için UT ölçüm probu'
-    veya 'GES sahalarında termal drone ile hotspot tespiti') analiz eder:
+    Aday şirketi sıfır çakışmalı öncelik kaskadıyla 3 olgunluk sınıfına ayırır:
+    - olgun_vendor: TRL 9 kurumsal tedarikçi / OEM / halka açık / geç seri
+    - poc_scaleup: Çevik saha pilotuna hazır ticari scale-up (Series B+/C+, Growth)
+    - startup: Erken/Büyüme deep-tech girişimi (Pre-Seed - Series B)
+    """
+    asama = str(aday.get("asama") or "").strip()
+    asama_low = asama.lower()
+    kurulus_raw = aday.get("kurulus")
+    try:
+        kurulus = int(kurulus_raw) if kurulus_raw else 2018
+    except Exception:
+        kurulus = 2018
+    fon_usd = aday.get("fon_usd")
+    try:
+        fon_val = float(fon_usd) if fon_usd is not None else None
+    except Exception:
+        fon_val = None
+    trl = str(aday.get("trl") or "").upper()
+    atex = str(aday.get("atex") or "").lower()
+    mimari = str(aday.get("mimari") or "").lower()
+
+    is_olgun = (
+        "public" in asama_low
+        or "kurumsal" in asama_low
+        or "gelirle" in asama_low
+        or any(x in asama_low for x in ("series d", "series e", "series f"))
+        or (asama_low == "scale-up" and (fon_val is None or kurulus <= 2010))
+        or (asama_low == "growth" and fon_val is None)
+        or (kurulus <= 2007 and (fon_val or 0) >= 20_000_000)
+    )
+    is_poc_scaleup = (not is_olgun) and (
+        any(x in asama_low for x in ("series b+", "series c", "scale-up", "growth"))
+        or ((fon_val or 0) >= 50_000_000)
+    )
+
+    if is_olgun:
+        cozum_tipi = "olgun_vendor"
+        cozum_etiketi = "Olgun Vendor / OEM"
+    elif is_poc_scaleup:
+        cozum_tipi = "poc_scaleup"
+        cozum_etiketi = "PoC Hazır Scale-Up"
+    else:
+        cozum_tipi = "startup"
+        cozum_etiketi = "Erken/Büyüme Startup"
+
+    uygun_modlar: list[str] = []
+    if cozum_tipi == "startup" or (cozum_tipi == "poc_scaleup" and "series b" in asama_low and kurulus >= 2015):
+        uygun_modlar.append("startup")
+
+    trl_poc_ok = any(t in trl for t in ("TRL 7", "TRL 8", "TRL 9"))
+    mimari_poc_ok = any(m in mimari for m in ("on-prem", "lokal", "offline", "raas", "modüler", "edge", "pasif"))
+    atex_poc_ok = ("yok" not in atex and "teyit edilmedi" not in atex)
+    if trl_poc_ok and (mimari_poc_ok or atex_poc_ok) and (cozum_tipi != "olgun_vendor" or ("raas" in mimari or "modüler" in mimari)):
+        uygun_modlar.append("poc")
+
+    if cozum_tipi == "olgun_vendor" or (cozum_tipi == "poc_scaleup" and "TRL 9" in trl):
+        uygun_modlar.append("vendor")
+
+    if not uygun_modlar:
+        uygun_modlar.append("startup" if cozum_tipi == "startup" else ("vendor" if cozum_tipi == "olgun_vendor" else "poc"))
+
+    return {
+        "cozum_tipi": cozum_tipi,
+        "cozum_etiketi": cozum_etiketi,
+        "uygun_modlar": uygun_modlar,
+    }
+
+
+def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "", arama_modu: str = "tumu") -> dict:
+    """
+    Kullanıcının Türkçe/İngilizce saha ihtiyacını analiz eder:
     1) Gizlilik Kalkanı ile iç terimleri maskeler.
     2) İlgili teknik problem kümesini, odak alanını ve saha kısıt ipucunu belirler.
-    3) Dış web/haber/akademik API'lere gidecek güvenli İngilizce teknik sorguları üretir.
+    3) Arama moduna (`tumu` | `poc` | `startup` | `vendor`) göre güvenli İngilizce sorguları uyarlar.
     """
+    mod = arama_modu if arama_modu in ARAMA_MODU_ETIKET else "tumu"
     temiz_metin, maskelenen = baglam_gizlilik_temizle(ham_baglam)
     kucuk = temiz_metin.lower()
 
@@ -218,7 +308,7 @@ def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
         for tetik in kural["tetikleyiciler"]:
             if re.search(r"\b" + re.escape(tetik), kucuk):
                 puan += 3 if len(tetik) >= 4 else 2
-            elif tetik in kucuk:
+            elif len(tetik) >= 4 and tetik in kucuk:
                 puan += 1
         if puan > 0:
             eslesen_kurallar.append((puan, kural))
@@ -242,10 +332,9 @@ def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
         kategori_baslik = "Genel Endüstriyel Dijitalleşme & Deep-Tech"
         alan = "endustriyel-ai"
         saha_ipucu = "Saha koşullarına göre ATEX gereksinimi ve On-Prem/OT entegrasyon mimarisi PoC öncesinde doğrulanmalıdır."
-        # Kullanıcının temizlenmiş metninden güvenli İngilizce/teknik sorgu oluştur
         temiz_kelimeler = re.findall(r"[a-zA-Z0-9_-]{3,}", temiz_metin)
         baz = " ".join(temiz_kelimeler[:6]) if temiz_kelimeler else "industrial inspection sensor"
-        sorgular = [f"{baz} industrial startup technology"]
+        sorgular = [f"{baz} industrial technology"]
 
     # Saha ortamı tespiti (Rafineri / ATEX vs GES / Saha Dışı)
     ortam = "Rafineri / Proses Sahası (ATEX Öncelikli)"
@@ -254,16 +343,37 @@ def baglamdan_sorgu_uret(ham_baglam: str, secili_kategori: str = "") -> dict:
     elif any(k in kucuk for k in ("scada", "plc", "dcs", "siber", "cyber", "yazılım", "historian", "pi")):
         ortam = "OT / BT Yazılım & Kontrol Ağı (Air-Gapped / On-Prem Öncelikli)"
 
+    # Arama moduna göre sorgu yeniden yazımı (SEO rapor gürültüsü her modda dışlanır)
+    uyarlanmis_sorgular: list[str] = []
+    for sq in sorgular[:3]:
+        s_clean = sq.strip()
+        if mod == "vendor":
+            s_clean = re.sub(r"\bstartups?\b", "", s_clean, flags=re.IGNORECASE)
+            s_clean = re.sub(r"\s{2,}", " ", s_clean).strip()
+            s_clean = f'{s_clean} (OEM OR enterprise OR commercial OR certified) -"market size" -CAGR'
+        elif mod == "poc":
+            ek_atex = " ATEX" if "Rafineri" in ortam and "atex" not in s_clean.lower() else ""
+            s_clean = f'{s_clean}{ek_atex} (pilot OR RaaS OR "case study" OR deployment) -"market size" -CAGR'
+        elif mod == "startup":
+            if "startup" not in s_clean.lower():
+                s_clean = f'{s_clean} (startup OR "Series A" OR Seed OR "spin-off" OR patent)'
+            s_clean = f'{s_clean} -"market size" -CAGR'
+        else:
+            s_clean = f'{s_clean} -"market size" -CAGR'
+        uyarlanmis_sorgular.append(s_clean.strip())
+
     return {
         "temiz_baglam": temiz_metin,
         "maskelenen_ic_terimler": maskelenen,
         "gizlilik_kalkani_aktif": True,
+        "arama_modu": mod,
+        "arama_modu_etiketi": ARAMA_MODU_ETIKET[mod],
         "kategori_kodu": kategori_kodu,
         "kategori_baslik": kategori_baslik,
         "tahmini_alan": alan,
         "saha_ortami": ortam,
         "saha_ipucu": saha_ipucu,
-        "dis_sorgular": sorgular[:3],
+        "dis_sorgular": uyarlanmis_sorgular,
     }
 
 
@@ -297,15 +407,51 @@ def _fmt_usd_kisa(v) -> str:
 
 
 def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]:
-    """Küratörlü Endüstriyel Deep-Tech Katalogu + Atlas şirketleri içinden bağlama en uygun startup'ları döndürür."""
+    """Küratörlü Endüstriyel Deep-Tech Katalogu + Atlas şirketleri içinden bağlama ve arama moduna göre en uygun adayları döndürür."""
     kucuk = (analiz.get("temiz_baglam") or ham_baglam or "").lower()
     hedef_kat = analiz.get("kategori_kodu", "")
     hedef_alan = analiz.get("tahmini_alan", "")
+    arama_modu = analiz.get("arama_modu", "tumu")
 
     radar_db = radar_mod.db_yukle().get("kayitlar", {}) if radar_mod else {}
     radar_domain_map = {_alan_adi(r.get("web") or ""): r for r in radar_db.values()}
     portfoy_list = radar_mod.portfoy_yukle() if (radar_mod and hasattr(radar_mod, "portfoy_yukle")) else []
     havuz_map = havuz_yukle().get("adaylar", {})
+
+    def _etiket_eslesir_mi(et: str, metin: str) -> bool:
+        e_low = et.lower().strip()
+        if not e_low:
+            return False
+        if len(e_low) <= 3:
+            return bool(re.search(r"(?<![a-z0-9çğıöşü])" + re.escape(e_low) + r"(?![a-z0-9çğıöşü])", metin))
+        return e_low in metin
+
+    def _mod_uyum_bonusu(olgunluk: dict, aday_meta: dict) -> int:
+        tip = olgunluk["cozum_tipi"]
+        modlar = olgunluk["uygun_modlar"]
+        trl_s = str(aday_meta.get("trl") or "").upper()
+        atex_s = str(aday_meta.get("atex") or "").lower()
+        mim_s = str(aday_meta.get("mimari") or "").lower()
+        if arama_modu == "startup":
+            if tip == "startup":
+                return 22
+            if "startup" in modlar:
+                return 10
+            return -20
+        if arama_modu == "poc":
+            bonus = 18 if "poc" in modlar else -12
+            if "TRL 8" in trl_s or "TRL 9" in trl_s:
+                bonus += 6
+            if "zone 1" in atex_s or "on-prem" in mim_s or "raas" in mim_s:
+                bonus += 6
+            return bonus
+        if arama_modu == "vendor":
+            if tip == "olgun_vendor":
+                return 24
+            if "vendor" in modlar:
+                return 12
+            return -20
+        return 0
 
     def _durum_bul(ad_v: str, dom_v: str):
         r_kayit = radar_domain_map.get(dom_v)
@@ -313,10 +459,19 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             (p for p in portfoy_list if radar_mod.normalize(p.get("ad", "")) == radar_mod.normalize(ad_v)),
             None,
         ) if radar_mod else None
+        tv_kayit = None
+        if fincept_intel is not None and radar_mod:
+            tv_norm = radar_mod.normalize(ad_v)
+            tv_kayit = next(
+                (t for t in fincept_intel.TUPRAS_VENTURES_PORTFOY if radar_mod.normalize(t.get("ad", "")) == tv_norm),
+                None,
+            )
         h_kayit = havuz_map.get(dom_v)
         durum_etiketi = "Yeni Keşif Adayı"
         mevcut_skor = None
-        if r_kayit:
+        if tv_kayit:
+            durum_etiketi = "Tüpraş Ventures Portföyünde"
+        elif r_kayit:
             durum_etiketi = f"Radarda ({r_kayit.get('oneri', 'İnceleniyor')})"
             mevcut_skor = r_kayit.get("skor")
         elif pf_kayit:
@@ -336,10 +491,10 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
         elif hedef_alan and aday.get("alan") == hedef_alan:
             skor += 14
         for et in aday.get("etiketler", []):
-            if et.lower() in kucuk:
+            if _etiket_eslesir_mi(et, kucuk):
                 skor += 18
                 eslesen_etiketler.append(et)
-        if aday["ad"].lower() in kucuk:
+        if _etiket_eslesir_mi(aday["ad"], kucuk):
             skor += 55
             eslesen_etiketler.append(aday["ad"])
         if aday.get("ulke") and len(kucuk) >= 4 and aday["ulke"].lower() in kucuk:
@@ -355,6 +510,8 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
         if skor <= 0:
             continue
 
+        olgunluk = aday_olgunluk_sinifla(aday)
+        mod_bonus = _mod_uyum_bonusu(olgunluk, aday)
         dom = _alan_adi(aday["web"])
         gorulen_dom.add(dom)
         r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor = _durum_bul(aday["ad"], dom)
@@ -375,18 +532,23 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
             "mimari": aday.get("mimari", ""),
             "atex": aday["atex"],
             "trl": aday["trl"],
+            "cozum_tipi": olgunluk["cozum_tipi"],
+            "cozum_etiketi": olgunluk["cozum_etiketi"],
+            "uygun_modlar": olgunluk["uygun_modlar"],
             "neden_uygun": aday["neden_uygun"],
             "eslesen_etiketler": eslesen_etiketler or [aday["kategori"]],
-            "uyum_puani": min(99, 55 + skor // 2),
+            "uyum_puani": max(20, min(99, 48 + skor // 2 + mod_bonus // 2)),
             "durum_etiketi": durum_etiketi,
             "radarda": bool(r_kayit),
             "portfoyde": bool(pf_kayit),
             "havuzda": bool(h_kayit),
             "mevcut_skor": mevcut_skor,
+            "poc_fark_notu": (h_kayit or {}).get("poc_fark_notu", ""),
             "kaynak_tipi": "Endüstriyel Deep-Tech Kataloğu",
+            "_ham_skor": skor + mod_bonus,
         })
 
-    # Atlas İstihbarat Radarı şirketlerini bağlam veya şirket adıyla eşleştir
+    # Atlas İstihbarat Radarı şirketlerini bağlam, açıklama veya şirket adıyla eşleştir
     if atlas_intel is not None:
         try:
             atlas_d = atlas_intel.load_atlas_data()
@@ -400,20 +562,36 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
                 th = ac.get("theme") or ""
                 kat_kod, th_label, th_alan = _ATLAS_KAT_HARITA.get(th, ("", "Teknoloji İstihbaratı", "enerji-dekarb"))
                 ad_v = (ac.get("name") or "").strip()
+                desc_v = str(ac.get("description") or "").lower()
                 skor = 0
                 eslesen_etiketler = []
                 if kat_kod and kat_kod == hedef_kat:
                     skor += 38
                     eslesen_etiketler.append(th_label)
-                if ad_v and ad_v.lower() in kucuk:
+                if ad_v and _etiket_eslesir_mi(ad_v, kucuk):
                     skor += 55
                     eslesen_etiketler.append(ad_v)
                 elif th_label.lower() in kucuk or (th and th in kucuk):
                     skor += 24
                     eslesen_etiketler.append(th_label)
+                elif desc_v:
+                    for kw in re.findall(r"[a-z0-9-]{4,}", kucuk)[:6]:
+                        if kw in desc_v:
+                            skor += 10
+                            eslesen_etiketler.append(kw)
                 if skor <= 0:
                     continue
 
+                ac_meta = {
+                    "asama": ac.get("stage") or ac.get("latest_round") or "",
+                    "kurulus": ac.get("founded"),
+                    "fon_usd": ac.get("total_funding_usd") or ac.get("latest_round_usd"),
+                    "trl": ac.get("trl") or "TRL 7-9",
+                    "atex": ac.get("atex") or "Teyit edilmedi",
+                    "mimari": ac.get("deployment") or "",
+                }
+                olgunluk = aday_olgunluk_sinifla(ac_meta)
+                mod_bonus = _mod_uyum_bonusu(olgunluk, ac_meta)
                 gorulen_dom.add(dom)
                 r_kayit, pf_kayit, h_kayit, durum_etiketi, mevcut_skor = _durum_bul(ad_v, dom)
                 tur_str = ac.get("latest_round") or ac.get("stage") or "Tur bilgisi"
@@ -433,45 +611,59 @@ def _katalogdan_eslestir(analiz: dict, ham_baglam: str, radar_mod) -> list[dict]
                     "domain": dom,
                     "ulke": ac.get("country") or "Küresel",
                     "kurulus": ac.get("founded"),
-                    "asama": ac.get("stage") or ac.get("latest_round") or "",
+                    "asama": ac_meta["asama"],
                     "fonlama": amt_str,
-                    "fon_usd": ac.get("total_funding_usd") or ac.get("latest_round_usd"),
+                    "fon_usd": ac_meta["fon_usd"],
                     "yatirimcilar": ac.get("investors") or "",
                     "alan": ac.get("alan") or th_alan,
                     "alt_alan": th_label,
                     "atlas_tema": th,
-                    "mimari": ac.get("deployment") or "",
-                    "atex": ac.get("atex") or "Teyit edilmedi",
-                    "trl": ac.get("trl") or "TRL 7-9",
+                    "mimari": ac_meta["mimari"],
+                    "atex": ac_meta["atex"],
+                    "trl": ac_meta["trl"],
+                    "cozum_tipi": olgunluk["cozum_tipi"],
+                    "cozum_etiketi": olgunluk["cozum_etiketi"],
+                    "uygun_modlar": olgunluk["uygun_modlar"],
                     "neden_uygun": neden,
                     "eslesen_etiketler": eslesen_etiketler or [th_label],
-                    "uyum_puani": min(96, 52 + skor // 2),
+                    "uyum_puani": max(20, min(96, 46 + skor // 2 + mod_bonus // 2)),
                     "durum_etiketi": durum_etiketi,
                     "radarda": bool(r_kayit),
                     "portfoyde": bool(pf_kayit),
                     "havuzda": bool(h_kayit),
                     "mevcut_skor": mevcut_skor,
                     "kaynak_tipi": "Atlas İstihbarat Radarı",
+                    "_ham_skor": skor + mod_bonus,
                 })
         except Exception:
             pass
 
-    sonuclar.sort(key=lambda x: (not x["radarda"], x["uyum_puani"]), reverse=True)
-    return sonuclar[:40]
+    if arama_modu in ("poc", "startup", "vendor"):
+        uygunlar = [x for x in sonuclar if arama_modu in (x.get("uygun_modlar") or [])]
+        digerleri = [x for x in sonuclar if arama_modu not in (x.get("uygun_modlar") or [])]
+        uygunlar.sort(key=lambda x: (x["_ham_skor"], x["uyum_puani"]), reverse=True)
+        digerleri.sort(key=lambda x: (x["_ham_skor"], x["uyum_puani"]), reverse=True)
+        sirali = uygunlar + digerleri
+    else:
+        sirali = sorted(sonuclar, key=lambda x: (x["_ham_skor"], x["uyum_puani"]), reverse=True)
+
+    for s in sirali:
+        s.pop("_ham_skor", None)
+    return sirali[:40]
 
 
-def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handler_cls=None) -> list[dict]:
+def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handler_cls=None, arama_modu: str = "tumu") -> list[dict]:
     """
     Verilen güvenli İngilizce teknik sorguyu:
-    1) Google News RSS
-    2) Bing News RSS (hedef makale URL'sini çıkararak)
-    3) OpenAlex Akademik & Spin-Off API
-    üzerinden canlı sorgular ve haber/yayın ipuçlarını döndürür.
+    1) Google News RSS (yalnızca `kaynak_kalitesi` Tier-1/Tier-2 onaylı yayınlar)
+    2) Bing News RSS (gerçek hedef URL + `kaynak_kalitesi` kapısı)
+    3) OpenAlex Akademik & Spin-Off API (`poc`/`vendor` modunda atlanır, alaka filtresinden geçer)
+    üzerinden canlı sorgular ve doğrulanmış sinyalleri döndürür.
     """
     ipucu_listesi: list[dict] = []
     opener = urllib.request.build_opener(redirect_handler_cls()) if redirect_handler_cls else urllib.request.build_opener()
 
-    # 1. Google News RSS
+    # 1. Google News RSS (strict_allowlist=True: çöp siteler sızamaz)
     try:
         g_url = (
             "https://news.google.com/rss/search?q="
@@ -482,18 +674,22 @@ def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handle
             req = urllib.request.Request(g_url, headers={"User-Agent": ua})
             with opener.open(req, timeout=6) as r:
                 kok = ET.fromstring(r.read(600_000))
-            for item in kok.findall(".//item")[:6]:
+            for item in kok.findall(".//item")[:10]:
                 baslik = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()[:16]
                 src_el = item.find("source")
                 kaynak_ad = (src_el.text or "Google News").strip() if src_el is not None else "Google News"
                 kaynak_url = (src_el.attrib.get("url") or "").strip() if src_el is not None else ""
+                kalite = kaynak_kalitesi.haber_kaynagi_degerlendir(kaynak_ad, kaynak_url or link, baslik, strict_allowlist=True)
+                if not kalite["gecerli"]:
+                    continue
                 aday_dom = _alan_adi(kaynak_url) if kaynak_url else ""
                 ipucu_listesi.append({
                     "baslik": baslik,
                     "link": kaynak_url or link,
-                    "kaynak": kaynak_ad,
+                    "kaynak": kalite["yayinci"],
+                    "kaynak_tier": kalite["etiket"],
                     "tarih": pub,
                     "aday_domain": aday_dom if (aday_dom and aday_dom not in HARIC_DOMAINLER) else "",
                     "kanal": "Canlı Haber / Sektör Basını",
@@ -501,14 +697,14 @@ def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handle
     except Exception:
         pass
 
-    # 2. Bing News RSS (gerçek hedef URL'yi &url= parametresinden ayıklar)
+    # 2. Bing News RSS (gerçek hedef URL'yi &url= parametresinden ayıklar + kalite kapısı)
     try:
         b_url = "https://www.bing.com/news/search?q=" + urllib.parse.quote(sorgu) + "&format=rss"
         if url_kontrol_fn is None or url_kontrol_fn(b_url)[0]:
             req = urllib.request.Request(b_url, headers={"User-Agent": ua})
             with opener.open(req, timeout=6) as r:
                 kok2 = ET.fromstring(r.read(600_000))
-            for item in kok2.findall(".//item")[:5]:
+            for item in kok2.findall(".//item")[:8]:
                 baslik = (item.findtext("title") or "").strip()
                 ham_link = (item.findtext("link") or "").strip()
                 aciklama = re.sub(r"<[^>]+>", " ", item.findtext("description") or "").strip()[:200]
@@ -517,11 +713,15 @@ def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handle
                 if "url" in qs and qs["url"]:
                     gercek_url = qs["url"][0]
                 dom = _alan_adi(gercek_url)
+                kalite = kaynak_kalitesi.haber_kaynagi_degerlendir(dom, gercek_url, baslik, strict_allowlist=True)
+                if not kalite["gecerli"]:
+                    continue
                 ipucu_listesi.append({
                     "baslik": baslik,
                     "ozet": aciklama,
                     "link": gercek_url,
-                    "kaynak": dom or "Bing Industrial News",
+                    "kaynak": kalite["yayinci"],
+                    "kaynak_tier": kalite["etiket"],
                     "tarih": (item.findtext("pubDate") or "")[:16],
                     "aday_domain": dom if (dom and dom not in HARIC_DOMAINLER) else "",
                     "kanal": "Endüstriyel Haber Akışı",
@@ -529,36 +729,38 @@ def _canli_web_sorgula(sorgu: str, ua: str, url_kontrol_fn=None, redirect_handle
     except Exception:
         pass
 
-    # 3. OpenAlex Akademik & Spin-Off Yayın Arama API
-    try:
-        oa_url = "https://api.openalex.org/works?search=" + urllib.parse.quote(sorgu) + "&per-page=4"
-        if url_kontrol_fn is None or url_kontrol_fn(oa_url)[0]:
-            req = urllib.request.Request(oa_url, headers={"User-Agent": ua, "Accept": "application/json"})
-            with opener.open(req, timeout=6) as r:
-                oa_data = json.loads(r.read(400_000).decode("utf-8", errors="replace"))
-            for w in oa_data.get("results", [])[:4]:
-                w_title = (w.get("title") or "").strip()
-                if not w_title:
-                    continue
-                yil = w.get("publication_year") or ""
-                doi = w.get("doi") or w.get("id") or ""
-                kurumlar = []
-                for auth in (w.get("authorships") or [])[:3]:
-                    for inst in (auth.get("institutions") or []):
-                        iname = inst.get("display_name")
-                        if iname and iname not in kurumlar:
-                            kurumlar.append(iname)
-                ipucu_listesi.append({
-                    "baslik": w_title,
-                    "ozet": f"Ar-Ge / Spin-off Kurumu: {', '.join(kurumlar[:2])}" if kurumlar else "Akademik / Ar-Ge Yayını",
-                    "link": doi,
-                    "kaynak": f"OpenAlex Ar-Ge ({yil})",
-                    "tarih": str(yil),
-                    "aday_domain": "",
-                    "kanal": "Akademik Spin-Off & Patent Radarı",
-                })
-    except Exception:
-        pass
+    # 3. OpenAlex Akademik & Spin-Off Yayın Arama API (yalnızca `tumu` ve `startup` modunda)
+    if arama_modu in ("tumu", "startup"):
+        try:
+            oa_url = "https://api.openalex.org/works?search=" + urllib.parse.quote(sorgu) + "&per-page=6"
+            if url_kontrol_fn is None or url_kontrol_fn(oa_url)[0]:
+                req = urllib.request.Request(oa_url, headers={"User-Agent": ua, "Accept": "application/json"})
+                with opener.open(req, timeout=6) as r:
+                    oa_data = json.loads(r.read(400_000).decode("utf-8", errors="replace"))
+                for w in oa_data.get("results", [])[:6]:
+                    w_title = (w.get("title") or "").strip()
+                    if not w_title or not kaynak_kalitesi.akademik_yayin_uygun_mu(w_title):
+                        continue
+                    yil = w.get("publication_year") or ""
+                    doi = w.get("doi") or w.get("id") or ""
+                    kurumlar = []
+                    for auth in (w.get("authorships") or [])[:3]:
+                        for inst in (auth.get("institutions") or []):
+                            iname = inst.get("display_name")
+                            if iname and iname not in kurumlar:
+                                kurumlar.append(iname)
+                    ipucu_listesi.append({
+                        "baslik": w_title,
+                        "ozet": f"Ar-Ge / Spin-off Kurumu: {', '.join(kurumlar[:2])}" if kurumlar else "Akademik / Ar-Ge Yayını",
+                        "link": doi,
+                        "kaynak": f"OpenAlex Ar-Ge ({yil})",
+                        "kaynak_tier": "Akademik Spin-Off",
+                        "tarih": str(yil),
+                        "aday_domain": "",
+                        "kanal": "Akademik Spin-Off & Patent Radarı",
+                    })
+        except Exception:
+            pass
 
     return ipucu_listesi
 
@@ -573,47 +775,31 @@ def baglam_ara(
     guvenli_url_fn,
     url_kontrol_fn=None,
     redirect_handler_cls=None,
+    arama_modu: str = "tumu",
+    kaydet_oturum: bool = True,
+    ai_sentez_kullan: bool = False,
 ) -> dict:
     """
-    Bağlam odaklı anlık startup keşfi çalıştırır:
-    1) Gizlilik Kalkanı ile iç terimleri temizler ve teknik sorguları üretir.
-    2) Küratörlü Endüstriyel Katalogdan eşleşen startup adaylarını bulur.
-    3) Canlı açık web/haber/akademik kaynaklardan gerçek zamanlı sinyalleri çeker.
-    4) İstenirse yeni keşfedilen startup adaylarını otomatik olarak Aday Havuzuna ekleyip canlı taramayı başlatır.
+    Token-efektif çoklu alt-ajan orkestratörü (`kesif_orkestrator`) üzerinden
+    bölge/niyet ayrıştırmalı keşif çalıştırır ve SQLite'a otomatik kaydeder.
     """
-    analiz = baglamdan_sorgu_uret(baglam, kategori)
-    adaylar = _katalogdan_eslestir(analiz, baglam, radar_mod)
-
-    canli_ipuclari: list[dict] = []
-    gorulen_baslik: set[str] = set()
-    for sorgu in analiz["dis_sorgular"][:2]:
-        for ipucu in _canli_web_sorgula(sorgu, ua, url_kontrol_fn, redirect_handler_cls):
-            b_norm = ipucu["baslik"].lower()[:60]
-            if b_norm and b_norm not in gorulen_baslik:
-                gorulen_baslik.add(b_norm)
-                canli_ipuclari.append(ipucu)
-
-    havuza_eklenenler: list[str] = []
-    if otomatik_havuza_ekle and adaylar and scout_fn and guvenli_url_fn:
-        yeni_satirlar = [
-            f"{a['ad']} | {a['web']}"
-            for a in adaylar
-            if not a.get("radarda")
-        ][:8]
-        if yeni_satirlar:
-            try:
-                res = toplu_baslat("\n".join(yeni_satirlar), scout_fn, radar_mod, guvenli_url_fn)
-                havuza_eklenenler = res.get("eklenen", [])
-            except Exception:
-                pass
-
-    return {
-        "tarih": _simdi(),
-        "analiz": analiz,
-        "adaylar": adaylar,
-        "canli_ipuclari": canli_ipuclari[:14],
-        "havuza_eklenenler": havuza_eklenenler,
-    }
+    import sys as _sys
+    bu_modul = _sys.modules[__name__]
+    return kesif_orkestrator.coklu_ajan_baglam_ara(
+        baglam=baglam,
+        kategori=kategori,
+        otomatik_havuza_ekle=otomatik_havuza_ekle,
+        ua=ua,
+        scout_fn=scout_fn,
+        radar_mod=radar_mod,
+        guvenli_url_fn=guvenli_url_fn,
+        kesif_mod=bu_modul,
+        url_kontrol_fn=url_kontrol_fn,
+        redirect_handler_cls=redirect_handler_cls,
+        arama_modu=arama_modu,
+        kaydet_oturum=kaydet_oturum,
+        ai_sentez_kullan=ai_sentez_kullan,
+    )
 
 
 # ---------------------------------------------------------------- Periyodik Otomatik Tarama Motoru

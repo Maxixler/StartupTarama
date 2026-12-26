@@ -64,9 +64,9 @@ ETH Zürich spin-off'u Distran, 124 ultrasonik mikrofon dizisine sahip ATEX/IECE
 
 ## Kaynaklar
 
-- [T1] [Distran Resmi Web Sitesi – Ultra Pro X ATEX Acoustic Camera](https://distran.swiss) 2026-11-14
-- [T2] [Distran Ultra Pro X Türkiye Teknik Temsilcilik Bilgileri](https://www.enotek.com.tr) 2026-11-14
-- [T1] [distran.swiss Resmi Sicil Kaydı](https://rdap.org/domain/distran.swiss) 2026-11-14
+- [T1] [Ultra Pro Max | Acoustic Leak Detection Camera | Distran](https://distran.swiss/en/ultra-pro-max/) 2026-12-26
+- [T1] [Gas Leak Detection for Oil & Gas | Distran](https://distran.swiss/en/oil-and-gas-industry/) 2026-12-26
+- [T1] [Ultrasound Imaging Technology | Distran](https://distran.swiss/en/technology/) 2026-12-26
 
 ## Notlar
 

@@ -64,9 +64,9 @@ Norveç Trondheim merkezli Sensorlink, boru hatlarına kaynak veya delme gerekti
 
 ## Kaynaklar
 
-- [T1] [Sensorlink Resmi Web Sitesi – PipeMonit & Swarm Ultrasonic Monitoring](https://sensorlink.no) 2026-11-14
-- [T2] [Offshore Magazine – Sensorlink Ultrasonic Corrosion Monitoring](https://www.offshore-mag.com) 2026-11-14
-- [T1] [sensorlink.no Alan Adı Kaydı](https://rdap.org/domain/sensorlink.no) 2026-11-14
+- [T1] [Swarm Topside Corrosion Monitoring | Sensorlink](https://sensorlink.no/topside/) 2026-12-26
+- [T1] [Swarm Wireless | Sensorlink](https://sensorlink.no/swarm-wireless/) 2026-12-26
+- [T1] [Contracts and References | Sensorlink](https://sensorlink.no/category/news/contracts-and-references/) 2026-12-26
 
 ## Notlar
 

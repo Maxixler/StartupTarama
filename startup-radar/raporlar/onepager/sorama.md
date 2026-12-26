@@ -64,9 +64,9 @@ Hollanda Eindhoven merkezli Sorama, DEKRA onaylı ATEX/IECEx sertifikalı sabit/
 
 ## Kaynaklar
 
-- [T1] [Sorama Resmi Web Sitesi – L642Ex & CAM iV64Ex ATEX Acoustic Monitors](https://www.sorama.eu) 2026-11-14
-- [T2] [ATEX Depot – Sorama CAM iV64Ex DEKRA ATEX/IECEx Sertifika Detayları](https://www.atexdepot.nl) 2026-11-14
-- [T1] [sorama.eu Alan Adı Kaydı](https://rdap.org/domain/sorama.eu) 2026-11-14
+- [T1] [Detect Hydrogen Leaks in ATEX Conditions | Sorama](https://sorama.eu/detect-hydrogen-leaks-from-a-distance-in-atex-conditions) 2026-12-26
+- [T1] [Sorama CAM iV64Ex Documentation](https://sorama.eu/products/camiv64-ex/cam-iv64ex-documentation/) 2026-12-26
+- [T1] [Leak Detection - Sorama Acoustic Cameras](https://sorama.eu/leak-detection) 2026-12-26
 
 ## Notlar
 

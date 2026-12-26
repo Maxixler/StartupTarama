@@ -23,6 +23,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import atlas_intel  # noqa: E402
 import fincept_intel  # noqa: E402
+import kaynak_kalitesi  # noqa: E402
 import kesif  # noqa: E402
 import osint_enrich  # noqa: E402
 import radar  # noqa: E402
@@ -443,6 +444,220 @@ class RadarSecurityAndCoreTests(unittest.TestCase):
         finally:
             web_app.sayfa_cek = orig_sayfa_cek
             web_app.osint_enrich.calistir_tek = orig_osint
+
+    def test_kaynak_kalitesi_blocks_junk_publishers_and_normalizes_tier1(self):
+        for bad_pub, bad_url, bad_title in [
+            ("IndexBox", "https://indexbox.io/report", "Refinery Market Size and Share Forecast 2032"),
+            ("WLWT", "https://wlwt.com/news", "Ammonia leak at cold storage facility"),
+            ("Adda247", "https://adda247.com/current-affairs", "Hydrogen policy update"),
+            ("simplywall.st", "https://simplywall.st/stocks", "Industrial stock price target update"),
+            ("openPR.com", "https://www.openpr.com/news", "UT sensor CAGR 12% through 2031"),
+            ("Yahoo Finance", "https://finance.yahoo.com/news", "Shares bought by fund"),
+            ("Crunchbase", "https://www.crunchbase.com/organization/foo", "FooTech - Crunchbase"),
+            ("Arise News", "https://arise.tv/news", "Nigeria P&ID arbitration court ruling"),
+        ]:
+            res = kaynak_kalitesi.haber_kaynagi_degerlendir(bad_pub, bad_url, bad_title, strict_allowlist=True)
+            self.assertFalse(res["gecerli"], msg=f"Engellenmeliydi: {bad_pub} | {bad_title}")
+
+        for good_pub, good_url, good_title in [
+            ("Inspectioneering", "https://inspectioneering.com/journal", "Phased Array UT Inspection of High-Temp Piping"),
+            ("Industrial Cyber", "https://industrialcyber.co/ot", "Claroty Expands OT Asset Visibility"),
+            ("Tech.eu", "https://tech.eu/2026/example", "Robotics Startup Raises EUR 15M Series A"),
+            ("ChemEngOnline", "https://www.chemengonline.com/x", "Refinery Decarbonization Unit"),
+            ("Energy-Storage.News", "https://www.energy-storage.news/x", "Thermal Storage Pilot"),
+        ]:
+            res = kaynak_kalitesi.haber_kaynagi_degerlendir(good_pub, good_url, good_title, strict_allowlist=True)
+            self.assertTrue(res["gecerli"], msg=f"Kabul edilmeliydi: {good_pub}")
+            self.assertEqual(res["tier"], 1)
+
+        self.assertEqual(kaynak_kalitesi.yayinci_normallestir("Bloomberg.com"), "Bloomberg")
+        self.assertEqual(kaynak_kalitesi.yayinci_normallestir("pv magazine Global"), "pv magazine")
+        self.assertFalse(kaynak_kalitesi.akademik_yayin_uygun_mu("Probiotic sourdough bread microbiota study"))
+        self.assertTrue(kaynak_kalitesi.akademik_yayin_uygun_mu("High temperature ultrasonic thickness corrosion monitoring in refinery piping"))
+
+    def test_poc_startup_vendor_search_modes_differentiate_candidates(self):
+        baglam = "Tüpraş rafinerisinde yüksek sıcaklık boru hattında ultrasonik korozyon ve NDT muayene"
+        an_startup = kesif.baglamdan_sorgu_uret(baglam, arama_modu="startup")
+        an_poc = kesif.baglamdan_sorgu_uret(baglam, arama_modu="poc")
+        an_vendor = kesif.baglamdan_sorgu_uret(baglam, arama_modu="vendor")
+
+        for an in (an_startup, an_poc, an_vendor):
+            for q in an["dis_sorgular"]:
+                self.assertNotIn("tüpraş", q.lower())
+                self.assertIn("market size", q.lower())
+        self.assertFalse(any("startup" in q.lower() and "vendor" in q.lower() for q in an_vendor["dis_sorgular"]))
+        self.assertTrue(any("oem" in q.lower() for q in an_vendor["dis_sorgular"]))
+        self.assertTrue(any("pilot" in q.lower() for q in an_poc["dis_sorgular"]))
+
+        res_startup = kesif._katalogdan_eslestir(an_startup, baglam, radar)
+        res_poc = kesif._katalogdan_eslestir(an_poc, baglam, radar)
+        res_vendor = kesif._katalogdan_eslestir(an_vendor, baglam, radar)
+
+        self.assertTrue(res_startup and res_poc and res_vendor)
+        self.assertIn("startup", res_startup[0]["uygun_modlar"])
+        self.assertIn("poc", res_poc[0]["uygun_modlar"])
+        self.assertIn("vendor", res_vendor[0]["uygun_modlar"])
+        # Kısa 'ut' etiketi alakasız kelimelerde yanlış pozitif üretmemeli
+        self.assertEqual(kesif.aday_olgunluk_sinifla({"asama": "Series F", "kurulus": 2015, "trl": "TRL 9"})["cozum_tipi"], "olgun_vendor")
+        self.assertEqual(kesif.aday_olgunluk_sinifla({"asama": "Seed", "kurulus": 2022, "trl": "TRL 7-8"})["cozum_tipi"], "startup")
+
+    def test_all_configured_rss_sources_and_radar_references_clean(self):
+        kaynak_d = json.loads((KOK / "data" / "kesif_kaynaklari.json").read_text(encoding="utf-8"))
+        urls = {a["url"] for a in kaynak_d["akislar"]}
+        for dead in (
+            "https://www.therobotreport.com/feed/",
+            "https://inspectioneering.com/feed",
+            "https://www.automationworld.com/rss.xml",
+        ):
+            self.assertNotIn(dead, urls)
+
+        atlas_d = json.loads((KOK / "data" / "atlas_data.json").read_text(encoding="utf-8"))
+        bad_pubs = {"IndexBox", "WLWT", "Adda247", "simplywall.st", "openPR.com", "Yahoo Finance", "Facebook"}
+        for n in atlas_d["news"]:
+            self.assertNotIn(n.get("publisher"), bad_pubs)
+
+        radar_db = radar.db_yukle()["kayitlar"]
+        for slug, rec in radar_db.items():
+            for s in rec.get("kaynaklar", []):
+                self.assertIn(s.get("tier"), (1, 2), msg=f"Geçersiz tier: {slug}")
+                self.assertNotIn(s.get("url", "").rstrip("/"), ("https://www.prnewswire.com", "https://www.geekwire.com", "https://www.spe.org"))
+
+    def test_otomatik_scout_word_boundary_classifier_no_ics_false_positive(self):
+        # 'ics' alt dizesi robotics/analytics/ultrasonics/diagnostics/acoustics içinde ASLA ot-siber tetiklememeli
+        self.assertNotEqual(
+            web_app._on_alan_tahmin_et("high temperature ultrasonics acoustics diagnostics analytics for pipeline")[0],
+            "ot-siber",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("quadruped autonomous inspection robot and confined space drone")[0],
+            "robotik-drone",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("lorawan wirelesshart valve position sensor energy harvesting")[0],
+            "iiot-sensor",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("computer vision cctv rtsp ppe detection workplace safety ai")[0],
+            "goruntu-ai",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("3d digital twin laser scanning point cloud p&id dexpi")[0],
+            "dijital-ikiz-3d",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("maintenance copilot frontline worker rag prompt injection llm security")[0],
+            "bilgi-ai",
+        )
+        self.assertEqual(
+            web_app._on_alan_tahmin_et("passive ot security iec 62443 data diode scada security")[0],
+            "ot-siber",
+        )
+
+    def test_fuzzy_brand_prefix_matches_portfoy_ionix(self):
+        es = radar.eslesme_bul("Ionix Advanced Technologies")
+        self.assertTrue(any(e[0] == "portföy" and e[1] == "Ionix" for e in es))
+
+    def test_verified_50plus_net_new_startup_pool_quality(self):
+        havuz = kesif.havuz_yukle().get("adaylar", {})
+        self.assertGreaterEqual(len(havuz), 50)
+        tamam = [v for v in havuz.values() if v.get("durum") == "tamam"]
+        self.assertEqual(len(tamam), len(havuz))
+        self.assertTrue(all(v.get("alan") in radar.ALANLAR for v in tamam))
+        self.assertTrue(all(bool(v.get("poc_fark_notu")) for v in tamam))
+        # ot-siber yığılması çözülmüş olmalı (%30 altında dengeli dağılım)
+        ot_oran = sum(1 for v in tamam if v.get("alan") == "ot-siber") / len(tamam)
+        self.assertLess(ot_oran, 0.30)
+        # Tüpraş Ventures mevcut portföy şirketleri (ör. Syzygy Plasmonics) havuzda olmamalı
+        tv_names = {radar.normalize(x["ad"]) for x in fincept_intel.TUPRAS_VENTURES_PORTFOY}
+        for v in tamam:
+            self.assertNotIn(radar.normalize(v["ad"]), tv_names)
+
+    def test_asya_ut_prob_coklu_ajan_ayristirma_ve_filtre(self):
+        import kesif_orkestrator
+
+        prompt = "Tüpraş İzmit için UT ölçüm probu üreten startup vendorları tara ASYA pazarında"
+        plan = kesif_orkestrator.prompt_ayristir(prompt, "", "tumu", kesif)
+        self.assertEqual(plan["bolge_bilgisi"]["kod"], "asya")
+        self.assertEqual(plan["etkin_mod"], "hibrit_startup_vendor")
+        # Gizlilik kalkanı: dış sorgularda iç terim kesinlikle bulunmamalı
+        for sq in plan["web_sorgular"] + [plan["haber_sorgusu"]]:
+            self.assertNotIn("tüpraş", sq.lower())
+            self.assertNotIn("tupras", sq.lower())
+            self.assertNotIn("izmit", sq.lower())
+
+        # Katalog alt-ajanı: Asya UT/NDT şirketleri ana listede, BK/ABD şirketleri küresel referansta olmalı
+        bolgesel, kuresel_ref, log1 = kesif_orkestrator._ajan1_katalog_tara(plan, prompt, kesif, radar)
+        adlar = [a["ad"] for a in bolgesel]
+        for beklenen in ("Detect Technologies", "Japan Probe", "HiBot", "Planys Technologies", "Doppler Electronic Technologies"):
+            self.assertIn(beklenen, adlar, msg=f"Asya aday listesinde eksik: {beklenen}")
+        asya_ulkeler = set(plan["bolge_bilgisi"]["ulkeler"])
+        for a in bolgesel:
+            self.assertIn(a["ulke"], asya_ulkeler)
+        for kr in kuresel_ref:
+            self.assertNotIn(kr["ulke"], asya_ulkeler)
+        self.assertEqual(log1["token"], 0)
+
+    def test_sqlite_oturum_taslak_ve_drive_senkron(self):
+        import veritabani
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t_path = Path(tmp)
+            db_p = t_path / "test_radar.sqlite3"
+            ayar_p = t_path / "test_ayar.json"
+            drive_d = t_path / "drive_yedek"
+
+            sonuc = {
+                "tarih": "2026-12-26T16:40:00",
+                "analiz": {
+                    "temiz_baglam": "UT ölçüm probu ASYA",
+                    "kategori_kodu": "ut_ndt_korozyon",
+                    "arama_modu": "tumu",
+                    "etkin_arama_modu": "hibrit_startup_vendor",
+                },
+                "bolge_bilgisi": {"kod": "asya", "etiket": "Asya / APAC Pazarı"},
+                "adaylar": [{"ad": "Japan Probe", "domain": "jp-probe.com", "ulke": "Japonya"}],
+                "canli_ipuclari": [],
+                "alt_ajanlar": [{"kod": "ajan1_katalog", "ad": "Ajan-1", "bulunan": 1, "sure_ms": 12, "token": 0, "durum": "tamam", "ozet": "OK"}],
+                "token_kullanimi": 0,
+                "sure_ms": 20,
+            }
+            ot_id = veritabani.oturum_kaydet(sonuc, ham_baglam="UT ölçüm probu ASYA", db_yolu=db_p)
+            son_ot = veritabani.son_oturum_getir(db_yolu=db_p)
+            self.assertIsNotNone(son_ot)
+            self.assertEqual(son_ot["oturum_id"], ot_id)
+            self.assertEqual(son_ot["adaylar"][0]["ad"], "Japan Probe")
+
+            veritabani.taslak_kaydet(
+                {"url": "https://www.jp-probe.com", "ad": "Japan Probe", "lens": "inovasyon", "form": {"st_ad": "Japan Probe"}},
+                db_yolu=db_p,
+            )
+            aktif = veritabani.taslak_getir("aktif", db_yolu=db_p)
+            self.assertIsNotNone(aktif)
+            self.assertEqual(aktif["ad"], "Japan Probe")
+            self.assertEqual(aktif["form"]["st_ad"], "Japan Probe")
+
+            # Güvenlik: geçersiz webhook reddedilmeli, geçerli secret maskelenmeli
+            with self.assertRaises(ValueError):
+                veritabani.ayarlar_kaydet({"apps_script_webhook_url": "http://evil.example.com/hook"}, ayar_yolu=ayar_p)
+            maskeli = veritabani.ayarlar_kaydet(
+                {"gemini_api_key": "AIzaSyTEST12345678", "drive_klasoru": str(drive_d)},
+                ayar_yolu=ayar_p,
+            )
+            self.assertTrue(maskeli["gemini_anahtar_var"])
+            self.assertTrue(maskeli["gemini_api_key"].startswith("••••"))
+
+            # Drive klasör yedeklemesi
+            senk = veritabani.bulut_senkronla(
+                radar_mod=radar,
+                kesif_mod=kesif,
+                hedef="drive",
+                db_yolu=db_p,
+                ayar_yolu=ayar_p,
+            )
+            self.assertTrue(senk["ok"])
+            self.assertTrue((drive_d / "radar_veritabani.sqlite3").exists())
+            self.assertTrue((drive_d / "kesif_oturumlari.json").exists())
+            self.assertTrue((drive_d / "aday_havuzu.json").exists())
 
 
 if __name__ == "__main__":

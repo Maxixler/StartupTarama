@@ -111,22 +111,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.anybotics.com/anymal-x/",
-          "baslik": "ANYmal X – Ex-proof Legged Inspection Robot Technical Specifications",
-          "tier": 3,
-          "tarih": "2026-11-13"
+          "url": "https://www.anybotics.com/robotics/anymal-x/",
+          "baslik": "ANYmal X - Ex-Proof Legged Inspection Robot",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/",
-          "baslik": "ANYbotics Starts Commercial Deliveries of ANYmal X to Equinor and DSM-Firmenich",
+          "url": "https://www.anybotics.com/industries/robotic-inspection-for-oil-gas/",
+          "baslik": "ANYbotics - Robotic Inspection for Oil & Gas",
           "tier": 1,
-          "tarih": "2026-11-13"
+          "tarih": "2026-12-26"
         },
         {
           "url": "https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/",
-          "baslik": "ANYbotics raises additional $60M Series B backed by Aramco Ventures",
+          "baslik": "TechCrunch - ANYbotics $60M Series B Extension",
           "tier": 2,
-          "tarih": "2026-11-13"
+          "tarih": "2024-12-10"
         }
       ],
       "guven": "yüksek",
@@ -287,22 +287,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://claroty.com/industrial/continuous-threat-detection",
-          "baslik": "Claroty Continuous Threat Detection (CTD) – On-Premise OT Security",
-          "tier": 3,
-          "tarih": "2026-11-13"
-        },
-        {
-          "url": "https://claroty.com/company/newsroom",
-          "baslik": "Claroty Newsroom & Strategic Funding Announcements",
-          "tier": 2,
-          "tarih": "2026-11-13"
-        },
-        {
-          "url": "https://claroty.com/industrial",
-          "baslik": "Claroty Industrial Cybersecurity Platform for Oil & Gas",
+          "url": "https://claroty.com/industrial-cybersecurity/ctd",
+          "baslik": "Continuous Threat Detection (CTD) | Claroty",
           "tier": 1,
-          "tarih": "2026-11-13"
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://claroty.com/industrial-cybersecurity/oil-and-gas",
+          "baslik": "Oil & Gas Cybersecurity Solution | Claroty",
+          "tier": 1,
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://claroty.com/industrial-cybersecurity/xdome-secure-access",
+          "baslik": "Secure Access for CPS Environments | Claroty",
+          "tier": 1,
+          "tarih": "2026-12-26"
         }
       ],
       "guven": "yüksek",
@@ -363,7 +363,7 @@
     },
     "exrobotics": {
       "ad": "ExRobotics",
-      "web": "https://www.exrobotics.global",
+      "web": "https://www.exrobotics.com",
       "ulke": "Hollanda",
       "kurulus_yili": 2017,
       "calisan": "30-50",
@@ -452,22 +452,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.exrobotics.global/",
-          "baslik": "ExRobotics – IECEx & ATEX Zone 1 Autonomous Inspection Robots",
-          "tier": 3,
-          "tarih": "2026-11-13"
-        },
-        {
-          "url": "https://www.yokogawa.com/",
-          "baslik": "Yokogawa and ExRobotics Partnership for Hazardous Area Robotics",
+          "url": "https://www.exrobotics.com/products",
+          "baslik": "ExRobotics Products - ExR-2 / ExR-2.5 Hazardous Area Robots",
           "tier": 1,
-          "tarih": "2026-11-13"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://forward.one/",
-          "baslik": "FORWARD.one leads €7M growth investment in ExRobotics",
-          "tier": 2,
-          "tarih": "2026-11-13"
+          "url": "https://www.exrobotics.com/certification",
+          "baslik": "ExRobotics Certification - ATEX & IECEx Zone 1 Compliance",
+          "tier": 1,
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://www.exrobotics.com/solutions",
+          "baslik": "ExRobotics Solutions - Autonomous Industrial Inspection",
+          "tier": 1,
+          "tarih": "2026-12-26"
         }
       ],
       "guven": "yüksek",
@@ -611,22 +611,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.geckorobotics.com/",
-          "baslik": "Gecko Robotics – Industrial Inspection Robotics & Cantilever Platform",
-          "tier": 3,
-          "tarih": "2026-11-13"
-        },
-        {
-          "url": "https://www.therobotreport.com/",
-          "baslik": "Gecko Robotics raises $125M Series D for infrastructure inspection robots",
-          "tier": 2,
-          "tarih": "2026-11-13"
-        },
-        {
-          "url": "https://www.spe.org/",
-          "baslik": "SPE – Robotic Ultrasonic NDT Inspection in Oil & Gas Assets",
+          "url": "https://www.geckorobotics.com/cantilever",
+          "baslik": "Cantilever | Operating Platform for the Built World - Gecko Robotics",
           "tier": 1,
-          "tarih": "2026-11-13"
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://www.geckorobotics.com/oil-and-gas",
+          "baslik": "Digital Transformation for Oil & Gas - Gecko Robotics",
+          "tier": 1,
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://www.geckorobotics.com/case-studies",
+          "baslik": "Case Studies | Gecko Robotics",
+          "tier": 1,
+          "tarih": "2026-12-26"
         }
       ],
       "guven": "yüksek",
@@ -1511,22 +1511,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://distran.swiss",
-          "baslik": "Distran Resmi Web Sitesi – Ultra Pro X ATEX Acoustic Camera",
+          "url": "https://distran.swiss/en/ultra-pro-max/",
+          "baslik": "Ultra Pro Max | Acoustic Leak Detection Camera | Distran",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.enotek.com.tr",
-          "baslik": "Distran Ultra Pro X Türkiye Teknik Temsilcilik Bilgileri",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://distran.swiss/en/oil-and-gas-industry/",
+          "baslik": "Gas Leak Detection for Oil & Gas | Distran",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/distran.swiss",
-          "baslik": "distran.swiss Resmi Sicil Kaydı",
+          "url": "https://distran.swiss/en/technology/",
+          "baslik": "Ultrasound Imaging Technology | Distran",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -1744,22 +1744,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.sorama.eu",
-          "baslik": "Sorama Resmi Web Sitesi – L642Ex & CAM iV64Ex ATEX Acoustic Monitors",
+          "url": "https://sorama.eu/detect-hydrogen-leaks-from-a-distance-in-atex-conditions",
+          "baslik": "Detect Hydrogen Leaks in ATEX Conditions | Sorama",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.atexdepot.nl",
-          "baslik": "ATEX Depot – Sorama CAM iV64Ex DEKRA ATEX/IECEx Sertifika Detayları",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://sorama.eu/products/camiv64-ex/cam-iv64ex-documentation/",
+          "baslik": "Sorama CAM iV64Ex Documentation",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/sorama.eu",
-          "baslik": "sorama.eu Alan Adı Kaydı",
+          "url": "https://sorama.eu/leak-detection",
+          "baslik": "Leak Detection - Sorama Acoustic Cameras",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -2210,22 +2210,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://sensorlink.no",
-          "baslik": "Sensorlink Resmi Web Sitesi – PipeMonit & Swarm Ultrasonic Monitoring",
+          "url": "https://sensorlink.no/topside/",
+          "baslik": "Swarm Topside Corrosion Monitoring | Sensorlink",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.offshore-mag.com",
-          "baslik": "Offshore Magazine – Sensorlink Ultrasonic Corrosion Monitoring",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://sensorlink.no/swarm-wireless/",
+          "baslik": "Swarm Wireless | Sensorlink",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/sensorlink.no",
-          "baslik": "sensorlink.no Alan Adı Kaydı",
+          "url": "https://sensorlink.no/category/news/contracts-and-references/",
+          "baslik": "Contracts and References | Sensorlink",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -2446,22 +2446,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://cenosco.com",
-          "baslik": "Cenosco Resmi Web Sitesi – IMS Asset Integrity & RBI Suite",
+          "url": "https://cenosco.com/products",
+          "baslik": "IMS Software Suite | Cenosco",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.verdantix.com",
-          "baslik": "Verdantix – Cenosco Asset Integrity & Shell IMS Analizi",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://cenosco.com/industries/asset-integrity-management-software-for-oil-and-gas",
+          "baslik": "Oil & Gas Asset Integrity Software | Cenosco",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/cenosco.com",
-          "baslik": "cenosco.com RDAP Domain Sicil Kaydı",
+          "url": "https://cenosco.com/insights/leading-middle-east-refiner-cuts-costs-with-ims",
+          "baslik": "Middle East Refiner Case Study | Cenosco IMS",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -2684,22 +2684,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.seeq.com",
-          "baslik": "Seeq Resmi Web Sitesi – Industrial Analytics & AI for Oil & Gas",
+          "url": "https://www.seeq.com/products/",
+          "baslik": "Industrial AI Platform | Seeq",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.geekwire.com",
-          "baslik": "GeekWire – Seeq 50M USD Series D (Aramco Ventures & Chevron)",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://www.seeq.com/products/seeq-ai/",
+          "baslik": "Seeq Industrial AI Analytics",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/seeq.com",
-          "baslik": "seeq.com RDAP Domain Sicil Kaydı",
+          "url": "https://www.seeq.com/industries/oil-gas/",
+          "baslik": "Oil & Gas Analytics Software | Seeq",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -2834,7 +2834,7 @@
     },
     "percepto": {
       "ad": "Percepto",
-      "web": "https://percepto.co",
+      "web": "https://percepto.com",
       "ulke": "ABD / İsrail",
       "kurulus_yili": "2014",
       "calisan": "150-250",
@@ -2930,22 +2930,22 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://percepto.co",
-          "baslik": "Percepto Resmi Web Sitesi – Autonomous Refinery Inspection",
+          "url": "https://percepto.com/oil-gas/",
+          "baslik": "Oil & Gas Autonomous Inspections | Percepto",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://www.prnewswire.com",
-          "baslik": "PR Newswire – Percepto Koch & Delek Refinery Deployment",
-          "tier": 2,
-          "tarih": "2026-11-14"
+          "url": "https://percepto.com/autonomous-gas-leak-detection-system/",
+          "baslik": "Autonomous Gas Leak Detection System | Percepto",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
-          "url": "https://rdap.org/domain/percepto.co",
-          "baslik": "percepto.co RDAP Domain Sicil Kaydı",
+          "url": "https://percepto.com/aim/",
+          "baslik": "AIM Autonomous Inspection & Monitoring | Percepto",
           "tier": 1,
-          "tarih": "2026-11-14"
+          "tarih": "2026-12-26"
         }
       ],
       "alan_kanitlari": {
@@ -4395,22 +4395,28 @@
       ],
       "kaynaklar": [
         {
-          "url": "https://www.knowron.com/",
-          "baslik": "Knowron – AI Assistant for Industrial Maintenance & Field Service",
+          "url": "https://www.knowron.com/product",
+          "baslik": "Product - AI Agents for Industrial Workers | KNOWRON",
           "tier": 1,
-          "tarih": "2026-12-10"
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://www.knowron.com/technology",
+          "baslik": "Technology | KNOWRON",
+          "tier": 1,
+          "tarih": "2026-12-26"
+        },
+        {
+          "url": "https://www.knowron.com/trust-center",
+          "baslik": "Trust Center & Security | KNOWRON",
+          "tier": 1,
+          "tarih": "2026-12-26"
         },
         {
           "url": "https://tech.eu/2024/04/09/knowron-raises-5m-to-empower-industrial-workers-with-ai-powered-personal-assistant/",
-          "baslik": "Knowron raises €5M led by Redalpine",
+          "baslik": "Tech.eu - KNOWRON Raises EUR 5M",
           "tier": 2,
-          "tarih": "2026-12-10"
-        },
-        {
-          "url": "https://rdap.org/domain/knowron.com",
-          "baslik": "knowron.com Kurumsal Domain Kaydı",
-          "tier": 1,
-          "tarih": "2026-12-10"
+          "tarih": "2024-04-09"
         }
       ],
       "guven": "orta",

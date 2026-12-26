@@ -92,6 +92,7 @@
       </div>
     </div>
 
+    <div id="studioDraftChips" class="chip-row" style="display:none;"></div>
     <div class="chip-row" id="quickLoadChips">
       <span class="muted">Kayıtlılardan Yükle:</span>
     </div>
@@ -805,6 +806,7 @@ async function runAutoScout() {
     STATE.lastScout = s;
     renderScoutResults(s);
     prefillFromScout(s);
+    taslakOtomatikKaydet(true);
     showToast(`${s.ad} analizi tamamlandı.`);
   } catch (err) {
     showToast("Tarama hatası: " + err.message, true);
@@ -1532,6 +1534,117 @@ function resetStudio() {
   });
   recalcLiveScores();
   renderActiveExpertOpinion();
+  taslakTemizle();
+}
+
+let _taslakTimer = null;
+function _studyoFormVerisiTopla() {
+  const alanlar = ["st_ad","st_web","st_alan","st_ulke","st_atex","st_deploy","st_karar_durumu","st_guven","st_ozet","st_usecase","st_sorular","st_bayraklar","st_alt_alan","st_kurulus","st_calisan","st_sertifika","st_ip","st_hab","st_verilok","st_enteg","st_fon_toplam","st_fon_tur","st_yatirimcilar","st_tr","st_fiyat","st_notlar","st_v_degerleme","st_v_arr","st_v_rol","st_v_huni","st_v_tez","st_trl","scoutUrlInput","scoutNameInput"];
+  const obj = {};
+  alanlar.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) obj[id] = el.value || "";
+  });
+  return obj;
+}
+
+function _studyoFormVerisiUygula(form) {
+  if (!form || typeof form !== "object") return;
+  Object.entries(form).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) el.value = val;
+  });
+}
+
+function taslakOtomatikKaydet(hemen) {
+  const calis = () => {
+    const form = _studyoFormVerisiTopla();
+    const ad = form.st_ad || form.scoutNameInput || "";
+    const url = form.st_web || form.scoutUrlInput || "";
+    if (!ad && !url && !STATE.lastScout) return;
+    const paket = {
+      url,
+      ad,
+      lens: STATE.lens,
+      scout: STATE.lastScout || null,
+      form,
+    };
+    try { localStorage.setItem("tupras_studyo_aktif_taslak", JSON.stringify(paket)); } catch (_) {}
+    apiPost("/api/studyo/taslak", paket).catch(() => {});
+  };
+  clearTimeout(_taslakTimer);
+  if (hemen) calis();
+  else _taslakTimer = setTimeout(calis, 550);
+}
+
+function taslakTemizle() {
+  try { localStorage.removeItem("tupras_studyo_aktif_taslak"); } catch (_) {}
+  apiPost("/api/studyo/taslak/sil", { id: "aktif" }).catch(() => {});
+}
+
+async function taslakYukleById(id) {
+  try {
+    const res = await apiGet("/api/studyo/taslak?id=" + encodeURIComponent(id));
+    const t = res && res.taslak;
+    if (!t) return;
+    if (t.lens) switchLens(t.lens, true);
+    if (t.scout) {
+      STATE.lastScout = t.scout;
+      renderScoutResults(t.scout);
+    }
+    _studyoFormVerisiUygula(t.form);
+    recalcLiveScores();
+    renderActiveExpertOpinion();
+    showToast(`${t.ad || t.domain || "Taslak"} geri yüklendi.`);
+  } catch (e) { showToast(e.message, true); }
+}
+
+async function taslakGeriYukle() {
+  let yuklendi = false;
+  try {
+    const res = await apiGet("/api/studyo/taslak?id=aktif");
+    const t = res && res.taslak;
+    const dChips = document.getElementById("studioDraftChips");
+    const dList = (res && res.taslaklar) || [];
+    if (dChips) {
+      if (dList.length) {
+        dChips.style.display = "flex";
+        dChips.innerHTML = `<span class="muted" style="font-size:11.5px;">Son Taslaklar:</span>` +
+          dList.slice(0, 5).map((dl) => `<button type="button" class="chip-btn" onclick="taslakYukleById('${esc(dl.id)}')"><span>${esc(dl.ad || dl.domain || "Taslak")}</span></button>`).join("");
+      } else {
+        dChips.style.display = "none";
+      }
+    }
+    if (t && (t.url || t.ad || t.scout)) {
+      if (t.lens) switchLens(t.lens, true);
+      if (t.scout) {
+        STATE.lastScout = t.scout;
+        renderScoutResults(t.scout);
+      }
+      _studyoFormVerisiUygula(t.form);
+      recalcLiveScores();
+      renderActiveExpertOpinion();
+      yuklendi = true;
+    }
+  } catch (_) {}
+  if (!yuklendi) {
+    try {
+      const raw = localStorage.getItem("tupras_studyo_aktif_taslak");
+      if (raw) {
+        const t = JSON.parse(raw);
+        if (t && (t.url || t.ad || t.scout)) {
+          if (t.lens) switchLens(t.lens, true);
+          if (t.scout) {
+            STATE.lastScout = t.scout;
+            renderScoutResults(t.scout);
+          }
+          _studyoFormVerisiUygula(t.form);
+          recalcLiveScores();
+          renderActiveExpertOpinion();
+        }
+      }
+    } catch (_) {}
+  }
 }
 
 async function saveRadarRecord() {
@@ -1656,6 +1769,13 @@ async function saveRadarRecord() {
       if (sName) document.getElementById("scoutNameInput").value = sName;
       if (params.get("scout_sel")) document.getElementById("scoutPastedInput").value = params.get("scout_sel");
       await runAutoScout();
+    } else {
+      await taslakGeriYukle();
+    }
+    const flowEl = document.getElementById("studioFormFlow");
+    if (flowEl) {
+      flowEl.addEventListener("input", () => taslakOtomatikKaydet(false));
+      flowEl.addEventListener("change", () => taslakOtomatikKaydet(false));
     }
   } catch (err) {
     showToast("Sunucu bağlantısı kurulamadı: " + err.message, true);

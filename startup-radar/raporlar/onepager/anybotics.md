@@ -68,9 +68,9 @@ ETH Zürich spin-off'u olan ANYbotics, endüstriyel tesislerde otonom rutin devr
 
 ## Kaynaklar
 
-- [T3] [ANYmal X – Ex-proof Legged Inspection Robot Technical Specifications](https://www.anybotics.com/anymal-x/) 2026-11-13
-- [T1] [ANYbotics Starts Commercial Deliveries of ANYmal X to Equinor and DSM-Firmenich](https://www.anybotics.com/news/anybotics-starts-deliveries-of-anymal-x/) 2026-11-13
-- [T2] [ANYbotics raises additional $60M Series B backed by Aramco Ventures](https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/) 2026-11-13
+- [T1] [ANYmal X - Ex-Proof Legged Inspection Robot](https://www.anybotics.com/robotics/anymal-x/) 2026-12-26
+- [T1] [ANYbotics - Robotic Inspection for Oil & Gas](https://www.anybotics.com/industries/robotic-inspection-for-oil-gas/) 2026-12-26
+- [T2] [TechCrunch - ANYbotics $60M Series B Extension](https://techcrunch.com/2024/12/10/anybotics-adds-60m-to-series-b/) 2024-12-10
 
 ## Notlar
 
